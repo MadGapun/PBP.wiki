@@ -2,8 +2,6 @@
 
 PBP durchsucht **15 Jobportale** gleichzeitig mit einer einzigen Suche. Du brauchst nirgends einen Account -- alle Quellen sind oeffentlich zugaenglich.
 
-![Stellen-Tab mit Suchergebnissen](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/03_stellen.png)
-
 ---
 
 ## Schnelle Quellen (HTTP/API)

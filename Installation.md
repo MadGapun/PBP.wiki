@@ -2,8 +2,6 @@
 
 PBP laesst sich auf **Windows**, **macOS** und **Linux** installieren. Auf Windows geht es am einfachsten — ein Doppelklick auf `INSTALLIEREN.bat` reicht.
 
-![Willkommensbildschirm nach der Installation](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/00_willkommen.png)
-
 ---
 
 ## Inhaltsverzeichnis

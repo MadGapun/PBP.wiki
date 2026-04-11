@@ -2,8 +2,6 @@
 
 Du hast PBP installiert und Claude Desktop ist bereit? Dann kann es losgehen. Diese Seite fuehrt dich durch die ersten fuenf Schritte — von der Profilerstellung bis zur fertigen Bewerbung.
 
-![Profil wird eingerichtet](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/00b_profil_unvollstaendig.png)
-
 > Keine Sorge, du musst nichts vorbereiten. PBP fuehrt dich durch alles. Und wenn du irgendwo nicht weiterweisst, frag einfach Claude — genau dafuer ist er da.
 
 ---
@@ -20,6 +18,8 @@ Wenn beides steht, oeffne Claude Desktop. Unten im Chat siehst du das MCP-Symbol
 ---
 
 ## Schritt 1: Profil erstellen
+
+![So sieht PBP aus, wenn du noch kein Profil hast](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/00_willkommen.png)
 
 Oeffne Claude Desktop und tippe einfach:
 
@@ -39,6 +39,10 @@ Du hast schon einen Lebenslauf rumliegen? Noch besser. Lade ihn einfach als PDF 
 > **"Lade meinen Lebenslauf"**
 
 PBP extrahiert die Daten automatisch und fragt nur noch nach, was fehlt. **Das spart dir locker 80% der Ersterfassung.** Alte Formatierungen und schiefe Formulierungen werden nicht uebernommen — nur die harten Fakten: Was hast du gemacht, wo, wie lange, mit welchen Tools.
+
+Nach der Ersterfassung zeigt dir das Dashboard, was noch fehlt:
+
+![Dashboard zeigt, welche Profil-Bereiche noch unvollstaendig sind](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/00b_profil_unvollstaendig.png)
 
 ---
 
@@ -97,6 +101,8 @@ Beide Dokumente bekommst du als DOCX, damit du den Feinschliff selbst machen kan
 ---
 
 ## Schritt 5: Nachverfolgen
+
+![So sieht dein Dashboard aus wenn alles laeuft — Bewerbungen, Termine, Follow-ups](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/00c_dashboard_vollstaendig.png)
 
 Bewerbung abgeschickt? Damit sie nicht in Vergessenheit geraet:
 

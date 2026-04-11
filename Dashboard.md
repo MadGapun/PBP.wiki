@@ -2,8 +2,6 @@
 
 Das PBP-Dashboard ist die Browser-Oberflaeche, die automatisch auf **[http://localhost:8200](http://localhost:8200)** startet, sobald PBP laeuft. Es bietet 8 Tabs und eine globale Sidebar fuer die Navigation.
 
-![Dashboard-Tab](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/01_dashboard.png)
-
 ---
 
 ## Globale Sidebar
@@ -21,6 +19,8 @@ Die Sidebar ist auf jeder Seite sichtbar und enthaelt:
 
 ### 1. Dashboard
 
+![Dashboard-Tab](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/01_dashboard.png)
+
 Der Dashboard-Tab ist die Startseite und gibt einen sofortigen Ueberblick ueber den aktuellen Stand deiner Bewerbungsaktivitaeten.
 
 **Layout:**
@@ -35,6 +35,8 @@ Der Dashboard-Tab ist die Startseite und gibt einen sofortigen Ueberblick ueber 
 - **Aktivitaetslog** — Zeigt die neuesten Workspace-Aktionen
 
 ### 2. Profil
+
+![Profil-Tab](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/02_profil.png)
 
 Im Profil-Tab verwaltest du alle Daten, die PBP ueber dich kennt. Jedes Feld ist per Klick auf das Bearbeitungs-Icon editierbar.
 
@@ -51,6 +53,8 @@ Im Profil-Tab verwaltest du alle Daten, die PBP ueber dich kennt. Jedes Feld ist
 In der Sidebar steht der Profil-Wechsler, mit dem du direkt zwischen verschiedenen Profilen umschalten kannst (siehe [Multi-Profil](#multi-profil)).
 
 ### 3. Stellen
+
+![Stellen-Tab](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/03_stellen.png)
 
 Der Stellen-Tab zeigt alle gefundenen und manuell angelegten Stellenangebote, bewertet und sortiert.
 
@@ -81,6 +85,8 @@ Die Scoring-Regler sind in den Einstellungen konfigurierbar.
 
 ### 4. Bewerbungen
 
+![Bewerbungen-Tab](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/04_bewerbungen.png)
+
 Der Bewerbungen-Tab zeigt die gesamte Bewerbungs-Pipeline und alle zugehoerigen Details.
 
 **Pipeline-Ansicht:**
@@ -109,6 +115,8 @@ Abgelehnte, zurueckgezogene und abgelaufene Bewerbungen werden in einer eingekla
 
 ### 5. Dokumente
 
+![Dokumente-Tab](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/05_dokumente.png)
+
 Der Dokumente-Tab verwaltet alle hochgeladenen Unterlagen.
 
 **Upload:**
@@ -126,6 +134,8 @@ Der Dokumente-Tab verwaltet alle hochgeladenen Unterlagen.
 - **SHA256-Duplikat-Erkennung** — Verhindert doppelte Uploads
 
 ### 6. Kalender
+
+![Kalender-Tab](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/06_kalender.png)
 
 Der Kalender-Tab bietet eine grafische Terminuebersicht mit voller CRUD-Funktionalitaet.
 
@@ -157,6 +167,8 @@ Navigations-Sidebar mit Ansicht, Zeitraum und Filter-Kontrollen (Alle/Kommende/V
 
 ### 7. Statistiken
 
+![Statistiken-Tab](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/07_statistiken.png)
+
 Der Statistiken-Tab visualisiert deine Bewerbungsaktivitaeten mit 5 interaktiven Charts (Chart.js).
 
 **Die 5 Charts:**
@@ -173,6 +185,8 @@ Der Statistiken-Tab visualisiert deine Bewerbungsaktivitaeten mit 5 interaktiven
 Beide Kontrollen sind unabhaengig voneinander einstellbar, sodass du z.B. woechentliche Gruppierung ueber 6 Monate oder taegliche Gruppierung ueber 30 Tage anzeigen kannst.
 
 ### 8. Einstellungen
+
+![Einstellungen-Tab](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/08_einstellungen.png)
 
 Der Einstellungen-Tab enthaelt alle Konfigurationsoptionen und Systemfunktionen.
 
