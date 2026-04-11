@@ -4,6 +4,24 @@
 
 ## Haeufige Fragen
 
+### Brauche ich ueberhaupt eine KI?
+
+**Nein!** PBP ist ein eigenstaendiges Verwaltungstool, das auch komplett ohne KI funktioniert. Ohne Claude kannst du:
+
+- Bewerbungen verwalten (erstellen, Status tracken, Timeline fuehren)
+- Dokumente organisieren (hochladen, verknuepfen, durchsuchen)
+- Termine planen (Kalender mit Kategorien, .ics-Export)
+- E-Mails importieren (automatische Zuordnung, Status-Erkennung)
+- Statistiken auswerten (Charts, Conversion-Rates, Trends)
+- Follow-ups tracken (Erinnerungen, Fristen)
+- Stellenangebote durchsuchen (18 Jobportale, Scoring, Filter)
+
+Claude ist ein **optionaler Sparringspartner**. Er kann dir Feedback zu deinem Lebenslauf geben, Anschreiben formulieren, Interviews simulieren oder Fit-Analysen erstellen. Aber die Kernfunktionen — alles was im Dashboard passiert — laufen komplett ohne KI.
+
+Wenn du die KI-Unterstuetzung nutzen moechtest, brauchst du dafuer nicht mal PBP: Claude Desktop funktioniert auch alleine. Aber mit PBP bekommt Claude Zugriff auf dein Profil, deine Bewerbungen und deine Stellenangebote — und kann dir dadurch viel gezielter helfen. Zum Beispiel: PBP generiert dir aus einer Stellenanzeige einen fertigen Analyse-Prompt, der dein Profil mit der Stelle abgleicht und dir eine Einschaetzung gibt, wie gut du passt.
+
+---
+
 ### Was kostet PBP?
 
 **PBP selbst ist kostenlos und Open Source.** Du brauchst allerdings [Claude Desktop](https://claude.ai/download) -- die kostenlose App von Anthropic.

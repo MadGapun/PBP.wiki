@@ -2,6 +2,8 @@
 
 Das PBP-Dashboard ist die Browser-Oberflaeche, die automatisch auf **[http://localhost:8200](http://localhost:8200)** startet, sobald PBP laeuft. Es bietet 8 Tabs und eine globale Sidebar fuer die Navigation.
 
+![Dashboard-Tab](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/01_dashboard.png)
+
 ---
 
 ## Globale Sidebar

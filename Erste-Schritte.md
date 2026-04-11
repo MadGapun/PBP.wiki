@@ -2,6 +2,8 @@
 
 Du hast PBP installiert und Claude Desktop ist bereit? Dann kann es losgehen. Diese Seite fuehrt dich durch die ersten fuenf Schritte — von der Profilerstellung bis zur fertigen Bewerbung.
 
+![Profil wird eingerichtet](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/00b_profil_unvollstaendig.png)
+
 > Keine Sorge, du musst nichts vorbereiten. PBP fuehrt dich durch alles. Und wenn du irgendwo nicht weiterweisst, frag einfach Claude — genau dafuer ist er da.
 
 ---
