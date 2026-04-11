@@ -1,0 +1,206 @@
+# FAQ und Troubleshooting
+
+---
+
+## Haeufige Fragen
+
+### Was kostet PBP?
+
+**PBP selbst ist kostenlos und Open Source.** Du brauchst allerdings [Claude Desktop](https://claude.ai/download) -- die kostenlose App von Anthropic.
+
+| Plan | Preis | Was geht mit PBP |
+|------|-------|-------------------|
+| **Free** | $0 | Reinschnuppern, CV analysieren lassen, einzelne Fragen stellen (~20 Nachrichten pro Tag) |
+| **Pro** (empfohlen) | $20/Monat | Alles. Taegliche Nutzung: Jobsuche, Bewerbungen, Interview-Training, Coaching (~45 Nachrichten pro 5 Stunden) |
+| **Max** | $100-200/Monat | Fuer Power-User mit stundenlangen Sessions |
+
+PBP hat keinen Vertrag, keine Kooperation und keinen Verdienst durch Anthropic. Es ist ein Herzensprojekt -- Open Source und kostenlos. Die KI dahinter (Claude) ist ein Service von Anthropic mit begrenztem Kontingent. Mit Claude Pro ($20/Monat) kannst du PBP ohne Einschraenkungen den ganzen Tag nutzen.
+
+Zum Vergleich: Ein einziger professioneller Bewerbungscheck kostet oft 50-150 Euro. Mit PBP + Claude Pro hast du einen persoenlichen Bewerbungs-Coach fuer 20 Dollar im Monat.
+
+**Unser Rat:** Fang kostenlos an. Installieren, Lebenslauf hochladen, analysieren lassen. Wenn du merkst, dass es dir was bringt, lohnt sich der Volltank.
+
+---
+
+### Wo werden meine Daten gespeichert?
+
+**Alles bleibt lokal auf deinem Rechner.** PBP speichert alle Daten in einer einzigen SQLite-Datenbankdatei (`pbp.db`) auf deiner Festplatte.
+
+- Kein Server, kein Account, kein Cloud-Speicher
+- Deine Bewerbungsdaten verlassen niemals deinen Computer
+- Wenn du die Datei loeschst, ist alles weg
+- Wenn du sie kopierst, hast du ein komplettes Backup
+
+**Speicherorte:**
+
+| Plattform | Pfad |
+|-----------|------|
+| Windows | `%LOCALAPPDATA%\BewerbungsAssistent\pbp.db` |
+| macOS / Linux | `~/.bewerbungs-assistent/pbp.db` |
+
+---
+
+### Kann ich PBP auf mehreren Geraeten nutzen?
+
+Ja -- ueber **Export und Import** in den Einstellungen:
+
+1. Oeffne im Dashboard den Tab **Einstellungen**
+2. Unter **Export & Backup** findest du:
+   - **Komplett-Export (ZIP)** -- Alle Daten als ZIP-Datei
+   - **DB-Backup (SQLite)** -- Nur die Datenbank
+   - **Profil-Export (JSON)** -- Dein Profil als portable JSON-Datei
+3. Importiere die JSON-Datei auf dem anderen Geraet ueber **Profil-Import**
+
+So kannst du dein Profil zwischen mehreren Rechnern mitnehmen.
+
+---
+
+### Brauche ich Accounts bei den Jobportalen?
+
+**Nein.** PBP durchsucht ausschliesslich oeffentlich zugaengliche Stellenanzeigen. Bei keinem der 15 Portale ist ein Account noetig, um Stellen zu finden.
+
+Fuer die **Bewerbung selbst** kann es sein, dass einzelne Portale einen Account verlangen (z.B. freelance.de, StepStone). Das ist kein PBP-Limit, sondern eine Regel der Stellenboersen. Siehe auch die Wiki-Seite [Jobportale](Jobportale).
+
+---
+
+### Bewirbt sich PBP automatisch fuer mich?
+
+**Nein.** PBP bewirbt sich nie automatisch fuer dich. PBP erstellt aus einer Stellenbeschreibung alle Unterlagen -- Fit-Analyse, angepasster Lebenslauf, personalisiertes Anschreiben -- aber **du pruefst und verschickst selbst**.
+
+PBP gibt dir Perspektive, Struktur und ehrliches Feedback. Die Entscheidungen triffst du.
+
+---
+
+### Wie aktualisiere ich PBP?
+
+1. Lade die [neueste Version](https://github.com/MadGapun/PBP/releases/latest) herunter (ZIP-Datei)
+2. Entpacke das ZIP in denselben Ordner (z.B. `C:\PBP`)
+3. Fuehre den Installer erneut aus (`INSTALLIEREN.bat` auf Windows, `INSTALLIEREN.command` auf macOS)
+
+Deine Daten (Profil, Bewerbungen, Dokumente) bleiben erhalten -- sie liegen im Datenverzeichnis, nicht im Installationsordner.
+
+---
+
+### Kann ich mehrere Profile haben?
+
+**Ja.** PBP unterstuetzt Multi-Profil. Mehrere Benutzer auf einem PC? Kein Problem:
+
+- *"Zeige alle Profile"* -- Profile auflisten
+- *"Wechsle zu Profil XY"* -- Aktives Profil wechseln
+- *"Erstelle ein neues Profil fuer Anna"* -- Neues Profil anlegen
+
+Im Dashboard steht der Profil-Wechsler direkt in der Navigationsleiste (Sidebar). Jedes Profil hat eigene Daten, eigene Bewerbungen und eigene Dokumente.
+
+---
+
+## Troubleshooting
+
+### Claude zeigt keine PBP-Tools
+
+**Symptom:** Claude Desktop ist geoeffnet, aber die PBP-Tools (wie `profil_status`, `stellen_suchen` etc.) erscheinen nicht.
+
+**Loesung:**
+
+1. **MCP-Konfiguration pruefen.** Die Konfigurationsdatei muss den `bewerbungs-assistent`-Eintrag enthalten:
+
+   | Plattform | Config-Pfad |
+   |-----------|-------------|
+   | Windows | `%APPDATA%\Claude\claude_desktop_config.json` |
+   | macOS | `~/Library/Application Support/Claude/claude_desktop_config.json` |
+   | Linux | `~/.config/Claude/claude_desktop_config.json` |
+
+   Die Datei muss einen Eintrag wie diesen haben:
+   ```json
+   {
+     "mcpServers": {
+       "bewerbungs-assistent": {
+         "command": "python",
+         "args": ["-m", "bewerbungs_assistent"]
+       }
+     }
+   }
+   ```
+
+2. **Claude Desktop komplett beenden und neu starten.** Nicht nur das Fenster schliessen, sondern ueber die Menueleiste: Claude > Beenden (Windows/Linux) bzw. Claude > Quit (macOS). Dann neu starten.
+
+3. **Installer erneut ausfuehren.** Der Installer konfiguriert Claude Desktop automatisch. Wenn die Config fehlt oder beschaedigt ist, loest ein erneuter Installerlauf das Problem.
+
+---
+
+### Dashboard startet nicht
+
+**Symptom:** Das Dashboard auf `localhost:8200` ist nicht erreichbar.
+
+**Loesung:**
+
+1. **Port 8200 bereits belegt?** Ein anderer Prozess oder eine alte PBP-Instanz koennte den Port blockieren.
+
+   **Windows:**
+   ```
+   netstat -ano | findstr :8200
+   taskkill /PID <PID> /F
+   ```
+
+   **macOS/Linux:**
+   ```bash
+   lsof -i :8200
+   kill <PID>
+   ```
+
+2. **PBP neu starten.** Beende Claude Desktop und starte es neu -- das Dashboard wird automatisch mitgestartet.
+
+3. **Dashboard manuell starten:**
+   - Windows: Doppelklick auf die Desktop-Verknuepfung oder `Dashboard starten.bat`
+   - macOS: Doppelklick auf `Dashboard starten.command` oder im Terminal: `.venv/bin/python start_dashboard.py`
+
+---
+
+### Jobsuche findet nichts
+
+**Symptom:** Die Stellensuche liefert keine Ergebnisse.
+
+**Loesung:**
+
+1. **Suchkriterien pruefen.** Sind MUSS-Keywords gesetzt? Zu spezifische Keywords (z.B. *"Senior Cloud Infrastructure Architect Kubernetes"*) koennen die Suche einschraenken. Starte breiter und filtere dann.
+
+2. **Quellen aktiviert?** Pruefe in den Einstellungen (Dashboard > Einstellungen), ob Jobportale aktiv sind. Ohne aktive Quellen kann PBP nicht suchen.
+
+3. **Standort und Radius pruefen.** Ein zu kleiner Suchradius kann Ergebnisse filtern. Versuche einen groesseren Radius oder lasse den Standort weg.
+
+4. **Jobsuche-Workflow nutzen.** Sage Claude: *"Starte den Jobsuche-Workflow"* -- er hilft dir Schritt fuer Schritt bei der optimalen Konfiguration.
+
+---
+
+### .msg-Upload funktioniert nicht
+
+**Symptom:** Outlook-.msg-Dateien koennen nicht importiert werden.
+
+**Loesung:**
+
+1. **extract-msg installieren.** Das Paket `extract-msg` ist noetig, um .msg-Dateien zu lesen. Es wird normalerweise vom Installer mitinstalliert. Falls es fehlt:
+   ```bash
+   pip install extract-msg
+   ```
+
+2. **Alternative: Als .eml speichern.** Oeffne die E-Mail in Outlook und speichere sie als .eml-Datei (Datei > Speichern unter > Dateityp: "Outlook-Nachrichtenformat - Unicode (*.eml)"). Das .eml-Format wird ohne Zusatzpakete unterstuetzt.
+
+3. **.eml-Dateien per Drag & Drop.** Ziehe die .eml-Datei direkt ins Dashboard -- PBP erkennt sie automatisch und verarbeitet sie.
+
+---
+
+### Browser-Quellen Timeout
+
+**Symptom:** StepStone, Indeed, Monster oder Freelancermap liefern einen Timeout-Fehler.
+
+**Loesung:**
+
+1. **Einzeln aktivieren.** Browser-Quellen brauchen mehr Ressourcen. Aktiviere sie einzeln statt alle gleichzeitig.
+
+2. **Claude alternativ suchen lassen.** Bitte Claude, direkt auf dem Portal zu suchen:
+   > *"Suche auf stepstone.de nach Python-Stellen in Hamburg"*
+
+   Claude oeffnet die Seite, liest die Ergebnisse und uebernimmt sie mit `stelle_manuell_anlegen()`.
+
+3. **Selbst suchen und Link teilen.** Oeffne das Portal im Browser, finde interessante Stellen und teile Claude den Link. Er liest die Stellenanzeige und legt sie fuer dich an.
+
+4. **Schnelle Quellen bevorzugen.** Die 11 HTTP/API-Quellen (Bundesagentur, Hays, Kimeta, Heise Jobs etc.) sind deutlich zuverlaessiger und schneller. Fuer die meisten Suchen reichen sie aus.
