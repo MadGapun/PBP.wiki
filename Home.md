@@ -25,14 +25,14 @@ Willkommen im Wiki des **Persoenlichen Bewerbungs-Portals (PBP)** — einem KI-g
 
 | | |
 |---|---|
-| **Version** | v1.6.0 (Foundation-Release) |
+| **Version** | v1.6.2 (Foundation-Release) |
 | **MCP Tools** | 92 |
 | **Prompts** | 18 |
 | **Tests** | 537 |
 | **Schema** | v28 |
 | **Plattformen** | Windows (empfohlen), macOS, Linux |
 
-### Was ist neu in v1.6.0?
+### Was ist neu in v1.6.2?
 
 - **Linke Sidebar-Navigation** (#508) — Layout-Refactor mit Hover-to-Expand-Overlay, Status-Block (Version + MCP-Heartbeat), Sub-Navigation pro Bereich, Path-Breadcrumb in der Top-Bar
 - **Bewerbungs-ZIP-Export** (#474) — kompletter Export pro Bewerbung als ZIP: bericht.html, stelle.html, notizen.md, termine.ics, mails.md, dokumente/, mails/, INHALT.md, optional bericht.pdf via Playwright
