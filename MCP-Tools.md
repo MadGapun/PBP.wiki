@@ -14,7 +14,7 @@ Das **Model Context Protocol (MCP)** ist ein offener Standard, der es KI-Assiste
 
 ---
 
-## 73 Tools in 8 Modulen
+## 92 Tools in 8 Modulen
 
 ### Profilverwaltung (16 Tools)
 

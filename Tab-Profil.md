@@ -20,9 +20,15 @@ Alle bisherigen Stationen deiner Karriere — mit Zeitraum, Firma, Rolle und Bes
 
 Besondere Projekte und Erfolge im STAR-Format (Situation, Task, Action, Result). Diese Projekte helfen Claude, konkrete Beispiele fuer Anschreiben und Interview-Vorbereitung zu generieren.
 
-### Skills (Level 1–5)
+### Skills (mit Datumsbereich und aktuellem Level, ab v1.6.0)
 
-Deine Faehigkeiten mit Selbsteinschaetzung auf einer Skala von 1 bis 5:
+Deine Faehigkeiten mit:
+
+- `level` (1-5) - historisches Hoechstniveau ("in meiner besten Zeit war ich...")
+- `level_current` (1-5) - aktuelles Niveau ("heute, ohne Auffrischung, bin ich...")
+- `start_year` / `end_year` - wann hast du diesen Skill erworben/zuletzt eingesetzt
+
+Die Skill-Karte zeigt einen echten Datumsbereich (z.B. "2018-2024") statt einem zurueckgerechneten Jahr. Der Skill-Editor visualisiert beide Levels mit 5 Punkten - gefuellt = level, halb-transparent = Differenz zum heutigen level_current.
 
 | Level | Bedeutung |
 |-------|-----------|
@@ -32,7 +38,7 @@ Deine Faehigkeiten mit Selbsteinschaetzung auf einer Skala von 1 bis 5:
 | 4 | Expertenwissen |
 | 5 | Spezialist / Fuehrungsniveau |
 
-Die Skill-Level werden direkt fuer das Stellen-Scoring verwendet.
+Beim Stellen-Scoring werden beide Werte verglichen - wenn level_current deutlich unter dem Anforderungslevel liegt, kommt das in der Fit-Analyse als "Auffrischung empfehlenswert" heraus.
 
 ### Ausbildung
 

@@ -11,15 +11,15 @@ Claude Desktop / claude.ai
     v
 server.py (FastMCP, Composition Root)
     |
-    |---> tools/            <-- 73 Tools in 8 Modulen
+    |---> tools/            <-- 92 Tools in 8 Modulen
     |---> prompts.py        <-- 18 Prompts (Workflows)
     |---> resources.py      <-- 6 Resources
     |
     |---> services/         <-- Service-Layer (Profil, Suche, Workspace, E-Mail, Geocoding, Scoring)
-    |---> database.py       <-- SQLite (29 Tabellen, WAL, Schema v23)
+    |---> database.py       <-- SQLite (33 Tabellen, WAL, Schema v28)
     |---> dashboard.py      <-- FastAPI :8200, 100+ API-Endpoints
     |---> export.py         <-- Lebenslauf + Anschreiben (PDF/DOCX)
-    +---> job_scraper/      <-- 18 Quellen
+    +---> job_scraper/      <-- 24 Quellen (17 aktiv liefernd)
               |-- bundesagentur.py       (REST API)
               |-- stepstone.py           (Playwright)
               |-- hays.py                (Sitemap + JSON-LD)
@@ -42,12 +42,12 @@ server.py (FastMCP, Composition Root)
 | Komponente | Aufgabe |
 |-----------|---------|
 | **server.py** | Composition Root -- startet den MCP-Server, registriert Tools, Prompts und Resources |
-| **tools/** | 73 MCP-Tools in 8 Modulen (Profil, Dokumente, Jobsuche, Bewerbungen, Analyse, Export, Suche, Workflows) |
+| **tools/** | 92 MCP-Tools in 8 Modulen (Profil, Dokumente, Jobsuche, Bewerbungen, Analyse, Export, Suche, Workflows) |
 | **services/** | Geschaeftslogik -- Profilverwaltung, Stellensuche, Workspace, E-Mail-Parsing, Geocoding, Scoring |
-| **database.py** | SQLite-Zugriff mit WAL-Mode, Schema-Migration, 29 Tabellen |
+| **database.py** | SQLite-Zugriff mit WAL-Mode, Schema-Migration, 33 Tabellen |
 | **dashboard.py** | FastAPI-Webserver auf Port 8200 mit 100+ REST-Endpoints fuer das React-Frontend |
 | **export.py** | Dokumenten-Export: Lebenslauf und Anschreiben als PDF, DOCX, Markdown oder Klartext |
-| **job_scraper/** | 15 Scraper-Module fuer 18 Jobportale (REST API, HTML Scraping, Playwright, JSON-LD) |
+| **job_scraper/** | 24 Scraper-Adapter (REST API, HTML Scraping, Playwright, JSON-LD) |
 
 ---
 
@@ -74,7 +74,7 @@ server.py (FastMCP, Composition Root)
 
 ## Datenbank
 
-**SQLite** mit WAL-Mode, **29 Tabellen**, **Schema v23**.
+**SQLite** mit WAL-Mode, **33 Tabellen**, **Schema v28**.
 
 Alle Daten werden lokal in einer einzigen Datei (`pbp.db`) gespeichert. Kein Server, kein Cloud-Speicher.
 
@@ -105,7 +105,7 @@ Alle Daten werden lokal in einer einzigen Datei (`pbp.db`) gespeichert. Kein Ser
 | `scoring_config` | Konfigurierbare Scoring-Regler |
 | `meeting_categories` | Benutzerdefinierte Termin-Kategorien mit Farbe |
 
-> **Hinweis:** Die Tabelle zeigt 22 der 29 Tabellen. Die restlichen sind interne Verwaltungstabellen (Schema-Versioning, Migrationen etc.).
+> **Hinweis:** Die Tabelle zeigt 22 der 33 Tabellen. Die restlichen sind interne Verwaltungstabellen (Schema-Versioning, Migrationen etc.).
 
 ---
 
@@ -139,7 +139,7 @@ Die Daten werden plattformabhaengig in folgenden Verzeichnissen gespeichert:
 
 ## Tests
 
-PBP hat eine umfangreiche Testsuite mit **401 Tests**, die in ca. 40 Sekunden durchlaufen.
+PBP hat eine umfangreiche Testsuite mit **537 Tests**, die in ca. 40 Sekunden durchlaufen.
 
 ### Tests ausfuehren
 
@@ -151,7 +151,7 @@ playwright install chromium
 # Alle Tests ausfuehren
 python -m pytest tests/ -v
 
-# 401 Tests, ~40 Sekunden
+# 537 Tests, ~40 Sekunden
 ```
 
 ### Was getestet wird

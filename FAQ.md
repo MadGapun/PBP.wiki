@@ -14,7 +14,7 @@
 - E-Mails importieren (automatische Zuordnung, Status-Erkennung)
 - Statistiken auswerten (Charts, Conversion-Rates, Trends)
 - Follow-ups tracken (Erinnerungen, Fristen)
-- Stellenangebote durchsuchen (18 Jobportale, Scoring, Filter)
+- Stellenangebote durchsuchen (24 Jobportale (17 aktiv, 7 als defekt sichtbar), Scoring, Filter)
 
 Claude ist ein **optionaler Sparringspartner**. Er kann dir Feedback zu deinem Lebenslauf geben, Anschreiben formulieren, Interviews simulieren oder Fit-Analysen erstellen. Aber die Kernfunktionen — alles was im Dashboard passiert — laufen komplett ohne KI.
 

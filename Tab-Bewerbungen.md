@@ -95,3 +95,15 @@ Abgeschlossene oder abgelehnte Bewerbungen wandern ins Archiv. Sie bleiben erhal
 
 - **PDF-Report** — Ein druckfertiger Bericht ueber deine Bewerbungen
 - **Excel-Export** — Alle Bewerbungsdaten als Excel-Tabelle fuer eigene Auswertungen
+- **Bewerbungs-ZIP-Export** (neu in v1.6.0, #474) — kompletter Export einer einzelnen Bewerbung als ZIP-Datei. Enthaelt:
+  - `bericht.html` — Hauptprotokoll mit Timeline
+  - `stelle.html` — Stellenbeschreibung im Originalwortlaut
+  - `notizen.md` — alle erfassten Notizen
+  - `termine.ics` — Termine als RFC-5545-Kalenderdatei
+  - `mails.md` — Zusammenfassung der zugeordneten Mails
+  - `dokumente/` — verknuepfte Lebenslaeufe, Anschreiben, Zeugnisse
+  - `mails/` — Original-`.eml`/`.msg`-Dateien
+  - `INHALT.md` — Inhaltsverzeichnis
+  - **ZIP+PDF-Variante** — zusaetzlich `bericht.pdf` ueber Playwright-Chromium (falls installiert)
+
+  Ideal fuer Bewerbungs-Coaches, Berater oder als persoenliches Backup. Drei Footer-Buttons in der Bewerbungs-Detailansicht: **Protokoll drucken**, **Als ZIP**, **ZIP + PDF**.
