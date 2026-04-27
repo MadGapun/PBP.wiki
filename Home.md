@@ -14,7 +14,7 @@ Willkommen im Wiki des **Persoenlichen Bewerbungs-Portals (PBP)** — einem KI-g
 | [Erste Schritte](Erste-Schritte) | Profil erstellen, Suchkriterien festlegen, erste Bewerbung |
 | [Dashboard](Dashboard) | Alle 8 Tabs erklaert: Dashboard, Profil, Stellen, Bewerbungen, Dokumente, Kalender, Statistiken, Einstellungen |
 | [Workflows](Workflows) | Die 18 gefuehrten Workflows im Detail |
-| [MCP Tools](MCP-Tools) | Alle 92 Tools nach Modul gegliedert |
+| [MCP Tools](MCP-Tools) | Alle 95 Tools nach Modul gegliedert |
 | [Jobportale](Jobportale) | 24 konfigurierte Quellen — 17 aktiv liefernd, 7 mit Chrome-Workaround |
 | [FAQ & Troubleshooting](FAQ) | Haeufige Fragen und Problemloesungen |
 | [Architektur](Architektur) | Technischer Aufbau fuer Entwickler |
@@ -25,14 +25,14 @@ Willkommen im Wiki des **Persoenlichen Bewerbungs-Portals (PBP)** — einem KI-g
 
 | | |
 |---|---|
-| **Version** | v1.6.2 (Foundation-Release) |
-| **MCP Tools** | 92 |
+| **Version** | v1.6.3 (Anti-DB-Bypass) |
+| **MCP Tools** | 95 |
 | **Prompts** | 18 |
 | **Tests** | 537 |
 | **Schema** | v28 |
 | **Plattformen** | Windows (empfohlen), macOS, Linux |
 
-### Was ist neu in v1.6.2?
+### Was ist neu in v1.6.3?
 
 - **Linke Sidebar-Navigation** (#508) — Layout-Refactor mit Hover-to-Expand-Overlay, Status-Block (Version + MCP-Heartbeat), Sub-Navigation pro Bereich, Path-Breadcrumb in der Top-Bar
 - **Bewerbungs-ZIP-Export** (#474) — kompletter Export pro Bewerbung als ZIP: bericht.html, stelle.html, notizen.md, termine.ics, mails.md, dokumente/, mails/, INHALT.md, optional bericht.pdf via Playwright

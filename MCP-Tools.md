@@ -174,3 +174,72 @@ Resources sind schreibgeschuetzte Datenquellen, die Claude automatisch abrufen k
 - Alle Tools arbeiten mit der lokalen SQLite-Datenbank -- deine Daten verlassen niemals deinen Rechner
 - Die Tools sind ueber das MCP-Protokoll (`stdio`) mit Claude Desktop verbunden
 - PBP stellt zusaetzlich 18 vorgefertigte Workflows (Prompts) bereit, die komplexe Ablaeufe wie Interview-Simulation oder gefuehrte Bewerbung als Gesamtpaket starten
+
+---
+
+## v1.6.3 / #514 — Anti-DB-Bypass-Pattern
+
+Drei Tools die verhindern dass Claude bei groesseren Datenmengen die PBP-Lifecycle-Logik durch direkte SQLite-Writes umgeht.
+
+### `stellen_bulk_bewerten`
+
+Filter-basiertes Bulk-Aussortieren mit `dry_run=True` Default. Real-Case: 500 Stellen, hunderte mit falschem Fachgebiet — anstatt 200 Einzelaufrufe in einem Tool-Call.
+
+**Filter (kombinierbar mit AND-Logik):**
+
+| Parameter | Bedeutung |
+|---|---|
+| `min_score` / `max_score` | Score-Bereich |
+| `min_alter_tage` / `max_alter_tage` | Relativ zu `found_at` |
+| `quelle` | Quelle als String (z.B. `bundesagentur`) |
+| `firma` | Case-insensitive Substring-Match |
+| `titel_enthaelt` | AND-Liste — Titel muss ALLE Begriffe enthalten |
+| `titel_enthaelt_nicht` | NOR-Liste — Titel darf KEINEN davon enthalten |
+| `beschreibung_enthaelt_nicht` | NOR-Liste fuer Description (Fachgebiets-Aussortierung) |
+| `max_treffer` | Harter Cap auf die Anzahl Treffer |
+
+**Beispiel:**
+
+```
+stellen_bulk_bewerten(
+    bewertung='passt_nicht',
+    gruende=['falsches_fachgebiet'],
+    titel_enthaelt_nicht=['Pflege', 'Vertrieb'],
+    dry_run=True   # erst pruefen!
+)
+```
+
+**dry_run=True ist Default** und bewusst nicht verhandelbar — bei Bulk-Operationen trifft der Filter sonst zu viel. Workflow ist immer: erst `dry_run=True`, Vorschau pruefen, dann `dry_run=False`.
+
+### `pbp_capabilities`
+
+Read-only Meta-Tool das eine kuratierte Uebersicht aller PBP-Faehigkeiten in 10 Kategorien liefert: profil, jobsuche, bewerbungen, dokumente, kalender, analyse, export, workflows, einstellungen, system.
+
+```
+pbp_capabilities()                 # Uebersicht aller Kategorien
+pbp_capabilities('jobsuche')       # Konkrete Tool-Liste der Kategorie
+```
+
+Verhindert dass Claude auf Filesystem/sqlite-MCP/Direct-DB ausweicht weil unklar ist was PBP kann.
+
+### `pbp_grenze_melden`
+
+Wenn PBP fuer einen Use-Case kein passendes Tool hat — anstatt still durch DB-Bypass „loesen" — wird die Grenze hier strukturiert gemeldet:
+
+1. Loggt nach `data/limitations.log`
+2. Liefert vorausgefuellten GitHub-Issue-Body
+3. Schlaegt sauberen Workaround vor (meist: „im Dashboard manuell durchfuehren")
+
+```
+pbp_grenze_melden(
+    was_versucht='Alle Bewerbungen aus 2024 archivieren',
+    warum_pbp_nicht_passt='bewerbungen_bulk_status_aendern existiert nicht',
+    vorschlag='Bulk-Status mit Filter aelter_als'
+)
+```
+
+Damit wird jede unbedeckte Tool-Luecke ueber Zeit zu einem GitHub-Issue und damit zu einem zukuenftigen Tool.
+
+### Server-Instructions
+
+PBP-MCP sendet beim Initialize-Handshake an Claude einen knappen Anti-Bypass-Prompt mit Verweis auf die zwei Discovery-Tools. Damit ist der Hinweis Teil des System-Kontextes fuer den PBP-MCP, nicht erst Reaktion auf einen Workaround-Versuch.
