@@ -67,3 +67,19 @@ Bei vielen Dokumenten sorgt die Pagination fuer eine uebersichtliche Darstellung
 ## SHA256-Duplikaterkennung
 
 Beim Upload wird der **SHA256-Hash** jeder Datei berechnet. Existiert bereits ein Dokument mit identischem Hash, wird ein Duplikat erkannt und der Upload verhindert. So bleiben deine Dokumente frei von Doppelungen.
+
+---
+
+## 🆔 ID kopieren — mit Claude ueber konkrete Dokumente reden
+
+Jedes Dokument hat eine "Kommunikations-ID", die du an der
+Dokumenten-Karte siehst (Tooltip "Kommunikations-ID kopieren"). Klick
+darauf kopiert die ID in die Zwischenablage. In Claude verwendbar:
+
+> *"Analysiere Dokument 8f3a2b1c."*
+> *"Verknuepfe Dokument a1b2c3d4 mit Bewerbung 8f3a2b1c."*
+> *"Welche Skills stehen in Dokument f9e8d7c6?"*
+
+Praktisch wenn du viele aehnlich benannte Dokumente hast (z.B. mehrere
+Anschreiben-Versionen oder verschiedene Lebenslauf-Varianten pro
+Branche).

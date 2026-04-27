@@ -21,26 +21,48 @@ Wenn beides steht, oeffne Claude Desktop. Unten im Chat siehst du das MCP-Symbol
 
 ![So sieht PBP aus, wenn du noch kein Profil hast](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/00_willkommen.png)
 
-Oeffne Claude Desktop und tippe einfach:
+> **✍️ Wichtigster Tipp gleich vorab:** Wenn du bereits einen
+> Lebenslauf, Anschreiben oder Zeugnisse hast — lade sie zuerst hoch.
+> Du sparst dir damit 80% der Ersterfassung. Erst danach das Interview
+> starten, um die Luecken zu fuellen. Sonst tippst du dich 15 Minuten
+> durch ein Gespraech und merkst am Ende: „Ah — ich haette ja
+> auch meinen alten CV nehmen koennen.“
+
+### Variante A: Bestehende Dokumente hochladen (empfohlen)
+
+Du hast einen alten Lebenslauf, Anschreiben oder Arbeitszeugnisse?
+**Damit anfangen.** Im Dashboard auf der Startseite oder unter
+*Dokumente* per Drag & Drop einfach reinziehen, oder in Claude Desktop
+hochladen und sagen:
+
+> **"Lade meinen Lebenslauf"**
+
+PBP extrahiert die harten Fakten automatisch — Positionen,
+Zeitraeume, Skills, Ausbildung. Alte Formatierungen und schiefe
+Formulierungen werden **nicht** uebernommen, nur die Substanz.
+Anschliessend zeigt das Dashboard, was noch fehlt, und du kannst
+gezielt die Luecken fuellen (siehe Variante B).
+
+Funktioniert mit: PDF, DOCX, sogar Bildern (OCR), und mit mehreren
+Dokumenten gleichzeitig — PBP fuehrt zusammen.
+
+### Variante B: Gefuehrtes Gespraech (wenn nichts vorliegt)
+
+Wenn du keinen aktuellen Lebenslauf zur Hand hast oder neu anfangen
+willst, oeffne Claude Desktop und sag:
 
 > **"Starte die Ersterfassung"**
 
-Claude fuehrt dich durch ein lockeres Gespraech (ca. 10-15 Minuten). Keine Formulare, keine Pflichtfelder — einfach reden. Claude fragt dich nach:
+Claude fuehrt dich durch ein lockeres Gespraech (ca. 10–15 Minuten).
+Keine Formulare, keine Pflichtfelder — einfach reden. Gefragt
+wird:
 
 1. **Persoenliche Daten** — Name, Kontakt, Standort
 2. **Berufserfahrung** — Positionen und Projekte (Claude nutzt die STAR-Methode, damit deine Erfahrung spaeter auf dem CV richtig rueberkommt)
 3. **Ausbildung & Skills** — mit Levels und Aktualitaet
 4. **Praeferenzen** — Gehalt, Remote, Teilzeit, Reisebereitschaft
 
-### Der Turbo: Dokument-Upload
-
-Du hast schon einen Lebenslauf rumliegen? Noch besser. Lade ihn einfach als PDF oder DOCX in Claude Desktop hoch und sag:
-
-> **"Lade meinen Lebenslauf"**
-
-PBP extrahiert die Daten automatisch und fragt nur noch nach, was fehlt. **Das spart dir locker 80% der Ersterfassung.** Alte Formatierungen und schiefe Formulierungen werden nicht uebernommen — nur die harten Fakten: Was hast du gemacht, wo, wie lange, mit welchen Tools.
-
-Nach der Ersterfassung zeigt dir das Dashboard, was noch fehlt:
+### Nach Variante A oder B: Dashboard zeigt offene Punkte
 
 ![Dashboard zeigt, welche Profil-Bereiche noch unvollstaendig sind](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/00b_profil_unvollstaendig.png)
 
@@ -161,6 +183,20 @@ Hier ein paar Beispiele:
 
 - **Frag nach Feedback** — Sag zum Beispiel *"Schau mal ueber meinen Lebenslauf"* oder *"Was koennte ich besser machen?"*. PBP gibt dir ehrliche Rueckmeldung — kein Schoenreden.
 
+- **🆔 Mit Claude ueber konkrete Eintraege reden — IDs nutzen.** Jede
+  Stelle, Bewerbung und jedes Dokument hat eine eindeutige ID. Im
+  Dashboard siehst du sie an der Karte (kleine Schrift, oft mit
+  Hash-Symbol). **Klick darauf kopiert die ID in die Zwischenablage**
+  — du kriegst eine kurze "ID kopiert"-Bestaetigung. Diese ID
+  kannst du dann in Claude reinpasten: *"Schau dir Bewerbung 8f3a2b1c
+  an"* oder *"Welcher Score hat Stelle abc12345?"*. Claude erkennt
+  die ID und weiss exakt welches Objekt du meinst, ohne Verwechslungen
+  mit Stellen aehnlicher Firmen oder Titel.
+
 ---
 
-> Bereit? Oeffne Claude Desktop, tippe **"Starte die Ersterfassung"** und leg los. In 15 Minuten hast du dein Profil. Alles andere kommt Schritt fuer Schritt.
+> Bereit? Hast du einen alten Lebenslauf? Dann **lade ihn hoch** —
+> das ist der schnellste Start (siehe Schritt 1, Variante A). Wenn
+> nicht: Claude Desktop oeffnen, **"Starte die Ersterfassung"**
+> tippen, und in 15 Minuten hast du dein Profil. Alles andere kommt
+> Schritt fuer Schritt.

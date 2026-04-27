@@ -47,4 +47,16 @@ Vollstaendige Liste aller 35 Beta-Iterationen: [CHANGELOG.md](https://github.com
 
 ---
 
+### 🆔 Mit Claude ueber konkrete Eintraege reden
+
+Jedes Objekt in PBP (Stelle, Bewerbung, Dokument) hat eine eindeutige
+ID. **Klick auf die ID kopiert sie in die Zwischenablage** — dann
+einfach in Claude reinpasten: *"Schau dir Bewerbung 8f3a2b1c an"*. So
+weiss Claude exakt welches Objekt du meinst, ohne Verwechslungen mit
+aehnlichen Titeln oder Firmen.
+
+Mehr in [Erste Schritte](Erste-Schritte) und [FAQ](FAQ).
+
+---
+
 [← Zurueck zum Repository](https://github.com/MadGapun/PBP) · [README](https://github.com/MadGapun/PBP#readme)

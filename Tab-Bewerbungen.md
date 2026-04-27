@@ -107,3 +107,19 @@ Abgeschlossene oder abgelehnte Bewerbungen wandern ins Archiv. Sie bleiben erhal
   - **ZIP+PDF-Variante** — zusaetzlich `bericht.pdf` ueber Playwright-Chromium (falls installiert)
 
   Ideal fuer Bewerbungs-Coaches, Berater oder als persoenliches Backup. Drei Footer-Buttons in der Bewerbungs-Detailansicht: **Protokoll drucken**, **Als ZIP**, **ZIP + PDF**.
+
+---
+
+## 🆔 ID kopieren — mit Claude ueber konkrete Bewerbungen reden
+
+Jede Bewerbung hat eine eindeutige ID. Klick auf die ID an der
+Bewerbungs-Karte (oder im Detail-Dialog) kopiert sie in die
+Zwischenablage. Diese ID kannst du in Claude reinpasten:
+
+> *"Status von Bewerbung 8f3a2b1c aendern auf eingeladen."*
+> *"Welche Notizen habe ich zu Bewerbung a1b2c3d4?"*
+> *"Bereite Interview fuer Bewerbung f9e8d7c6 vor."*
+
+Besonders nuetzlich wenn du mehrere Bewerbungen bei der gleichen Firma
+oder mit aehnlichen Titeln hast — die ID ist eindeutig, der Titel
+oft nicht.

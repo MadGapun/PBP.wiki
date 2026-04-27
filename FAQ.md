@@ -109,7 +109,26 @@ Deine Daten (Profil, Bewerbungen, Dokumente) bleiben erhalten -- sie liegen im D
 
 Im Dashboard steht der Profil-Wechsler direkt in der Navigationsleiste (Sidebar). Jedes Profil hat eigene Daten, eigene Bewerbungen und eigene Dokumente.
 
----
+---### Wie sage ich Claude, welche Bewerbung/Stelle/Dokument ich meine?
+
+Jedes Objekt in PBP — Stelle, Bewerbung, Dokument — hat eine
+eindeutige ID. Im Dashboard siehst du sie an der jeweiligen Karte
+(kleine Schrift, oft mit Hash-Symbol oder als Kurz-Code wie
+`8f3a2b1c`).
+
+**Klick auf die ID kopiert sie in die Zwischenablage** — du
+kriegst eine kurze "ID kopiert"-Bestaetigung. Dann einfach in Claude
+reinpasten:
+
+> *"Schau dir Bewerbung 8f3a2b1c an."*
+> *"Welcher Score hat Stelle abc12345?"*
+> *"Analysiere Dokument f9e8d7c6."*
+
+Claude erkennt die ID und weiss exakt welches Objekt du meinst. Das
+ist besonders nuetzlich, wenn du mehrere aehnliche Bewerbungen /
+Stellen / Dokumente hast (z.B. drei "Senior Python Developer"-Treffer
+bei verschiedenen Firmen, oder mehrere Anschreiben-Versionen) —
+die ID ist eindeutig, Titel oder Firmenname oft nicht.
 
 ## Troubleshooting
 

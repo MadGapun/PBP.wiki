@@ -73,3 +73,20 @@ Direkt aus der Stellenansicht heraus kannst du den **Bewerbungs-Wizard** starten
 ## Duplikat-Erkennung
 
 Beim Import neuer Stellen prueft PBP automatisch, ob eine aehnliche Stelle bereits existiert. So werden Duplikate vermieden und deine Stellenliste bleibt sauber.
+
+---
+
+## 🆔 ID kopieren — mit Claude ueber konkrete Stellen reden
+
+Jede Stelle hat eine eindeutige ID, die du an der Stellen-Karte siehst.
+**Klick auf die ID kopiert sie in die Zwischenablage** (kurze
+"ID kopiert"-Bestaetigung). Diese ID kannst du dann in Claude
+reinpasten:
+
+> *"Welcher Score hat Stelle abc12345?"*
+> *"Bewerbungsstrategie fuer Stelle a1b2c3d4 ueberlegen."*
+> *"Mach mir ein Anschreiben fuer Stelle f9e8d7c6."*
+
+So weiss Claude exakt welche Stelle du meinst — wichtig wenn du
+mehrere aehnliche Treffer hast (z.B. drei "Senior Python Developer"
+bei verschiedenen Firmen).
