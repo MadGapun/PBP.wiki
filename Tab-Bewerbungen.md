@@ -2,124 +2,82 @@
 
 ![Bewerbungen](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/04_bewerbungen.png)
 
-Der Bewerbungen-Tab ist das Kernstuck von PBP — hier verfolgst du den gesamten Lebenszyklus jeder Bewerbung, von der ersten Kontaktaufnahme bis zur finalen Entscheidung.
+Zentrale Verwaltung deiner Bewerbungen. Lifecycle, Follow-ups,
+Anhaenge — alles an einem Ort.
 
----
+## Status-Lifecycle
 
-## Verwaltungsnummer
+Bewerbungen durchlaufen einen klar definierten Status-Pfad:
 
-Jede Bewerbung hat eine **kurze Verwaltungsnummer** (z.B. `B-0017`), die du per Klick kopieren und in Claude einfuegen kannst — Claude weiss dann sofort, welche Bewerbung gemeint ist. Kein umstaendliches Beschreiben noetig.
+```
+beworben
+  -> eingangsbestaetigung
+    -> interview / zweitgespraech
+      -> angenommen / abgelehnt
+```
 
----
+**Auto-Engine-Step** `_run_auto_expire` setzt Bewerbungen mit langer
+Inaktivitaet auf `abgelaufen`:
 
-## Pipeline
+- Default 60 Tage seit `beworben`
+- 30 Tage seit `eingangsbestaetigung` (kuerzer, weil Antwort haette kommen muessen)
+- Beides in Settings konfigurierbar
 
-Jede Bewerbung durchlaeuft eine klare Pipeline mit folgenden Status-Stufen:
+## Bewerbungs-Card
 
-| Status | Bedeutung |
-|--------|-----------|
-| **Offen** | Stelle identifiziert, Bewerbung noch nicht abgeschickt |
-| **Beworben** | Bewerbung wurde eingereicht |
-| **Interview** | Einladung zum Gespraech erhalten |
-| **Angebot** | Jobangebot liegt vor |
-| **Angenommen** | Angebot akzeptiert |
-| **Abgelehnt** | Absage erhalten oder selbst zurueckgezogen |
+Pro Bewerbung siehst du:
 
-Der aktuelle Status wird visuell hervorgehoben, sodass du den Fortschritt jeder Bewerbung sofort erkennst.
+- Firma + Stellentitel + Status-Badge
+- **ID kopieren** (Klick) — fuer Claude-Workflows
+- Beworbenheits-Datum und letzte Statusaenderung
+- Verlinkte Dokumente (CV, Anschreiben, Zeugnisse, Mails)
+- Notizen + Kontakte + Termine
 
----
+## Fit-Analyse pro Bewerbung
 
-## Follow-ups
+Du kannst pro Bewerbung eine Fit-Analyse fahren. Hilft beim Anschreiben:
+welche Argumente bringen, wo Schwaechen ueberbruecken.
 
-Oberhalb der Bewerbungsliste werden **faellige Follow-ups** angezeigt — Bewerbungen, bei denen du nachfassen solltest, weil eine Rueckmeldung aussteht oder ein Termin ansteht.
+## Follow-up / Nachfass-Reconciler
 
----
+**Auto-Engine-Step** `_run_auto_followup_reconciler` plant nach
+Default 7 Tagen ohne Antwort einen Nachfass — erscheint im
+[Kalender](Tab-Kalender) als Termin. Du kannst:
 
-## Sortierung
+- **Verschieben** auf ein anderes Datum
+- **Erledigt** abhaken (Nachfass gesendet)
+- **Hinfaellig** markieren (Antwort kam doch)
 
-Die Bewerbungsliste kann sortiert werden nach:
+## Recruiter-Anfragen
 
-- **Neueste** — chronologisch nach Erstellungsdatum
-- **Status** — gruppiert nach Pipeline-Stufe
-- **Firma** — alphabetisch nach Unternehmen
+Inbound-Recruiting wird separat behandelt. Eine eingehende Anfrage
+wird mit Status `recruiter_anfrage` angelegt und kann via
+`bewerbung_zu_anfrage_konvertieren` umgewandelt werden, wenn du
+tatsaechlich antrittst.
 
----
+## Kontakte verknuepfen
 
-## Dossier (Detailansicht)
+Pro Bewerbung kannst du Recruiter, Hiring Manager, Inhouse-Empfehler
+verknuepfen. Die Kontakte haben eigene Kategorien (Farbcodiert) und
+sind im Kontakte-Tab zentral verwaltet (#607).
 
-![Dossier](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/04b_dossier.png)
+## ZIP-Export
 
-Ein Klick auf den Titel einer Bewerbung oeffnet die vollstaendige **Dossier-Ansicht**. Hier findest du alle Informationen zu einer einzelnen Bewerbung an einem Ort:
+Komplett-Export pro Bewerbung als ZIP-Archiv:
 
-### Stellenbeschreibung
+- bericht.html (Render der Bewerbungs-Card)
+- stelle.html (Original-Anzeige falls gespeichert)
+- notizen.md
+- termine.ics
+- mails.md (alle verknuepften Mails)
+- dokumente/ (alle verknuepften Dateien)
+- mails/ (Original-EML wenn vorhanden)
+- INHALT.md (Inhaltsverzeichnis)
+- Optional: bericht.pdf via Playwright
 
-Die vollstaendige Stellenbeschreibung — aufklappbar, damit sie nicht zu viel Platz einnimmt, aber jederzeit einsehbar ist.
+## Mit Claude
 
-### Fit-Score
-
-Der berechnete Fit-Score fuer diese Stelle, basierend auf deinem aktiven Profil.
-
-### Kontaktinformationen
-
-Ansprechpartner, E-Mail-Adressen und Telefonnummern — sofern aus der Stellenausschreibung oder deiner Kommunikation bekannt.
-
-### Verknuepfte Dokumente
-
-Alle Dokumente, die mit dieser Bewerbung verbunden sind (Anschreiben, Lebenslauf, Zeugnisse etc.), direkt zugaenglich.
-
-### Chronologische Timeline
-
-Ein vollstaendiges, chronologisches Protokoll aller Ereignisse dieser Bewerbung — Statusaenderungen, E-Mails, Meetings, Notizen. So siehst du die komplette Geschichte auf einen Blick.
-
-### Notizen
-
-Du kannst Notizen zu jeder Bewerbung hinzufuegen, bearbeiten und loeschen. Ideal fuer persoenliche Anmerkungen, Gespraechsnotizen oder Erinnerungen.
-
-### E-Mails
-
-Alle zur Bewerbung gehoerenden E-Mails werden hier angezeigt und sind **einzeln herunterladbar**.
-
-### Meetings
-
-Termine, die mit dieser Bewerbung verknuepft sind — jeweils mit **"Beitreten"-Button** fuer Online-Meetings (Teams, Zoom etc.). Du kannst auch **manuell Meetings erstellen**, wenn ein Termin z.B. telefonisch vereinbart wurde.
-
----
-
-## Archiv
-
-Abgeschlossene oder abgelehnte Bewerbungen wandern ins Archiv. Sie bleiben erhalten und koennen jederzeit eingesehen werden, belasten aber nicht mehr die aktive Uebersicht.
-
----
-
-## Export
-
-- **PDF-Report** — Ein druckfertiger Bericht ueber deine Bewerbungen
-- **Excel-Export** — Alle Bewerbungsdaten als Excel-Tabelle fuer eigene Auswertungen
-- **Bewerbungs-ZIP-Export** (neu in v1.6.0, #474) — kompletter Export einer einzelnen Bewerbung als ZIP-Datei. Enthaelt:
-  - `bericht.html` — Hauptprotokoll mit Timeline
-  - `stelle.html` — Stellenbeschreibung im Originalwortlaut
-  - `notizen.md` — alle erfassten Notizen
-  - `termine.ics` — Termine als RFC-5545-Kalenderdatei
-  - `mails.md` — Zusammenfassung der zugeordneten Mails
-  - `dokumente/` — verknuepfte Lebenslaeufe, Anschreiben, Zeugnisse
-  - `mails/` — Original-`.eml`/`.msg`-Dateien
-  - `INHALT.md` — Inhaltsverzeichnis
-  - **ZIP+PDF-Variante** — zusaetzlich `bericht.pdf` ueber Playwright-Chromium (falls installiert)
-
-  Ideal fuer Bewerbungs-Coaches, Berater oder als persoenliches Backup. Drei Footer-Buttons in der Bewerbungs-Detailansicht: **Protokoll drucken**, **Als ZIP**, **ZIP + PDF**.
-
----
-
-## 🆔 ID kopieren — mit Claude ueber konkrete Bewerbungen reden
-
-Jede Bewerbung hat eine eindeutige ID. Klick auf die ID an der
-Bewerbungs-Karte (oder im Detail-Dialog) kopiert sie in die
-Zwischenablage. Diese ID kannst du in Claude reinpasten:
-
-> *"Status von Bewerbung 8f3a2b1c aendern auf eingeladen."*
-> *"Welche Notizen habe ich zu Bewerbung a1b2c3d4?"*
-> *"Bereite Interview fuer Bewerbung f9e8d7c6 vor."*
-
-Besonders nuetzlich wenn du mehrere Bewerbungen bei der gleichen Firma
-oder mit aehnlichen Titeln hast — die ID ist eindeutig, der Titel
-oft nicht.
+> *„Bewerbung A-0042 anzeigen"*
+> *„Status auf interview setzen fuer A-0042"*
+> *„Nachfass planen fuer A-0042 in 5 Tagen"*
+> *„Bewerbungsbericht exportieren fuer A-0042 als PDF"*

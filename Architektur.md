@@ -2,162 +2,145 @@
 
 ## Systemuebersicht
 
-PBP laeuft als lokaler MCP-Server, der ueber das `stdio`-Protokoll mit Claude Desktop kommuniziert. Das Web-Dashboard bietet eine Browser-Oberflaeche fuer Visualisierung und Interaktion.
+PBP laeuft als lokaler MCP-Server, der ueber das `stdio`-Protokoll mit
+Claude Desktop kommuniziert. Das Web-Dashboard bietet eine
+Browser-Oberflaeche fuer Visualisierung und Interaktion.
 
 ```
-Claude Desktop / claude.ai
-    |
-    | stdio (MCP Protocol)
-    v
-server.py (FastMCP, Composition Root)
-    |
-    |---> tools/            <-- 92 Tools in 8 Modulen
-    |---> prompts.py        <-- 18 Prompts (Workflows)
-    |---> resources.py      <-- 6 Resources
-    |
-    |---> services/         <-- Service-Layer (Profil, Suche, Workspace, E-Mail, Geocoding, Scoring)
-    |---> database.py       <-- SQLite (33 Tabellen, WAL, Schema v28)
-    |---> dashboard.py      <-- FastAPI :8200, 100+ API-Endpoints
-    |---> export.py         <-- Lebenslauf + Anschreiben (PDF/DOCX)
-    +---> job_scraper/      <-- 24 Quellen (17 aktiv liefernd)
-              |-- bundesagentur.py       (REST API)
-              |-- stepstone.py           (Playwright)
-              |-- hays.py                (Sitemap + JSON-LD)
-              |-- freelancermap.py       (httpx + Playwright Fallback)
-              |-- freelance_de.py        (HTML Scraping)
-              |-- indeed.py              (Playwright)
-              |-- monster.py             (Playwright)
-              |-- ingenieur_de.py        (HTML Scraping)
-              |-- heise_jobs.py          (HTML + JSON-LD)
-              |-- gulp.py                (HTML + JSON-LD)
-              |-- solcom.py              (HTML + JSON-LD)
-              |-- stellenanzeigen_de.py  (HTML + JSON-LD)
-              |-- jobware.py             (HTML + JSON-LD)
-              |-- ferchau.py             (HTML + JSON-LD)
-              +-- kimeta.py              (HTML Scraping)
+┌──────────────────┐      stdio MCP      ┌──────────────────┐
+│  Claude Desktop  │◄───────────────────►│   PBP MCP-Server │
+└──────────────────┘                      │   (FastMCP 2.x)  │
+                                          │                  │
+┌──────────────────┐      HTTP/JSON       │   - 139 Tools    │
+│  Web-Dashboard   │◄────────────────────►│   - 23 Prompts   │
+│   (FastAPI +     │                      │   - Auto-Engine  │
+│    React/Vite)   │                      │   - Elwosa       │
+└──────────────────┘                      └────────┬─────────┘
+                                                   │
+                                          ┌────────┴─────────┐
+                                          │   SQLite (WAL)   │
+                                          │   Schema v42     │
+                                          └──────────────────┘
+                                                   │
+                                          ┌────────┴─────────┐
+                                          │  Lokale AI       │
+                                          │  (Ollama, optional)│
+                                          └──────────────────┘
 ```
 
-### Kernkomponenten
-
-| Komponente | Aufgabe |
-|-----------|---------|
-| **server.py** | Composition Root -- startet den MCP-Server, registriert Tools, Prompts und Resources |
-| **tools/** | 92 MCP-Tools in 8 Modulen (Profil, Dokumente, Jobsuche, Bewerbungen, Analyse, Export, Suche, Workflows) |
-| **services/** | Geschaeftslogik -- Profilverwaltung, Stellensuche, Workspace, E-Mail-Parsing, Geocoding, Scoring |
-| **database.py** | SQLite-Zugriff mit WAL-Mode, Schema-Migration, 33 Tabellen |
-| **dashboard.py** | FastAPI-Webserver auf Port 8200 mit 100+ REST-Endpoints fuer das React-Frontend |
-| **export.py** | Dokumenten-Export: Lebenslauf und Anschreiben als PDF, DOCX, Markdown oder Klartext |
-| **job_scraper/** | 24 Scraper-Adapter (REST API, HTML Scraping, Playwright, JSON-LD) |
-
----
-
-## Technologie-Stack
+## Tech-Stack
 
 | Komponente | Technologie |
-|-----------|-------------|
-| **MCP Framework** | [FastMCP](https://github.com/jlowin/fastmcp) >= 2.0 |
-| **Web Framework** | [FastAPI](https://fastapi.tiangolo.com/) >= 0.115 |
-| **ASGI Server** | [Uvicorn](https://www.uvicorn.org/) >= 0.30 |
-| **Datenbank** | SQLite (WAL Mode) |
-| **PDF Export** | [fpdf2](https://github.com/py-pdf/fpdf2) >= 2.7 |
-| **Word Export** | [python-docx](https://python-docx.readthedocs.io/) >= 1.1 |
-| **PDF Import** | [pypdf](https://github.com/py-pdf/pypdf) >= 4.0 |
-| **Geocoding** | [geopy](https://geopy.readthedocs.io/) >= 2.4 (Nominatim/OpenStreetMap) |
-| **HTTP Client** | [httpx](https://www.python-httpx.org/) >= 0.27 |
-| **HTML Parsing** | [BeautifulSoup4](https://www.crummy.com/software/BeautifulSoup/) >= 4.12 |
-| **Browser Automation** | [Playwright](https://playwright.dev/python/) >= 1.40 |
-| **E-Mail Parsing (.msg)** | [extract-msg](https://github.com/TeamMsgExtractor/msg-extractor) >= 0.48 |
-| **Kalender Parsing (.ics)** | [icalendar](https://github.com/collective/icalendar) >= 5.0 |
-| **Laufzeit** | Python >= 3.11 |
+|---|---|
+| **MCP-Server** | Python 3.11+, FastMCP 2.12+ |
+| **Web-Dashboard Backend** | FastAPI (im selben Process) |
+| **Web-Dashboard Frontend** | React 18 + Vite + Tailwind |
+| **Datenbank** | SQLite (WAL-Mode), Schema v42 |
+| **Lokale AI** | Ollama (optional, modular per Task) |
+| **Scraper** | httpx (parallel) + Playwright (sequenziell) |
+| **CV/Doku-Parsing** | Mammoth (DOCX), pypdfium2 (PDF), Pillow (Bild) |
+| **PDF-Export** | Playwright (HTML → PDF) |
+| **Excel-Export** | openpyxl |
+| **MCP Bridge** | stdio Transport |
 
----
+## Daten-Modell (Schema v42)
 
-## Datenbank
+Wichtigste Tabellen:
 
-**SQLite** mit WAL-Mode, **33 Tabellen**, **Schema v28**.
+| Tabelle | Zweck |
+|---|---|
+| `profiles` | Mehrere Profile pro User |
+| `profile_settings` | Pro-Profil-Settings (Elwosa, Tonfall, etc.) |
+| `skills` | Skills mit `start_year`, `end_year`, `level_current` |
+| `positions` | Berufserfahrung mit Datum-Range |
+| `educations` | Ausbildung |
+| `projects` | Referenzprojekte mit Skills-Zuordnung |
+| `documents` | CV-Varianten, Anschreiben, Zeugnisse |
+| `jobs` | Stellen mit Hash, Source, Score, Description |
+| `applications` | Bewerbungen mit Lifecycle-Status |
+| `application_events` | Status-Aenderungen mit Datum |
+| `application_jobs` | Many-to-many Bewerbung ↔ Stelle |
+| `follow_ups` | Geplante Nachfass-Termine |
+| `meetings` | Termine mit Aufwand |
+| `contacts` | Kontakte (Recruiter, HM, etc.) |
+| `contact_categories` | Farbige Kategorien (#607) |
+| `emails` | Klassifizierte Mails |
+| `user_activity_events` | Lern-System: User-Aktionen (#594) |
+| `learning_insights` | Lern-System: aggregierte Patterns |
+| `elwosa_messages` | Elwosa-Stream pro Profil |
+| `elwosa_pending_lines` | Von Claude vorgeschlagene neue Linien |
 
-Alle Daten werden lokal in einer einzigen Datei (`pbp.db`) gespeichert. Kein Server, kein Cloud-Speicher.
+## Wichtige Services (`services/`)
 
-### Tabellen-Uebersicht
+- **`llm_service.py`** — TaskKind-Routing-Tabelle (Local/Claude/Manual).
+  Tasks: classify_document, extract_skills, match_job_to_skills,
+  classify_email, analyze_user_patterns, generate_cover_letter, ...
+- **`profile_classifier.py`** — Heuristische Profil-Cluster-Erkennung
+  (#590), 9 Cluster + Quellen-Empfehlung
+- **`scraper_health.py`** — Auto-Reactivate-Backoff bei silent failures
+- **`elwosa.py` + `elwosa_lines.py`** — Trigger-Engine + Linien-Pool
+  fuer Elwosa
+- **`wiki_snippets.py`** — Loader fuer kontextuelle Wiki-Hints (#623)
+- **`workspace_service.py`** — Berechnet „Naechster sinnvoller Schritt"
+  fuer das Dashboard
+- **`learning_service.py`** — Pattern-Aggregation fuer das Lern-System
 
-| Tabelle | Beschreibung |
-|---------|-------------|
-| `profile` | Bewerberprofil + Praeferenzen (Multi-Profil-faehig) |
-| `positions` | Berufserfahrung |
-| `projects` | STAR-Projekte (verknuepft mit positions) |
-| `education` | Ausbildung |
-| `skills` | Kompetenzen (5 Kategorien, Level, Aktualitaet) |
-| `documents` | Hochgeladene Dokumente (auto-verknuepfbar mit Bewerbungen) |
-| `extraction_history` | Extraktions-Verlauf |
-| `jobs` | Stellenangebote (15+ Quellen, `is_pinned`, `lat`/`lon` fuer Geocoding) |
-| `applications` | Bewerbungen (11 Status-Stufen inkl. `in_vorbereitung`, `source`) |
-| `application_events` | Bewerbungs-Timeline + Gespraechsnotizen + Dokument-Events |
-| `application_emails` | Importierte E-Mails mit Parsing-Ergebnis und Status-Erkennung |
-| `application_meetings` | Termine mit Datum, Meeting-URL, Plattform-Erkennung |
-| `search_criteria` | Suchfilter (inkl. `standort_lat`/`standort_lon` fuer Geocoding) |
-| `blacklist` | Ausschlussliste (nur `firma`/`keyword`) |
-| `background_jobs` | Async-Tasks |
-| `follow_ups` | Nachfass-Erinnerungen |
-| `user_preferences` | Benutzereinstellungen |
-| `suggested_job_titles` | Vorgeschlagene Jobtitel |
-| `settings` | Konfiguration |
-| `dismiss_reasons` | Ablehnungsgruende (lernend, mit Nutzungszaehler) |
-| `scoring_config` | Konfigurierbare Scoring-Regler |
-| `meeting_categories` | Benutzerdefinierte Termin-Kategorien mit Farbe |
+## Auto-Engine
 
-> **Hinweis:** Die Tabelle zeigt 22 der 33 Tabellen. Die restlichen sind interne Verwaltungstabellen (Schema-Versioning, Migrationen etc.).
+`/api/auto-actions/run` triggert in Reihenfolge:
 
----
+1. **`_run_auto_expire`** — Bewerbungen abgelaufen
+2. **`_run_auto_followup_reconciler`** — Nachfass-Termine planen
+3. **`_run_auto_classify_emails`** — Mails klassifizieren (lokale AI)
+4. **`_run_auto_classify_documents`** — Dokumente klassifizieren (lokale AI)
+5. **`_run_analyze_user_patterns`** — Lern-System Pattern-Analyse
+6. **`_run_scraper_probe`** — paused Scraper auf Reactivate pruefen
+7. **`_run_extract_contacts`** — Kontakte aus Bewerbungen extrahieren
+8. **`_run_auto_refetch_descriptions`** — fehlende Beschreibungen
+   nachladen (max 8/Lauf, mit Backoff)
+9. **`_run_elwosa_speak`** — Elwosa-Trigger-Engine
 
-## Datenspeicherung
+Frontend ruft den Endpoint heuristisch wenn das Dashboard offen ist
+(beim Tab-Aktivieren, sonst stuendlich).
 
-Die Daten werden plattformabhaengig in folgenden Verzeichnissen gespeichert:
+## Daten-Pfade
 
-### Windows
+| OS | Pfad |
+|---|---|
+| Windows | `%LOCALAPPDATA%\BewerbungsAssistent\data\` |
+| macOS | `~/.bewerbungs-assistent/` |
+| Linux | `~/.bewerbungs-assistent/` |
 
-```
-%LOCALAPPDATA%\BewerbungsAssistent\
-|-- python\          <-- Embedded Python (vom Installer)
-|-- src\             <-- PBP Source Code (vom Installer)
-|-- pbp.db           <-- Datenbank (Profil, Jobs, Bewerbungen)
-|-- dokumente\       <-- Hochgeladene Dokumente
-|-- export\          <-- Generierte Lebenslaeufe und Anschreiben
-+-- logs\            <-- Protokolle
-```
+Backups: automatisch beim Schema-Migration in `data/backups/`.
 
-### macOS / Linux
+## Anti-DB-Bypass-Pattern (#514)
 
-```
-~/.bewerbungs-assistent/
-|-- pbp.db           <-- Datenbank
-|-- dokumente\       <-- Hochgeladene Dokumente
-|-- export\          <-- Generierte Lebenslaeufe und Anschreiben
-+-- logs\            <-- Protokolle
-```
+Claude (und alle MCP-Tools) duerfen NICHT direkt in die SQLite
+schreiben. Alle Mutationen laufen ueber definierte Helper-Methoden,
+damit Lifecycle (Audit-Logs, dismiss_counts, Lerneffekt, Statistik)
+konsistent durchlaeuft. `pbp_capabilities` und `pbp_grenze_melden`
+decken Edge-Cases ab.
 
----
+## Schema-Migrationen
 
-## Tests
+ALTER-only (keine Daten-Migrationen). Bei jedem Server-Start prueft
+`_migrate` ob die DB-Schema-Version unter `SCHEMA_VERSION` liegt und
+fuehrt incremental ALTER-Statements aus. Vor der ersten Migration
+erstellt PBP automatisch ein Backup in `data/backups/`.
 
-PBP hat eine umfangreiche Testsuite mit **537 Tests**, die in ca. 40 Sekunden durchlaufen.
+## Sicherheits-Modell
 
-### Tests ausfuehren
+- Alles laeuft **lokal** auf deinem Rechner
+- **Keine Telemetrie** ohne explizite Opt-in-Zustimmung
+- **MCP-Bridge** ueber stdio — keine Netzwerk-Ports
+- **Web-Dashboard** auf `localhost:8765` (nur lokal)
+- **DSGVO-Funktionen** (Loeschung, Export) in der Gefahrenzone
+- **Anti-DB-Bypass** stellt sicher dass Claude nichts unkontrolliert
+  schreibt
 
-```bash
-# Setup (einmalig)
-pip install -e ".[all,dev]"
-playwright install chromium
+## Erweiterbarkeit
 
-# Alle Tests ausfuehren
-python -m pytest tests/ -v
-
-# 537 Tests, ~40 Sekunden
-```
-
-### Was getestet wird
-
-- **Unit Tests** -- Einzelne Tools, Services und Datenbank-Operationen
-- **Integrationstests** -- Zusammenspiel von Tools, Services und Datenbank
-- **Scraper-Tests** -- Jobportal-Anbindungen mit Mock-Responses
-- **Export-Tests** -- PDF/DOCX-Generierung
-- **Dashboard-Tests** -- API-Endpoints des FastAPI-Servers
+Plugin-Plattform ([#504](https://github.com/MadGapun/PBP/issues/504))
+ist fuer **v1.8** geplant — soll Mail-Integrationen, Newsletter-Ingest
+und andere optionale Features als Plug-Ins ermoeglichen statt im
+Kern-Code.

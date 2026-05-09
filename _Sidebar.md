@@ -1,12 +1,12 @@
-### Navigation
+**[Home](Home)**
 
-- [Home](Home)
+**Einstieg**
 - [Installation](Installation)
 - [Erste Schritte](Erste-Schritte)
+- [FAQ](FAQ)
 
-**Dashboard**
-- [Uebersicht](Dashboard)
-- [Dashboard-Tab](Tab-Dashboard)
+**Tabs**
+- [Dashboard](Tab-Dashboard)
 - [Profil](Tab-Profil)
 - [Stellen](Tab-Stellen)
 - [Bewerbungen](Tab-Bewerbungen)
@@ -15,12 +15,13 @@
 - [Statistiken](Tab-Statistiken)
 - [Einstellungen](Tab-Einstellungen)
 
-**Referenz**
+**Features**
+- [Elwosa](Elwosa)
+- [Lern-System](Lern-System)
+- [Profile-Cluster](Profile-Cluster)
 - [Workflows](Workflows)
-- [MCP Tools](MCP-Tools)
 - [Jobportale](Jobportale)
-- [FAQ](FAQ)
-- [Architektur](Architektur)
 
----
-[Zurueck zum Repository](https://github.com/MadGapun/PBP)
+**Reference**
+- [MCP-Tools](MCP-Tools)
+- [Architektur](Architektur)

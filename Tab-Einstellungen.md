@@ -2,60 +2,124 @@
 
 ![Einstellungen](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/08_einstellungen.png)
 
-Der Einstellungen-Tab enthaelt 6 Unterbereiche fuer Konfiguration, Datenschutz und Systemverwaltung.
-
----
+Zentrale Konfiguration. Sub-Navigation in 7 Bereiche:
+**Quellen**, **Lokale KI**, **Automatik**, **System**, **Datenschutz**,
+**Logs**, **Gefahrenzone**.
 
 ## 1. Quellen
 
-Verwaltung der aktiven **Jobportale**, die fuer den Stellen-Import zur Verfuegung stehen. Jede Quelle zeigt ein **Speed-Badge** an, das die typische Geschwindigkeit der Stellenverarbeitung signalisiert — so weisst du, welche Portale schnell importiert werden und welche laenger brauchen.
+Verwaltung der **34 Jobportale** (siehe [Jobportale](Jobportale)).
+Pro Quelle:
 
----
+- **Aktiv / Inaktiv** Toggle
+- **Speed-Badge** — typische Geschwindigkeit der Stellenverarbeitung
+- **Health-Status** — Auto-Reactivate-Backoff (24h/48h/72h/168h) nach
+  silent failures (#590)
+- **Empfehlung pro Cluster** — passende Quellen fuer dein
+  [Profile-Cluster](Profile-Cluster) sind hervorgehoben
 
-## 2. System
+Tote Scraper werden NICHT heimlich entfernt sondern ausgegraut mit
+klarer Erklaerung warum sie nicht laufen.
 
-Das **Health-Dashboard** zeigt den aktuellen Systemzustand:
+## 2. Lokale KI
 
-- Versionsinformationen (PBP-Version, Build-Nummer)
-- Systemstatus und Verfuegbarkeit der Komponenten
+Verwaltung der lokalen AI (Ollama).
+
+- **Modell-Auswahl** mit Pull-Buttons fuer empfohlene Modelle
+  (kleinere = schneller, groessere = praeziser)
+- **Health-Check** — Modell installiert? Ollama erreichbar?
+- **Aktiviert / Pausiert / Off** als drei klare Zustaende
+- **Routing-Tabelle** — pro LLM-Task einstellbar (lokal / Claude / manuell)
+  — siehe [#425](https://github.com/MadGapun/PBP/issues/425) fuer Details
+
+### Elwosa-Section (#599)
+
+Hier konfigurierst du die Live-Statusanzeige der lokalen AI in der
+linken Sidebar:
+
+- **Aktiv / Aus** Toggle
+- **Frequenz-Slider** — ruhig / standard / aktiv / unbegrenzt
+- **Tonfall-Modus** — standard / sachlich / humorvoll / minimal / aus
+- **Trigger-Klassen** — Idle, Welt-Bezug, Tipps, Easter Eggs einzeln
+  abschaltbar
+- **Power-User-Optionen** (collapsed) — Cooldown-Sekunden,
+  Comment User Actions
+- **Pending Lines** — von Claude vorgeschlagene neue Linien
+  (akzeptieren / verwerfen)
+
+Mehr Details: [Elwosa](Elwosa).
+
+## 3. Automatik
+
+Konfiguration der **Auto-Engine**:
+
+- `expire_default_days` — wann Bewerbungen auf `abgelaufen` gehen
+- `expire_eingangsbestaetigung_days` — kuerzere Frist fuer Inbox
+- `followup_default_days` — Tage bis automatischer Nachfass-Plan
+
+Dazu: Status-Anzeige aller 9 Auto-Engine-Steps (Expire, Followup,
+Mail-Klassifikation, Doku-Klassifikation, Pattern-Analyse,
+Scraper-Probe, Contact-Extract, Refetch-Beschreibungen, Elwosa).
+
+## 4. System
+
+**Health-Dashboard**:
+
+- Versionsinformationen (PBP, Schema, Build)
+- Systemstatus, MCP-Heartbeat
 - Speicherverbrauch und Datenbankgroesse
 
----
-
-## 3. Datenschutz
+## 5. Datenschutz
 
 ![Datenschutz](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/08b_datenschutz.png)
 
-Der Datenschutz-Bereich bietet volle Transparenz ueber den Umgang mit deinen Daten:
+Volle Transparenz ueber den Umgang mit deinen Daten:
 
-- **Datenfluss-Uebersicht** — Visualisierung, welche Daten wohin fliessen (lokale Verarbeitung vs. API-Aufrufe)
-- **Speicherorte** — Auflistung aller Orte, an denen deine Daten gespeichert werden (lokale SQLite-Datenbank, Dateisystem etc.)
+- **Datenfluss-Uebersicht** — was lokal, was via API, was extern
+- **Speicherorte** — alle Pfade + Groessen
+- **Telemetrie-Sharing** (opt-in, wochenweise) — anonymisierte Pattern
+  zur Verbesserung der Lern-Algorithmen ([#594](https://github.com/MadGapun/PBP/issues/594) Stufe 5)
 
-PBP speichert alle Daten lokal auf deinem Rechner. Du behaltst die volle Kontrolle.
+PBP speichert alle Daten lokal. Keine Cloud, keine Telemetrie ohne
+explizite Zustimmung.
 
----
+## 6. Logs
 
-## 4. Export & Backup
+Einsicht in die Runtime-Logs. Hilfreich zur Fehlersuche.
 
-Umfassende Export- und Sicherungsfunktionen:
+## 7. Gefahrenzone
 
-- **ZIP-Export** — Alle Daten (Bewerbungen, Dokumente, Profil, Einstellungen) als ZIP-Archiv herunterladen
-- **SQLite-Backup** — Direkte Sicherung der Datenbank-Datei
-- **Profil JSON-Export** — Dein Profil als JSON-Datei exportieren — ideal fuer Backups oder den Transfer auf einen anderen Rechner
-- **Profil JSON-Import** — Ein zuvor exportiertes Profil wieder einlesen
+Vier Cards mit Bestaetigungs-Pflicht:
 
----
+### Alle Daten loeschen (DSGVO)
 
-## 5. Logs
+Tippe `ALLES_LOESCHEN` zur Bestaetigung. Loescht Datenbank +
+Dokumente unwiderruflich.
 
-Einsicht in die **Runtime-Logs** der Anwendung. Hilfreich fuer die Fehlersuche und um nachzuvollziehen, was im Hintergrund passiert.
+### Profil loeschen
 
----
+Tippe den exakten Profilnamen. Loescht das aktive Profil mit allen
+Positionen, Skills, Bewerbungen.
 
-## 6. Gefahrenzone
+### Factory Reset
 
-Unwiderrufliche Aktionen — daher bewusst abgetrennt und mit Bestaetigungsdialogen geschuetzt:
+Tippe `RESET`. Setzt PBP in einen sauberen Zustand zurueck.
 
-- **Factory Reset** — Setzt PBP auf den Ausgangszustand zurueck. Alle Daten werden geloescht.
-- **Profil loeschen** — Loescht das aktive Profil unwiderruflich.
-- **DSGVO-Loeschung** — Vollstaendige Loeschung aller personenbezogenen Daten gemaess DSGVO (Art. 17, Recht auf Loeschung). Entfernt alle Daten restlos und unwiderruflich.
+### PBP komplett deinstallieren (v1.7.0-beta.43)
+
+Tippe `DEINSTALLIEREN`. Startet `DEINSTALLIEREN.bat` als detached
+cmd-Prozess in eigenem Konsolen-Fenster — der kann den Dashboard-
+Python gleich gefahrlos killen und alles aufraeumen (Programmdateien,
+Registry-Eintrag, Desktop-Verknuepfung, MCP-Eintrag in Claude).
+
+**NICHT mit-deinstalliert** — sichtbarer Hinweis in der Card:
+- **Claude Desktop** (eigenstaendige App)
+- **Ollama** (eigenstaendige App)
+- **System-Python** (eigene Installation neben PBP)
+
+## Mit Claude
+
+> *„Welche Quellen sind aktiv?"*
+> *„Lokale AI Status"*
+> *„Elwosa Frequenz auf ruhig setzen"*
+> *„Welche Auto-Engine-Steps sind heute gelaufen?"*

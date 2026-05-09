@@ -2,84 +2,52 @@
 
 ![Dokumente](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/05_dokumente.png)
 
-Der Dokumente-Tab verwaltet alle deine Bewerbungsunterlagen — Lebenslaeufe, Anschreiben, Zeugnisse, Zertifikate und mehr.
+Verwaltung aller bewerbungsrelevanten Dokumente. Mit lokaler AI laeuft
+viel Arbeit von alleine.
 
----
+## Auto-Klassifikation (lokale AI, v1.7.0-beta.25)
 
-## Verwaltungsnummer
+Wenn die lokale AI laeuft, erkennt PBP beim Upload automatisch:
 
-Jedes Dokument erhaelt eine **kurze Verwaltungsnummer** (z.B. `D-0008`), die du per Klick kopieren kannst. In der Kommunikation mit Claude reicht die ID, um ein bestimmtes Dokument eindeutig zu referenzieren.
+- **Dokumenttyp** — CV, Anschreiben, Zeugnis, Zertifikat, Sonstiges
+- **Verknuepfung** — falls erkennbar zu welcher Bewerbung das Dokument gehoert
+- **Skills** — extrahiert aus CV-Inhalt, vorgeschlagen fuer Profil-Update
+- **Stationen** — Berufserfahrung mit Datum-Range fuers Profil
+- **Eckdaten** — Name, Geburtsdatum, Adresse (DSGVO-relevante Felder
+  werden als „erkannt, nicht uebernommen" markiert — du entscheidest)
 
----
+## CV-Varianten
 
-## Upload
+PBP pflegt mehrere CV-Varianten parallel:
 
-### Drag & Drop
+- Lang / kurz
+- Mit Foto / ohne Foto
+- DOCX / PDF
+- Branchen-spezifisch wenn du das so anlegst
 
-Dateien koennen per Drag & Drop direkt in den Dokumente-Tab gezogen werden. Unterstuetzte Formate werden automatisch erkannt und verarbeitet.
+`lebenslauf_angepasst_exportieren` erzeugt eine fuer eine konkrete
+Bewerbung optimierte Version (Skills-Reihenfolge, Schwerpunkte).
 
-### Ordner-Import (rekursiv)
+## Profil aus CV extrahieren
 
-Du kannst einen ganzen Ordner importieren — PBP durchsucht ihn rekursiv und legt alle gefundenen Dokumente an. Ideal, wenn du eine bestehende Ordnerstruktur mit Bewerbungsunterlagen hast.
+Per `dokument_profil_extrahieren` analysiert die lokale AI ein CV und
+schlaegt Profil-Felder vor. Du gehst die Vorschlaege dann durch und
+uebernimmst was passt — keine automatische Speicherung.
 
-### OCR-Fallback
+## Bulk-Operationen
 
-Falls ein Dokument nicht direkt als Text lesbar ist (z.B. gescannte PDFs oder Bilder), greift automatisch die **OCR-Erkennung** als Fallback, um den Inhalt dennoch zu extrahieren.
+- **`dokumente_batch_analysieren`** — alle Docs in einem Rutsch
+- **`dokumente_bulk_markieren`** — als „verschickt" / „archiviert" markieren
+- **`dokumente_zur_analyse`** — Liste aller noch unklassifizierten
 
----
+## Verknuepfungen
 
-## Bewerbungs-Verknuepfung
+Dokumente koennen zu **Bewerbungen** ODER **Profilen** verknuepft sein.
+Ein generisches CV haengt am Profil, ein angepasstes Anschreiben an einer
+Bewerbung. Die UI zeigt das in beiden Richtungen.
 
-Jedes Dokument kann mit einer oder mehreren Bewerbungen verknuepft werden. Die Zuordnung erfolgt ueber **durchsuchbare Dropdown-Felder** — du tippst einfach den Firmennamen oder die Stellenbezeichnung ein und waehlst die passende Bewerbung aus.
+## Mit Claude
 
----
-
-## Querverweis
-
-Zu jedem Dokument werden **Firma** und **Titel** als Querverweis angezeigt. So siehst du auf einen Blick, zu welchem Kontext ein Dokument gehoert, ohne es oeffnen zu muessen.
-
----
-
-## Textvorschau
-
-Jedes Dokument bietet eine **aufklappbare Textvorschau**. Der extrahierte Text wird direkt im Tab angezeigt — praktisch, um den Inhalt schnell zu pruefen, ohne die Datei herunterladen zu muessen.
-
----
-
-## Analyse-Status
-
-PBP zeigt den Analyse-Status jedes Dokuments an — ob es bereits verarbeitet, der Text extrahiert und die Inhalte fuer Profil-Matching und Scoring verfuegbar sind.
-
----
-
-## Loeschen
-
-Dokumente koennen einzeln geloescht werden. Verknuepfungen zu Bewerbungen werden dabei automatisch aufgeloest.
-
----
-
-## Pagination
-
-Bei vielen Dokumenten sorgt die Pagination fuer eine uebersichtliche Darstellung.
-
----
-
-## SHA256-Duplikaterkennung
-
-Beim Upload wird der **SHA256-Hash** jeder Datei berechnet. Existiert bereits ein Dokument mit identischem Hash, wird ein Duplikat erkannt und der Upload verhindert. So bleiben deine Dokumente frei von Doppelungen.
-
----
-
-## 🆔 ID kopieren — mit Claude ueber konkrete Dokumente reden
-
-Jedes Dokument hat eine "Kommunikations-ID", die du an der
-Dokumenten-Karte siehst (Tooltip "Kommunikations-ID kopieren"). Klick
-darauf kopiert die ID in die Zwischenablage. In Claude verwendbar:
-
-> *"Analysiere Dokument 8f3a2b1c."*
-> *"Verknuepfe Dokument a1b2c3d4 mit Bewerbung 8f3a2b1c."*
-> *"Welche Skills stehen in Dokument f9e8d7c6?"*
-
-Praktisch wenn du viele aehnlich benannte Dokumente hast (z.B. mehrere
-Anschreiben-Versionen oder verschiedene Lebenslauf-Varianten pro
-Branche).
+> *„Welche CVs habe ich?"*
+> *„Lebenslauf an Bewerbung A-0042 anpassen"*
+> *„Skills aus CV-Hauptversion extrahieren"*

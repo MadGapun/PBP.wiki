@@ -2,61 +2,49 @@
 
 ![Statistiken](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/07_statistiken.png)
 
-Der Statistiken-Tab visualisiert deinen Bewerbungsprozess mit interaktiven Charts. Alle Diagramme basieren auf Chart.js und sind vollstaendig interaktiv — Hover fuer Details, Klick zum Ein-/Ausblenden von Datenserien.
+Visualisiert deinen Bewerbungsprozess mit interaktiven Charts und
+liefert den vollstaendigen **Bewerbungsbericht** als PDF/XLSX.
 
----
+## Charts (Chart.js, interaktiv)
 
-## 5 interaktive Charts
+- **Bewerbungs-Funnel** — beworben → eingangsbest. → interview → angenommen
+- **Wochen-Trend** — Bewerbungen pro ISO-Woche, mit aktueller Periode
+- **Quellen-Heatmap** — woher kommen Bewerbungen, woher Antworten
+- **Status-Verteilung** — Donut-Chart aller aktiven Bewerbungen
+- **Reaktionszeit** — wie lange bis erste Antwort, pro Quelle aufgeschluesselt
 
-### 1. Timeline
+Hover fuer Details, Klick um Datenserien ein-/auszublenden.
 
-Zeigt die Entwicklung deiner Bewerbungsaktivitaet ueber die Zeit. Wie viele Bewerbungen hast du pro Zeiteinheit erstellt, wie viele Statuswechsel gab es?
+## Bewerbungsbericht-Export
 
-### 2. Status-Donut
+Vollstaendiger PDF- oder XLSX-Bericht mit:
 
-Ein Donut-Diagramm mit der Verteilung deiner Bewerbungen nach aktuellem Status (Offen, Beworben, Interview, Angebot, Angenommen, Abgelehnt). Gibt dir sofort ein Gefuehl fuer die Gesamtlage.
+1. Profil-Snapshot
+2. Pipeline-Stand (offen / abgeschlossen)
+3. Bewerbungs-Liste mit Status
+4. Kontakte und Recruiter
+5. Termine und Follow-ups
+6. Aufwand pro Bewerbung (geplant + tatsaechlich)
+7. Quellen-Aktivitaet (welche Quelle hat wie viele Treffer / Bewerbungen geliefert)
+8. Wochen-Aufstellung
+9. Statistik-Charts als Bilder
+10. Optional: Anhaenge pro Bewerbung
+11. Notizen und Lerneffekte
+12. Quellen-Aktivitaet detailliert (Volumen, Konversion)
 
-### 3. Quellen-Vergleich
+Tool: `bewerbungsbericht_exportieren`.
 
-Vergleicht die Jobportale und Quellen, ueber die deine Bewerbungen hereingekommen sind. Welche Quelle liefert die meisten Stellen? Welche fuehrt am haeufigsten zu Interviews?
+> **Bericht-Designprinzip:** Kennzahlen, deren Datenbasis nicht
+> zuverlaessig ist, kommen nicht in den Bericht. Lieber eine Sektion
+> weglassen als eine irrefuehrende Zahl drucken.
 
-### 4. Fit-Score-Verteilung
+## Branchen-Trends
 
-Zeigt, wie sich die Fit-Scores deiner Bewerbungen verteilen. So erkennst du, ob du dich eher auf gut passende Stellen bewirbst oder breit streust.
+Pro Branche siehst du wie viele Bewerbungen + Antworten du dort hast.
+Hilft beim Erkennen wo der Markt schwach reagiert.
 
-### 5. Quellen-Detail
+## Mit Claude
 
-Eine detaillierte Aufschluesselung einzelner Quellen — mit Erfolgsquoten, Reaktionszeiten und Status-Verteilung pro Quelle.
-
----
-
-## Unabhaengige Steuerung
-
-Jeder Chart bietet zwei unabhaengige Steuerungsachsen, die frei kombinierbar sind:
-
-### Gruppierung
-
-| Option | Granularitaet |
-|--------|--------------|
-| **Taeglich** | Ein Datenpunkt pro Tag |
-| **Woechentlich** | Ein Datenpunkt pro Woche |
-| **Monatlich** | Ein Datenpunkt pro Monat |
-
-### Zeitraum
-
-| Option | Zeitspanne |
-|--------|-----------|
-| **30 Tage** | Letzter Monat |
-| **90 Tage** | Letztes Quartal |
-| **6 Monate** | Letztes Halbjahr |
-| **12 Monate** | Letztes Jahr |
-| **Alles** | Gesamter Zeitraum |
-
-Jede Kombination ist moeglich — z.B. "woechentliche Gruppierung ueber 6 Monate" oder "taegliche Gruppierung der letzten 30 Tage".
-
----
-
-## Export
-
-- **PDF-Export** — Alle Charts als druckfertiges PDF-Dokument
-- **Excel-Export** — Die zugrundeliegenden Daten als Excel-Tabelle fuer eigene Analysen
+> *„Wochenrueckblick"*
+> *„Bewerbungsbericht als PDF exportieren"*
+> *„Welche Quelle bringt am meisten Antworten?"*

@@ -2,81 +2,46 @@
 
 ![Kalender](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/06_kalender.png)
 
-Der Kalender-Tab gibt dir eine visuelle Uebersicht ueber alle Termine rund um deine Bewerbungen — und auch darueber hinaus.
+Termin-Uebersicht fuer alle Bewerbungs-Aktivitaeten. Interviews,
+Nachfass-Erinnerungen, Follow-ups — alles auf einer Achse.
 
----
+## Termin-Typen
 
-## 4 Ansichten
+- **Interview** — Erst-/Zweitgespraech aus dem Bewerbungs-Lifecycle
+- **Nachfass** — automatisch geplant durch Auto-Followup-Reconciler
+- **Frist** — z.B. „bis dahin antworten" / „bis dahin Anschreiben fertig"
+- **Sonstiges** — Job-Center-Termin, Beratung, Meetup
 
-| Ansicht | Beschreibung |
-|---------|-------------|
-| **Monat** | 7-Spalten-Grid (Mo–So) mit Tagesfeldern, klassische Monatsansicht |
-| **Woche** | Detaillierte Wochenansicht mit Zeitachse |
-| **Quartal** | 3-Monats-Ueberblick fuer mittelfristige Planung |
-| **Halbjahr** | 6-Monats-Ueberblick fuer langfristige Perspektive |
+## Auto-Followup-Reconciler
 
----
+**Auto-Engine-Step** `_run_auto_followup_reconciler` (v1.7.0-beta.20):
 
-## Kalender-Sidebar
+Nach Default 7 Tagen ohne Antwort auf eine Bewerbung wird automatisch
+ein Nachfass-Termin geplant. Konfigurierbar in Settings:
 
-Die Sidebar bietet Steuerungselemente fuer:
+- `followup_default_days` (Default 7)
+- Pro Bewerbung individuell ueberschreibbar
 
-- **Ansicht** — Umschalten zwischen den 4 Ansichten
-- **Zeitraum** — Navigation (vor/zurueck, heute)
-- **Filter** — Kategorien ein-/ausblenden, um bestimmte Terminarten gezielt zu sehen oder auszublenden
+Im Kalender erscheint der Nachfass dann als faelliger Termin. Du kannst:
 
----
+- **Erledigt** abhaken (Nachfass-Mail gesendet)
+- **Verschieben** auf einen anderen Tag
+- **Hinfaellig** markieren (Antwort kam doch)
 
-## CRUD: Termine erstellen, bearbeiten, loeschen
+## ICS-Export
 
-Du kannst Termine vollstaendig verwalten:
+Termine lassen sich als `.ics`-Datei exportieren — Import in Outlook,
+Thunderbird, Google Calendar, Apple Calendar.
 
-- **Erstellen** — Neuer Termin mit Datum, Uhrzeit, Dauer, Kategorie und optionaler Bewerbungs-Verknuepfung
-- **Bearbeiten** — Alle Felder nachtraeglich aenderbar
-- **Loeschen** — Mit Bestaetigungsdialog, um versehentliches Loeschen zu verhindern
+## Aufwand pro Termin
 
-Jeder Termin kann mit einer Bewerbung verknuepft werden — so erscheint er auch in der Dossier-Timeline der jeweiligen Bewerbung.
+Du kannst pro Termin den Aufwand tracken (geplante Dauer + tatsaechliche
+Dauer). Ueber `aufwand_uebersicht` siehst du die Summe ueber alle
+Bewerbungen — hilft beim Verstehen wie viel Zeit reingegangen ist.
 
----
+## Mit Claude
 
-## Kategorien
-
-### System-Kategorien
-
-PBP bringt drei Standard-Kategorien mit:
-
-- **Bewerbung** — Fristen, Deadlines, Einreichungstermine
-- **Interview** — Vorstellungsgespraeche, Assessment-Center
-- **Privat** — Persoenliche Termine, Blocker
-
-### Eigene Kategorien
-
-Du kannst beliebige eigene Kategorien erstellen — jeweils mit:
-
-- **Farbe** — Individuelle Farbcodierung im Kalender
-- **Statistik-Sichtbarkeit** — Steuert, ob Termine dieser Kategorie in den Statistiken erscheinen
-
----
-
-## Navigation
-
-- **Klick auf ein Meeting** (Bewerbungs-verknuepft) → Oeffnet das **Dossier** der zugehoerigen Bewerbung
-- **Klick auf einen privaten Termin** → Oeffnet den **Bearbeitungsdialog**
-
----
-
-## Kollisionserkennung
-
-Beim Erstellen oder Bearbeiten eines Termins prueft PBP automatisch, ob sich der Termin mit einem bestehenden ueberschneidet. Bei Kollisionen wirst du gewarnt, bevor der Termin gespeichert wird.
-
----
-
-## .ics-Export (RFC 5545)
-
-Einzelne Termine oder der gesamte Kalender koennen als **.ics-Datei** exportiert werden — konform mit dem RFC-5545-Standard. So lassen sich Termine in Outlook, Google Calendar, Apple Kalender und andere Anwendungen importieren.
-
----
-
-## Private Eintraege
-
-Termine, die als **privat** markiert sind, erscheinen im Kalender als **"Geblockt"** — ohne Details. Sie werden ausserdem **nicht in den Statistiken** beruecksichtigt. So bleiben persoenliche Termine geschuetzt, waehrend sie dennoch als Blocker im Kalender sichtbar sind.
+> *„Was steht diese Woche an?"*
+> *„Nachfass planen fuer A-0042 in 5 Tagen"*
+> *„Termin verschoben — neues Datum: 15.05."*
+> *„Aufwand-Uebersicht der letzten 30 Tage"*

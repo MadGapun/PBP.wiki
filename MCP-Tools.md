@@ -1,245 +1,156 @@
-# MCP-Tools -- Die 73 Werkzeuge von PBP
+# MCP-Tools — Die 139 Werkzeuge von PBP
 
 ## Was ist MCP?
 
-Das **Model Context Protocol (MCP)** ist ein offener Standard, der es KI-Assistenten wie Claude ermoeglicht, auf lokale Werkzeuge und Datenquellen zuzugreifen. PBP nutzt MCP, um Claude Desktop mit 73 spezialisierten Tools auszustatten -- von der Profilverwaltung ueber die Jobsuche bis hin zum Bewerbungs-Tracking.
+Das **Model Context Protocol (MCP)** ist ein offener Standard, der es
+KI-Assistenten wie Claude ermoeglicht, auf lokale Werkzeuge und
+Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **139
+spezialisierten Tools** auszustatten — von der Profilverwaltung ueber
+die Jobsuche bis hin zum Bewerbungs-Tracking.
 
-### So funktioniert es
+Ergaenzt um **23 Prompts** (vorgefertigte Workflow-Starter wie
+`ersterfassung_starten`, `kennlerngespraech_abschliessen`).
 
-1. PBP registriert seine Tools beim Start als MCP-Server
-2. Claude Desktop verbindet sich automatisch ueber das `stdio`-Protokoll
-3. Wenn du mit Claude sprichst, waehlt Claude **selbststaendig** die passenden Tools aus -- du musst keine Befehle kennen
+## Tool-Module
 
-> **Wichtig:** Du rufst Tools niemals manuell auf. Sage einfach, was du moechtest -- z.B. *"Zeig mir mein Profil"* oder *"Suche Python-Stellen in Hamburg"* -- und Claude nutzt automatisch die richtigen Werkzeuge.
+PBP teilt seine Tools in 11 Domain-Module auf:
 
----
+| Modul | Tools | Schwerpunkt |
+|---|---|---|
+| **profil** | 16 | Profil-Verwaltung, Skills mit Zeitraeumen, Cluster |
+| **dokumente** | 11 | Upload, Auto-Klassifikation, CV-Varianten |
+| **jobs** | 16 | Stellen-Verwaltung, Scoring, Refetch |
+| **bewerbungen** | 16 | Lifecycle, Status, Notizen |
+| **suche** | 5 | Suchprofile, Suchkriterien, Blacklist |
+| **kontakte** | 12 | Recruiter, Hiring Manager, Kategorien |
+| **export_tools** | 6 | PDF/DOCX/ZIP/Bericht-Export |
+| **analyse** | 18 | Fit, Keyword, Gehalt, Patterns |
+| **workflows** | 4 | Workflow-Starter und Erfassung |
+| **elwosa** | 6 | Live-Statusanzeige der lokalen AI |
+| **system** | 3 | Capabilities, Diagnose, Grenze melden |
 
-## 92 Tools in 8 Modulen
+## Tools nach Funktion (Auswahl der wichtigsten)
 
-### Profilverwaltung (16 Tools)
+### Profil
 
-Profil, Multi-Profil, Erfassung, Jobtitel
+- `profil_status`, `profil_zusammenfassung`, `profil_bearbeiten`
+- `profile_auflisten`, `profil_wechseln`, `neues_profil_erstellen`
+- `skill_hinzufuegen`, `skill_zeitraum_hinzufuegen`, `skill_zeitraeume_anzeigen`
+- `position_hinzufuegen`, `ausbildung_hinzufuegen`, `projekt_hinzufuegen`
+- `profil_exportieren`, `profil_importieren`
+- `profil_report_exportieren`
 
-| Tool | Beschreibung |
-|------|-------------|
-| `profil_status` | Profilstatus und Uebersicht |
-| `profil_zusammenfassung` | Vollstaendige Profilzusammenfassung |
-| `profil_erstellen` | Profil anlegen oder aktualisieren |
-| `profil_bearbeiten` | Einzelne Bereiche bearbeiten (hinzufuegen, aendern, loeschen) |
-| `position_hinzufuegen` | Berufserfahrung hinzufuegen |
-| `projekt_hinzufuegen` | STAR-Projekt zu einer Position |
-| `ausbildung_hinzufuegen` | Ausbildungseintrag anlegen |
-| `skill_hinzufuegen` | Kompetenz mit Level und Kategorie |
-| `profile_auflisten` | Alle Profile auflisten |
-| `profil_wechseln` | Aktives Profil wechseln |
-| `neues_profil_erstellen` | Neues leeres Profil anlegen |
-| `profil_loeschen` | Profil loeschen (mit Auto-Switch) |
-| `erfassung_fortschritt_lesen` | Ersterfassungs-Fortschritt |
-| `erfassung_fortschritt_speichern` | Fortschritt pro Bereich speichern |
-| `jobtitel_vorschlagen` | Passende Jobtitel aus Profil ableiten |
-| `jobtitel_verwalten` | Jobtitel bearbeiten/loeschen/deaktivieren |
+### Stellen
 
----
+- `stellen_anzeigen`, `stelle_bearbeiten`, `stelle_manuell_anlegen`
+- `stelle_bewerten` (Score), `stellen_bulk_bewerten`
+- `stellen_auto_aussortieren` (Profil-Match)
+- `stellenbeschreibung_nachladen` (#622, v1.7.0-beta.44)
+- `stelle_vergleichen`, `stelle_mergen`, `aehnliche_stellen_finden`
+- `fit_analyse`, `scoring_konfigurieren`, `scores_neu_berechnen`
+- `jobsuche_starten`, `jobsuche_status`, `jobsuche_workflow_starten`
 
-### Dokumente (12 Tools)
+### Bewerbungen
 
-Upload, Extraktion, Import/Export
+- `bewerbung_erstellen`, `bewerbung_bearbeiten`, `bewerbung_loeschen`
+- `bewerbung_status_aendern`, `bewerbung_notiz`
+- `bewerbungen_anzeigen`, `bewerbung_details`
+- `bewerbung_stelle_verknuepfen` / `entknuepfen`
+- `bewerbung_zu_anfrage_konvertieren` (Recruiter-Inbound)
+- `bewerbungsbericht_exportieren` (PDF/XLSX)
+- `nachfass_planen`, `nachfass_anzeigen`
+- `follow_up_erledigen`, `follow_up_verschieben`, `follow_up_hinfaellig`
+- `kennlerngespraech_abschliessen`, `recruiter_anfrage_ablehnen`
 
-| Tool | Beschreibung |
-|------|-------------|
-| `dokument_profil_extrahieren` | Profildaten aus Dokument extrahieren |
-| `dokumente_zur_analyse` | Analysierbare Dokumente auflisten |
-| `extraktion_starten` | Dokument-Analyse starten |
-| `extraktion_ergebnis_speichern` | Ergebnis zwischenspeichern |
-| `extraktion_anwenden` | Daten auf Profil anwenden |
-| `extraktions_verlauf` | Historie aller Extraktionen |
-| `analyse_plan_erstellen` | Vorab-Plan fuer Batch-Analyse |
-| `dokumente_batch_analysieren` | Effiziente Batch-Analyse |
-| `dokumente_bulk_markieren` | Bulk-Markierung als analysiert |
-| `bewerbungs_dokumente_erkennen` | Firmen aus Dateinamen erkennen |
-| `profil_exportieren` | Profil als JSON-Backup |
-| `profil_importieren` | Profil aus JSON-Backup |
+### Dokumente
 
----
+- `dokumente_zur_analyse`, `dokumente_batch_analysieren`
+- `dokument_profil_extrahieren` (lokale AI extrahiert Skills/Stationen)
+- `dokument_verknuepfen`, `dokument_entverknuepfen`, `dokument_loeschen`
+- `dokumente_bulk_markieren`, `dokument_status_setzen`
+- `bewerbungs_dokumente_erkennen`
+- `lebenslauf_exportieren`, `lebenslauf_angepasst_exportieren`
+- `anschreiben_exportieren`
 
-### Jobsuche (6 Tools)
+### Kontakte (#607)
 
-Suche, Bewertung, Analyse
+- `kontakt_anlegen`, `kontakt_bearbeiten`, `kontakt_loeschen`
+- `kontakte_auflisten`, `kontakt_anzeigen`
+- `kontakt_verknuepfen`, `kontakt_entknuepfen`, `kontakte_zu_bewerbung`
+- `kontakt_kategorie_anlegen` / `bearbeiten` / `loeschen` / `auflisten`
+- `kontakte_aus_bestand_importieren`
 
-| Tool | Beschreibung |
-|------|-------------|
-| `jobsuche_starten` | Multi-Quellen Stellensuche |
-| `jobsuche_status` | Suchfortschritt abfragen |
-| `stellen_anzeigen` | Jobs mit Filter und Scoring |
-| `stelle_bewerten` | Job als passend/unpassend markieren |
-| `fit_analyse` | Detaillierte Fit-Analyse |
-| `stelle_manuell_anlegen` | Stelle manuell anlegen (z.B. von externen Portalen) |
+### Suche & Profile
 
----
+- `suchkriterien_setzen`, `suchkriterien_anzeigen`, `suchkriterien_bearbeiten`
+- `suchprofil_aktualisieren`, `suchprofil_lesen`, `suchprofile_auflisten`
+- `blacklist_anwenden`, `blacklist_verwalten`
+- `keyword_vorschlaege`, `jobtitel_verwalten`, `jobtitel_vorschlagen`
+- `linkedin_browser_search`, `google_jobs_url`
 
-### Bewerbungen (8 Tools)
+### Analyse & Recherche
 
-Tracking, Bearbeitung und Statistiken
+- `fit_analyse`, `skill_gap_analyse`, `lebenslauf_bewerten`
+- `analyse_plan_erstellen`, `antwort_formulieren`
+- `firmen_recherche`, `recherche_speichern`
+- `branchen_trends`, `gehalt_extrahieren`, `gehalt_marktanalyse`
+- `stilarchiv_speichern`, `stilarchiv_kontext`, `stilarchiv_outcome_setzen`
+- `stil_auswertung`, `bewerbung_stil_tracken`
 
-| Tool | Beschreibung |
-|------|-------------|
-| `bewerbung_erstellen` | Neue Bewerbung anlegen (inkl. manueller Job-Eintrag) |
-| `bewerbung_status_aendern` | Status aktualisieren |
-| `bewerbung_bearbeiten` | Bewerbung bearbeiten (Firma, Stelle, Status, Notizen) |
-| `bewerbung_loeschen` | Bewerbung loeschen (mit Bestaetigung) |
-| `bewerbung_notiz` | Gespraechsnotiz hinzufuegen |
-| `bewerbung_details` | Detailansicht mit Timeline und Stellenbeschreibung |
-| `bewerbungen_anzeigen` | Alle Bewerbungen mit Statistiken |
-| `statistiken_abrufen` | Conversion Rates und Uebersicht |
+### Auto-Engine & Diagnose
 
----
+- `pbp_capabilities`, `pbp_diagnose`, `pbp_grenze_melden`
+- `scraper_diagnose`
+- `extraktion_starten`, `extraktion_anwenden`,
+  `extraktion_ergebnis_speichern`, `extraktions_verlauf`
+- `erfassung_fortschritt_lesen`, `erfassung_fortschritt_speichern`
+- `ersterfassung_starten`
 
-### Analyse (13 Tools)
+### Mails
 
-Gehalt, Trends, Skill-Gap, Follow-ups, Coaching, Scoring
+- `emails_anzeigen`, `email_verknuepfen`, `email_loeschen`
 
-| Tool | Beschreibung |
-|------|-------------|
-| `gehalt_extrahieren` | Gehalt aus Stellenbeschreibung |
-| `gehalt_marktanalyse` | Gehaltsstatistiken ueber alle Stellen |
-| `firmen_recherche` | Firmendaten aggregieren |
-| `branchen_trends` | Gefragte Skills und Technologien |
-| `nachfass_planen` | Follow-up-Erinnerung planen |
-| `nachfass_anzeigen` | Alle Follow-ups zeigen |
-| `bewerbung_stil_tracken` | A/B-Tracking fuer Anschreiben |
-| `skill_gap_analyse` | Skill-Gap zwischen Profil und Stelle |
-| `ablehnungs_muster` | Ablehnungs-Analyse und Empfehlungen |
-| `antwort_formulieren` | Kontext fuer Recruiter-Antwort generieren |
-| `dokument_verknuepfen` | Dokument mit Bewerbung verknuepfen |
-| `scoring_konfigurieren` | Scoring-Regler einstellen (Stellentyp, Remote, Entfernung, Gehalt) |
-| `scoring_vorschau` | Score-Berechnung fuer eine Stelle im Detail anzeigen |
+### Termine & Aufwand
 
----
+- `meetings_anzeigen`, `meeting_hinzufuegen`, `meeting_bearbeiten`,
+  `meeting_loeschen`
+- `meeting_aufwand_setzen`, `aufwand_uebersicht`
+- `kosten_erfassen`, `kosten_anzeigen`, `kosten_loeschen`
 
-### Export (5 Tools)
+### Statistik & Vorschau
 
-Lebenslauf, Analyse, Anschreiben, Bericht
+- `statistiken_abrufen`
+- `scoring_vorschau`
 
-| Tool | Beschreibung |
-|------|-------------|
-| `lebenslauf_exportieren` | Standard-CV als PDF/DOCX/MD/TXT |
-| `lebenslauf_angepasst_exportieren` | Stellenspezifischer ATS-konformer CV |
-| `lebenslauf_bewerten` | 3-Perspektiven-Analyse (Personalberater, ATS, Recruiter) |
-| `anschreiben_exportieren` | Anschreiben als PDF/DOCX/MD/TXT |
-| `bewerbungsbericht_exportieren` | Professioneller Bericht mit Executive Summary und PBP-Branding |
+### Elwosa (lokale AI Persoenlichkeit)
 
----
+- `elwosa_lesen` — letzte Nachrichten lesen
+- `elwosa_schreiben` — eine Linie posten (Tonfall-validiert)
+- `elwosa_pause` — fuer X Minuten ruhig stellen
+- `elwosa_tonfall` — Tonfall-Modus aendern
+- `elwosa_linie_vorschlagen` — neue Linie zum Pool vorschlagen
+- `elwosa_status` — Stimmung + Trigger-State
 
-### Suche & Einstellungen (4 Tools)
+Mehr Details: [Elwosa](Elwosa).
 
-| Tool | Beschreibung |
-|------|-------------|
-| `suchkriterien_setzen` | Keywords, Filter und Standort konfigurieren (inkl. Geocoding) |
-| `suchkriterien_bearbeiten` | Einzelne Keywords hinzufuegen/entfernen |
-| `suchkriterien_anzeigen` | Aktuelle Suchkriterien anzeigen |
-| `blacklist_verwalten` | Firmen/Keywords ausschliessen |
+### Workflow-Starter
 
----
+- `workflow_starten` — generischer Start mit Workflow-ID
+- `ablehnungs_muster` — Aussortier-Muster anwenden
 
-### Workflows (3 Tools)
+## Ablebnungs-Muster und Bulk-Ops (#514 Anti-DB-Bypass)
 
-Workflow-Starter
+Claude darf NICHT direkt in die SQLite schreiben. Alle Mutationen
+laufen ueber MCP-Tools, damit Lifecycle (Audit, dismiss_counts,
+Lerneffekt, Statistik) konsistent durchlaeuft.
 
-| Tool | Beschreibung |
-|------|-------------|
-| `workflow_starten` | Universeller Workflow-Starter (alle 16 Workflows) |
-| `jobsuche_workflow_starten` | Direkter Einstieg Jobsuche |
-| `ersterfassung_starten` | Direkter Einstieg Ersterfassung |
+`pbp_capabilities` und `pbp_grenze_melden` decken Edge-Cases ab —
+wenn Claude eine Operation ausfuehren will fuer die es kein Tool gibt,
+meldet es das ueber `pbp_grenze_melden` zurueck und wir ergaenzen das
+Tool.
 
----
+## Mit Claude
 
-## 6 Resources
-
-Resources sind schreibgeschuetzte Datenquellen, die Claude automatisch abrufen kann, um Kontext zu erhalten:
-
-| URI | Beschreibung |
-|-----|-------------|
-| `profil://aktuell` | Vollstaendiges Bewerberprofil |
-| `jobs://aktiv` | Aktive Stellenangebote (nach Score) |
-| `jobs://aussortiert` | Aussortierte Jobs mit Begruendung |
-| `bewerbungen://alle` | Alle Bewerbungen mit Status |
-| `bewerbungen://statistik` | Bewerbungsstatistiken |
-| `config://suchkriterien` | Aktuelle Sucheinstellungen |
-
----
-
-## Hinweise
-
-- **Keine manuelle Bedienung noetig** -- Claude waehlt die passenden Tools automatisch basierend auf deinen Anfragen aus
-- Alle Tools arbeiten mit der lokalen SQLite-Datenbank -- deine Daten verlassen niemals deinen Rechner
-- Die Tools sind ueber das MCP-Protokoll (`stdio`) mit Claude Desktop verbunden
-- PBP stellt zusaetzlich 18 vorgefertigte Workflows (Prompts) bereit, die komplexe Ablaeufe wie Interview-Simulation oder gefuehrte Bewerbung als Gesamtpaket starten
-
----
-
-## v1.6.3 / #514 — Anti-DB-Bypass-Pattern
-
-Drei Tools die verhindern dass Claude bei groesseren Datenmengen die PBP-Lifecycle-Logik durch direkte SQLite-Writes umgeht.
-
-### `stellen_bulk_bewerten`
-
-Filter-basiertes Bulk-Aussortieren mit `dry_run=True` Default. Real-Case: 500 Stellen, hunderte mit falschem Fachgebiet — anstatt 200 Einzelaufrufe in einem Tool-Call.
-
-**Filter (kombinierbar mit AND-Logik):**
-
-| Parameter | Bedeutung |
-|---|---|
-| `min_score` / `max_score` | Score-Bereich |
-| `min_alter_tage` / `max_alter_tage` | Relativ zu `found_at` |
-| `quelle` | Quelle als String (z.B. `bundesagentur`) |
-| `firma` | Case-insensitive Substring-Match |
-| `titel_enthaelt` | AND-Liste — Titel muss ALLE Begriffe enthalten |
-| `titel_enthaelt_nicht` | NOR-Liste — Titel darf KEINEN davon enthalten |
-| `beschreibung_enthaelt_nicht` | NOR-Liste fuer Description (Fachgebiets-Aussortierung) |
-| `max_treffer` | Harter Cap auf die Anzahl Treffer |
-
-**Beispiel:**
-
-```
-stellen_bulk_bewerten(
-    bewertung='passt_nicht',
-    gruende=['falsches_fachgebiet'],
-    titel_enthaelt_nicht=['Pflege', 'Vertrieb'],
-    dry_run=True   # erst pruefen!
-)
-```
-
-**dry_run=True ist Default** und bewusst nicht verhandelbar — bei Bulk-Operationen trifft der Filter sonst zu viel. Workflow ist immer: erst `dry_run=True`, Vorschau pruefen, dann `dry_run=False`.
-
-### `pbp_capabilities`
-
-Read-only Meta-Tool das eine kuratierte Uebersicht aller PBP-Faehigkeiten in 10 Kategorien liefert: profil, jobsuche, bewerbungen, dokumente, kalender, analyse, export, workflows, einstellungen, system.
-
-```
-pbp_capabilities()                 # Uebersicht aller Kategorien
-pbp_capabilities('jobsuche')       # Konkrete Tool-Liste der Kategorie
-```
-
-Verhindert dass Claude auf Filesystem/sqlite-MCP/Direct-DB ausweicht weil unklar ist was PBP kann.
-
-### `pbp_grenze_melden`
-
-Wenn PBP fuer einen Use-Case kein passendes Tool hat — anstatt still durch DB-Bypass „loesen" — wird die Grenze hier strukturiert gemeldet:
-
-1. Loggt nach `data/limitations.log`
-2. Liefert vorausgefuellten GitHub-Issue-Body
-3. Schlaegt sauberen Workaround vor (meist: „im Dashboard manuell durchfuehren")
-
-```
-pbp_grenze_melden(
-    was_versucht='Alle Bewerbungen aus 2024 archivieren',
-    warum_pbp_nicht_passt='bewerbungen_bulk_status_aendern existiert nicht',
-    vorschlag='Bulk-Status mit Filter aelter_als'
-)
-```
-
-Damit wird jede unbedeckte Tool-Luecke ueber Zeit zu einem GitHub-Issue und damit zu einem zukuenftigen Tool.
-
-### Server-Instructions
-
-PBP-MCP sendet beim Initialize-Handshake an Claude einen knappen Anti-Bypass-Prompt mit Verweis auf die zwei Discovery-Tools. Damit ist der Hinweis Teil des System-Kontextes fuer den PBP-MCP, nicht erst Reaktion auf einen Workaround-Versuch.
+> *„Welche Tools hast du?"*
+> *„pbp_capabilities"*
+> *„Verwende stelle_bewerten fuer S-0042"*

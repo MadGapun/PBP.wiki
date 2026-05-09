@@ -2,54 +2,51 @@
 
 ![Dashboard](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/01_dashboard.png)
 
-Das Dashboard ist die Startseite von PBP und gibt dir einen sofortigen Ueberblick ueber den aktuellen Stand deiner Bewerbungen.
+Erste Anlaufstelle nach dem Start. Drei Bereiche: **Workspace-Card** mit dem
+naechsten sinnvollen Schritt, **AdaptiveHintBanner** mit gelernten Mustern,
+darunter **Pipeline-Statistiken**.
 
----
+## Workspace-Card („Naechster sinnvoller Schritt")
 
-## Layout: "Im Fluss" + "Heute fuer dich"
+Oben auf dem Dashboard: ein Banner mit Status-Badge plus klar formuliertem
+Vorschlag was als naechstes ansteht. Beispiele:
 
-Das Dashboard ist in zwei Spalten aufgeteilt:
+- **Interview vorbereiten** — wenn eine Bewerbung im Status `interview` haengt
+- **Beschreibung nachladen** — wenn Stellen ohne Beschreibung gefunden werden
+  (Score waere unzuverlaessig — siehe [#622](https://github.com/MadGapun/PBP/issues/622))
+- **Profil vervollstaendigen** — wenn Pflichtfelder fehlen
+- **Bewerbung erfassen** — wenn neue Top-Stellen reingekommen sind
+- **Alles bereit** — Default wenn keine konkreten Aktionen anstehen
 
-- **Linke Spalte (2/3)** — *Im Fluss:* Hier siehst du alles, was gerade in Bewegung ist. Aktive Bewerbungen, anstehende Aktionen und den Aktivitaetslog.
-- **Rechte Spalte (1/3)** — *Heute fuer dich:* Persoenliche Empfehlungen, anstehende Termine und Guidance fuer den Tag.
+Pro Vorschlag gibt es eine **Prioritaet** (1-3) und einen Aktion-Button.
 
----
+## AdaptiveHintBanner (#594)
 
-## Schnellimport
+Kontextueller Banner direkt unter der Workspace-Card. Lern-System merkt
+sich Pattern aus deinem Verhalten — wenn du dreimal hintereinander
+manuell aussortiert hast, wird `stellen_auto_aussortieren` empfohlen.
+Mehr im [Lern-System](Lern-System).
 
-Direkt auf dem Dashboard kannst du neue Stellenanzeigen per URL oder Text importieren, ohne den Tab wechseln zu muessen. Claude analysiert die Stelle sofort und legt sie im System an.
+## Pipeline-Statistiken
 
----
+Kachel-Reihe mit den wichtigsten Zahlen:
 
-## Anstehende Termine
+- **Stellen aktiv** vs. dismissed
+- **Bewerbungen offen** vs. abgeschlossen
+- **Follow-ups faellig** in den naechsten 7 Tagen
+- **Top-Score** der letzten 24h
+- **Letzte Aktivitaet** (Datum + relativer Zeit-Stempel)
 
-Das Dashboard zeigt die naechsten **maximal 5 Termine** an — jeweils mit:
+## Recap-Card
 
-- **Countdown** (z.B. "in 2 Tagen", "in 3 Stunden")
-- **"Beitreten"-Button** — bei Online-Meetings (Teams, Zoom etc.) kannst du direkt aus dem Dashboard dem Meeting beitreten
+Wochen-Rueckblick: wie viele Stellen wurden geprueft, wie viele Bewerbungen
+geschrieben, welche Antworten kamen rein. Zusammenfassende Statistik
+ueber 7 Tage rollend.
 
-So verpasst du kein Interview und keinen wichtigen Termin.
+## Mit Claude
 
----
+> *„Top 5 neue Stellen"*
+> *„Wochenrueckblick"*
+> *„Was steht heute an?"*
 
-## Follow-ups
-
-Bewerbungen, bei denen eine Rueckmeldung aussteht oder eine Nachfass-Aktion faellig ist, werden hier prominent angezeigt. Du siehst auf einen Blick, wo du dranbleiben solltest.
-
----
-
-## Top-Stellen
-
-Die am besten passenden offenen Stellen — basierend auf deinem Profil-Scoring — werden hier hervorgehoben. So erkennst du sofort, welche Stellen deine Aufmerksamkeit verdienen.
-
----
-
-## Workspace-Guidance
-
-Claude gibt dir tagesaktuelle, kontextbezogene Empfehlungen: Was solltest du heute tun? Welche Bewerbung braucht Aufmerksamkeit? Wo lohnt sich ein Follow-up? Die Guidance passt sich dynamisch an deinen aktuellen Bewerbungsstand an.
-
----
-
-## Aktivitaetslog
-
-Ein chronologisches Protokoll aller Aktionen — neue Bewerbungen, Statusaenderungen, hochgeladene Dokumente, Termine. So behaltst du den Ueberblick, was wann passiert ist.
+Claude liest die Workspace-Card und macht konkrete Vorschlaege.
