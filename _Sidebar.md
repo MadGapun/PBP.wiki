@@ -18,7 +18,10 @@
 **Features**
 - [Elwosa](Elwosa)
 - [Lern-System](Lern-System)
+- [Lokale KI & KI-Steuerung](Lokale-KI)
 - [Profile-Cluster](Profile-Cluster)
+- [Suchkriterien & Gewichtungen](Suchkriterien)
+- [Profil aus Dokumenten](Profil-aus-Dokumenten)
 - [Workflows](Workflows)
 - [Jobportale](Jobportale)
 
