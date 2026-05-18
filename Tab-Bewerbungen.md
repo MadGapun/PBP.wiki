@@ -38,6 +38,28 @@ Pro Bewerbung siehst du:
 Du kannst pro Bewerbung eine Fit-Analyse fahren. Hilft beim Anschreiben:
 welche Argumente bringen, wo Schwaechen ueberbruecken.
 
+## Datums-Editing in der Timeline (seit beta.60 / #631)
+
+Bewerbungen haben zwei Arten von Datumsangaben:
+
+- **`applied_at`** = Bewerbungsdatum — schon laenger editierbar via
+  Inline-Klick auf der Bewerbungs-Karte (#529)
+- **Event-Datum** in der Status-Wechsel-Timeline (`abgelehnt am`,
+  `interview am`, `angebot am` ...) — seit beta.60 ebenfalls editierbar
+
+Praktisch wenn die Statusaenderung zeitversetzt eingetragen wird
+(z.B. heute den Absage-Status geklickt, aber die Mail kam schon vor
+einer Woche). Klick aufs Datum im Bewerbungs-Detail oeffnet ein
+`<input type="date">`, Enter speichert, Escape bricht ab.
+
+Auch via MCP-Tool `bewerbung_event_datum_setzen(event_id, neues_datum,
+bewerbung_id)` aus dem Chat:
+
+> *"Setze das Absage-Datum von der Bewerbung bei ACME auf 15.04.2026."*
+
+Wirkt sich auf Statistik (Reaktionszeit etc) aus, ist also nicht nur
+kosmetisch.
+
 ## Follow-up / Nachfass-Reconciler
 
 **Auto-Engine-Step** `_run_auto_followup_reconciler` plant nach

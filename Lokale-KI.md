@@ -71,6 +71,78 @@ Direkt darunter folgt die klassische Verwaltung der lokalen AI:
 - **Routing-Tabelle** pro LLM-Task einstellbar (lokal / Claude /
   manuell)
 - **Elwosa-Konfiguration** (Frequenz-Slider, Tonfall, Trigger-Klassen)
+- **„Ollama starten"-Button** (seit beta.60 / #637) — erscheint wenn
+  Ollama gerade nicht erreichbar ist (z.B. nach Taskmanager-Stop oder
+  Reboot). Klick spawnt `ollama serve` als losgeloesten Subprocess
+  und pollt 30s ob es greift. Bei nicht installiertem Ollama-Binary
+  kommt eine klare Fehlermeldung mit Download-Link.
+
+## Ollama bleibt warm — Cold-Start vermeiden (seit beta.62 / #638)
+
+Ollama entlaedt das Modell standardmaessig nach 5 Min Inaktivitaet aus
+dem RAM. Der erste Aufruf danach kostet 50-60s (Cold-Load) — was bei
+Bulk-Tools wie `stellen_auto_aussortieren` in MCP-Timeouts geht.
+
+PBP wirkt dem mit drei Layern entgegen:
+
+1. **`keep_alive=60m`** in jedem `/api/generate`-Call → Modell bleibt
+   60 Min im RAM nach jedem Aufruf
+2. **Background-Warmup-Loop** im MCP-Server-Prozess: alle 4 Min ein
+   Dummy-Ping mit `num_predict=1`, damit das Modell quasi nie kalt
+   wird. Greift nur wenn `user_state=active`.
+3. **Pre-Warmup vor Bulk-Operationen** wie `stellen_auto_aussortieren`
+   — falls das Modell wider Erwarten kalt ist, zahlt der User die
+   50-60s **einmal hier** statt MCP-Timeout zu riskieren.
+
+Manuell triggerbar via `POST /api/llm/warmup` oder im Dashboard ueber
+den "Status neu pruefen"-Workflow.
+
+## Ollama als Hintergrund-KI (seit beta.63 / #638 Stufe 1+3)
+
+PBP nutzt Ollama nicht nur als Tool wenn du es ansprichst — es laeuft
+**automatisch** mit:
+
+### Auto-Aussortierung nach jeder Jobsuche
+
+Nach jeder erfolgreich abgeschlossenen Jobsuche bewertet Ollama die
+neu gefundenen Stellen automatisch und sortiert die offensichtlich
+unpassenden aus. Bedingungen:
+
+- Ollama erreichbar + `user_state=active`
+- Setting `auto_dismiss_after_search=true` (Default ON)
+- Max 30 Stellen pro Auto-Run (Schutz vor langen RAM-Blocks)
+
+**Was du merkst:** "Jobsuche druecken → 30 Stellen rein → 10 davon
+sind nach 2 Min schon weg, mit Begruendung."
+
+Auto-Aussortierungen sind in der DB mit Praefix `auto:` getaggt — so
+unterscheidbar von manuellen Entscheidungen.
+
+### Few-Shot-Lernschleife aus deinen Bewertungen
+
+Jedes Mal wenn du eine Stelle manuell aussortierst (`stelle_bewerten('passt_nicht', grund=...)`),
+wird das ein Trainings-Beispiel. Beim naechsten LLM-Bewertungslauf
+sieht das Modell die letzten 5 Beispiele direkt im Prompt:
+
+```
+BEISPIELE — diese Stellen hat der Bewerber zuletzt selbst abgelehnt:
+  - 'Junior Frontend Developer' bei 'Startup XY' → PASST_NICHT
+    (Grund: falsches_seniority_level)
+  - 'Sales Manager' bei 'Big Corp' → PASST_NICHT
+    (Grund: falsches_fachgebiet)
+```
+
+Auto-Dismissals werden bewusst rausgefiltert — sonst Echokammer (das
+Modell wuerde von sich selbst lernen statt von dir).
+
+**Was du merkst:** je laenger du dabei bist, desto besser werden die
+Auto-Entscheidungen.
+
+### Abschalten
+
+- Setting `auto_dismiss_after_search` auf `false` setzen, **oder**
+- KI-Master-Switch ausstellen (siehe oben), **oder**
+- `user_state` auf `paused`/`off`
 
 ## Wann nutzt PBP welche Schicht?
 

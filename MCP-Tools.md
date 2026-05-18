@@ -138,6 +138,48 @@ Mehr Details: [Elwosa](Elwosa).
 - `workflow_starten` — generischer Start mit Workflow-ID
 - `ablehnungs_muster` — Aussortier-Muster anwenden
 
+### KI-Steuerung (seit beta.56 / #425)
+
+- `ki_features_lesen` — aktueller Stand aller 8 KI-Feature-Toggles
+  (Master + 7 Sub-Toggles)
+- `ki_features_setzen(master=..., jobsuche=..., ...)` — partielles
+  Update einzelner oder mehrerer Toggles
+
+Beispiel: *„Schalt Coaching ab"* -> `ki_features_setzen(coaching=False)`.
+Mehr unter [Lokale KI & KI-Steuerung](Lokale-KI).
+
+### Diagnose & Telemetrie (seit beta.60 / #636)
+
+- `pbp_diagnose` — Gesundheitscheck Profil/Suchkriterien/Stellen
+- `pbp_mcp_diagnose(limit, nur_langsame, threshold_sec)` — letzte
+  MCP-Tool-Calls + Dauer + Status + PID. Hilft bei Timeout-/Hang-
+  Diagnose: wenn ein Tool in Claude Desktop in einen Timeout laeuft,
+  hier nachsehen ob der Server den Call ueberhaupt empfangen hat und
+  wie lange er gebraucht hat. Slow-Calls (>= 5s) werden zusaetzlich
+  als WARNING ins Server-Log geschrieben.
+- `pbp_grenze_melden` — Edge-Case-Reporter wenn Claude ein nicht-
+  existierendes Tool braucht
+
+### Bewerbungs-Datums-Editing (seit beta.60 / #631)
+
+- `bewerbung_event_datum_setzen(event_id, neues_datum, bewerbung_id)`
+  — Korrigiert das Datum eines Status-Wechsel-Events nachtraeglich
+  (z.B. „abgelehnt am 15.04." statt „abgelehnt am heute"). Akzeptiert
+  YYYY-MM-DD, DD.MM.YYYY und ISO-Timestamps.
+
+### Doku-Verarbeitung (seit beta.58 / #634)
+
+Neuer Sammel-Prompt **`/dokumente_verarbeiten`** der klassifiziert
+und routet:
+- A) Profil-relevant (CV/Zeugnis) -> Profil-Erweiterung
+- B) Mail-Korrespondenz (Absage/Einladung) -> Status-Update +
+  Verknuepfung
+- C) Bewerbungs-Anhang (firmen-spezifisches Anschreiben) -> verknuepfen
+- D) Termin-Bestaetigung -> Termin anlegen
+
+`/profil_erweiterung` bleibt fuer reine Profil-Power-User. Mehr unter
+[Profil aus Dokumenten](Profil-aus-Dokumenten).
+
 ## Ablebnungs-Muster und Bulk-Ops (#514 Anti-DB-Bypass)
 
 Claude darf NICHT direkt in die SQLite schreiben. Alle Mutationen

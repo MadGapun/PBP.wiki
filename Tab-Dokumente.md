@@ -40,6 +40,34 @@ uebernimmst was passt — keine automatische Speicherung.
 - **`dokumente_bulk_markieren`** — als „verschickt" / „archiviert" markieren
 - **`dokumente_zur_analyse`** — Liste aller noch unklassifizierten
 
+## Verarbeitungs-Banner (seit beta.58 / #634)
+
+Im Documents-Tab erscheint ein violetter Banner *„X Dokumente koennen
+verarbeitet werden"* wenn unverarbeitete Dokumente vorliegen. Button
+**„Dokumente verarbeiten"** kopiert den Sammel-Prompt
+`/dokumente_verarbeiten` in die Zwischenablage. In Claude einfuegen →
+Claude klassifiziert jedes Dokument in eine der vier Kategorien:
+
+- **Profil-relevant** (CV/Zeugnis/Zertifikat) → Profil-Erweiterung
+- **Mail-Korrespondenz** (Absage/Einladung/Angebot) → Bewerbungs-
+  Status-Update + Snapshot anhaengen
+- **Bewerbungs-Anhang** (firmen-spezifischer CV/Anschreiben) →
+  `dokument_verknuepfen` + `cv_path`/`cover_letter_path` setzen
+- **Termin-Bestaetigung** → `meeting_hinzufuegen` + ggf. Status-Hebung
+
+Mehrfach-Klassifikation ist erlaubt — eine Interview-Einladung ist
+typisch Mail + Termin gleichzeitig.
+
+Wer nur Profil-Daten extrahieren will: `/profil_erweiterung` ist der
+schmale Pfad. Mehr unter [Profil aus Dokumenten](Profil-aus-Dokumenten).
+
+### Doppel-Upload-Schutz (Bug-Fix beta.57 / #628)
+
+Drop-and-Drop ist jetzt deduplikations-sicher: Window-Level- und
+Page-Drop-Handler stolpern nicht mehr uebereinander, ein Drop fuehrt
+genau zu einem Upload (egal ob Drop auf Dashboard, Documents- oder
+Profile-Page).
+
 ## Verknuepfungen
 
 Dokumente koennen zu **Bewerbungen** ODER **Profilen** verknuepft sein.

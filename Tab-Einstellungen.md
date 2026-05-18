@@ -2,9 +2,9 @@
 
 ![Einstellungen](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/08_einstellungen.png)
 
-Zentrale Konfiguration. Sub-Navigation in 7 Bereiche:
-**Quellen**, **Lokale KI**, **Automatik**, **System**, **Datenschutz**,
-**Logs**, **Gefahrenzone**.
+Zentrale Konfiguration. Sub-Navigation in 8 Bereiche:
+**Quellen**, **Lokale KI**, **Automatik**, **System**,
+**Erscheinungsbild**, **Datenschutz**, **Logs**, **Gefahrenzone**.
 
 ## 1. Quellen
 
@@ -69,7 +69,28 @@ Scraper-Probe, Contact-Extract, Refetch-Beschreibungen, Elwosa).
 - Systemstatus, MCP-Heartbeat
 - Speicherverbrauch und Datenbankgroesse
 
-## 5. Datenschutz
+## 5. Erscheinungsbild
+
+Theme- und Farb-Anpassung:
+
+- **Modus** — `System` / `Hell` / `Dunkel`
+- **Farb-Schema** (seit v1.7.0-beta.57 / [#626](https://github.com/MadGapun/PBP/issues/626)) —
+  vier vorbelegte Presets als Quick-Apply-Buttons:
+  - **PBP Standard** — Original-Schema mit teal/amber/coral/sky
+  - **Modern Blau** — kuehler Blauton, ruhiger fuer lange Sessions
+  - **Warm Sand** — warme Erdtoene, weicher Kontrast
+  - **High Contrast** — maximaler Kontrast, fuer Sehschwache
+- **Custom Theme Editor** — jeder der 10 Color-Tokens
+  (shell/panel/ink/muted/line/teal/amber/coral/sky/...) ist einzeln
+  per Color-Picker einstellbar fuer Hell- und Dunkel-Modus getrennt.
+  Persistenz im `localStorage` (kein Server-Roundtrip).
+- **Zuruecksetzen** — fuer einzelne Modi oder komplett
+
+Custom-Overrides ueberschreiben Preset-Werte pro Token (Mischbetrieb
+erlaubt — du kannst z.B. "Modern Blau" waehlen und dann nur den
+`teal`-Akzent eigen einstellen).
+
+## 6. Datenschutz
 
 ![Datenschutz](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/08b_datenschutz.png)
 
@@ -83,11 +104,11 @@ Volle Transparenz ueber den Umgang mit deinen Daten:
 PBP speichert alle Daten lokal. Keine Cloud, keine Telemetrie ohne
 explizite Zustimmung.
 
-## 6. Logs
+## 7. Logs
 
 Einsicht in die Runtime-Logs. Hilfreich zur Fehlersuche.
 
-## 7. Gefahrenzone
+## 8. Gefahrenzone
 
 Vier Cards mit Bestaetigungs-Pflicht:
 
