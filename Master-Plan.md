@@ -12,6 +12,7 @@ PBP ist seit fast einem Jahr in Entwicklung (Erstrelease v0.0.x → aktuell v1.7
 - ⬜ geplant / Roadmap
 - 🟨 in Arbeit / teilweise umgesetzt
 - ✅ fertig (Code + Tests + Wiki)
+- ⏸ bewusst zurueckgestellt (Begruendung in [Master-Plan-Optimierung](Master-Plan-Optimierung))
 - ⛔ aus Scope rausgenommen / deprecated
 
 Detail-Plaene pro Cluster (Issue-Level):
@@ -75,7 +76,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | B15 | Quellen-Rotation im job_runner | #590-C.4 | — | ⬜ |
 | B16 | Eigene Karriereseiten-URLs als Custom-Source | #627 | — | ⬜ |
 | B17 | **Neuer Adapter: Adzuna API** (REST, kostenlos, deutsche Stellen) | #654 | [Jobportale](Jobportale) | ✅ |
-| B18 | Playwright-Adapter fuer SPA-Quellen (gulp/kimeta/heise_jobs) | #656 | — | ⬜ |
+| B18 | Playwright-Adapter fuer SPA-Quellen (gulp/kimeta/heise_jobs) — bewusst zurueckgestellt, siehe [Optimierung](Master-Plan-Optimierung#reihenfolge-trade-offs) | #656 | — | ⏸ |
 
 ## Teil C — Stellen-Lifecycle & Bewertung
 

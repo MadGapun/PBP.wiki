@@ -153,6 +153,7 @@ Diese Seite enthaelt die kritische Analyse des [Master-Plans](Master-Plan). Sie 
 | Quellen-Strategie (B5) vor Scraper-Plugin-Architektur (B1) | **Verworfen** — Empfehlungs-System braucht funktionierende Scraper. Architektur zuerst. |
 | Lokale KI (F) als optional behandeln | **Verworfen** — F5 macht Ollama zur **permanenten** Backbone fuer Hintergrund-Tasks. Optional ist nur die Pflicht-Installation, nicht das Nutzen. |
 | Wiki nachholen statt mit-pflegen | **Verworfen** — Wiki-Lock-Out (R12) zeigt: 27 Beta-Iterationen Luecke war zu viel. Wiki ist Teil des Release-Workflows. |
+| B18 Playwright-Adapter fuer gulp/kimeta/heise_jobs sofort | **Zurueckgestellt 2026-06-01** — ohne Live-Browser-Inspection nur geratene Selektoren = instabile Scraper (vgl. R10 / #645). Adzuna (B17) deckt die Coverage erstmal ab. B18 reaktivieren wenn (a) Adzuna sich als unzureichend erweist oder (b) Live-Iteration mit Network-Tab moeglich ist (JSON-API-Reverse-Engineering bevorzugt vor Playwright). |
 
 ---
 
