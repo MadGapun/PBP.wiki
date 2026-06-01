@@ -69,11 +69,13 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | B9 | URL-Pflege-Pipeline (Detail-URL > jobId-rekonstruiert > Such-URL Fallback) | #436, #645 | [Stellen-Qualitaet](Stellen-Qualitaet) | ✅ |
 | B10 | Stellenbeschreibung-Auto-Refetch (max 8/Lauf, Backoff bei 3 Fehlern) | #622 | [Tab-Stellen](Tab-Stellen) | ✅ |
 | B11 | URL-Aging-Auto-Cleanup (404/expired → dismiss `veraltet_url`) | #645 | [Stellen-Qualitaet](Stellen-Qualitaet) | 🟨 (beta.73 ausgespielt, beta.72 hat es noch nicht) |
-| B12 | 7 defekte Quellen reanimieren (ferchau/gulp/heise_jobs/...) | offen | [Jobportale](Jobportale) | ⬜ |
+| B12 | 7 defekte Quellen — URL-Updates fuer ferchau/ingenieur_de, Deprecation fuer monster/solcom | #653 | [Jobportale](Jobportale) | 🟨 (URL-Fixes + Deprecation ✅ beta.77; gulp/kimeta/heise_jobs in B18) |
 | B13 | `quellen_health_check` Probe-URLs aktualisieren | offen | — | ⬜ |
 | B14 | Chrome-Extension-Fallback fuer Login-Wall-Quellen | — | [Jobportale](Jobportale) | ✅ |
 | B15 | Quellen-Rotation im job_runner | #590-C.4 | — | ⬜ |
 | B16 | Eigene Karriereseiten-URLs als Custom-Source | #627 | — | ⬜ |
+| B17 | **Neuer Adapter: Adzuna API** (REST, kostenlos, deutsche Stellen) | #654 | [Jobportale](Jobportale) | ✅ |
+| B18 | Playwright-Adapter fuer SPA-Quellen (gulp/kimeta/heise_jobs) | #656 | — | ⬜ |
 
 ## Teil C — Stellen-Lifecycle & Bewertung
 
@@ -134,6 +136,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | E11 | Dokumente verarbeiten — alle bewerbungsrelevanten Typen (Einladungen/Absagen/Termine) | #643 | — | ⬜ |
 | E12 | Auto-Tiefenanalyse-Step fuer `basis_analysiert`-Dokumente (max N/Lauf) | #651 | — | ✅ |
 | E13 | Few-Shot fuer Recruiter-Anfrage-Klassifikator (Recall-Problem fixen) | #649 | — | ✅ |
+| E14 | Doku-Typen erweitern + Per-Typ-Handler-System | #655 | [Profil-aus-Dokumenten](Profil-aus-Dokumenten) | ✅ |
 
 ## Teil F — Lokale KI & Elwosa
 

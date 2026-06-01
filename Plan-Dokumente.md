@@ -29,6 +29,7 @@
 | **#643** | **Doku-Routing: alle bewerbungsrelevanten Typen (Einladungen/Absagen/Termine)** | ⬜ |
 | #649 | Few-Shot fuer Recruiter-Anfrage-Klassifikator (E13) | ✅ |
 | #651 | Auto-Tiefenanalyse-Step (E12) | ✅ |
+| #655 | Doku-Typen erweitern + Per-Typ-Handler-System (E14) | ✅ |
 
 ## Tests
 

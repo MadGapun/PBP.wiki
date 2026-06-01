@@ -142,13 +142,32 @@ Status per Quelle (Stand 2026-06 aus `scraper_diagnose`):
 
 | Sub | Funktion | Issue | Effort | Status |
 |---|---|---|---|---|
-| B12.1 | `ferchau` URL-Inventar (FERCHAU-Karriere-Seite neu untersuchen) | ⬜ | M | ⬜ |
-| B12.2 | `gulp` neue SPA-API analysieren (gulp.de hat Migration durchgemacht) | ⬜ | L | ⬜ |
-| B12.3 | `heise_jobs` Client-side-Rendering — Playwright statt httpx? | ⬜ | M | ⬜ |
-| B12.4 | `ingenieur_de` (VDI) neuer URL-Pfad | ⬜ | M | ⬜ |
-| B12.5 | `kimeta` Client-side-Rendering | ⬜ | M | ⬜ |
-| B12.6 | `monster` Timeout-Ursache (DNS? IP-Blocking?) | ⬜ | S | ⬜ |
-| B12.7 | `solcom` Bot-Block umgehen oder als Chrome-Extension-only markieren | ⬜ | M | ⬜ |
+| B12.1 | `ferchau` URL-Migration zu `touch.ferchau.com` | #653 | S | ✅ |
+| B12.2 | `gulp` SPA-Migration → eigenes Issue B18 (Playwright) | #656 | L | ⬜ (in B18) |
+| B12.3 | `heise_jobs` React-SPA → eigenes Issue B18 | #656 | M | ⬜ (in B18) |
+| B12.4 | `ingenieur_de` URL-Migration zu `jobs.ingenieur.de` Subdomain | #653 | S | ✅ |
+| B12.5 | `kimeta` SPA → eigenes Issue B18 | #656 | M | ⬜ (in B18) |
+| B12.6 | `monster` deprecated (Domain transitioning 08/2025, kein Job-Listing mehr) | #653 | XS | ✅ |
+| B12.7 | `solcom` deprecated (Cloudflare-Block dauerhaft) | #653 | XS | ✅ |
+
+## B17 — Adzuna-Adapter (#654, beta.77)
+
+| Sub | Funktion | Issue | Code | Tests | Status |
+|---|---|---|---|---|---|
+| B17.1 | REST-API-Adapter (`job_scraper/adzuna.py`) | #654 | dito | `test_v17_optimierungen_beta77.py` | ✅ |
+| B17.2 | Credentials-Lookup (params → DB-Settings) | #654 | dito | dito | ✅ |
+| B17.3 | SOURCE_REGISTRY-Eintrag mit `api_key_erforderlich=True` | #654 | `job_scraper/__init__.py` | — | ✅ |
+| B17.4 | Job-Mapping (Adzuna-Felder → PBP job_dict) | #654 | `adzuna.py:_process_raw_job` | tests | ✅ |
+| B17.5 | Skip-Verhalten ohne Credentials | #654 | dito | tests | ✅ |
+| B17.6 | UI-Settings fuer API-Keys + Setup-Anleitung | — | Frontend | — | ⬜ |
+
+## B18 — Playwright-Adapter fuer SPA-Quellen (#656, Roadmap)
+
+| Sub | Funktion | Issue | Status |
+|---|---|---|---|
+| B18.1 | `gulp` Playwright-Adapter oder JSON-API-Recherche | #656 | ⬜ |
+| B18.2 | `kimeta` Playwright | #656 | ⬜ |
+| B18.3 | `heise_jobs` Playwright oder Adzuna als Ersatz | #656 | ⬜ |
 
 ## B13 — `quellen_health_check` Probe-URLs aktualisieren (Roadmap)
 
