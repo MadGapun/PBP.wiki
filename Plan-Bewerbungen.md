@@ -31,6 +31,7 @@
 | #607 | Kontakt-Kategorien | ✅ |
 | #631 | `bewerbung_event_datum_setzen` | ✅ |
 | #642 | Phantom-Bewerbungen aus CV-Dateinamen verhindert | ✅ |
+| #650 | Nachfass-Trigger bei Status ohne Update >7d (D15) | ⬜ |
 
 ## Tests
 

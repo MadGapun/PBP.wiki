@@ -27,6 +27,8 @@
 | #642 | Phantom-Bewerbungen aus CV-Dateinamen verhindert | ✅ |
 | #644 | `email_verknuepfen` mit getrennten ID-Raeumen | ✅ |
 | **#643** | **Doku-Routing: alle bewerbungsrelevanten Typen (Einladungen/Absagen/Termine)** | ⬜ |
+| #649 | Few-Shot fuer Recruiter-Anfrage-Klassifikator (E13) | ✅ |
+| #651 | Auto-Tiefenanalyse-Step (E12) | ⬜ |
 
 ## Tests
 

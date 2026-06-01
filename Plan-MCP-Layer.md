@@ -126,6 +126,14 @@ Pflege: `prompts.py`.
 | H11.4 | Idempotent fortsetzbar (erneut aufrufen = Reste bearbeiten) | #646 | dito | dito | ✅ |
 | H11.5 | **Generelles Pattern**: bei jedem zukuenftigen Bulk/LLM-Tool einbauen | — | — | ⬜ |
 
+## H12 — `pbp_capabilities` Tool-Count-Sync (beta.75)
+
+| Sub | Funktion | Issue | Code | Status |
+|---|---|---|---|---|
+| H12.1 | `tools_gesamt` + `tools_kuratiert` getrennt in Response | #647 | `tools/analyse.py` | ✅ |
+| H12.2 | Hinweis-Text wenn Diskrepanz vorhanden | #647 | dito | ✅ |
+| H12.3 | Test in `test_v17_optimierungen_beta75.py`: getrennte Counts + ueberblick-Text | #647 | dito | ✅ |
+
 ---
 
 ## Akzeptanzkriterium

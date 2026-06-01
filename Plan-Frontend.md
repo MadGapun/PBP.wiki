@@ -25,6 +25,7 @@
 | #625 | Sidebar-Menue-Vorrang | ✅ |
 | #630 | Live-Updates ohne Refresh (Server-Sent-Events?) | ⬜ |
 | #638 | Ollama-Leistung-Card in Settings | ✅ |
+| #652 | Onboarding-Hints fuer ungenutzte Features (G11) | ⬜ |
 
 ## Tests
 

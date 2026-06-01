@@ -33,6 +33,7 @@
 | #622 | `stellenbeschreibung_nachladen` | ✅ |
 | #645 | URL-Backfill + `stelle_bearbeiten(url=)` + Hard-Guard | ✅ |
 | #646 | Wall-Clock-Budget Bulk-Tools | ✅ |
+| #648 | Outcome-Signal in fit_analyse (C17) | ✅ |
 
 ## Tests
 
