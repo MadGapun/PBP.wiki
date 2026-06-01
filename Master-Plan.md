@@ -115,7 +115,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | D12 | Phantom-Bewerbungen aus CV-Dateinamen verhindern | #642 | [FAQ](FAQ) | ✅ |
 | D13 | Mail-Doku-Verknuepfung (`email_verknuepfen` mit getrennten ID-Raeumen) | #644 | — | ✅ |
 | D14 | Interview-Reflexion (eigene Notizen pro Interview-Termin) | — | — | ✅ |
-| D15 | Nachfass-Trigger bei Status ohne Update >7 Tage (Adaptive Hint + Elwosa) | #650 | [Tab-Bewerbungen](Tab-Bewerbungen) | ⬜ |
+| D15 | Nachfass-Trigger bei Status ohne Update >7 Tage (Adaptive Hint + Elwosa) | #650 | [Tab-Bewerbungen](Tab-Bewerbungen) | ✅ |
 
 ## Teil E — Dokumenten-Pipeline
 
@@ -132,7 +132,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | E9 | Auto-Klassifikation eingehender Mails via Lokale AI | — | [Lokale-KI](Lokale-KI) | ✅ |
 | E10 | Doku-Integrity-Check (DB-Eintrag vs. Datei auf Disk + Auto-Fix) | #441 | — | ✅ |
 | E11 | Dokumente verarbeiten — alle bewerbungsrelevanten Typen (Einladungen/Absagen/Termine) | #643 | — | ⬜ |
-| E12 | Auto-Tiefenanalyse-Step fuer `basis_analysiert`-Dokumente (max N/Lauf) | #651 | — | ⬜ |
+| E12 | Auto-Tiefenanalyse-Step fuer `basis_analysiert`-Dokumente (max N/Lauf) | #651 | — | ✅ |
 | E13 | Few-Shot fuer Recruiter-Anfrage-Klassifikator (Recall-Problem fixen) | #649 | — | ✅ |
 
 ## Teil F — Lokale KI & Elwosa
@@ -169,7 +169,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | G8 | Live-Updates Frontend zeigt Claude-Aenderungen ohne Refresh | #630 | — | ⬜ |
 | G9 | Sidebar-Menue-Vorrang-Fix | #625 | — | ✅ |
 | G10 | Ollama-Leistung-Card in Einstellungen | #638 | [Lokale-KI](Lokale-KI) | ✅ |
-| G11 | Onboarding-Hints fuer ungenutzte Features (Suchprofile, Aufwand, Reflexion) | #652 | — | ⬜ |
+| G11 | Onboarding-Hints fuer ungenutzte Features (Suchprofile, Aufwand, Reflexion) — Backend: ✅, Frontend folgt | #652 | [MCP-Tools](MCP-Tools) | 🟨 |
 
 ## Teil H — MCP-Layer & Diagnose
 
