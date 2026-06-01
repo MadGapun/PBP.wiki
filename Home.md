@@ -10,6 +10,8 @@ Willkommen im Wiki des **Persoenlichen Bewerbungs-Portals (PBP)** — einem KI-g
 
 | Seite | Beschreibung |
 |-------|-------------|
+| **[Master-Plan](Master-Plan)** | **Lebendiges Dokument — was schon da ist (✅) und was kommt (⬜). Master-Plan-First-Disziplin seit beta.74.** |
+| [Master-Plan-Optimierung](Master-Plan-Optimierung) | Risiken (R1–R14), Trade-offs, Annahmen, Out-of-Scope |
 | [Installation](Installation) | Windows, macOS, Linux — Schritt-fuer-Schritt-Anleitungen |
 | [Erste Schritte](Erste-Schritte) | Profil erstellen, Suchkriterien festlegen, erste Bewerbung |
 | [Tab-Dashboard](Tab-Dashboard) | Workspace-Card mit „naechstem sinnvollen Schritt" |

@@ -1,0 +1,277 @@
+# Master-Plan
+
+> **Stand:** 2026-06-01 · Lebendiges Dokument · Wird mit jedem Schritt aktualisiert.
+>
+> **Arbeitsprinzip:** Master-Plan-First. Neue Ideen werden erst hier eingeordnet (mit Status ⬜ und ggf. Issue), dann nach Plan abgearbeitet — nicht ad-hoc gebaut und spaeter nachgezogen.
+>
+> **Akzeptanzkriterium:** Eine Position ist nur ✅ wenn **Code im Repo + Tests gruen + Wiki-Eintrag vorhanden** — alle drei. Sonst bleibt sie 🟨 oder ⬜.
+
+PBP ist seit fast einem Jahr in Entwicklung (Erstrelease v0.0.x → aktuell v1.7.0-beta.74). Dieser Plan dokumentiert **was schon da ist** (retroaktiv, ✅) und **was kommt** (⬜). Reihenfolge innerhalb eines Clusters folgt Abhaengigkeit. Reihenfolge zwischen Clustern: A → H → B → C → D → E → F → G → I → J.
+
+**Legende Status:**
+- ⬜ geplant / Roadmap
+- 🟨 in Arbeit / teilweise umgesetzt
+- ✅ fertig (Code + Tests + Wiki)
+- ⛔ aus Scope rausgenommen / deprecated
+
+Detail-Plaene pro Cluster (Issue-Level):
+- [Plan-Datenbasis](Plan-Datenbasis) (A)
+- [Plan-Jobsuche](Plan-Jobsuche) (B)
+- [Plan-Stellen](Plan-Stellen) (C)
+- [Plan-Bewerbungen](Plan-Bewerbungen) (D)
+- [Plan-Dokumente](Plan-Dokumente) (E)
+- [Plan-Lokale-KI](Plan-Lokale-KI) (F)
+- [Plan-Frontend](Plan-Frontend) (G)
+- [Plan-MCP-Layer](Plan-MCP-Layer) (H)
+- [Plan-Distribution](Plan-Distribution) (I)
+- [Plan-Roadmap-v18](Plan-Roadmap-v18) (J)
+
+Risiken / Trade-offs / Annahmen: [Master-Plan-Optimierung](Master-Plan-Optimierung).
+
+---
+
+## Teil A — Datenbasis & Persistenz
+
+Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles Aendern an Stellen/Bewerbungen/Dokumenten laeuft durch DB-Helper mit Lifecycle (Audit, Lerneffekt, Statistik).
+
+| Nr | Funktion | Issue | Wiki | Status |
+|---|---|---|---|---|
+| A1 | SQLite-Schema mit `_migrate`-Funktion (v1 → v42, ALTER-only) | mehrere | [Architektur](Architektur) | ✅ |
+| A2 | Multi-Profil-System (mehrere Karrieren parallel verwalten) | — | [Tab-Profil](Tab-Profil) | ✅ |
+| A3 | Skills mit Zeitraeumen (start/end pro Skill) | — | [Tab-Profil](Tab-Profil) | ✅ |
+| A4 | Positionen / Ausbildung / Projekte (STAR-Struktur) | — | [Tab-Profil](Tab-Profil) | ✅ |
+| A5 | Suchkriterien (MUSS/PLUS/AUSSCHLUSS-Keywords, Regionen, Gewichtungen) | — | [Suchkriterien](Suchkriterien) | ✅ |
+| A6 | Profile-Cluster-Klassifikation (9 Cluster) | #590 | [Profile-Cluster](Profile-Cluster) | ✅ |
+| A7 | Typisierte IDs (Praefix-System: APP-, JOB-, DOC-) | #505 | — | ✅ |
+| A8 | Profil-Importieren / Exportieren | — | [Tab-Profil](Tab-Profil) | ✅ |
+| A9 | Hash-Resolve mit Profil-Prefix (`resolve_job_hash`) | — | — | ✅ |
+| A10 | Update-Whitelist mit `_ALLOWED_UPDATE_FIELDS` | — | — | ✅ |
+| A11 | Hard-Guard `save_jobs` gegen leere URLs aus Scraper-Quellen | #645 | [Stellen-Qualitaet](Stellen-Qualitaet) | ✅ |
+| A12 | Inhalts-Duplikat-Erkennung (Titel+Firma → duplikat) | #641 | — | ✅ |
+| A13 | DB-Backup-Strategie + automatisches Restore | — | [Architektur](Architektur) | ✅ |
+| A14 | Mojibake-Repair fuer doppelt-encodete Strings | — | — | ✅ |
+| A15 | SQLite WAL-Mode + busy_timeout fuer Parallel-Reads | — | — | ✅ |
+
+## Teil B — Jobsuche & Quellen
+
+34 Quellen-Adapter, Scraper-Health-System, Auto-Reactivate-Backoff, Profile-Cluster-Empfehlung. Die einzelnen Quellen sind in [Plan-Jobsuche](Plan-Jobsuche) gelistet.
+
+| Nr | Funktion | Issue | Wiki | Status |
+|---|---|---|---|---|
+| B1 | Scraper-Plugin-Architektur (LegacyAdapter + AdapterResult) | #499 | [Jobportale](Jobportale) | ✅ |
+| B2 | 34 Quellen-Adapter (HTTP/API, Browser, JobSpy) | mehrere | [Jobportale](Jobportale) | 🟨 (6 produktiv, 7 defekt, siehe [Health-Stand](Jobportale#health-stand-2026-06)) |
+| B3 | Scraper-Health-System mit Auto-Reactivate-Backoff (24h/48h/72h/168h) | #432 | [Jobportale](Jobportale) | ✅ |
+| B4 | Aktiver Quellen-Probe via `quellen_health_check` | #624 | — | 🟨 (Probe-URLs teilweise veraltet) |
+| B5 | Profile-Cluster-basierte Quellen-Empfehlung | #590 | [Profile-Cluster](Profile-Cluster) | ✅ |
+| B6 | Workday-DAX-Cluster fuer Konzern-Bewerbungen | #590 | [Jobportale](Jobportale) | ✅ |
+| B7 | Suchprofile (mehrere parallel verwaltbar) | #564 | [Suchkriterien](Suchkriterien) | ✅ |
+| B8 | Scoring (6 Kriterien: Skills/Erfahrung/Branche/Standort/Gehalt/Modell) | mehrere | [Tab-Stellen](Tab-Stellen) | ✅ |
+| B9 | URL-Pflege-Pipeline (Detail-URL > jobId-rekonstruiert > Such-URL Fallback) | #436, #645 | [Stellen-Qualitaet](Stellen-Qualitaet) | ✅ |
+| B10 | Stellenbeschreibung-Auto-Refetch (max 8/Lauf, Backoff bei 3 Fehlern) | #622 | [Tab-Stellen](Tab-Stellen) | ✅ |
+| B11 | URL-Aging-Auto-Cleanup (404/expired → dismiss `veraltet_url`) | #645 | [Stellen-Qualitaet](Stellen-Qualitaet) | 🟨 (beta.73 ausgespielt, beta.72 hat es noch nicht) |
+| B12 | 7 defekte Quellen reanimieren (ferchau/gulp/heise_jobs/...) | offen | [Jobportale](Jobportale) | ⬜ |
+| B13 | `quellen_health_check` Probe-URLs aktualisieren | offen | — | ⬜ |
+| B14 | Chrome-Extension-Fallback fuer Login-Wall-Quellen | — | [Jobportale](Jobportale) | ✅ |
+| B15 | Quellen-Rotation im job_runner | #590-C.4 | — | ⬜ |
+| B16 | Eigene Karriereseiten-URLs als Custom-Source | #627 | — | ⬜ |
+
+## Teil C — Stellen-Lifecycle & Bewertung
+
+| Nr | Funktion | Issue | Wiki | Status |
+|---|---|---|---|---|
+| C1 | `stellen_anzeigen` mit Filter/Score/Quellen | — | [Tab-Stellen](Tab-Stellen) | ✅ |
+| C2 | `stelle_bewerten` (Score) mit Ablehnungsgruende-Whitelist | #108 | — | ✅ |
+| C3 | `stellen_bulk_bewerten` mit Filtern (#514 Anti-DB-Bypass) | #514 | [MCP-Tools](MCP-Tools) | ✅ |
+| C4 | `stellen_bulk_bewerten` 90s-Wall-Clock-Budget | #646 | [FAQ](FAQ#646) | ✅ |
+| C5 | `stellen_auto_aussortieren` via Lokaler AI (Profil-Match) | #586 | [Lokale-KI](Lokale-KI) | ✅ |
+| C6 | `stellen_auto_aussortieren` Hard-Cap + Wall-Clock-Budget | #646 | [FAQ](FAQ#646) | ✅ |
+| C7 | `stelle_manuell_anlegen` (LinkedIn/XING via Chrome-Extension) | #160 | — | ✅ |
+| C8 | `stelle_bearbeiten` mit `url=`-Parameter (Backfill) | #645 | [Stellen-Qualitaet](Stellen-Qualitaet) | ✅ |
+| C9 | `stelle_vergleichen` (Skills + Score + Gehalt + Standort) | #580 | — | ✅ |
+| C10 | `stelle_mergen` (Master + Duplikat zusammenfuehren) | #470 | — | ✅ |
+| C11 | `aehnliche_stellen_finden` (Token-Overlap) | #580 | — | ✅ |
+| C12 | `fit_analyse` mit MUSS/PLUS-Hits + Risiko-Faktoren | mehrere | [Tab-Stellen](Tab-Stellen) | ✅ |
+| C13 | `scoring_konfigurieren` (Slider fuer Gewichtungen) | — | [Suchkriterien](Suchkriterien) | ✅ |
+| C14 | `stellen_qualitaet_pruefen` (URL-Health + Beschreibungs-Vollstaendigkeit) | #645 | [Stellen-Qualitaet](Stellen-Qualitaet) | 🟨 (beta.73, beta.72 noch nicht) |
+| C15 | Adaptive Hints "Score unsicher / Beschreibung fehlt" | #594 | [Lern-System](Lern-System) | ✅ |
+| C16 | Pin / Unpin von Top-Kandidaten | — | [Tab-Stellen](Tab-Stellen) | ✅ |
+
+## Teil D — Bewerbungs-Lifecycle
+
+| Nr | Funktion | Issue | Wiki | Status |
+|---|---|---|---|---|
+| D1 | Bewerbungs-Wizard (Anschreiben + Doku-Zuordnung + Status) | — | [Tab-Bewerbungen](Tab-Bewerbungen) | ✅ |
+| D2 | Status-Lifecycle (offen → beworben → interview → angenommen/abgelehnt) | — | [Tab-Bewerbungen](Tab-Bewerbungen) | ✅ |
+| D3 | Event-Timeline pro Bewerbung (jedes Status-Update als Event) | — | [Tab-Bewerbungen](Tab-Bewerbungen) | ✅ |
+| D4 | Follow-up / Nachfass mit Auto-Reminder | — | [Workflows](Workflows) | ✅ |
+| D5 | Recruiter-Inbound-Workflow (Anfrage → optional ablehnen oder anlegen) | — | [MCP-Tools](MCP-Tools) | ✅ |
+| D6 | Bewerbung ↔ Stelle n:m-Verknuepfung (eine Stelle → mehrere Varianten) | #472 | — | ✅ |
+| D7 | Bewerbungs-Bericht-Export (PDF/XLSX/ZIP) | #313 | — | ✅ |
+| D8 | Bewerbungs-Print-Layout (HTML-Protokoll mit Timeline+Doku) | #313 | — | ✅ |
+| D9 | `bewerbung_event_datum_setzen` (Status-Datum nachtraeglich korrigieren) | #631 | [MCP-Tools](MCP-Tools) | ✅ |
+| D10 | Kontakte-System (Recruiter, Hiring Manager, ...) mit Kategorien | #607 | — | ✅ |
+| D11 | Kontakte aus Bestand importieren (Bewerbungen + Mails durchsuchen) | #563 | — | ✅ |
+| D12 | Phantom-Bewerbungen aus CV-Dateinamen verhindern | #642 | [FAQ](FAQ) | ✅ |
+| D13 | Mail-Doku-Verknuepfung (`email_verknuepfen` mit getrennten ID-Raeumen) | #644 | — | ✅ |
+| D14 | Interview-Reflexion (eigene Notizen pro Interview-Termin) | — | — | ✅ |
+
+## Teil E — Dokumenten-Pipeline
+
+| Nr | Funktion | Issue | Wiki | Status |
+|---|---|---|---|---|
+| E1 | Dokumenten-Upload + Auto-Klassifikation (CV/Anschreiben/Zeugnis/Mail/...) | — | [Tab-Dokumente](Tab-Dokumente) | ✅ |
+| E2 | Lokale-AI-Profil-Extraktion (Skills, Stationen aus CV/Zeugnis) | — | [Profil-aus-Dokumenten](Profil-aus-Dokumenten) | ✅ |
+| E3 | `/dokumente_verarbeiten`-Prompt (Routing: Profil/Mail/Anhang/Termin) | #634 | [Profil-aus-Dokumenten](Profil-aus-Dokumenten) | ✅ |
+| E4 | Tiefenanalyse nach Basis-Extraktion (`basis_analysiert` weiterprozessieren) | #640 | — | ✅ |
+| E5 | Bewerbungs-Anhang-Erkennung (`bewerbungs_dokumente_erkennen`) | — | [Tab-Dokumente](Tab-Dokumente) | ✅ |
+| E6 | Lebenslauf-/Anschreiben-Generierung + Export (DOCX/PDF) | — | — | ✅ |
+| E7 | Mail-Import (.msg/.eml/IMAP) + Auto-Status-Erkennung | — | — | ✅ |
+| E8 | Mail-Anhang-Auto-Extract zu Dokumenten + Verknuepfung | — | — | ✅ |
+| E9 | Auto-Klassifikation eingehender Mails via Lokale AI | — | [Lokale-KI](Lokale-KI) | ✅ |
+| E10 | Doku-Integrity-Check (DB-Eintrag vs. Datei auf Disk + Auto-Fix) | #441 | — | ✅ |
+| E11 | Dokumente verarbeiten — alle bewerbungsrelevanten Typen (Einladungen/Absagen/Termine) | #643 | — | ⬜ |
+
+## Teil F — Lokale KI & Elwosa
+
+| Nr | Funktion | Issue | Wiki | Status |
+|---|---|---|---|---|
+| F1 | LLM-Service-Routing (LOCAL/CLAUDE/MANUAL, TaskKind-Tabelle) | #512 | [Lokale-KI](Lokale-KI) | ✅ |
+| F2 | Ollama-Integration mit Status-Caching + Auto-Detect | #591 | [Lokale-KI](Lokale-KI) | ✅ |
+| F3 | Ollama-Modell-Selection mit `models_detail` (Name, Size, Family) | #592 | [Lokale-KI](Lokale-KI) | ✅ |
+| F4 | Ollama Cold-Start-Fix (keep_alive 60min, Pre-Warmup) | #638 | [Lokale-KI](Lokale-KI) | ✅ |
+| F5 | Ollama als permanente KI-Backbone fuer Hintergrund-Tasks | #638 | [Lokale-KI](Lokale-KI) | ✅ |
+| F6 | Token-Klassen-Anzeige + Pre-Flight-Schaetzung pro Tool | #632 | — | 🟨 (Stufe 1 ✅, Pre-Flight-Schaetzung ⬜) |
+| F7 | Ollama-Genauigkeits-Statistik (auto-aussortiert vs. spaeter reaktiviert/beworben) | #638 | [Lokale-KI](Lokale-KI) | ✅ |
+| F8 | Few-Shot-Beispiele aus User-History fuer match_job_to_skills | #638 | — | ✅ |
+| F9 | `validate_job_quality` TaskKind (Stelle vollstaendig genug?) | #645 | [Stellen-Qualitaet](Stellen-Qualitaet) | 🟨 (beta.73, beta.72 noch nicht) |
+| F10 | Ollama aus PBP heraus starten (wenn gestoppt) | #637 | — | ✅ |
+| F11 | Elwosa Live-Statusanzeige mit Persoenlichkeit | #599 | [Elwosa](Elwosa) | ✅ |
+| F12 | Elwosa Tonfall-Modi (aus/sachlich/minimal/humorvoll) | #612 | [Elwosa](Elwosa) | ✅ |
+| F13 | Elwosa Varianz-Pools (Same-Day-Anti-Repeat) | #614 | [Elwosa](Elwosa) | ✅ |
+| F14 | Elwosa Wiki-Snippets pro Page-Wechsel | #594 | [Elwosa](Elwosa) | ✅ |
+| F15 | Lern-System: Pattern-Analyse aus User-Aktivitaet (LLM, opt-in Telemetrie) | #594 | [Lern-System](Lern-System) | ✅ |
+
+## Teil G — Frontend & Dashboard
+
+| Nr | Funktion | Issue | Wiki | Status |
+|---|---|---|---|---|
+| G1 | 8-Tab-Layout (Dashboard / Profil / Stellen / Bewerbungen / Dokumente / Kalender / Statistiken / Einstellungen) | — | [Dashboard](Dashboard) | ✅ |
+| G2 | Dashboard mit Workspace-Card "naechster sinnvoller Schritt" | — | [Tab-Dashboard](Tab-Dashboard) | ✅ |
+| G3 | AdaptiveHintBanner pro Page (#594 Stufe 4) | #594 | [Lern-System](Lern-System) | ✅ |
+| G4 | Split-View Festanstellung / Freelance | — | [Tab-Stellen](Tab-Stellen) | ✅ |
+| G5 | Verwaltungsnummern (S-/B-/D-/K-Praefix, Klick = in Zwischenablage kopieren) | — | [Erste-Schritte](Erste-Schritte) | ✅ |
+| G6 | Statistik-Charts + Bewerbungsbericht-Export | — | [Tab-Statistiken](Tab-Statistiken) | ✅ |
+| G7 | Gefahrenzone (DB-Reset, Komplett-Deinstallation) | — | [Tab-Einstellungen](Tab-Einstellungen) | ✅ |
+| G8 | Live-Updates Frontend zeigt Claude-Aenderungen ohne Refresh | #630 | — | ⬜ |
+| G9 | Sidebar-Menue-Vorrang-Fix | #625 | — | ✅ |
+| G10 | Ollama-Leistung-Card in Einstellungen | #638 | [Lokale-KI](Lokale-KI) | ✅ |
+
+## Teil H — MCP-Layer & Diagnose
+
+| Nr | Funktion | Issue | Wiki | Status |
+|---|---|---|---|---|
+| H1 | FastMCP-Server-Setup mit 11 Tool-Modulen | — | [MCP-Tools](MCP-Tools) | ✅ |
+| H2 | 152 MCP-Tools (volle UI-Parity) | mehrere | [MCP-Tools](MCP-Tools) | ✅ |
+| H3 | 23 Prompts (vorgefertigte Workflow-Starter) | — | [MCP-Tools](MCP-Tools) | ✅ |
+| H4 | `pbp_capabilities` (kuratierte Tool-Uebersicht) | #514 | — | ✅ |
+| H5 | `pbp_diagnose` (Gesundheits-Check + Auto-Fix) | mehrere | — | ✅ |
+| H6 | `pbp_mcp_diagnose` (Tool-Call-Telemetrie fuer Timeout-Diagnose) | #636 | [MCP-Tools](MCP-Tools) | ✅ |
+| H7 | `pbp_grenze_melden` (Edge-Case-Reporter) | #514 | — | ✅ |
+| H8 | `scraper_diagnose` mit Reaktivierungs-Tool | #432 | — | ✅ |
+| H9 | Anti-DB-Bypass-Pattern (Claude darf nicht direkt in SQLite) | #514 | — | ✅ |
+| H10 | Slow-Call-WARNING ins Server-Log (>= 5s) | #636 | — | ✅ |
+| H11 | Wall-Clock-Budget fuer Bulk-Tools (90s/180s) | #646 | [FAQ](FAQ#646) | ✅ |
+
+## Teil I — Distribution & Installer
+
+| Nr | Funktion | Issue | Wiki | Status |
+|---|---|---|---|---|
+| I1 | `INSTALLIEREN.bat` (Windows, Doppelklick-Install) | — | [Installation](Installation) | ✅ |
+| I2 | `INSTALLIEREN.command` (macOS) | — | [Installation](Installation) | ✅ |
+| I3 | `installer/install.sh` (Linux) | — | [Installation](Installation) | ✅ |
+| I4 | `DEINSTALLIEREN.bat` mit klarer Abgrenzung (Claude Desktop bleibt) | — | [Installation](Installation) | ✅ |
+| I5 | Komplett-Deinstallation aus der Gefahrenzone (UI-getrieben) | — | [Tab-Einstellungen](Tab-Einstellungen) | ✅ |
+| I6 | Installer-Autostart (PBP nach Installation automatisch starten) | #639 | — | ✅ |
+| I7 | Cross-Platform-Build-Pipeline (GitHub Actions) | — | — | ✅ |
+| I8 | Code-Signing (Win + macOS) | — | — | ⬜ |
+| I9 | Auto-Updater | — | — | ⬜ |
+
+## Teil J — Roadmap v1.8 (Plugin-Plattform & Integrationen)
+
+Explizit User-Vorgabe: das soll als Plug-Ins kommen, nicht als Kern-Code.
+
+| Nr | Funktion | Issue | Wiki | Status |
+|---|---|---|---|---|
+| J1 | Plugin-Plattform v1.7 (Sub-Add-Ins, Capability-Manifest, stabile Ingest-API) | #504 | — | ⬜ |
+| J2 | Thunderbird-Add-On "An PBP senden" | #478 | — | ⬜ |
+| J3 | Outlook-Office-Add-In "An PBP senden" | #480 | — | ⬜ |
+| J4 | Calendar-Sync (iCalendar-Export, optional CalDAV/Graph) | #481 | — | ⬜ |
+| J5 | Newsletter-Ingest (StepStone/JobLeads/freelance.de/LinkedIn/XING) | #525 | — | ⬜ |
+| J6 | Interview-Training-Arc (eigener PBP-Bereich) | #452 | — | ⬜ |
+| J7 | Community-Tagesimpulse (User koennen Sprueche beisteuern) | #513 | — | ⬜ |
+
+---
+
+## Reihenfolge-Logik
+
+**Warum Datenbasis (A) und MCP-Layer (H) zuerst, dann Domains (B-G)?**
+Schema + MCP-Layer sind Querschnitts-Module. Jede neue Domain ist von ihnen abhaengig. Wenn das Schema sich aendert nachdem 5 Domains drauf bauen, ist es teurer als wenn 5 Domains an einem fertigen Schema dranhaengen.
+
+**Warum Jobsuche (B) vor Stellen-Lifecycle (C) vor Bewerbungen (D)?**
+Pipeline-Reihenfolge. Erst kommt die Stelle ueber Scraping rein (B), dann wird sie bewertet/aussortiert (C), dann wird daraus eine Bewerbung (D). Wer B fixed muss nicht zwingend C/D anfassen.
+
+**Warum Lokale KI (F) als eigener Cluster, nicht in einzelne Tools verteilt?**
+Weil das Ollama-Routing in `services/llm_service.py` zentral ist. Jeder Task-Typ (Doku-Klassifikation, Profil-Match, Stelle-Validierung, ...) nutzt dieselbe Routing-Tabelle. Aenderung dort wirkt ueberall.
+
+**Warum Elwosa in F und nicht in G (Frontend)?**
+Elwosa ist konzeptuell Persoenlichkeit + Trigger-Engine, nicht UI. Die UI in der Sidebar ist nur das Frontend einer Backend-Logik die selber Lokale AI nutzen kann. G ist nur die Anzeige.
+
+**Warum Plugin-Plattform (J) erst nach allem anderen?**
+Weil Plugins gegen eine stabile Ingest-API andocken. Erst muss die API stabil sein, dann darf sie nach aussen geoeffnet werden. Andersrum entsteht Wildwuchs.
+
+---
+
+## Was nicht im Plan steht (bewusst aus Scope)
+
+PBP ist **kein**:
+
+- **Job-Search-Aggregator-Hosting** — wir scrapen lokal, kein Backend-Cache, kein "PBP-Cloud-Service".
+- **ATS-System** — keine Recruiter-Tools fuer Firmen.
+- **Karriere-Coaching-Service** — die KI gibt Sparring, ist aber kein Coach-Ersatz.
+- **CV-Builder-fuer-andere** — kein Multi-User-Hosting, jede Installation ist persoenlich.
+- **Direkt-Bewerbungs-Versender** — PBP traegt Anschreiben + CV bei, der User schickt selbst (keine Auto-Send-Funktion).
+- **Headhunter-Marktplatz** — keine Verbindung Recruiter ↔ User-Profile.
+- **Gehalts-Statistik-Datenbank** — wir nutzen externe Daten (Stepstone-Gehaltsanalyse etc.), bauen keine eigene.
+
+---
+
+## Akzeptanzkriterium pro Position
+
+Eine Position gilt nur als ✅ wenn **alle drei** zutreffen:
+
+1. **Code** ist im Repo, lauffaehig.
+2. **Tests** sind gruen — die jeweils relevanten in `tests/`.
+3. **Wiki-Eintrag** existiert mit:
+   - Kurzbeschreibung der Funktion
+   - Wie nutzt man sie (Beispiel-Call oder UI-Screenshot)
+   - Welche Parameter / Optionen gibt es
+   - Bekannte Einschraenkungen
+   - Verweis auf Issue + relevante Code-Pfade
+
+Solange ein Punkt fehlt, bleibt die Position 🟨 oder ⬜. Diese Disziplin ist ab `beta.74` verbindlich (siehe [CLAUDE.md](https://github.com/MadGapun/PBP/blob/main/CLAUDE.md)).
+
+---
+
+## Was wird getrackt
+
+- **Plan-Fortschritt:** Status-Spalten oben werden mit jedem Schritt aktualisiert.
+- **Wiki-Vollstaendigkeit:** Stub-Verweise werden ergaenzt sobald die Position fertig ist.
+- **Issue-Verlinkung:** Jede Position verweist auf das relevante GitHub-Issue (wenn vorhanden).
+- **Test-Anzahl:** wird im CI gemessen (aktuell **1441 passed, 1 skipped**).
+- **MCP-Tool-Count:** aktuell **152 Tools, 23 Prompts**, `pbp_capabilities` ist die kuratierte Uebersicht.
+
+---
+
+## Naechste Schritte
+
+Priorisierung + Zeitschaetzung in [Master-Plan-Optimierung](Master-Plan-Optimierung).

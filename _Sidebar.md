@@ -1,5 +1,19 @@
 **[Home](Home)**
 
+**🗺 Plan**
+- [Master-Plan](Master-Plan)
+- [Master-Plan-Optimierung](Master-Plan-Optimierung)
+- [Plan-Datenbasis](Plan-Datenbasis) (A)
+- [Plan-Jobsuche](Plan-Jobsuche) (B)
+- [Plan-Stellen](Plan-Stellen) (C)
+- [Plan-Bewerbungen](Plan-Bewerbungen) (D)
+- [Plan-Dokumente](Plan-Dokumente) (E)
+- [Plan-Lokale-KI](Plan-Lokale-KI) (F)
+- [Plan-Frontend](Plan-Frontend) (G)
+- [Plan-MCP-Layer](Plan-MCP-Layer) (H)
+- [Plan-Distribution](Plan-Distribution) (I)
+- [Plan-Roadmap-v18](Plan-Roadmap-v18) (J)
+
 **Einstieg**
 - [Installation](Installation)
 - [Erste Schritte](Erste-Schritte)
