@@ -54,6 +54,39 @@ Im Hintergrund laeuft ausserdem ein **Auto-Engine-Step**, der bis zu 8
 Stellen pro Lauf nachzieht (mit Backoff bei 3 Fehlversuchen pro URL).
 Siehe [#622](https://github.com/MadGapun/PBP/issues/622).
 
+## URL-Pflege bei Stellen mit fehlender oder veralteter URL (beta.71+, #645)
+
+Manchmal speichert ein Scraper nur eine **Such-URL** statt einer
+Detail-URL — erkennbar am ⚠️ **`is_search_url=1`-Flag** im Detail-Dialog
+oder am `url_warnung`-Hinweis in `stellen_anzeigen`. Die Stelle ist
+trotzdem nutzbar, aber `stellenbeschreibung_nachladen` kann mit so
+einer URL nichts anfangen.
+
+### Was Claude fuer dich macht
+
+**URL nachpflegen:**
+
+> *„Diese Stelle hat nur eine Such-URL. Such mir die Detail-URL und
+>    pflege sie nach."*
+
+Claude:
+1. Sucht via WebSearch nach Firma + Titel
+2. Setzt die gefundene URL mit `stelle_bearbeiten('<hash>', url='https://...')`
+3. Triggert `stellenbeschreibung_nachladen` damit der Score neu
+   berechnet wird
+
+**Veraltete URLs aussortieren:**
+
+> *„Pruefe alle aktiven Stellen-URLs und sortier die toten aus."*
+
+Claude:
+1. Geht durch alle 24 aktiven Stellen
+2. HEAD-/GET-Check pro URL (inkl. Workday-API-Cross-Check fuer SPA-Sites)
+3. Bei 404 / „Stelle vergeben"-Marker / Workday-API-404 → automatische
+   Aussortierung als `dismiss_reason='veraltet_url'`
+
+Mehr Details: [Stellen-Qualitaet](Stellen-Qualitaet).
+
 ## Pin / Unpin
 
 Besonders interessante Stellen kannst du **pinnen**. Gepinnte Stellen

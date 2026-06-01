@@ -241,3 +241,58 @@ die ID ist eindeutig, Titel oder Firmenname oft nicht.
 3. **Selbst suchen und Link teilen.** Oeffne das Portal im Browser, finde interessante Stellen und teile Claude den Link. Er liest die Stellenanzeige und legt sie fuer dich an.
 
 4. **Schnelle Quellen bevorzugen.** Die 11 HTTP/API-Quellen (Bundesagentur, Hays, Kimeta, Heise Jobs etc.) sind deutlich zuverlaessiger und schneller. Fuer die meisten Suchen reichen sie aus.
+
+### Eine Stelle hat keine URL oder zeigt nur auf die Suchseite (#645)
+
+**Symptom:** Bei einer Stelle steht nichts im URL-Feld, oder der Link
+fuehrt auf eine generische Suchseite statt auf die konkrete Anzeige.
+Im Detail-Dialog erscheint ein ⚠️ **`is_search_url`**-Hinweis.
+
+**Hintergrund:** Manche Scraper (XING/Stepstone in Login-bedingten
+Faellen, Recruiter-Mails ohne Link) liefern keine Detail-URL. Statt
+das Feld leer zu lassen, faellt PBP auf die Such-URL zurueck und
+markiert das transparent.
+
+**Loesung (beta.71+):**
+
+> *"Stelle S-0042 hat keine richtige URL. Pflege sie nach."*
+
+Claude sucht via WebSearch nach Firma+Titel, findet die echte URL und
+setzt sie:
+
+```
+stelle_bearbeiten('<hash>', url='https://...')
+```
+
+Anschliessend:
+
+```
+stellenbeschreibung_nachladen('<hash>')
+```
+
+zieht die Beschreibung nach und der Score wird neu berechnet. Siehe
+[Stellen-Qualitaet](Stellen-Qualitaet) fuer den Vollzyklus.
+
+### #646 — `stellen_bulk_bewerten` / `stellen_auto_aussortieren` haengen 4 Minuten
+
+**Symptom (vor beta.74):** Aufruf von `stellen_bulk_bewerten` oder
+`stellen_auto_aussortieren` mit grossen Treffermengen lief reproduzierbar
+in einen 4-Minuten-Timeout, auch bei Dry-Run mit nur 5 Treffern.
+
+**Ursache:** Bei `stellen_auto_aussortieren` macht Ollama N sequentielle
+Inferenz-Calls (je 5-30s lokal). 50 Stellen × 10s = 8 Min → Client-Timeout.
+Bei `stellen_bulk_bewerten` SQLite-Lock-Konflikt mit dem parallelen
+Auto-Engine-Step `_run_auto_refetch_descriptions`.
+
+**Loesung in beta.74:**
+
+- `stellen_auto_aussortieren` hat jetzt einen **Hard-Cap von 10 Stellen
+  pro Lauf** (vorher 50) und ein **Wall-Clock-Budget von 180s**. Bei
+  Erreichen kommt `status='teilweise'` mit Teil-Ergebnis statt stillem
+  Haengen. Idempotent fortsetzbar — einfach erneut aufrufen.
+- `stellen_bulk_bewerten` hat ein **90s-Budget** mit klarem
+  `status='timeout'`-Return. Bei Timeout: engere Filter (`max_treffer`,
+  `min_score`) oder kurz warten bis Auto-Engine-Step durch ist.
+
+**Workaround bei aelteren Versionen:** Einzelne `stelle_bewerten`-Calls
+in Schleife — funktioniert, ist aber langsamer.

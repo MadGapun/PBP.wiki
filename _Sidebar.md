@@ -24,6 +24,7 @@
 - [Profil aus Dokumenten](Profil-aus-Dokumenten)
 - [Workflows](Workflows)
 - [Jobportale](Jobportale)
+- [Stellen-Qualitaet](Stellen-Qualitaet)
 
 **Reference**
 - [MCP-Tools](MCP-Tools)

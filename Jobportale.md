@@ -10,6 +10,41 @@ LinkedIn und XING (Cookie-basiert) sowie einige Workday-Tenants
 > (24h/48h/72h/168h). So weisst du wo der Chrome-Extension-Workaround
 > noch gebraucht wird.
 
+## Health-Stand 2026-06 (aus laufendem System)
+
+Stand der Quellen aus `scraper_diagnose`:
+
+| Quelle | Status | Letzter Erfolg | Hinweis |
+|---|---|---|---|
+| `arbeitnow` | ✅ aktiv | 2026-05-30 | 100% Erfolgsrate |
+| `bundesagentur` | ✅ aktiv | 2026-05-30 | 83% — gelegentlich Timeout |
+| `greenhouse` | ✅ aktiv | 2026-05-30 | 89% |
+| `hays` | ✅ aktiv | 2026-05-30 | 100% |
+| `jobspy_indeed` | ✅ aktiv | 2026-05-30 | 80% |
+| `stellenanzeigen_de` | ✅ aktiv | 2026-05-30 | 85% |
+| `ferchau` | ❌ defekt | 2026-04-23 | URL 404 seit 25.04. |
+| `gulp` | ❌ defekt | 2026-04-23 | URL 404 (SPA-Migration) |
+| `heise_jobs` | ❌ defekt | 2026-04-23 | SSR-HTML nur Kategorien |
+| `ingenieur_de` | ❌ defekt | 2026-04-23 | URL 404 seit 25.04. |
+| `kimeta` | ❌ defekt | 2026-04-23 | SSR-HTML nur Kategorien |
+| `monster` | ❌ defekt | nie | Connect-Timeout |
+| `solcom` | ❌ defekt | 2026-04-23 | Anti-Bot HTTP 403 |
+| `stepstone` | ⚠️ Timeout | 2026-04-23 | Bot-Block, manuell via Chrome-Extension |
+| `jobspy_linkedin` | ⚠️ silent | nie | 9 Fehler-Serie |
+| `indeed` | ⚠️ silent | nie | Timeout |
+| `freelancermap` | ⚠️ 33% | 2026-05-05 | 5 Fehler-Serie |
+| `jobspy_glassdoor`, `jobspy_google`, `jobware` | ⛔ auto-deaktiviert | — | nach 5+ silent-Laeufen |
+| `freelance_de`, `linkedin`, `xing` | ⛔ deprecated | — | Bot-Block-Walls, Chrome-Extension nutzen |
+
+→ **Effektiv 6 produktive Quellen** aus 24. **Workaround:** Chrome-
+Extension fuer LinkedIn/XING/Stepstone, manuelle `stelle_manuell_anlegen`
+fuer alles andere.
+
+> **Aktiver Probe-Check** via `quellen_health_check` deckt nur 12 von
+> 24 Quellen ab und nutzt teilweise veraltete Endpoints (gibt z.B.
+> Bundesagentur als „unreachable" obwohl der Production-Scraper laeuft).
+> Verlasse dich primaer auf `scraper_diagnose` fuer den realen Stand.
+
 ## Schnelle Quellen (HTTP/API, parallel, < 10s)
 
 | Quelle | Beschreibung |

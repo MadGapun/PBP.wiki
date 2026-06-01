@@ -1,10 +1,10 @@
-# MCP-Tools — Die 139 Werkzeuge von PBP
+# MCP-Tools — Die 152 Werkzeuge von PBP
 
 ## Was ist MCP?
 
 Das **Model Context Protocol (MCP)** ist ein offener Standard, der es
 KI-Assistenten wie Claude ermoeglicht, auf lokale Werkzeuge und
-Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **139
+Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **152
 spezialisierten Tools** auszustatten — von der Profilverwaltung ueber
 die Jobsuche bis hin zum Bewerbungs-Tracking.
 
@@ -43,9 +43,18 @@ PBP teilt seine Tools in 11 Domain-Module auf:
 ### Stellen
 
 - `stellen_anzeigen`, `stelle_bearbeiten`, `stelle_manuell_anlegen`
+  - **beta.71 (#645):** `stelle_bearbeiten` akzeptiert jetzt `url=...` —
+    setzt `is_search_url` automatisch via `is_search_result_url()`.
 - `stelle_bewerten` (Score), `stellen_bulk_bewerten`
+  - **beta.74 (#646):** `stellen_bulk_bewerten` hat ein 90s-Wall-Clock-
+    Budget mit `status='timeout'` statt stillem Haengen.
 - `stellen_auto_aussortieren` (Profil-Match)
+  - **beta.74 (#646):** Hard-Cap auf 10 Stellen/Lauf (war 50), 180s-
+    Budget mit `status='teilweise'` und Teil-Ergebnis. Idempotent
+    fortsetzbar — einfach erneut aufrufen.
 - `stellenbeschreibung_nachladen` (#622, v1.7.0-beta.44)
+  - **beta.71 (#645):** Sauberer Fehler-Pfad wenn URL fehlt oder
+    Such-URL ist — verweist auf `stelle_bearbeiten(..., url=...)`.
 - `stelle_vergleichen`, `stelle_mergen`, `aehnliche_stellen_finden`
 - `fit_analyse`, `scoring_konfigurieren`, `scores_neu_berechnen`
 - `jobsuche_starten`, `jobsuche_status`, `jobsuche_workflow_starten`
