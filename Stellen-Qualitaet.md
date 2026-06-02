@@ -109,13 +109,19 @@ die `is_search_url=1`-Markierung mit einer Such-URL der Vermittlungs-
 Agentur (z.B. `https://www.michaelpage.de/jobs/interim-it/hamburg`)
 hilft zumindest beim Wiederfinden im Kontext.
 
-## Verwandte Tools (Stand beta.74)
+## Verwandte Tools (Stand beta.90)
 
 - `stelle_bearbeiten(hash, url=...)` — URL nachpflegen
 - `stellenbeschreibung_nachladen(hash)` — Beschreibung holen
 - `stellen_qualitaet_pruefen(auto_aussortieren=True)` — Bulk-Audit
-  (**neu in beta.73**)
+  (neu in beta.73)
 - `stellen_anzeigen(filter='aktiv')` — zeigt `url_warnung` bei Such-URLs
+- `stelle_reaktivieren(hash, grund='...')` — versehentlich aussortierte
+  Stelle zurueckholen (**neu in beta.82, #664**)
+- `stelle_wiedergaenger_pruefen(...)` — Repost einer abgelehnten Stelle
+  erkennen (**neu in beta.86, #671**)
+- `stelle_manuell_anlegen(..., force=True)` — Duplikat-Pruefung bewusst
+  umgehen (**verfeinert in beta.87, #670**)
 
 ## Verwandte Issues
 
@@ -123,6 +129,9 @@ hilft zumindest beim Wiederfinden im Kontext.
 - **#622** — `stellenbeschreibung_nachladen` Tool + Auto-Refetch
 - **#645** — URL-Backfill-Regression + Hard-Guard + URL-Aging (beta.71-73)
 - **#646** — Bulk-Tools-Timeout-Schutz (beta.74)
+- **#664** — `stelle_reaktivieren` (beta.82)
+- **#671** — Wiedergaenger-Erkenner, KI-frei (beta.86)
+- **#670** — Duplikat-Erkennung verfeinert: Titel-Aehnlichkeit + force (beta.87)
 
 ## Mit Claude
 

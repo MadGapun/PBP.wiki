@@ -23,7 +23,7 @@ Willkommen im Wiki des **Persoenlichen Bewerbungs-Portals (PBP)** — einem KI-g
 | [Tab-Statistiken](Tab-Statistiken) | Charts, Bewerbungsbericht-Export |
 | [Tab-Einstellungen](Tab-Einstellungen) | Quellen, Lokale KI, Elwosa, Gefahrenzone |
 | [Workflows](Workflows) | Gefuehrte Workflows fuer Standard-Aufgaben |
-| [MCP-Tools](MCP-Tools) | Alle 152 Tools nach Modul gegliedert |
+| [MCP-Tools](MCP-Tools) | Alle 171 Tools nach Modul gegliedert |
 | [Jobportale](Jobportale) | 34 konfigurierte Quellen |
 | [Stellen-Qualitaet](Stellen-Qualitaet) | URL-Pflege, is_search_url, was Claude fuer dich tun kann (#645) |
 | [Elwosa](Elwosa) | Live-Statusanzeige der lokalen AI |
@@ -39,12 +39,12 @@ Willkommen im Wiki des **Persoenlichen Bewerbungs-Portals (PBP)** — einem KI-g
 | | |
 |---|---|
 | **Stable** | v1.6.10 (Hotfix Deinstaller, 2026-05-09) |
-| **Pre-Release** | v1.7.0-beta.74 |
-| **MCP Tools** | 152 |
-| **Prompts** | 23 |
+| **Pre-Release** | v1.7.0-beta.90 |
+| **MCP Tools** | 171 |
+| **Prompts** | 24 |
 | **Quellen** | 34 (davon ~6 aktuell produktiv, siehe [Jobportale](Jobportale)) |
-| **Tests** | 1441 |
-| **Schema** | v42 |
+| **Tests** | 1611 |
+| **Schema** | v45 |
 | **Plattformen** | Windows (empfohlen), macOS, Linux |
 
 ### Was ist neu in v1.7 (Beta)
@@ -66,6 +66,19 @@ Hauptthema der 1.7-Linie: **die lokale AI wird sichtbar und nuetzlich**.
 - **#642 + #644 Doku-Fixes (beta.70)** — Phantom-Bewerbungen aus CV-Dateinamen verhindert; Mail-Doku-Verknuepfung korrigiert.
 - **#645 jobs.url-Regression + Hard-Guard (beta.71-72)** — XING/Stepstone-Scraper schreiben wieder Detail-URLs (Fallback-Kaskade: Detail-Link → jobId-rekonstruiert → Such-URL mit `is_search_url=1`). `stelle_bearbeiten(<hash>, url='...')` erlaubt URL-Nachpflege. `save_jobs` blockt leere URLs aus Scraper-Quellen mit WARN-Log + Auto-Markierung. Siehe [Stellen-Qualitaet](Stellen-Qualitaet).
 - **#646 Bulk-Tools-Timeout-Schutz (beta.74)** — `stellen_auto_aussortieren` Hard-Cap 10 Stellen + 180s-Budget mit Teil-Ergebnis statt stillem 4-Min-Timeout; `stellen_bulk_bewerten` 90s-Budget mit klarem `status='timeout'`. Siehe [FAQ](FAQ#646).
+
+### Neu seit beta.74
+
+- **#657/#658 Dokument-Lifecycle (beta.79/80)** — Dokumente haben jetzt einen Lebenszyklus `aktiv` / `archiviert` / `veraltet` (unabhaengig vom Extraktions-Status). Erledigte Korrespondenz wandert ins Archiv statt die Liste zuzumuellen; beim Schliessen einer Bewerbung veralten verknuepfte Anschreiben automatisch. Siehe [Tab-Dokumente](Tab-Dokumente).
+- **#643 Dokument-Routing (beta.80)** — `dokumente_routing_plan_erstellen` schlaegt pro Dokument die richtige Aktion vor (Profil / Verknuepfen / Termin / Archivieren) und `dokumente_korrespondenz_abschliessen` raeumt reine Benachrichtigungs-Mails auf. Siehe [Tab-Dokumente](Tab-Dokumente).
+- **#664 Stelle reaktivieren (beta.82)** — `stelle_reaktivieren(<hash>, grund)` holt eine versehentlich aussortierte Stelle zurueck und protokolliert den Grund. Siehe [Tab-Stellen](Tab-Stellen).
+- **#665 Nachfass-Dubletten-Check + Direkt-Abhaken (beta.83/85)** — `nachfass_planen` blockt doppelte Termine; Follow-ups lassen sich direkt in der Liste abhaken. Siehe [Tab-Bewerbungen](Tab-Bewerbungen).
+- **#667 MINUS-Keywords (beta.84/89)** — vierte Keyword-Kategorie: weiche Abwertung statt hartem Ausschluss. „Wo Plus ist, muss es auch Minus geben." Siehe [Suchkriterien](Suchkriterien).
+- **#666 TODOs pro Bewerbung (beta.85/90)** — freie Aufgaben (mit Faelligkeit) direkt an einer Bewerbung, getrennt von terminierten Nachfass-Aktionen. Siehe [Tab-Bewerbungen](Tab-Bewerbungen).
+- **#663 Ablehnungsgruende-Editor (beta.85/90)** — eigener „Bewertung"-Tab in den Einstellungen: vordefinierte Gruende an/abschalten und eigene anlegen. Claude uebernimmt die erweiterte Whitelist. Siehe [Tab-Einstellungen](Tab-Einstellungen).
+- **#671 Wiedergaenger-Erkenner (beta.86)** — erkennt KI-frei (reiner DB-Abgleich), wenn eine „neue" Stelle in Wahrheit ein Repost einer schon abgelehnten ist (gleiche Firma + Titel-Ueberschneidung). Fliesst als Kontext in `fit_analyse`. Siehe [Tab-Stellen](Tab-Stellen).
+- **#670 Duplikat-Erkennung verfeinert (beta.87)** — Titel-Aehnlichkeit als Hauptsignal (Schwelle 0.5, bzw. 0.85 bei abweichender URL), Domain-Keyword nur noch als Bonus, `force=true` als Override. Siehe [Stellen-Qualitaet](Stellen-Qualitaet).
+- **#669 Elwosa-Safety-Net (beta.88)** — garantierte Tages-Lebenszeichen + Validierungs-Retry, damit Elwosa auch ohne lokale KI nie stumm bleibt. Siehe [Elwosa](Elwosa).
 
 Vollstaendige Liste aller Beta-Iterationen: [CHANGELOG.md](https://github.com/MadGapun/PBP/blob/main/CHANGELOG.md)
 

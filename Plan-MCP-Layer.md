@@ -1,7 +1,7 @@
 # Plan H — MCP-Layer & Diagnose
 
 > Issue-Level-Detail zu Cluster H aus dem [Master-Plan](Master-Plan).
-> Stand: 2026-06-01 (beta.74) · **152 Tools, 23 Prompts**.
+> Stand: 2026-06-02 (beta.90) · **171 Tools, 24 Prompts**.
 
 ## H1 — FastMCP-Server-Setup
 
@@ -9,33 +9,36 @@
 |---|---|---|---|---|
 | H1.1 | FastMCP-Server-Initialisierung in `server.py` | — | dito | ✅ |
 | H1.2 | 11 Tool-Module mit `register(mcp, db, logger)`-Pattern | — | `tools/*.py` | ✅ |
-| H1.3 | Modulare Aufteilung: profil / dokumente / jobs / bewerbungen / suche / kontakte / export_tools / analyse / workflows / elwosa / system | — | dito | ✅ |
+| H1.3 | Modulare Aufteilung: profil / dokumente / jobs / bewerbungen / suche / kontakte / export_tools / analyse / tasks / workflows / elwosa | — | dito | ✅ |
 | H1.4 | Server-Instructions in `server.py` (Anti-DB-Bypass-Pattern, Bulk-Empfehlung) | #514 | dito | ✅ |
 | H1.5 | Tool-Counts per Modul (siehe `test_mcp_registry.py`) | — | dito | ✅ |
 
-## H2 — 152 MCP-Tools (volle UI-Parity)
+## H2 — 171 MCP-Tools (volle UI-Parity)
 
-**Bekannte Tools je Modul (Stand beta.74):**
+**Tools je Modul (Stand beta.90, verifiziert via `test_mcp_registry.py`):**
 
 | Modul | Tool-Count | Beispiele |
 |---|---|---|
-| profil | 16 | `profil_status`, `profil_zusammenfassung`, `skill_zeitraum_*`, `profile_auflisten`, ... |
-| dokumente | 11 | `dokumente_zur_analyse`, `dokumente_batch_analysieren`, `dokument_profil_extrahieren`, ... |
-| jobs | 17 | `stellen_anzeigen`, `stelle_bewerten`, `stellen_bulk_bewerten`, `stellen_auto_aussortieren`, `stellenbeschreibung_nachladen`, ... + **`stellen_qualitaet_pruefen` (beta.73)** |
-| bewerbungen | 16 | `bewerbung_erstellen`, `bewerbung_status_aendern`, `bewerbung_event_datum_setzen`, ... |
-| suche | 5 | `suchkriterien_setzen`, `suchprofile_auflisten`, ... |
-| kontakte | 12 | `kontakt_anlegen`, `kontakte_aus_bestand_importieren`, ... |
-| export_tools | 6 | `bewerbungsbericht_exportieren`, `lebenslauf_angepasst_exportieren`, ... |
-| analyse | 18 | `fit_analyse`, `firmen_recherche`, `branchen_trends`, `gehalt_marktanalyse`, ... |
-| workflows | 4 | `workflow_starten`, `ersterfassung_starten`, ... |
+| bewerbungen | 30 | `bewerbung_erstellen`, `bewerbung_status_aendern`, `nachfass_planen`, `follow_up_erledigen`, ... |
+| analyse | 27 | `fit_analyse`, `firmen_recherche`, `gehalt_marktanalyse`, `stilarchiv_*`, `pbp_capabilities`, `pbp_diagnose`, ... |
+| jobs | 26 | `stellen_anzeigen`, `stelle_bewerten`, `stellen_bulk_bewerten`, `stelle_reaktivieren` (#664), `stelle_wiedergaenger_pruefen` (#671), ... |
+| dokumente | 22 | `dokumente_zur_analyse`, `dokument_archivieren`/`reaktivieren` (#657), `dokumente_routing_plan_erstellen` (#643), ... |
+| profil | 20 | `profil_status`, `skill_zeitraum_*`, `profile_auflisten`, ... |
+| kontakte | 14 | `kontakt_anlegen`, `kontakte_aus_bestand_importieren`, ... |
+| suche | 12 | `suchkriterien_setzen` (inkl. `keywords_minus` #667), `suchprofile_auflisten`, `blacklist_*`, ... |
+| export_tools | 7 | `bewerbungsbericht_exportieren`, `lebenslauf_angepasst_exportieren`, ... |
 | elwosa | 6 | `elwosa_lesen`, `elwosa_schreiben`, `elwosa_pause`, `elwosa_tonfall`, ... |
-| system | 3 | `pbp_capabilities`, `pbp_diagnose`, `pbp_grenze_melden`, `pbp_mcp_diagnose` |
+| tasks | 4 | `todo_anlegen`, `todos_anzeigen`, `todo_erledigen`, `todo_reaktivieren` (#666) |
+| workflows | 3 | `workflow_starten`, `ersterfassung_starten`, ... |
 
-**Gesamt: 152** (beta.72=151, +1 in beta.73 mit `stellen_qualitaet_pruefen`, +0 in beta.74).
+**Gesamt: 171.** Die System-/Diagnose-Tools (`pbp_*`) sind im
+`analyse`-Modul registriert. Verlauf seit beta.74: +`stelle_reaktivieren`
+(beta.82), +`stelle_wiedergaenger_pruefen` (beta.86), +Doku-Lifecycle-
+und Routing-Tools (#657/#643), +Tasks-Modul (#666).
 
 Vollstaendige Liste: [MCP-Tools](MCP-Tools).
 
-## H3 — 23 Prompts (vorgefertigte Workflow-Starter)
+## H3 — 24 Prompts (vorgefertigte Workflow-Starter)
 
 | Prompt | Zweck |
 |---|---|

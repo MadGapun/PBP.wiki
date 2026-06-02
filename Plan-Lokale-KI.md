@@ -1,7 +1,18 @@
 # Plan F — Lokale KI & Elwosa
 
 > Issue-Level-Detail zu Cluster F aus dem [Master-Plan](Master-Plan).
-> Stand: 2026-06-01 (beta.74).
+> Stand: 2026-06-02 (beta.90).
+
+## Ergaenzungen seit beta.74
+
+| Nr | Funktion | Issue | Beta | Code |
+|---|---|---|---|---|
+| F16 | Wiedergaenger-Erkenner: KI-freier DB-Check (Ebene 0, Firma+Titel-Domaene vs. abgelehnte Stellen) + Kontext in `fit_analyse` (Ebene 2) | #671 | 86 | `services/wiedergaenger.py`, `tools/jobs.py` |
+| F17 | Elwosa KI-freies Safety-Net: Validierungs-Retry (`_pick_valid_line`) + garantiertes Tageslebenszeichen (`ensure_daily_lifesign`) | #669 | 88 | `services/elwosa.py` |
+
+> **Noch offen:** F15 — Elwosa Ollama-Live-Generierung + Claude-Eskalation
+> (Ebene 1) bleibt ⬜. Die KI-freien Ebenen 0/2 (F16) und das Safety-Net
+> (F17) sind live; die Ollama-gestuetzte Ebene 1 ist bewusst zurueckgestellt.
 
 ## F1 — LLM-Service-Routing
 

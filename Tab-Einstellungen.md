@@ -2,8 +2,8 @@
 
 ![Einstellungen](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/08_einstellungen.png)
 
-Zentrale Konfiguration. Sub-Navigation in 8 Bereiche:
-**Quellen**, **Lokale KI**, **Automatik**, **System**,
+Zentrale Konfiguration. Sub-Navigation in 9 Bereiche:
+**Quellen**, **Lokale KI**, **Automatik**, **Bewertung**, **System**,
 **Erscheinungsbild**, **Datenschutz**, **Logs**, **Gefahrenzone**.
 
 ## 1. Quellen
@@ -61,7 +61,32 @@ Dazu: Status-Anzeige aller 9 Auto-Engine-Steps (Expire, Followup,
 Mail-Klassifikation, Doku-Klassifikation, Pattern-Analyse,
 Scraper-Probe, Contact-Extract, Refetch-Beschreibungen, Elwosa).
 
-## 4. System
+## 4. Bewertung — Ablehnungsgruende-Editor (#663, beta.85/90)
+
+Hier verwaltest du, mit welchen Gruenden Stellen als „passt nicht"
+aussortiert werden. Standardmaessig gibt es eine feste Whitelist
+(`zu_weit_entfernt`, `gehalt_zu_niedrig`, `falsches_fachgebiet`, ...) —
+dieser Tab macht sie **editierbar**:
+
+- **Liste aller Gruende** — sortiert nach Haeufigkeit, mit Nutzungs-Zaehler
+  (`12x`) und Badge **eigen** fuer selbst angelegte.
+- **Deaktivieren / Aktivieren** — ein Klick. Deaktivierte Gruende
+  bleiben in der **Statistik erhalten**, werden Claude aber nicht mehr
+  vorgeschlagen (`is_active=0`).
+- **Neuer Grund** — Eingabefeld (snake_case empfohlen, z.B.
+  `kein_homeoffice`) + „Hinzufuegen".
+
+**Warum das wichtig ist:** Claude darf sich **keine** eigenen
+Ablehnungsgruende ausdenken (das verfaelscht Statistik und Lerneffekt).
+Es nutzt ausschliesslich die aktive Whitelist. Mit diesem Editor
+erweiterst **du** die Whitelist kontrolliert — Claude uebernimmt deine
+aktiven Gruende automatisch aus der `verfuegbare_gruende`-Antwort von
+`stelle_bewerten`.
+
+REST/MCP: `GET/POST /api/dismiss-reasons`,
+`PATCH /api/dismiss-reasons/{id}` (umbenennen / `is_active` setzen).
+
+## 5. System
 
 **Health-Dashboard**:
 
@@ -69,7 +94,7 @@ Scraper-Probe, Contact-Extract, Refetch-Beschreibungen, Elwosa).
 - Systemstatus, MCP-Heartbeat
 - Speicherverbrauch und Datenbankgroesse
 
-## 5. Erscheinungsbild
+## 6. Erscheinungsbild
 
 Theme- und Farb-Anpassung:
 
@@ -90,7 +115,7 @@ Custom-Overrides ueberschreiben Preset-Werte pro Token (Mischbetrieb
 erlaubt — du kannst z.B. "Modern Blau" waehlen und dann nur den
 `teal`-Akzent eigen einstellen).
 
-## 6. Datenschutz
+## 7. Datenschutz
 
 ![Datenschutz](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/08b_datenschutz.png)
 
@@ -104,11 +129,11 @@ Volle Transparenz ueber den Umgang mit deinen Daten:
 PBP speichert alle Daten lokal. Keine Cloud, keine Telemetrie ohne
 explizite Zustimmung.
 
-## 7. Logs
+## 8. Logs
 
 Einsicht in die Runtime-Logs. Hilfreich zur Fehlersuche.
 
-## 8. Gefahrenzone
+## 9. Gefahrenzone
 
 Vier Cards mit Bestaetigungs-Pflicht:
 
@@ -144,3 +169,5 @@ Registry-Eintrag, Desktop-Verknuepfung, MCP-Eintrag in Claude).
 > *„Lokale AI Status"*
 > *„Elwosa Frequenz auf ruhig setzen"*
 > *„Welche Auto-Engine-Steps sind heute gelaufen?"*
+> *„Leg einen Ablehnungsgrund 'kein_homeoffice' an"*
+> *„Welche Ablehnungsgruende habe ich aktiv?"*

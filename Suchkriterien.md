@@ -7,21 +7,30 @@ Faktoren, die in den Score einfliessen.
 
 ## Keyword-Listen
 
-Drei Listen unterhalb der Slider:
+Vier Listen unterhalb der Slider:
 
 - **Keywords** — generische Suchbegriffe (z.B. „PLM", „Software
   Architect", „SAP MM")
 - **Muss-Keywords** — Stellen ohne mindestens eines dieser Keywords
   bekommen einen deutlichen Score-Abzug
 - **Ausschluss-Keywords** — Stellen mit diesen Begriffen werden
-  komplett aussortiert (Blacklist-Wirkung)
+  komplett aussortiert (harte Blacklist-Wirkung)
+- **MINUS-Keywords (weiche Abwertung, #667, beta.84/89)** — Stellen mit
+  diesen Begriffen werden **nicht** aussortiert, bekommen aber einen
+  Score-Malus. Fuer Begriffe, die du eher meiden willst, aber nicht
+  kategorisch ausschliessen moechtest (z.B. „Schichtdienst", „Vertrieb").
+
+> **Hart vs. weich:** Ausschluss-Keywords = k.o. (Stelle verschwindet).
+> MINUS-Keywords = Daempfer (Stelle rutscht runter, bleibt aber
+> sichtbar). „Wo Plus ist, muss es auch Minus geben."
 
 Tools: `suchkriterien_setzen`, `suchkriterien_anzeigen`,
-`suchkriterien_bearbeiten`, `keyword_vorschlaege`.
+`suchkriterien_bearbeiten`, `keyword_vorschlaege`. Das Feld heisst
+`keywords_minus`.
 
 ## Gewichtungs-Slider (#633)
 
-Sechs Regler, jeweils 0-10. Hoeher = wichtiger. Wert auf 0 = Faktor
+Sieben Regler, jeweils 0-10. Hoeher = wichtiger. Wert auf 0 = Faktor
 wird ignoriert.
 
 ### MUSS-Kriterium (Pflicht)
@@ -56,6 +65,14 @@ Stellen sind quasi unsichtbar. 0 = Distanz egal.
 Wie stark Gehaltsangaben in der Ausschreibung ins Ranking einfliessen.
 Stellen ohne Gehaltsangabe werden dadurch nicht bestraft, sie bekommen
 einfach keinen Bonus aus diesem Faktor.
+
+### MINUS-Abzug (#667, beta.84/89)
+
+Wie stark ein Treffer aus der **MINUS-Keyword**-Liste den Score
+drueckt. Hoch = ein einziges Minus-Wort reicht, um eine Stelle weit
+nach unten zu schieben. 0 = Minus-Keywords werden ignoriert. Anders als
+der Fern-Malus haengt dieser Abzug an deinen frei gewaehlten Begriffen,
+nicht an der Distanz.
 
 ## Mindest-Score-Schwelle
 

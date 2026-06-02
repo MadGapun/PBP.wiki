@@ -34,10 +34,53 @@ Per `dokument_profil_extrahieren` analysiert die lokale AI ein CV und
 schlaegt Profil-Felder vor. Du gehst die Vorschlaege dann durch und
 uebernimmst was passt — keine automatische Speicherung.
 
+## Dokument-Lifecycle: aktiv / archiviert / veraltet (#657/#658, beta.79/80)
+
+Jedes Dokument hat einen **Lebenszyklus** — unabhaengig vom
+Extraktions-Status (klassifiziert / unverarbeitet):
+
+| Lifecycle | Bedeutung |
+|---|---|
+| **aktiv** | Standard. Wird in allen Listen angezeigt. |
+| **archiviert** | Erledigte Korrespondenz, manuell oder per Routing weggeraeumt. Bleibt erhalten, taucht aber nicht mehr in den Default-Listen auf. |
+| **veraltet** | Automatisch gesetzt, wenn die zugehoerige Bewerbung geschlossen wird (z.B. ein firmen-spezifisches Anschreiben nach Absage). |
+
+So muellt erledigte Post die Dokumentenliste nicht mehr zu, ohne dass
+etwas geloescht wird. Die Read-Tools (`dokumente_zur_analyse`,
+`dokumente_batch_analysieren`, ...) filtern per Default auf
+`lifecycle='aktiv'`.
+
+**Steuern kannst du das so:**
+- `dokument_archivieren(<id>)` / `dokument_reaktivieren(<id>)` — einzeln
+- `dokumente_bulk_archivieren(...)` — viele auf einmal
+- Beim Schliessen einer Bewerbung veralten verknuepfte Anschreiben
+  automatisch (Auto-Veralten-Hook in `bewerbung_status_aendern`).
+
+> Wichtig: Lifecycle aendert **nur DB-Flags**, nie die physische Datei.
+> Archivieren oder Veralten loescht nichts auf der Festplatte.
+
+## Dokument-Routing-Plan (#643, beta.80)
+
+Statt jedes Dokument einzeln durchzugehen, schlaegt
+`dokumente_routing_plan_erstellen` pro Dokument die sinnvollste **eine**
+Aktion vor:
+
+- **Profil** — CV/Zeugnis → Profil-Erweiterung
+- **Verknuepfen** — firmen-spezifischer Anhang → an die Bewerbung
+- **Termin** — Interview-Bestaetigung → Kalender-Eintrag
+- **Archivieren** — reine Benachrichtigung (Eingangsbestaetigung,
+  Newsletter) → direkt ins Archiv
+
+`dokument_aktion_ausfuehren(<id>, aktion)` fuehrt eine Empfehlung aus;
+`dokumente_korrespondenz_abschliessen` raeumt reine
+Benachrichtigungs-Mails gesammelt weg. Eine Rauschen-Heuristik
+(`is_pure_notification`) erkennt Mails ohne Handlungsbedarf.
+
 ## Bulk-Operationen
 
 - **`dokumente_batch_analysieren`** — alle Docs in einem Rutsch
-- **`dokumente_bulk_markieren`** — als „verschickt" / „archiviert" markieren
+- **`dokumente_bulk_markieren`** — Status setzen (z.B. „verschickt")
+- **`dokumente_bulk_archivieren`** — viele Docs ins Archiv (#657)
 - **`dokumente_zur_analyse`** — Liste aller noch unklassifizierten
 
 ## Verarbeitungs-Banner (seit beta.58 / #634)
@@ -79,3 +122,5 @@ Bewerbung. Die UI zeigt das in beiden Richtungen.
 > *„Welche CVs habe ich?"*
 > *„Lebenslauf an Bewerbung A-0042 anpassen"*
 > *„Skills aus CV-Hauptversion extrahieren"*
+> *„Erstell mir einen Routing-Plan fuer die unverarbeiteten Dokumente"*
+> *„Archiviere die erledigten Eingangsbestaetigungen"*

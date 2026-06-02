@@ -70,6 +70,31 @@ Default 7 Tagen ohne Antwort einen Nachfass — erscheint im
 - **Erledigt** abhaken (Nachfass gesendet)
 - **Hinfaellig** markieren (Antwort kam doch)
 
+**Direkt-Abhaken (#665, beta.85):** Follow-ups lassen sich jetzt
+direkt in der Bewerbungs-/Timeline-Liste mit einem Haken-Button
+erledigen — kein Umweg ueber den Kalender mehr noetig.
+
+**Dubletten-Schutz (#665, beta.83):** `nachfass_planen` legt keinen
+zweiten Termin fuer dieselbe Bewerbung am selben Tag an. Ein versehentlich
+doppelt ausgeloester Nachfass wird still uebersprungen statt zu
+duplizieren.
+
+## TODOs pro Bewerbung (#666, beta.85/90)
+
+Neben den terminierten Nachfass-Aktionen gibt es jetzt **freie
+Aufgaben** pro Bewerbung — fuer alles, was kein Kalender-Termin ist:
+„Arbeitsprobe vorbereiten", „Gehaltsvorstellung recherchieren",
+„Referenz anrufen".
+
+| Begriff | Was es ist |
+|---|---|
+| **TODO / Task** | Freie Aufgabe, optional mit Faelligkeit. Status `offen` / `erledigt` / `hinfaellig`. |
+| **Follow-up** | Terminierte Nachfass-Aktion, vom Reconciler geplant. |
+
+Im Bewerbungs-Detail-Dialog gibt es eine eigene **Aufgaben-Sektion**:
+neue Aufgabe anlegen, abhaken, wieder oeffnen, loeschen. Per MCP:
+`todo_anlegen`, `todos_anzeigen`, `todo_erledigen`, `todo_reaktivieren`.
+
 ## Recruiter-Anfragen
 
 Inbound-Recruiting wird separat behandelt. Eine eingehende Anfrage
@@ -102,4 +127,6 @@ Komplett-Export pro Bewerbung als ZIP-Archiv:
 > *„Bewerbung A-0042 anzeigen"*
 > *„Status auf interview setzen fuer A-0042"*
 > *„Nachfass planen fuer A-0042 in 5 Tagen"*
+> *„Leg mir eine Aufgabe an: Arbeitsprobe fuer A-0042 bis Freitag"*
+> *„Welche offenen TODOs habe ich noch?"*
 > *„Bewerbungsbericht exportieren fuer A-0042 als PDF"*

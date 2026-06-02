@@ -1,11 +1,22 @@
 # Plan C — Stellen-Lifecycle & Bewertung
 
 > Issue-Level-Detail zu Cluster C aus dem [Master-Plan](Master-Plan).
-> Stand: 2026-06-01 (beta.74).
+> Stand: 2026-06-02 (beta.90).
 
 ## Status-Zusammenfassung
 
-16 Positionen, alle ✅ — viele jung (C4/C6/C8/C14 sind aus beta.71-74). Roadmap-frei.
+Alle Positionen ✅ — viele jung (C4/C6/C8/C14 aus beta.71-74; C20/C21 aus beta.82-90). Roadmap-frei.
+
+### Ergaenzungen seit beta.74
+
+| Nr | Funktion | Issue | Beta | Code |
+|---|---|---|---|---|
+| C20 | Ablehnungsgruende editierbar: dyn. Whitelist + 4 REST-Endpoints + `dismiss_reasons.is_active` (Schema v45) + Frontend-Tab „Bewertung" | #663 | 85/90 | `tools/jobs.py` (`_normalize_reason_list`, `_get_active_custom_reasons`), `database.py`, `SettingsPage.jsx` |
+| C21 | `stelle_reaktivieren(<hash>, grund)` — versehentlich aussortierte Stelle zurueckholen (Anti-DB-Bypass-Lueckenschluss) | #664 | 82 | `tools/jobs.py` |
+
+Cross-Cluster (beruehren `jobs.py` / `duplicate_detection.py`, gelistet in
+Cluster B/F): **B22** Duplikat-Erkennung verfeinert (#670, Titel-Aehnlichkeit
+0.5/0.85 + `force`), **F16** Wiedergaenger-Erkenner Ebene 0/2 (#671).
 
 ## Schluessel-Module
 

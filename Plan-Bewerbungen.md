@@ -1,11 +1,19 @@
 # Plan D — Bewerbungs-Lifecycle
 
 > Issue-Level-Detail zu Cluster D aus dem [Master-Plan](Master-Plan).
-> Stand: 2026-06-01 (beta.74).
+> Stand: 2026-06-02 (beta.90).
 
 ## Status-Zusammenfassung
 
-14 Positionen, alle ✅. Bewerbungs-Lifecycle ist stabil und produktiv (aktuell 82 Bewerbungen in Markus' DB, 4 in aktiver Pipeline).
+Alle Positionen ✅ (D1-D19). Bewerbungs-Lifecycle ist stabil und produktiv (~92 Bewerbungen in der Real-DB). D17-D19 sind aus beta.83-90.
+
+### Ergaenzungen seit beta.74
+
+| Nr | Funktion | Issue | Beta | Code |
+|---|---|---|---|---|
+| D17 | `nachfass_planen` Dubletten-Check — kein zweiter Termin pro Bewerbung am selben Tag | #665 | 83 | `tools/bewerbungen.py` |
+| D18 | Follow-up Direkt-Abhaken-Button in „Offene Aktionen" / Timeline | #665 | 85/90 | `ApplicationsPage.jsx` (`completeFollowUp`) |
+| D19 | Generisches Task/Todo-System: `tasks`-Tabelle (Schema v45) + 4 MCP-Tools + REST-API + Frontend-Sektion | #666 | 85/90 | `tools/tasks.py`, `database.py`, `ApplicationsPage.jsx` |
 
 ## Schluessel-Module
 

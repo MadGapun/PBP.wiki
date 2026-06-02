@@ -1,12 +1,12 @@
 # Master-Plan
 
-> **Stand:** 2026-06-01 · Lebendiges Dokument · Wird mit jedem Schritt aktualisiert.
+> **Stand:** 2026-06-02 (beta.90) · Lebendiges Dokument · Wird mit jedem Schritt aktualisiert.
 >
 > **Arbeitsprinzip:** Master-Plan-First. Neue Ideen werden erst hier eingeordnet (mit Status ⬜ und ggf. Issue), dann nach Plan abgearbeitet — nicht ad-hoc gebaut und spaeter nachgezogen.
 >
 > **Akzeptanzkriterium:** Eine Position ist nur ✅ wenn **Code im Repo + Tests gruen + Wiki-Eintrag vorhanden** — alle drei. Sonst bleibt sie 🟨 oder ⬜.
 
-PBP ist seit fast einem Jahr in Entwicklung (Erstrelease v0.0.x → aktuell v1.7.0-beta.74). Dieser Plan dokumentiert **was schon da ist** (retroaktiv, ✅) und **was kommt** (⬜). Reihenfolge innerhalb eines Clusters folgt Abhaengigkeit. Reihenfolge zwischen Clustern: A → H → B → C → D → E → F → G → I → J.
+PBP ist seit fast einem Jahr in Entwicklung (Erstrelease v0.0.x → aktuell v1.7.0-beta.90). Dieser Plan dokumentiert **was schon da ist** (retroaktiv, ✅) und **was kommt** (⬜). Reihenfolge innerhalb eines Clusters folgt Abhaengigkeit. Reihenfolge zwischen Clustern: A → H → B → C → D → E → F → G → I → J.
 
 **Legende Status:**
 - ⬜ geplant / Roadmap
@@ -37,7 +37,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 
 | Nr | Funktion | Issue | Wiki | Status |
 |---|---|---|---|---|
-| A1 | SQLite-Schema mit `_migrate`-Funktion (v1 → v42, ALTER-only) | mehrere | [Architektur](Architektur) | ✅ |
+| A1 | SQLite-Schema mit `_migrate`-Funktion (v1 → v45, ALTER-only) | mehrere | [Architektur](Architektur) | ✅ |
 | A2 | Multi-Profil-System (mehrere Karrieren parallel verwalten) | — | [Tab-Profil](Tab-Profil) | ✅ |
 | A3 | Skills mit Zeitraeumen (start/end pro Skill) | — | [Tab-Profil](Tab-Profil) | ✅ |
 | A4 | Positionen / Ausbildung / Projekte (STAR-Struktur) | — | [Tab-Profil](Tab-Profil) | ✅ |
@@ -196,8 +196,8 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | Nr | Funktion | Issue | Wiki | Status |
 |---|---|---|---|---|
 | H1 | FastMCP-Server-Setup mit 11 Tool-Modulen | — | [MCP-Tools](MCP-Tools) | ✅ |
-| H2 | 152 MCP-Tools (volle UI-Parity) | mehrere | [MCP-Tools](MCP-Tools) | ✅ |
-| H3 | 23 Prompts (vorgefertigte Workflow-Starter) | — | [MCP-Tools](MCP-Tools) | ✅ |
+| H2 | 171 MCP-Tools (volle UI-Parity) | mehrere | [MCP-Tools](MCP-Tools) | ✅ |
+| H3 | 24 Prompts (vorgefertigte Workflow-Starter) | — | [MCP-Tools](MCP-Tools) | ✅ |
 | H4 | `pbp_capabilities` (kuratierte Tool-Uebersicht) | #514 | — | ✅ |
 | H5 | `pbp_diagnose` (Gesundheits-Check + Auto-Fix) | mehrere | — | ✅ |
 | H6 | `pbp_mcp_diagnose` (Tool-Call-Telemetrie fuer Timeout-Diagnose) | #636 | [MCP-Tools](MCP-Tools) | ✅ |
@@ -295,8 +295,9 @@ Solange ein Punkt fehlt, bleibt die Position 🟨 oder ⬜. Diese Disziplin ist 
 - **Plan-Fortschritt:** Status-Spalten oben werden mit jedem Schritt aktualisiert.
 - **Wiki-Vollstaendigkeit:** Stub-Verweise werden ergaenzt sobald die Position fertig ist.
 - **Issue-Verlinkung:** Jede Position verweist auf das relevante GitHub-Issue (wenn vorhanden).
-- **Test-Anzahl:** wird im CI gemessen (aktuell **1441 passed, 1 skipped**).
-- **MCP-Tool-Count:** aktuell **152 Tools, 23 Prompts**, `pbp_capabilities` ist die kuratierte Uebersicht.
+- **Test-Anzahl:** wird im CI gemessen (aktuell **1611 passed, 1 skipped**).
+- **MCP-Tool-Count:** aktuell **171 Tools, 24 Prompts**, `pbp_capabilities` ist die kuratierte Uebersicht.
+- **QA-Selbsttest (beta.90):** voller Test-Lauf + Migration v43→v45 auf einer Real-DB-Kopie + 10/10 REST-Endpoints (FastAPI-TestClient) gruen. Wiki-Drift (beta.74→beta.90) korrigiert, beta.78-90-Features user-seitig dokumentiert. Details: [`docs/QA-Audit-beta90.md`](https://github.com/MadGapun/PBP/blob/main/docs/QA-Audit-beta90.md).
 
 ---
 

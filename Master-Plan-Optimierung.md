@@ -44,7 +44,7 @@ Diese Seite enthaelt die kritische Analyse des [Master-Plans](Master-Plan). Sie 
 **Maßnahme:**
 - Im Release-Workflow festgelegt: `SCHEMA_VERSION` hochzaehlen, neue Spalten in `_migrate` UND in `SCHEMA_SQL` (CREATE TABLE) ergaenzen — **ALTER-only**, keine Daten-Konvertierungen.
 - Backup vor Schema-Upgrade ist Pflicht (Ordner `data/backups/`).
-- Schema v1 → v42 ohne Datenverlust.
+- Schema v1 → v45 ohne Datenverlust (zuletzt v44 `documents.lifecycle`, v45 `tasks` + `dismiss_reasons.is_active` + `search_criteria.keywords_minus`).
 
 ### R6 — Tag-Lock bei kaputten Releases
 **Risiko:** GitHub Releases sind tag-gelocked. Ein zu existierendem Tag laesst sich nicht neu erstellen, nur editieren. v1.6.0/v1.6.1 wurden so verbrannt.

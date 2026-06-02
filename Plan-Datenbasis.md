@@ -1,7 +1,7 @@
 # Plan A — Datenbasis & Persistenz
 
 > Issue-Level-Detail zu Cluster A aus dem [Master-Plan](Master-Plan).
-> Stand: 2026-06-01 (beta.74) · **Schema v42, 15 Sub-Cluster**.
+> Stand: 2026-06-02 (beta.90) · **Schema v45, 15 Sub-Cluster**.
 
 ## Status-Zusammenfassung
 
@@ -36,7 +36,7 @@ Alle 15 Positionen aus dem Master-Plan-Cluster A sind ✅. Schema-Migration ist 
 
 ## Naechste Iteration
 
-Issue-Level-Tabelle pro Schema-Migrations-Schritt (v1→v42) ist Roadmap. Aktuell ist der Cluster vollstaendig ✅ und braucht keine Plan-Erweiterung.
+Issue-Level-Tabelle pro Schema-Migrations-Schritt (v1→v45) ist Roadmap. Aktuell ist der Cluster vollstaendig ✅ und braucht keine Plan-Erweiterung. Neueste Migrationen: v44 `documents.lifecycle` (#657), v45 `tasks`-Tabelle + `dismiss_reasons.is_active` (#666/#663) + `search_criteria.keywords_minus` (#667).
 
 ---
 

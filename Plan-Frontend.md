@@ -1,11 +1,24 @@
 # Plan G — Frontend & Dashboard
 
 > Issue-Level-Detail zu Cluster G aus dem [Master-Plan](Master-Plan).
-> Stand: 2026-06-01 (beta.74).
+> Stand: 2026-06-02 (beta.90).
 
 ## Status-Zusammenfassung
 
-9 von 10 Positionen ✅. Offen: **G8 — Live-Updates ohne Page-Refresh (#630)**.
+9 von 10 Kern-Positionen ✅. Offen: **G8 — Live-Updates ohne Page-Refresh (#630)**.
+
+### Frontend-Sektionen seit beta.74 (Cluster B/C/D, Frontend-Teil)
+
+In beta.89/90 kamen vier neue React-Sektionen dazu (Backend war frueher
+fertig, Frontend wurde nachgezogen — bewusst „blind gebaut", User-Test
+folgt):
+
+| Sektion | Funktion | Issue | Datei |
+|---|---|---|---|
+| B20 | MINUS-Keywords-Tag-Editor + „MINUS-Abzug"-Slider | #667 | `ProfilePage.jsx` |
+| C20 | Ablehnungsgruende-Editor (Tab „Bewertung") | #663 | `SettingsPage.jsx` |
+| D18 | Follow-up Direkt-Abhaken-Buttons | #665 | `ApplicationsPage.jsx` |
+| D19 | Tasks/TODOs pro Bewerbung (Timeline-Dialog) | #666 | `ApplicationsPage.jsx` |
 
 ## Schluessel-Module
 

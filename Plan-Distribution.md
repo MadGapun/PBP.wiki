@@ -1,7 +1,7 @@
 # Plan I — Distribution & Installer
 
 > Issue-Level-Detail zu Cluster I aus dem [Master-Plan](Master-Plan).
-> Stand: 2026-06-01 (beta.74).
+> Stand: 2026-06-02 (beta.90) — keine Aenderung seit beta.74, weiterhin gueltig.
 
 ## Status-Zusammenfassung
 

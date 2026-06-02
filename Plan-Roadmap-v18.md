@@ -1,7 +1,7 @@
 # Plan J — Roadmap v1.8 (Plugin-Plattform & Integrationen)
 
 > Issue-Level-Detail zu Cluster J aus dem [Master-Plan](Master-Plan).
-> Stand: 2026-06-01 (beta.74).
+> Stand: 2026-06-02 (beta.90) — keine Aenderung seit beta.74, weiterhin gueltig.
 >
 > **Explizit User-Vorgabe (in CLAUDE.md):** Diese Features sollen als **Plug-Ins** kommen, nicht als Kern-Code. Erst muss die Plugin-Plattform stehen (J1), dann werden die einzelnen Integrationen drauf gebaut.
 

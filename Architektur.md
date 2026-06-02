@@ -11,15 +11,15 @@ Browser-Oberflaeche fuer Visualisierung und Interaktion.
 │  Claude Desktop  │◄───────────────────►│   PBP MCP-Server │
 └──────────────────┘                      │   (FastMCP 2.x)  │
                                           │                  │
-┌──────────────────┐      HTTP/JSON       │   - 139 Tools    │
-│  Web-Dashboard   │◄────────────────────►│   - 23 Prompts   │
+┌──────────────────┐      HTTP/JSON       │   - 171 Tools    │
+│  Web-Dashboard   │◄────────────────────►│   - 24 Prompts   │
 │   (FastAPI +     │                      │   - Auto-Engine  │
 │    React/Vite)   │                      │   - Elwosa       │
 └──────────────────┘                      └────────┬─────────┘
                                                    │
                                           ┌────────┴─────────┐
                                           │   SQLite (WAL)   │
-                                          │   Schema v42     │
+                                          │   Schema v45     │
                                           └──────────────────┘
                                                    │
                                           ┌────────┴─────────┐
@@ -35,7 +35,7 @@ Browser-Oberflaeche fuer Visualisierung und Interaktion.
 | **MCP-Server** | Python 3.11+, FastMCP 2.12+ |
 | **Web-Dashboard Backend** | FastAPI (im selben Process) |
 | **Web-Dashboard Frontend** | React 18 + Vite + Tailwind |
-| **Datenbank** | SQLite (WAL-Mode), Schema v42 |
+| **Datenbank** | SQLite (WAL-Mode), Schema v45 |
 | **Lokale AI** | Ollama (optional, modular per Task) |
 | **Scraper** | httpx (parallel) + Playwright (sequenziell) |
 | **CV/Doku-Parsing** | Mammoth (DOCX), pypdfium2 (PDF), Pillow (Bild) |
@@ -43,7 +43,7 @@ Browser-Oberflaeche fuer Visualisierung und Interaktion.
 | **Excel-Export** | openpyxl |
 | **MCP Bridge** | stdio Transport |
 
-## Daten-Modell (Schema v42)
+## Daten-Modell (Schema v45)
 
 Wichtigste Tabellen:
 
@@ -55,15 +55,18 @@ Wichtigste Tabellen:
 | `positions` | Berufserfahrung mit Datum-Range |
 | `educations` | Ausbildung |
 | `projects` | Referenzprojekte mit Skills-Zuordnung |
-| `documents` | CV-Varianten, Anschreiben, Zeugnisse |
+| `documents` | CV-Varianten, Anschreiben, Zeugnisse; `lifecycle` aktiv/archiviert/veraltet (#657) |
 | `jobs` | Stellen mit Hash, Source, Score, Description |
 | `applications` | Bewerbungen mit Lifecycle-Status |
 | `application_events` | Status-Aenderungen mit Datum |
 | `application_jobs` | Many-to-many Bewerbung ↔ Stelle |
+| `tasks` | Freie ToDos pro Bewerbung (#666, Schema v45) |
 | `follow_ups` | Geplante Nachfass-Termine |
 | `meetings` | Termine mit Aufwand |
 | `contacts` | Kontakte (Recruiter, HM, etc.) |
 | `contact_categories` | Farbige Kategorien (#607) |
+| `dismiss_reasons` | Editierbare Ablehnungsgründe, `is_active` (#663, Schema v45) |
+| `search_criteria` | Suchkriterien inkl. `keywords_minus` weiche Abwertung (#667) |
 | `emails` | Klassifizierte Mails |
 | `user_activity_events` | Lern-System: User-Aktionen (#594) |
 | `learning_insights` | Lern-System: aggregierte Patterns |

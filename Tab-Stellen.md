@@ -118,11 +118,50 @@ auffaellig oft `falsches_fachgebiet` als Aussortier-Grund nutzt,
 schlaegt Elwosa irgendwann **`stellen_auto_aussortieren mit Profil-Match`**
 vor. Pattern-Analyse laeuft asynchron in der Auto-Engine.
 
-## Duplikat-Erkennung
+## Duplikat-Erkennung (verfeinert #670, beta.87)
 
-Beim Import prueft PBP ob eine aehnliche Stelle (Hash-basiert + Title/Company)
-schon existiert. Duplikate werden automatisch ausgegraut, manuell mergebar
-mit `stelle_mergen`.
+Beim Import prueft PBP ob eine aehnliche Stelle schon existiert.
+Hauptsignal ist die **Titel-Aehnlichkeit**:
+
+- Schwelle **0.5** bei gleicher/fehlender URL — fasst Reposts derselben
+  Quelle zusammen.
+- Schwelle **0.85** bei abweichender URL — zwei Portale duerfen dieselbe
+  Stelle getrennt fuehren, solange die Titel nicht fast identisch sind.
+- Das **Domain-Keyword** (z.B. „PLM") ist nur noch ein **Bonus**, kein
+  alleiniger Ausloeser mehr — frueher wurden dadurch zu viele
+  unterschiedliche Stellen faelschlich als Duplikat markiert.
+- Zeitnaehe wirkt nur als Tiebreaker, nie allein.
+
+Duplikate werden als `is_active=0` mit Verweis auf den Original-Hash
+markiert, manuell mergebar mit `stelle_mergen`. Mit `force=true` beim
+manuellen Anlegen umgehst du die Pruefung bewusst.
+
+## Wiedergaenger-Erkenner (#671, beta.86)
+
+Manche Stellen tauchen Wochen spaeter als „neu" wieder auf, obwohl du
+sie schon mal abgelehnt hast — gleicher Arbeitgeber, leicht anderer
+Titel. Der **Wiedergaenger-Erkenner** findet das **KI-frei** (reiner
+DB-Abgleich, kein Ollama noetig):
+
+- **Ebene 0 (deterministisch):** gleiche Firma (nach Normalisierung,
+  „Tchibo GmbH" = „tchibo") **und** Ueberschneidung der
+  Titel-Domain-Tokens mit einer schon aussortierten Stelle.
+- **Ebene 2 (Kontext):** `fit_analyse` weist auf einen Wiedergaenger
+  hin, damit du nicht zweimal Arbeit reinsteckst.
+
+Tool: `stelle_wiedergaenger_pruefen(job_hash, firma, titel,
+schwellwert=2, auto_aussortieren=False)`. Mit `auto_aussortieren=True`
+wird ein klarer Wiedergaenger gleich wieder aussortiert. (Ebene 1 mit
+Ollama-Bewertung ist bewusst noch nicht aktiv — siehe Master-Plan.)
+
+## Stelle reaktivieren (#664, beta.82)
+
+Versehentlich aussortiert? `stelle_reaktivieren('<hash>', grund='...')`
+holt die Stelle zurueck (`is_active=1`) und protokolliert den Grund —
+sauberer als ein roher DB-Eingriff (der die Lifecycle-Logik umgehen
+wuerde).
+
+> *„Ich hab S-0042 zu schnell aussortiert, hol sie zurueck."*
 
 ## Mit Claude
 
@@ -130,3 +169,5 @@ mit `stelle_mergen`.
 > *„Aktuelle Stellen mit Score > 70"*
 > *„Nimm S-0042 in den Workshop"*
 > *„stellenbeschreibung_nachladen fuer S-0042"*
+> *„Ist S-0042 ein Wiedergaenger von etwas, das ich schon abgelehnt hab?"*
+> *„Reaktiviere S-0042, ich war zu voreilig."*

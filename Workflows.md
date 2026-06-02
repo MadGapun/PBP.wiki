@@ -8,7 +8,7 @@ welche Tools in welcher Reihenfolge aufzurufen sind, uebernimmt ein
 Workflow die Steuerung: er stellt die richtigen Fragen, ruft die
 passenden Tools auf und liefert am Ende ein konkretes Ergebnis.
 
-Workflows existieren als **MCP-Prompts** (23 Stueck) — Claude Desktop
+Workflows existieren als **MCP-Prompts** (24 Stueck) — Claude Desktop
 laedt sie als vorgefertigte Konversations-Starter. Du wahelst sie aus
 dem Slash-Menu in Claude Desktop oder rufst sie ueber den
 `workflow_starten`-Tool auf.
@@ -82,7 +82,7 @@ dem Slash-Menu in Claude Desktop oder rufst sie ueber den
 - **Workflow** = ganzer Prozess mit Schritten + Fragen + mehreren
   Tool-Aufrufen
 
-Workflows sind dafuer da, dass User die nicht alle 139 Tools im Kopf
+Workflows sind dafuer da, dass User die nicht alle 171 Tools im Kopf
 haben trotzdem produktiv sein koennen. Wenn du einen Workflow startest,
 erklaert Claude was als naechstes passiert.
 

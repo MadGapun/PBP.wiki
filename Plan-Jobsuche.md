@@ -1,7 +1,15 @@
 # Plan B — Jobsuche & Quellen
 
 > Issue-Level-Detail zu Cluster B aus dem [Master-Plan](Master-Plan).
-> Stand: 2026-06-01 (beta.74).
+> Stand: 2026-06-02 (beta.90).
+
+## Ergaenzungen seit beta.74
+
+| Nr | Funktion | Issue | Beta | Code |
+|---|---|---|---|---|
+| B19/B20 | MINUS-Keywords: weiche Score-Abwertung (`keywords_minus`, Schema v45) + `gewichtung_minus`-Slider — Backend + Frontend | #667 | 84/89 | `tools/suche.py`, `services/scoring_service.py`, `ProfilePage.jsx` |
+| B22 | Duplikat-Erkennung verfeinert: Titel-Aehnlichkeit (0.5 / 0.85 bei abw. URL) statt Firma+Keyword, Domain-Keyword nur Bonus, `force=true`-Override | #670 | 87 | `duplicate_detection.py`, `tools/jobs.py` |
+| B23 | Pro-Scraper-Timeout + Auto-Skip defekter Quellen im Job-Runner | #668 | 85 | `job_runner` / `services/scraper_health.py` |
 
 ## B1 — Scraper-Plugin-Architektur
 

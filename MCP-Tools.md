@@ -1,33 +1,38 @@
-# MCP-Tools — Die 152 Werkzeuge von PBP
+# MCP-Tools — Die 171 Werkzeuge von PBP
 
 ## Was ist MCP?
 
 Das **Model Context Protocol (MCP)** ist ein offener Standard, der es
 KI-Assistenten wie Claude ermoeglicht, auf lokale Werkzeuge und
-Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **152
+Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **171
 spezialisierten Tools** auszustatten — von der Profilverwaltung ueber
 die Jobsuche bis hin zum Bewerbungs-Tracking.
 
-Ergaenzt um **23 Prompts** (vorgefertigte Workflow-Starter wie
+Ergaenzt um **24 Prompts** (vorgefertigte Workflow-Starter wie
 `ersterfassung_starten`, `kennlerngespraech_abschliessen`).
 
 ## Tool-Module
 
-PBP teilt seine Tools in 11 Domain-Module auf:
+PBP teilt seine Tools in 11 Domain-Module auf (Stand beta.90):
 
 | Modul | Tools | Schwerpunkt |
 |---|---|---|
-| **profil** | 16 | Profil-Verwaltung, Skills mit Zeitraeumen, Cluster |
-| **dokumente** | 11 | Upload, Auto-Klassifikation, CV-Varianten |
-| **jobs** | 16 | Stellen-Verwaltung, Scoring, Refetch |
-| **bewerbungen** | 16 | Lifecycle, Status, Notizen |
-| **suche** | 5 | Suchprofile, Suchkriterien, Blacklist |
-| **kontakte** | 12 | Recruiter, Hiring Manager, Kategorien |
-| **export_tools** | 6 | PDF/DOCX/ZIP/Bericht-Export |
-| **analyse** | 18 | Fit, Keyword, Gehalt, Patterns |
-| **workflows** | 4 | Workflow-Starter und Erfassung |
+| **bewerbungen** | 30 | Lifecycle, Status, Notizen, Nachfass, TODOs |
+| **analyse** | 27 | Fit, Keyword, Gehalt, Stilarchiv, Patterns, Diagnose |
+| **jobs** | 26 | Stellen-Verwaltung, Scoring, Refetch, Reaktivieren, Wiedergaenger |
+| **dokumente** | 22 | Upload, Auto-Klassifikation, Lifecycle, Routing |
+| **profil** | 20 | Profil-Verwaltung, Skills mit Zeitraeumen, Cluster |
+| **kontakte** | 14 | Recruiter, Hiring Manager, Kategorien |
+| **suche** | 12 | Suchprofile, Suchkriterien (inkl. Minus-Keywords), Blacklist |
+| **export_tools** | 7 | PDF/DOCX/ZIP/Bericht-Export |
 | **elwosa** | 6 | Live-Statusanzeige der lokalen AI |
-| **system** | 3 | Capabilities, Diagnose, Grenze melden |
+| **tasks** | 4 | TODOs pro Bewerbung |
+| **workflows** | 3 | Workflow-Starter und Erfassung |
+
+> Summe: **171** registrierte Tools (verifiziert via
+> `test_mcp_registry.py`). Die Diagnose-/System-Tools (`pbp_capabilities`,
+> `pbp_diagnose`, `pbp_mcp_diagnose`, `pbp_grenze_melden`) sind im
+> `analyse`-Modul mitgezaehlt.
 
 ## Tools nach Funktion (Auswahl der wichtigsten)
 
@@ -58,6 +63,14 @@ PBP teilt seine Tools in 11 Domain-Module auf:
 - `stelle_vergleichen`, `stelle_mergen`, `aehnliche_stellen_finden`
 - `fit_analyse`, `scoring_konfigurieren`, `scores_neu_berechnen`
 - `jobsuche_starten`, `jobsuche_status`, `jobsuche_workflow_starten`
+- **`stelle_reaktivieren(<hash>, grund)` (#664, beta.82)** — holt eine
+  versehentlich aussortierte Stelle zurueck (`is_active=1`) und
+  protokolliert den Grund.
+- **`stelle_wiedergaenger_pruefen(job_hash, firma, titel, ...)` (#671,
+  beta.86)** — KI-freier DB-Abgleich: ist die „neue" Stelle ein Repost
+  einer schon abgelehnten (gleiche Firma + Titel-Ueberschneidung)?
+  Liefert Treffer + optionales `auto_aussortieren`. Der Befund fliesst
+  auch als Kontext in `fit_analyse`.
 
 ### Bewerbungen
 
@@ -68,8 +81,24 @@ PBP teilt seine Tools in 11 Domain-Module auf:
 - `bewerbung_zu_anfrage_konvertieren` (Recruiter-Inbound)
 - `bewerbungsbericht_exportieren` (PDF/XLSX)
 - `nachfass_planen`, `nachfass_anzeigen`
+  - **beta.83 (#665):** `nachfass_planen` macht jetzt einen
+    Dubletten-Check — kein zweiter Termin fuer dieselbe Bewerbung am
+    selben Tag.
 - `follow_up_erledigen`, `follow_up_verschieben`, `follow_up_hinfaellig`
 - `kennlerngespraech_abschliessen`, `recruiter_anfrage_ablehnen`
+
+### TODOs / Tasks pro Bewerbung (#666, beta.85/90)
+
+Freie Aufgaben mit optionaler Faelligkeit, direkt an einer Bewerbung —
+abgegrenzt von den terminierten Nachfass-Aktionen (`follow_ups`).
+
+- `todo_anlegen(bewerbung_id, titel, ...)` — neue Aufgabe
+- `todos_anzeigen(bewerbung_id?, status?)` — Liste, optional gefiltert
+- `todo_erledigen(task_id, notiz?)` — auf `erledigt` setzen
+- `todo_reaktivieren(task_id)` — zurueck auf `offen`
+
+REST-Pendant: `GET/POST /api/applications/{id}/tasks`,
+`POST /api/tasks/{id}/complete|reopen`, `DELETE /api/tasks/{id}`.
 
 ### Dokumente
 
@@ -80,6 +109,15 @@ PBP teilt seine Tools in 11 Domain-Module auf:
 - `bewerbungs_dokumente_erkennen`
 - `lebenslauf_exportieren`, `lebenslauf_angepasst_exportieren`
 - `anschreiben_exportieren`
+- **Lifecycle (#657/#658, beta.79/80):** `dokument_archivieren`,
+  `dokument_reaktivieren`, `dokumente_bulk_archivieren` — verschieben ein
+  Dokument zwischen `aktiv` / `archiviert` / `veraltet`. Read-Tools
+  filtern per Default auf `aktiv`.
+- **Routing (#643, beta.80):** `dokumente_routing_plan_erstellen`
+  schlaegt pro Dokument die richtige Aktion vor (Profil / Verknuepfen /
+  Termin / Archivieren); `dokument_aktion_ausfuehren` fuehrt eine davon
+  aus; `dokumente_korrespondenz_abschliessen` archiviert reine
+  Benachrichtigungs-Mails gesammelt.
 
 ### Kontakte (#607)
 
@@ -92,6 +130,10 @@ PBP teilt seine Tools in 11 Domain-Module auf:
 ### Suche & Profile
 
 - `suchkriterien_setzen`, `suchkriterien_anzeigen`, `suchkriterien_bearbeiten`
+  - **beta.84 (#667):** vierte Keyword-Kategorie `keywords_minus` —
+    weiche Abwertung (Score-Malus) statt hartem Ausschluss. Plus +
+    Pflicht + Ausschluss (hart) + **Minus (weich)**. Siehe
+    [Suchkriterien](Suchkriterien).
 - `suchprofil_aktualisieren`, `suchprofil_lesen`, `suchprofile_auflisten`
 - `blacklist_anwenden`, `blacklist_verwalten`
 - `keyword_vorschlaege`, `jobtitel_verwalten`, `jobtitel_vorschlagen`
