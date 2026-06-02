@@ -104,7 +104,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | C16 | Pin / Unpin von Top-Kandidaten | — | [Tab-Stellen](Tab-Stellen) | ✅ |
 | C18 | `fit_analyse` mit 3-Stufen-Empfehlung (EMPFOHLEN/BEDINGT/NICHT_EMPFOHLEN) + k.o.-Kriterien | #662 | [Plan-Stellen](Plan-Stellen) | ✅ |
 | C19 | `scoring_vorschau` robust gegen Bracket-Keys mit Einheit (`50km`) | #661 | — | ✅ |
-| C20 | Ablehnungsgruende editierbar: dyn. Whitelist + 4 MCP-Tools + `is_active`-Spalte | #663 | — | 🟨 (Backend ✅ beta.85, Frontend ⬜ beta.86) |
+| C20 | Ablehnungsgruende editierbar: dyn. Whitelist + 4 MCP-Tools + `is_active`-Spalte + Frontend-Tab | #663 | — | ✅ (Backend beta.85, Frontend beta.90) |
 | C21 | `stelle_reaktivieren` MCP-Tool (Anti-DB-Bypass-Lueckenschluss) | #664 | — | ✅ |
 | C17 | Outcome-Signal in `fit_analyse` (Warnung bei aussortierten Aehnlichen) | #648 | [Tab-Stellen](Tab-Stellen) | ✅ |
 
@@ -128,8 +128,8 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | D14 | Interview-Reflexion (eigene Notizen pro Interview-Termin) | — | — | ✅ |
 | D15 | Nachfass-Trigger bei Status ohne Update >7 Tage (Adaptive Hint + Elwosa) | #650 | [Tab-Bewerbungen](Tab-Bewerbungen) | ✅ |
 | D17 | `nachfass_planen` Dubletten-Check (MCP-Teil) | #665 | — | ✅ |
-| D18 | `nachfass_planen` Frontend: Direkt-Abhaken-Button in "Offene Aktionen" | #665 | — | ⬜ (Backend done via REST-Endpoints in beta.85) |
-| D19 | Generisches Task/Todo-System: Schema v45 + 4 MCP-Tools (`todo_*`) + REST-API | #666 | — | 🟨 (Backend ✅ beta.85, Frontend ⬜ beta.86) |
+| D18 | `nachfass_planen` Frontend: Direkt-Abhaken-Button in "Offene Aktionen" | #665 | — | ✅ (Backend beta.85, Frontend beta.90) |
+| D19 | Generisches Task/Todo-System: Schema v45 + 4 MCP-Tools + REST-API + Frontend-Sektion | #666 | — | ✅ (Backend beta.85, Frontend beta.90) |
 
 ## Teil E — Dokumenten-Pipeline
 
