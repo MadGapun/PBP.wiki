@@ -171,7 +171,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | F13 | Elwosa Varianz-Pools (Same-Day-Anti-Repeat) | #614 | [Elwosa](Elwosa) | ✅ |
 | F14 | Elwosa Wiki-Snippets pro Page-Wechsel | #594 | [Elwosa](Elwosa) | ✅ |
 | F15 | Elwosa Ollama-Live-Generierung + Claude-Eskalation statt leerem Pool (Architektur-Umbau) | #669 | — | ⬜ |
-| F16 | Wiedergaenger-Erkenner: Ollama-Vorabfilter gegen Aussortier-Historie (Firma+Domaene schon X-mal mit Grund Y verworfen) | #671 | — | ⬜ |
+| F16 | Wiedergaenger-Erkenner: KI-freier DB-Check (Ebene 0) + Claude-Kontext in fit_analyse (Ebene 2). Firma+Domaene schon X-mal mit Grund Y verworfen | #671 | — | ✅ (Ebene 0+2; Ollama-Ebene 1 optional ⬜) |
 | F15 | Lern-System: Pattern-Analyse aus User-Aktivitaet (LLM, opt-in Telemetrie) | #594 | [Lern-System](Lern-System) | ✅ |
 
 ## Teil G — Frontend & Dashboard
