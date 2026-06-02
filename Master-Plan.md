@@ -78,7 +78,9 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | B17 | **Neuer Adapter: Adzuna API** (REST, kostenlos, deutsche Stellen) | #654 | [Jobportale](Jobportale) | ✅ |
 | B18 | Playwright-Adapter fuer SPA-Quellen (gulp/kimeta/heise_jobs) — bewusst zurueckgestellt, siehe [Optimierung](Master-Plan-Optimierung#reihenfolge-trade-offs) | #656 | — | ⏸ |
 | B19 | Minus-Keywords: weiche Score-Abwertung zusaetzlich zu harten Ausschluss-Keywords (Backend: Tools + Scoring) | #667 | — | ✅ |
-| B20 | Minus-Keywords Frontend-Sektion + scoring_konfigurieren-Slider fuer minus-Gewicht | #667 | — | ⬜ |
+| B20 | Minus-Keywords Frontend-Sektion + scoring_konfigurieren-Slider fuer minus-Gewicht | #667 | — | ⬜ (Backend ✅ beta.84, Frontend ⬜ beta.86) |
+| B21 | Scraper-Auto-Skip bei `consecutive_failures >= 5` (Total-Timeout-Bugfix) | #668 | — | ✅ |
+| B22 | `stelle_manuell_anlegen` Duplikat-Erkennung verfeinern (Titel-Aehnlichkeit statt nur Firma+Keyword, URL als starkes Signal, `force=true`-Override statt hartem Block) | #670 | — | ⬜ |
 
 ## Teil C — Stellen-Lifecycle & Bewertung
 
@@ -102,7 +104,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | C16 | Pin / Unpin von Top-Kandidaten | — | [Tab-Stellen](Tab-Stellen) | ✅ |
 | C18 | `fit_analyse` mit 3-Stufen-Empfehlung (EMPFOHLEN/BEDINGT/NICHT_EMPFOHLEN) + k.o.-Kriterien | #662 | [Plan-Stellen](Plan-Stellen) | ✅ |
 | C19 | `scoring_vorschau` robust gegen Bracket-Keys mit Einheit (`50km`) | #661 | — | ✅ |
-| C20 | Ablehnungsgruende editierbar in Einstellungen (UI) + dynamische Whitelist | #663 | — | ⬜ (Teil 1) |
+| C20 | Ablehnungsgruende editierbar: dyn. Whitelist + 4 MCP-Tools + `is_active`-Spalte | #663 | — | 🟨 (Backend ✅ beta.85, Frontend ⬜ beta.86) |
 | C21 | `stelle_reaktivieren` MCP-Tool (Anti-DB-Bypass-Lueckenschluss) | #664 | — | ✅ |
 | C17 | Outcome-Signal in `fit_analyse` (Warnung bei aussortierten Aehnlichen) | #648 | [Tab-Stellen](Tab-Stellen) | ✅ |
 
@@ -126,8 +128,8 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | D14 | Interview-Reflexion (eigene Notizen pro Interview-Termin) | — | — | ✅ |
 | D15 | Nachfass-Trigger bei Status ohne Update >7 Tage (Adaptive Hint + Elwosa) | #650 | [Tab-Bewerbungen](Tab-Bewerbungen) | ✅ |
 | D17 | `nachfass_planen` Dubletten-Check (MCP-Teil) | #665 | — | ✅ |
-| D18 | `nachfass_planen` Frontend: Direkt-Abhaken-Button in "Offene Aktionen" | #665 | — | ⬜ |
-| D19 | Generisches Task/Todo-System pro Bewerbung (eigene `tasks`-Tabelle + 3 MCP-Tools + Frontend) | #666 | — | ⬜ |
+| D18 | `nachfass_planen` Frontend: Direkt-Abhaken-Button in "Offene Aktionen" | #665 | — | ⬜ (Backend done via REST-Endpoints in beta.85) |
+| D19 | Generisches Task/Todo-System: Schema v45 + 4 MCP-Tools (`todo_*`) + REST-API | #666 | — | 🟨 (Backend ✅ beta.85, Frontend ⬜ beta.86) |
 
 ## Teil E — Dokumenten-Pipeline
 
@@ -168,6 +170,8 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | F12 | Elwosa Tonfall-Modi (aus/sachlich/minimal/humorvoll) | #612 | [Elwosa](Elwosa) | ✅ |
 | F13 | Elwosa Varianz-Pools (Same-Day-Anti-Repeat) | #614 | [Elwosa](Elwosa) | ✅ |
 | F14 | Elwosa Wiki-Snippets pro Page-Wechsel | #594 | [Elwosa](Elwosa) | ✅ |
+| F15 | Elwosa Ollama-Live-Generierung + Claude-Eskalation statt leerem Pool (Architektur-Umbau) | #669 | — | ⬜ |
+| F16 | Wiedergaenger-Erkenner: Ollama-Vorabfilter gegen Aussortier-Historie (Firma+Domaene schon X-mal mit Grund Y verworfen) | #671 | — | ⬜ |
 | F15 | Lern-System: Pattern-Analyse aus User-Aktivitaet (LLM, opt-in Telemetrie) | #594 | [Lern-System](Lern-System) | ✅ |
 
 ## Teil G — Frontend & Dashboard
