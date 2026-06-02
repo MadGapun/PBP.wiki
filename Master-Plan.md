@@ -78,7 +78,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | B17 | **Neuer Adapter: Adzuna API** (REST, kostenlos, deutsche Stellen) | #654 | [Jobportale](Jobportale) | ✅ |
 | B18 | Playwright-Adapter fuer SPA-Quellen (gulp/kimeta/heise_jobs) — bewusst zurueckgestellt, siehe [Optimierung](Master-Plan-Optimierung#reihenfolge-trade-offs) | #656 | — | ⏸ |
 | B19 | Minus-Keywords: weiche Score-Abwertung zusaetzlich zu harten Ausschluss-Keywords (Backend: Tools + Scoring) | #667 | — | ✅ |
-| B20 | Minus-Keywords Frontend-Sektion + scoring_konfigurieren-Slider fuer minus-Gewicht | #667 | — | ⬜ (Backend ✅ beta.84, Frontend ⬜ beta.86) |
+| B20 | Minus-Keywords Frontend-Sektion + Gewicht-Slider | #667 | — | ✅ (Backend beta.84, Frontend beta.89) |
 | B21 | Scraper-Auto-Skip bei `consecutive_failures >= 5` (Total-Timeout-Bugfix) | #668 | — | ✅ |
 | B22 | `stelle_manuell_anlegen` Duplikat-Erkennung verfeinern (Titel-Aehnlichkeit statt nur Firma+Keyword, URL als starkes Signal, `force=true`-Override statt hartem Block) | #670 | — | ✅ |
 
