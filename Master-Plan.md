@@ -98,6 +98,9 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | C14 | `stellen_qualitaet_pruefen` (URL-Health + Beschreibungs-Vollstaendigkeit) | #645 | [Stellen-Qualitaet](Stellen-Qualitaet) | 🟨 (beta.73, beta.72 noch nicht) |
 | C15 | Adaptive Hints "Score unsicher / Beschreibung fehlt" | #594 | [Lern-System](Lern-System) | ✅ |
 | C16 | Pin / Unpin von Top-Kandidaten | — | [Tab-Stellen](Tab-Stellen) | ✅ |
+| C18 | `fit_analyse` mit 3-Stufen-Empfehlung (EMPFOHLEN/BEDINGT/NICHT_EMPFOHLEN) + k.o.-Kriterien | #662 | [Plan-Stellen](Plan-Stellen) | ✅ |
+| C19 | `scoring_vorschau` robust gegen Bracket-Keys mit Einheit (`50km`) | #661 | — | ✅ |
+| C20 | Ablehnungsgruende editierbar in Einstellungen (UI) + dynamische Whitelist | #663 | — | ⬜ (Teil 1) |
 | C17 | Outcome-Signal in `fit_analyse` (Warnung bei aussortierten Aehnlichen) | #648 | [Tab-Stellen](Tab-Stellen) | ✅ |
 
 ## Teil D — Bewerbungs-Lifecycle
@@ -193,6 +196,8 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | H10 | Slow-Call-WARNING ins Server-Log (>= 5s) | #636 | — | ✅ |
 | H11 | Wall-Clock-Budget fuer Bulk-Tools (90s/180s) | #646 | [FAQ](FAQ#646) | ✅ |
 | H12 | `pbp_capabilities` Tool-Count-Sync (gesamt 152 vs. kuratiert 95 transparent) | #647 | — | ✅ |
+| H13 | `profil_bearbeiten`: Umlaut-Normalisierung fuer aktion/bereich | #659 | — | ✅ |
+| H14 | CLAUDE.md: hartes Verbot eigener Ablehnungsgruende + Fit-Verdict-Stil | #663 #662 | — | ✅ |
 
 ## Teil I — Distribution & Installer
 
