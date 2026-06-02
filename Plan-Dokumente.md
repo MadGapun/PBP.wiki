@@ -1,12 +1,42 @@
 # Plan E — Dokumenten-Pipeline
 
 > Issue-Level-Detail zu Cluster E aus dem [Master-Plan](Master-Plan).
-> Stand: 2026-06-02 (beta.79 in Arbeit).
+> Stand: 2026-06-02 (beta.80).
 
 ## Status-Zusammenfassung
 
-12 von 13 Positionen ✅. Offen:
-- **E11 — alle bewerbungsrelevanten Dokumenttypen abdecken (#643)** ⬜ (Phase 3)
+**Cluster E komplett: 13 von 13 ✅.** Phase 1 (#658, beta.78), Phase 2
+(#657, beta.79), Phase 3 (#643, beta.80) abgeschlossen.
+
+## Phase 3 abgeschlossen (beta.80, E11, #643)
+
+`/dokumente_verarbeiten` routet jetzt nach `doc_type` und triggert pro Typ
+die passende PBP-Aktion — statt nur "Profildaten extrahieren".
+
+Neuer Routing-Plan `dokumente_routing_plan_erstellen(archiv=False)` gruppiert
+alle noch-nicht-fertig-verarbeiteten Docs nach abgeleiteter Aktion
+(profil_extraktion, termin_anlegen, bewerbung_status_setzen,
+eingangsbestaetigung, bewerbung_erfassen, noop_korrespondenz_abschliessen).
+
+`dokumente_batch_analysieren(routing_modus=True)` (Opt-in) sendet pro Doku
+einen `routing`-Hint mit konkreter Aktion mit. Default `routing_modus=False`
+bleibt das alte Profildaten-Verhalten.
+
+Neuer Wrapper `dokument_aktion_ausfuehren(dokument_id, aktion, args)` delegiert
+an die bestehenden MCP-Tools (`meeting_hinzufuegen`, `bewerbung_status_aendern`,
+`bewerbung_erstellen`) — inklusive aller Lifecycle-Hooks (Auto-Veralten aus
+#657 greift automatisch beim Status-Wechsel). Setzt am Ende immer
+`extraction_status='angewendet'`.
+
+Rauschen-Heuristik `services/document_handlers.is_pure_notification()` erkennt
+LinkedIn-/XING-Digest-Mails und Mail-Robot-Pushes. Hook im Mail-Import
+(`dashboard.py:_build_email_document_context` + Ordner-Import + Mail-Upload):
+Treffer → direkt `lifecycle='archiviert'`. Reversibel via `dokument_reaktivieren`.
+Konservativ-defensiv (klare Treffer nur), Umlaut-normalisiert,
+**keine externen Calls — alles lokal**.
+
+MCP-Tool-Count: 159 → **161**. Tests: +16 in `tests/test_v17_routing_643.py`.
+Volle Suite: 1526 passed, 1 skipped. **Cluster E komplett abgeschlossen.**
 
 ## Phase 2 abgeschlossen (beta.79, E16, #657)
 
@@ -81,6 +111,7 @@ nach `doc_type` und triggert typspezifische Aktionen.
 | #655 | Doku-Typen erweitern + Per-Typ-Handler-System (E14) | ✅ |
 | #658 | Korrespondenz-Docs bleiben auf `basis_analysiert` haengen (E15) | ✅ |
 | #657 | Lifecycle-Spalte `aktiv`/`archiviert`/`veraltet` (E16) | ✅ |
+| #643 | Doku-Routing nach `doc_type` + typspezifische Aktionen (E11) | ✅ |
 
 ## Tests
 
@@ -90,18 +121,19 @@ nach `doc_type` und triggert typspezifische Aktionen.
 - `tests/test_v17_doc_lifecycle_658.py` (E15, beta.78)
 - `tests/test_v17_optimierungen_beta76.py` (E12 + #658-Adaption)
 - `tests/test_v17_lifecycle_657.py` (E16, beta.79)
+- `tests/test_v17_routing_643.py` (E11, beta.80)
 
 ## Naechste Iteration
 
-**E11 (#643, Phase 3):** `/dokumente_verarbeiten` routet nach `doc_type`
-und triggert typspezifische Aktionen (Einladung → `meeting_hinzufuegen`,
-Absage → Status, Recruiter-Anfrage → erfassen + Antwort-Entwurf,
-Eingangsbestaetigung → Status). Aufbauend auf `services/document_handlers.py`
-(E14, beta.77) und der Lifecycle-Struktur (E16, beta.79).
+Cluster E ist abgeschlossen. Naechste Iterationen koennten betreffen:
 
-Optional in derselben Phase: **Rauschen-Heuristik beim Import**
-(LinkedIn-/XING-Digest-Mails direkt `lifecycle=archiviert` setzen,
-sodass sie gar nicht erst im Analyse-Plan landen).
+- **Frontend-UI** fuer Routing-Plan + Aktion-Ausfuehrer + Archiv-Toggle.
+  Aktuell laeuft alles ueber den Claude-Workflow + MCP-Tools.
+- **LLM-basierte Klassifikation** im Routing — aktuell rein regex/keyword-
+  basiert. Falls die Trefferquote zu niedrig wird, koennte ein Ollama-Schritt
+  zwischen E12 (Tiefenanalyse) und E11 (Routing) eingezogen werden.
+- **Erweiterung der Rauschen-Heuristik** um weitere Quellen-Pattern, sobald
+  False-Negatives auffallen. Aktuell konservativ-defensiv.
 
 ---
 

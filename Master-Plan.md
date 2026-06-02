@@ -134,7 +134,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | E8 | Mail-Anhang-Auto-Extract zu Dokumenten + Verknuepfung | — | — | ✅ |
 | E9 | Auto-Klassifikation eingehender Mails via Lokale AI | — | [Lokale-KI](Lokale-KI) | ✅ |
 | E10 | Doku-Integrity-Check (DB-Eintrag vs. Datei auf Disk + Auto-Fix) | #441 | — | ✅ |
-| E11 | Dokumente verarbeiten — alle bewerbungsrelevanten Typen (Einladungen/Absagen/Termine) | #643 | — | ⬜ |
+| E11 | Dokumente verarbeiten — alle bewerbungsrelevanten Typen (Einladungen/Absagen/Termine) | #643 | [Plan-Dokumente](Plan-Dokumente) | ✅ |
 | E12 | Auto-Tiefenanalyse-Step fuer `basis_analysiert`-Dokumente (max N/Lauf) | #651 | — | ✅ |
 | E13 | Few-Shot fuer Recruiter-Anfrage-Klassifikator (Recall-Problem fixen) | #649 | — | ✅ |
 | E14 | Doku-Typen erweitern + Per-Typ-Handler-System | #655 | [Profil-aus-Dokumenten](Profil-aus-Dokumenten) | ✅ |
