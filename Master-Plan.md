@@ -101,6 +101,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | C18 | `fit_analyse` mit 3-Stufen-Empfehlung (EMPFOHLEN/BEDINGT/NICHT_EMPFOHLEN) + k.o.-Kriterien | #662 | [Plan-Stellen](Plan-Stellen) | ✅ |
 | C19 | `scoring_vorschau` robust gegen Bracket-Keys mit Einheit (`50km`) | #661 | — | ✅ |
 | C20 | Ablehnungsgruende editierbar in Einstellungen (UI) + dynamische Whitelist | #663 | — | ⬜ (Teil 1) |
+| C21 | `stelle_reaktivieren` MCP-Tool (Anti-DB-Bypass-Lueckenschluss) | #664 | — | ✅ |
 | C17 | Outcome-Signal in `fit_analyse` (Warnung bei aussortierten Aehnlichen) | #648 | [Tab-Stellen](Tab-Stellen) | ✅ |
 
 ## Teil D — Bewerbungs-Lifecycle
