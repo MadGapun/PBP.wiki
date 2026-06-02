@@ -80,7 +80,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | B19 | Minus-Keywords: weiche Score-Abwertung zusaetzlich zu harten Ausschluss-Keywords (Backend: Tools + Scoring) | #667 | — | ✅ |
 | B20 | Minus-Keywords Frontend-Sektion + scoring_konfigurieren-Slider fuer minus-Gewicht | #667 | — | ⬜ (Backend ✅ beta.84, Frontend ⬜ beta.86) |
 | B21 | Scraper-Auto-Skip bei `consecutive_failures >= 5` (Total-Timeout-Bugfix) | #668 | — | ✅ |
-| B22 | `stelle_manuell_anlegen` Duplikat-Erkennung verfeinern (Titel-Aehnlichkeit statt nur Firma+Keyword, URL als starkes Signal, `force=true`-Override statt hartem Block) | #670 | — | ⬜ |
+| B22 | `stelle_manuell_anlegen` Duplikat-Erkennung verfeinern (Titel-Aehnlichkeit statt nur Firma+Keyword, URL als starkes Signal, `force=true`-Override statt hartem Block) | #670 | — | ✅ |
 
 ## Teil C — Stellen-Lifecycle & Bewertung
 
