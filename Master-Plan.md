@@ -139,7 +139,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | E13 | Few-Shot fuer Recruiter-Anfrage-Klassifikator (Recall-Problem fixen) | #649 | — | ✅ |
 | E14 | Doku-Typen erweitern + Per-Typ-Handler-System | #655 | [Profil-aus-Dokumenten](Profil-aus-Dokumenten) | ✅ |
 | E15 | Dokument-Lifecycle Reparatur: `basis_analysiert` → `angewendet` fuer Korrespondenz entkoppeln | #658 | [Plan-Dokumente](Plan-Dokumente) | ✅ |
-| E16 | Lifecycle-Spalte `aktiv`/`archiviert`/`veraltet` + Auto-Veralten | #657 | [Plan-Dokumente](Plan-Dokumente) | ⬜ |
+| E16 | Lifecycle-Spalte `aktiv`/`archiviert`/`veraltet` + Auto-Veralten | #657 | [Plan-Dokumente](Plan-Dokumente) | ✅ |
 
 ## Teil F — Lokale KI & Elwosa
 

@@ -1,13 +1,37 @@
 # Plan E — Dokumenten-Pipeline
 
 > Issue-Level-Detail zu Cluster E aus dem [Master-Plan](Master-Plan).
-> Stand: 2026-06-02 (beta.78 in Arbeit).
+> Stand: 2026-06-02 (beta.79 in Arbeit).
 
 ## Status-Zusammenfassung
 
-11 von 13 Positionen ✅. Offen:
+12 von 13 Positionen ✅. Offen:
 - **E11 — alle bewerbungsrelevanten Dokumenttypen abdecken (#643)** ⬜ (Phase 3)
-- **E16 — Lifecycle-Spalte `aktiv`/`archiviert`/`veraltet` (#657)** ⬜ (Phase 2)
+
+## Phase 2 abgeschlossen (beta.79, E16, #657)
+
+`documents` bekommt die orthogonale Spalte `lifecycle` mit drei Werten:
+`aktiv` (Default) / `archiviert` (manuell ausgeblendet) / `veraltet` (auto
+beim Bewerbungs-Statuswechsel auf `abgelehnt`/`abgelaufen`/`zurueckgezogen`).
+Schema v43 → v44, additiv, idempotent, mit automatischem Backup vor
+Migration.
+
+Default-Filter `lifecycle='aktiv'` in den drei Read-Tools (`analyse_plan_erstellen`,
+`dokumente_batch_analysieren`, `dokumente_zur_analyse`). Mit `archiv=True`
+werden archivierte/veraltete Docs wieder einbezogen — analog zu
+`bewerbungen_anzeigen(archiv=True)`.
+
+Drei neue MCP-Tools: `dokument_archivieren(grund='')`, `dokument_reaktivieren`,
+`dokumente_bulk_archivieren(filter_doc_type, filter_extraction_status, dry_run=True, max_treffer=200)`.
+Alle drei sind **DB-only** — physische Dateien werden NIE angefasst.
+Reversibel.
+
+Auto-Veralten-Hook in `bewerbung_status_aendern`: bei End-Stati werden die
+mit der Bewerbung verknuepften Docs auf `lifecycle=veraltet` gesetzt. Schema-
+Hinweis: `documents.linked_application_id` ist 1:1, "exklusiv" ist damit
+schemamaessig garantiert.
+
+MCP-Tool-Count: 156 → **159**. Tests: +18 in `tests/test_v17_lifecycle_657.py`.
 
 ## Phase 1 abgeschlossen (beta.78, E15, #658)
 
@@ -56,7 +80,7 @@ nach `doc_type` und triggert typspezifische Aktionen.
 | #651 | Auto-Tiefenanalyse-Step (E12) | ✅ |
 | #655 | Doku-Typen erweitern + Per-Typ-Handler-System (E14) | ✅ |
 | #658 | Korrespondenz-Docs bleiben auf `basis_analysiert` haengen (E15) | ✅ |
-| **#657** | **Lifecycle-Spalte `aktiv`/`archiviert`/`veraltet` (E16)** | ⬜ |
+| #657 | Lifecycle-Spalte `aktiv`/`archiviert`/`veraltet` (E16) | ✅ |
 
 ## Tests
 
@@ -65,20 +89,19 @@ nach `doc_type` und triggert typspezifische Aktionen.
 - `tests/test_v170_beta22_*.py`
 - `tests/test_v17_doc_lifecycle_658.py` (E15, beta.78)
 - `tests/test_v17_optimierungen_beta76.py` (E12 + #658-Adaption)
+- `tests/test_v17_lifecycle_657.py` (E16, beta.79)
 
 ## Naechste Iteration
 
-**E16 (#657, Phase 2):** Lifecycle-Spalte `aktiv`/`archiviert`/`veraltet` als
-orthogonale Dimension zum Extraktions-Status. Default-Filter "nur aktiv" in
-`analyse_plan_erstellen`/`dokumente_batch_analysieren`/`dokumente_zur_analyse`,
-neue Tools `dokument_archivieren`/`reaktivieren`/`dokumente_bulk_archivieren`,
-Auto-Veralten beim Bewerbungs-Statuswechsel auf abgelehnt/abgelaufen/zurueckgezogen.
-DB-Migration mit Backup.
+**E11 (#643, Phase 3):** `/dokumente_verarbeiten` routet nach `doc_type`
+und triggert typspezifische Aktionen (Einladung → `meeting_hinzufuegen`,
+Absage → Status, Recruiter-Anfrage → erfassen + Antwort-Entwurf,
+Eingangsbestaetigung → Status). Aufbauend auf `services/document_handlers.py`
+(E14, beta.77) und der Lifecycle-Struktur (E16, beta.79).
 
-**E11 (#643, Phase 3):** `/dokumente_verarbeiten` routet nach `doc_type` und
-triggert typspezifische Aktionen (Einladung → `meeting_hinzufuegen`,
-Absage → Status, Recruiter-Anfrage → erfassen + Antwort-Entwurf).
-Aufbauend auf `services/document_handlers.py` (E14, beta.77).
+Optional in derselben Phase: **Rauschen-Heuristik beim Import**
+(LinkedIn-/XING-Digest-Mails direkt `lifecycle=archiviert` setzen,
+sodass sie gar nicht erst im Analyse-Plan landen).
 
 ---
 
