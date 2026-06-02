@@ -77,7 +77,8 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | B16 | Eigene Karriereseiten-URLs als Custom-Source | #627 | — | ⬜ |
 | B17 | **Neuer Adapter: Adzuna API** (REST, kostenlos, deutsche Stellen) | #654 | [Jobportale](Jobportale) | ✅ |
 | B18 | Playwright-Adapter fuer SPA-Quellen (gulp/kimeta/heise_jobs) — bewusst zurueckgestellt, siehe [Optimierung](Master-Plan-Optimierung#reihenfolge-trade-offs) | #656 | — | ⏸ |
-| B19 | Minus-Keywords: weiche Score-Abwertung zusaetzlich zu harten Ausschluss-Keywords (Suchkriterien-Schema + Scoring + 3 MCP-Tools + Frontend) | #667 | — | ⬜ |
+| B19 | Minus-Keywords: weiche Score-Abwertung zusaetzlich zu harten Ausschluss-Keywords (Backend: Tools + Scoring) | #667 | — | ✅ |
+| B20 | Minus-Keywords Frontend-Sektion + scoring_konfigurieren-Slider fuer minus-Gewicht | #667 | — | ⬜ |
 
 ## Teil C — Stellen-Lifecycle & Bewertung
 
