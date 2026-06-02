@@ -77,6 +77,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | B16 | Eigene Karriereseiten-URLs als Custom-Source | #627 | — | ⬜ |
 | B17 | **Neuer Adapter: Adzuna API** (REST, kostenlos, deutsche Stellen) | #654 | [Jobportale](Jobportale) | ✅ |
 | B18 | Playwright-Adapter fuer SPA-Quellen (gulp/kimeta/heise_jobs) — bewusst zurueckgestellt, siehe [Optimierung](Master-Plan-Optimierung#reihenfolge-trade-offs) | #656 | — | ⏸ |
+| B19 | Minus-Keywords: weiche Score-Abwertung zusaetzlich zu harten Ausschluss-Keywords (Suchkriterien-Schema + Scoring + 3 MCP-Tools + Frontend) | #667 | — | ⬜ |
 
 ## Teil C — Stellen-Lifecycle & Bewertung
 
@@ -123,6 +124,9 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | D13 | Mail-Doku-Verknuepfung (`email_verknuepfen` mit getrennten ID-Raeumen) | #644 | — | ✅ |
 | D14 | Interview-Reflexion (eigene Notizen pro Interview-Termin) | — | — | ✅ |
 | D15 | Nachfass-Trigger bei Status ohne Update >7 Tage (Adaptive Hint + Elwosa) | #650 | [Tab-Bewerbungen](Tab-Bewerbungen) | ✅ |
+| D17 | `nachfass_planen` Dubletten-Check (MCP-Teil) | #665 | — | ✅ |
+| D18 | `nachfass_planen` Frontend: Direkt-Abhaken-Button in "Offene Aktionen" | #665 | — | ⬜ |
+| D19 | Generisches Task/Todo-System pro Bewerbung (eigene `tasks`-Tabelle + 3 MCP-Tools + Frontend) | #666 | — | ⬜ |
 
 ## Teil E — Dokumenten-Pipeline
 
