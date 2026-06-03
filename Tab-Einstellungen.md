@@ -61,6 +61,28 @@ Dazu: Status-Anzeige aller 9 Auto-Engine-Steps (Expire, Followup,
 Mail-Klassifikation, Doku-Klassifikation, Pattern-Analyse,
 Scraper-Probe, Contact-Extract, Refetch-Beschreibungen, Elwosa).
 
+### Automatik im Hintergrund — Scheduler (#677/#678, beta.94)
+
+Eigene Karte „Automatik im Hintergrund" mit zwei Tasks, deren Intervall du
+frei waehlst (Aus / Taeglich / Alle 3 Tage / Woechentlich / Alle 2 Wochen /
+Monatlich). Je Task: Anzeige „letzter / naechster Lauf" + ein **Jetzt-Button**.
+
+- **Interne Jobsuche** (#678) — startet die Suche nach Zeitplan, aber **nur
+  auf den internen Scraper-Quellen**. Login-/Browser-Quellen (LinkedIn,
+  StepStone, XING, Indeed, ...) bleiben aussen vor und werden weiter manuell
+  ueber die Chrome-Extension angesteuert.
+- **Ollama lernt** (#677) — stoesst die Pattern-/Doku-Analyse periodisch an
+  (der bisher nur manuelle „Sofort-Lauf"). Greift nur, wenn der Lern-Modus
+  (Datenschutz-Tab) an ist und eine lokale AI laeuft.
+
+> **Wichtig:** Der Scheduler laeuft im MCP-Server — also **nur, solange
+> Claude Desktop offen ist** (kein Windows-Dienst rund um die Uhr). Ist
+> Claude Desktop aus, ruht die Automatik und holt faellige Laeufe beim
+> naechsten Start nach.
+
+Ueber Claude steuerbar: `automatik_status`, `automatik_setzen(jobsuche_
+intervall_tage=..., lernen_intervall_tage=...)`.
+
 ## 4. Bewertung — Ablehnungsgruende-Editor (#663, beta.85/90)
 
 Hier verwaltest du, mit welchen Gruenden Stellen als „passt nicht"
