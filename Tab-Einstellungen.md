@@ -139,6 +139,12 @@ Volle Transparenz ueber den Umgang mit deinen Daten:
 PBP speichert alle Daten lokal. Keine Cloud, keine Telemetrie ohne
 explizite Zustimmung.
 
+> **Telemetrie ueber Claude steuerbar (beta.93):** Stand abfragen mit
+> `telemetrie_status`, an/aus mit `telemetrie_setzen(aktiv=False)`. Das ist
+> auch der Recovery-Pfad, falls der Datenschutz-Tab mal nicht erreichbar
+> ist. Seit beta.93 faengt ausserdem eine App-weite Fehlergrenze einen
+> einzelnen Tab-Absturz ab — die Sidebar bleibt immer bedienbar (#676).
+
 ## 8. Logs
 
 Einsicht in die Runtime-Logs. Hilfreich zur Fehlersuche.

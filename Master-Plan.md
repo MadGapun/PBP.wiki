@@ -194,13 +194,14 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | G9 | Sidebar-Menue-Vorrang-Fix | #625 | — | ✅ |
 | G10 | Ollama-Leistung-Card in Einstellungen | #638 | [Lokale-KI](Lokale-KI) | ✅ |
 | G11 | Onboarding-Hints fuer ungenutzte Features (Suchprofile, Aufwand, Reflexion) — Backend: ✅, Frontend folgt | #652 | [MCP-Tools](MCP-Tools) | 🟨 |
+| G12 | App-weite ErrorBoundary (ein Tab-Crash blankt nie die ganze App, Sidebar bleibt) + White-Screen-Fix (fehlender `SelectInput`-Import im Datenschutz-Tab) + Telemetrie-MCP (`telemetrie_status`/`_setzen`) als Recovery. User-Test-Fix | #676 | [Tab-Einstellungen](Tab-Einstellungen) | ✅ (beta.93) |
 
 ## Teil H — MCP-Layer & Diagnose
 
 | Nr | Funktion | Issue | Wiki | Status |
 |---|---|---|---|---|
 | H1 | FastMCP-Server-Setup mit 11 Tool-Modulen | — | [MCP-Tools](MCP-Tools) | ✅ |
-| H2 | 171 MCP-Tools (volle UI-Parity) | mehrere | [MCP-Tools](MCP-Tools) | ✅ |
+| H2 | 174 MCP-Tools (volle UI-Parity) | mehrere | [MCP-Tools](MCP-Tools) | ✅ |
 | H3 | 24 Prompts (vorgefertigte Workflow-Starter) | — | [MCP-Tools](MCP-Tools) | ✅ |
 | H4 | `pbp_capabilities` (kuratierte Tool-Uebersicht) | #514 | — | ✅ |
 | H5 | `pbp_diagnose` (Gesundheits-Check + Auto-Fix) | mehrere | — | ✅ |
@@ -300,7 +301,7 @@ Solange ein Punkt fehlt, bleibt die Position 🟨 oder ⬜. Diese Disziplin ist 
 - **Wiki-Vollstaendigkeit:** Stub-Verweise werden ergaenzt sobald die Position fertig ist.
 - **Issue-Verlinkung:** Jede Position verweist auf das relevante GitHub-Issue (wenn vorhanden).
 - **Test-Anzahl:** wird im CI gemessen (aktuell **1611 passed, 1 skipped**).
-- **MCP-Tool-Count:** aktuell **171 Tools, 24 Prompts**, `pbp_capabilities` ist die kuratierte Uebersicht.
+- **MCP-Tool-Count:** aktuell **174 Tools, 24 Prompts**, `pbp_capabilities` ist die kuratierte Uebersicht.
 - **QA-Selbsttest (beta.90):** voller Test-Lauf + Migration v43→v45 auf einer Real-DB-Kopie + 10/10 REST-Endpoints (FastAPI-TestClient) gruen. Wiki-Drift (beta.74→beta.90) korrigiert, beta.78-90-Features user-seitig dokumentiert. Details: [`docs/QA-Audit-beta90.md`](https://github.com/MadGapun/PBP/blob/main/docs/QA-Audit-beta90.md).
 
 ---
