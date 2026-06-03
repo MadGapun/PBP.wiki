@@ -106,6 +106,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | C19 | `scoring_vorschau` robust gegen Bracket-Keys mit Einheit (`50km`) | #661 | — | ✅ |
 | C20 | Ablehnungsgruende editierbar: dyn. Whitelist + 4 MCP-Tools + `is_active`-Spalte + Frontend-Tab | #663 | — | ✅ (Backend beta.85, Frontend beta.90) |
 | C21 | `stelle_reaktivieren` MCP-Tool (Anti-DB-Bypass-Lueckenschluss) | #664 | — | ✅ |
+| C22 | Ablehnungsgruende loeschen (mit Pflicht-Neuzuordnung) + umbenennen (Cascade auf jobs, Merge) + `ablehnungsgrund_loeschen`-Tool. User-Test-Fix | #663 | [Tab-Einstellungen](Tab-Einstellungen) | ✅ (beta.92) |
 | C17 | Outcome-Signal in `fit_analyse` (Warnung bei aussortierten Aehnlichen) | #648 | [Tab-Stellen](Tab-Stellen) | ✅ |
 
 ## Teil D — Bewerbungs-Lifecycle

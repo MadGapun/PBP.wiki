@@ -70,9 +70,17 @@ dieser Tab macht sie **editierbar**:
 
 - **Liste aller Gruende** — sortiert nach Haeufigkeit, mit Nutzungs-Zaehler
   (`12x`) und Badge **eigen** fuer selbst angelegte.
+- **Umbenennen** (Stift, beta.92) — z.B. um einen Tippfehler zu
+  korrigieren. Die bereits so aussortierten Stellen werden **mitgezogen**
+  (der falsche Wert verschwindet aus den Daten). Triffst du dabei den
+  Namen eines schon vorhandenen Grunds, werden beide zusammengefuehrt.
 - **Deaktivieren / Aktivieren** — ein Klick. Deaktivierte Gruende
   bleiben in der **Statistik erhalten**, werden Claude aber nicht mehr
-  vorgeschlagen (`is_active=0`).
+  vorgeschlagen (`is_active=0`). Du bekommst jetzt ein Toast-Feedback.
+- **Loeschen** (Papierkorb, beta.92) — entfernt den Grund ganz. Sind ihm
+  schon Stellen zugeordnet, fragt ein Dialog, welchem **anderen** Grund
+  diese Stellen kuenftig zugeordnet werden (Default `sonstiges`) — so
+  bleibt keine Stelle ohne gueltigen Grund.
 - **Neuer Grund** — Eingabefeld (snake_case empfohlen, z.B.
   `kein_homeoffice`) + „Hinzufuegen".
 
@@ -83,8 +91,10 @@ erweiterst **du** die Whitelist kontrolliert — Claude uebernimmt deine
 aktiven Gruende automatisch aus der `verfuegbare_gruende`-Antwort von
 `stelle_bewerten`.
 
-REST/MCP: `GET/POST /api/dismiss-reasons`,
-`PATCH /api/dismiss-reasons/{id}` (umbenennen / `is_active` setzen).
+REST/MCP: `GET/POST /api/dismiss-reasons`, `PATCH /api/dismiss-reasons/{id}`
+(umbenennen mit Cascade / `is_active`), `DELETE /api/dismiss-reasons/{id}`
+(Body `reassign_to`). MCP: `ablehnungsgrund_anlegen`, `_umbenennen`,
+`_aktivieren_setzen`, `_loeschen` (beta.92), `ablehnungsgruende_anzeigen`.
 
 ## 5. System
 
