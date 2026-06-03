@@ -5,7 +5,7 @@
 
 ## Status-Zusammenfassung
 
-Alle Positionen ✅ (D1-D19). Bewerbungs-Lifecycle ist stabil und produktiv (~92 Bewerbungen in der Real-DB). D17-D19 sind aus beta.83-90.
+D1-D19 sind ✅ (Bewerbungs-Lifecycle stabil und produktiv, ~92 Bewerbungen in der Real-DB; D17-D19 aus beta.83-90). D20-D22 sind ⬜ — Recherche-Persistenz-Cluster, aufgenommen am 2026-06-03 (siehe unten).
 
 ### Ergaenzungen seit beta.74
 
@@ -45,6 +45,20 @@ Alle Positionen ✅ (D1-D19). Bewerbungs-Lifecycle ist stabil und produktiv (~92
 
 - `tests/test_v17_phantom_applications_642.py`
 - Zahlreiche in `tests/test_v16*_*.py` und `tests/test_v170_*.py`
+
+## Offen: Recherche-Persistenz (D20-D22) — aufgenommen 2026-06-03
+
+Gefunden waehrend einer Firmenrecherche zu einer aktiven Bewerbung: `recherche_speichern()` legt das Ergebnis nicht dort ab, wo das Frontend es liest. Befund per Direkt-SQL verifiziert.
+
+| Nr | Issue | Problem | Soll |
+|---|---|---|---|
+| D20 | #672 | `recherche_speichern` schreibt als JSON-Schluessel in `applications.fit_analyse`, ignoriert `kategorie`. Frontend-Feld "FIRMEN-RECHERCHE" liest aber `jobs.research_notes` -> Recherche unsichtbar, kollidiert mit Fit-Analyse | Routing nach Kategorie: `firmenrecherche` -> `jobs.research_notes`, `fit` -> `applications.fit_analyse`. Erfolgsmeldung nur bei Schreiben ins anzeigbare Zielfeld, Zielfeld benennen |
+| D21 | #673 | Nur `firmenrecherche` hat ein Anzeigefeld; `skillgap`/`gehalt`/`markt`/`allgemein` haben keinen Ort | Eigener Abschnitt "Recherchen" in `bewerbung_details()` + Timeline-Ansicht, listet alle gespeicherten Recherchen mit Kategorie + Datum |
+| D22 | #674 | Speichern ist Zwei-Schritt (Recherche-Tool, dann separat `recherche_speichern`), fehleranfaellig | Recherche-Tools (`firmen_recherche`, `branchen_trends`, `skill_gap_analyse`, `fit_analyse`) optional `bewerbung_id`/`job_hash` annehmen und direkt korrekt persistieren. Vorschlag: dedizierte Tabelle `research_notes(profile_id, bewerbung_id?, job_hash?, kategorie, text, created_at)` |
+
+Reihenfolge: D20 (Routing fixen) -> D22 (saubere Ablage/Tabelle) -> D21 (Anzeige). Beachtet n:m (#472): bei firmenrecherche muss die Zielstelle eindeutig sein.
+
+Manueller Workaround bereits angewendet (eine Bewerbung): Recherche-Text aus `fit_analyse` extrahiert, nach `jobs.research_notes` umgezogen, `fit_analyse` auf NULL. DB-Sicherung vorher. Schreiben lief NICHT ueber das Anti-DB-Bypass-Pattern (#514) — bewusste Ausnahme zur Reparatur eines Tool-Bugs, kein Normalbetrieb.
 
 ## Naechste Iteration
 

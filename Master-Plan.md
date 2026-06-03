@@ -131,6 +131,9 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | D17 | `nachfass_planen` Dubletten-Check (MCP-Teil) | #665 | — | ✅ |
 | D18 | `nachfass_planen` Frontend: Direkt-Abhaken-Button in "Offene Aktionen" | #665 | — | ✅ (Backend beta.85, Frontend beta.90) |
 | D19 | Generisches Task/Todo-System: Schema v45 + 4 MCP-Tools + REST-API + Frontend-Sektion | #666 | — | ✅ (Backend beta.85, Frontend beta.90) |
+| D20 | `recherche_speichern` Bugfix: schreibt ins falsche Feld (`applications.fit_analyse` statt `jobs.research_notes`), ignoriert `kategorie` | #672 | — | ⬜ |
+| D21 | Recherchen in Timeline/Details sichtbar machen (eigener Abschnitt, alle Kategorien) | #673 | — | ⬜ |
+| D22 | Ein-Schritt-Persistenz fuer Recherche-Tools + Kategorie-Routing (ggf. eigene Tabelle `research_notes`) | #674 | — | ⬜ |
 
 ## Teil E — Dokumenten-Pipeline
 
