@@ -39,12 +39,12 @@ Willkommen im Wiki des **Persoenlichen Bewerbungs-Portals (PBP)** — einem KI-g
 | | |
 |---|---|
 | **Stable** | v1.6.10 (Hotfix Deinstaller, 2026-05-09) |
-| **Pre-Release** | v1.7.0-beta.97 |
+| **Pre-Release** | v1.7.0-beta.98 |
 | **MCP Tools** | 177 |
 | **Prompts** | 24 |
 | **Quellen** | 34 (davon ~6 aktuell produktiv, siehe [Jobportale](Jobportale)) |
 | **Tests** | 1611 |
-| **Schema** | v45 |
+| **Schema** | v46 |
 | **Plattformen** | Windows (empfohlen), macOS, Linux |
 
 ### Was ist neu in v1.7 (Beta)

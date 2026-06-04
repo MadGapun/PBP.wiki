@@ -37,7 +37,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 
 | Nr | Funktion | Issue | Wiki | Status |
 |---|---|---|---|---|
-| A1 | SQLite-Schema mit `_migrate`-Funktion (v1 → v45, ALTER-only) | mehrere | [Architektur](Architektur) | ✅ |
+| A1 | SQLite-Schema mit `_migrate`-Funktion (v1 → v46, ALTER-only) | mehrere | [Architektur](Architektur) | ✅ |
 | A2 | Multi-Profil-System (mehrere Karrieren parallel verwalten) | — | [Tab-Profil](Tab-Profil) | ✅ |
 | A3 | Skills mit Zeitraeumen (start/end pro Skill) | — | [Tab-Profil](Tab-Profil) | ✅ |
 | A4 | Positionen / Ausbildung / Projekte (STAR-Struktur) | — | [Tab-Profil](Tab-Profil) | ✅ |
@@ -135,8 +135,8 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | D18 | `nachfass_planen` Frontend: Direkt-Abhaken-Button in "Offene Aktionen" | #665 | — | ✅ (Backend beta.85, Frontend beta.90) |
 | D19 | Generisches Task/Todo-System: Schema v45 + 4 MCP-Tools + REST-API + Frontend-Sektion | #666 | — | ✅ (Backend beta.85, Frontend beta.90) |
 | D20 | `recherche_speichern` Bugfix: Bewerbung-Recherche landete in `applications.fit_analyse` (Kollision + unsichtbar) — jetzt ins anzeigbare `research_notes` der verknuepften Stelle geroutet, Dedupe, klare Meldung ohne Stelle | #672 | [Tab-Bewerbungen](Tab-Bewerbungen) | ✅ (beta.97) |
-| D21 | Recherchen in Timeline/Details sichtbar machen (eigener Abschnitt, alle Kategorien) | #673 | — | 🟨 (Recherche jetzt im Stellen-`research_notes` sichtbar via #672; eigener Timeline-Abschnitt = Frontend-Build offen) |
-| D22 | Ein-Schritt-Persistenz fuer Recherche-Tools + Kategorie-Routing (ggf. eigene Tabelle `research_notes`) | #674 | — | ⬜ (braucht Schema-Migration, eigene Iteration) |
+| D21 | Recherchen in Timeline/Details sichtbar machen (eigener Abschnitt, alle Kategorien) | #673 | [Tab-Bewerbungen](Tab-Bewerbungen) | ✅ (beta.98 — `recherchen`-Abschnitt in `bewerbung_details` + Detail-Dialog, auf-/zuklappbar pro Kategorie) |
+| D22 | Ein-Schritt-Persistenz fuer Recherche-Tools + Kategorie-Routing (eigene Tabelle `research_notes`, Schema v46) | #674 | [MCP-Tools](MCP-Tools) | ✅ (beta.98 — Tabelle research_notes + add/get-Helper; firmen_recherche/branchen_trends/skill_gap_analyse persistieren optional direkt) |
 
 ## Teil E — Dokumenten-Pipeline
 
