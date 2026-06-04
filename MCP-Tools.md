@@ -1,10 +1,10 @@
-# MCP-Tools — Die 174 Werkzeuge von PBP
+# MCP-Tools — Die 177 Werkzeuge von PBP
 
 ## Was ist MCP?
 
 Das **Model Context Protocol (MCP)** ist ein offener Standard, der es
 KI-Assistenten wie Claude ermoeglicht, auf lokale Werkzeuge und
-Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **174
+Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **177
 spezialisierten Tools** auszustatten — von der Profilverwaltung ueber
 die Jobsuche bis hin zum Bewerbungs-Tracking.
 
@@ -29,7 +29,7 @@ PBP teilt seine Tools in 11 Domain-Module auf (Stand beta.90):
 | **tasks** | 4 | TODOs pro Bewerbung |
 | **workflows** | 3 | Workflow-Starter und Erfassung |
 
-> Summe: **174** registrierte Tools (verifiziert via
+> Summe: **177** registrierte Tools (verifiziert via
 > `test_mcp_registry.py`). Die Diagnose-/System-Tools (`pbp_capabilities`,
 > `pbp_diagnose`, `pbp_mcp_diagnose`, `pbp_grenze_melden`) sind im
 > `analyse`-Modul mitgezaehlt.

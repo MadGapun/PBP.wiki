@@ -52,6 +52,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | A13 | DB-Backup-Strategie + automatisches Restore | — | [Architektur](Architektur) | ✅ |
 | A14 | Mojibake-Repair fuer doppelt-encodete Strings | — | — | ✅ |
 | A15 | SQLite WAL-Mode + busy_timeout fuer Parallel-Reads | — | — | ✅ |
+| A16 | Skill-Datenqualitaet: Junk-Heuristik verschaerft (Satzfragmente raus) + `skills_bereinigen`-Tool fuer Altbestand + ehrliches Skill-Loeschen | #681 | [Tab-Profil](Tab-Profil) | ✅ (beta.96) |
 
 ## Teil B — Jobsuche & Quellen
 
@@ -181,6 +182,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | F15 | Lern-System: Pattern-Analyse aus User-Aktivitaet (LLM, opt-in Telemetrie) | #594 | [Lern-System](Lern-System) | ✅ |
 | F18 | Ollama-Lern-Automatik: Pattern-Analyse + Doku-Lernen laeuft periodisch (Intervall einstellbar) statt nur bei offenem Dashboard. Teil des Automatik-Schedulers | #677 | [Tab-Einstellungen](Tab-Einstellungen) | ✅ (beta.94) |
 | F19 | Elwosa nennt die echte Uhrzeit: `{zeit}`-Platzhalter (`format_uhrzeit`) statt fester Zeiten im Linientext | #679 | [Elwosa](Elwosa) | ✅ (beta.95) |
+| F20 | Ollama-Zeitkontext: aktuelles Datum vor jeden lokalen LLM-Prompt (`_run_local`), damit Zeitraeume/Aktualitaet gegen das echte Jahr gerechnet werden | #679 | — | ✅ (beta.96) |
 
 ## Teil G — Frontend & Dashboard
 
@@ -204,7 +206,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | Nr | Funktion | Issue | Wiki | Status |
 |---|---|---|---|---|
 | H1 | FastMCP-Server-Setup mit 11 Tool-Modulen | — | [MCP-Tools](MCP-Tools) | ✅ |
-| H2 | 176 MCP-Tools (volle UI-Parity) | mehrere | [MCP-Tools](MCP-Tools) | ✅ |
+| H2 | 177 MCP-Tools (volle UI-Parity) | mehrere | [MCP-Tools](MCP-Tools) | ✅ |
 | H3 | 24 Prompts (vorgefertigte Workflow-Starter) | — | [MCP-Tools](MCP-Tools) | ✅ |
 | H4 | `pbp_capabilities` (kuratierte Tool-Uebersicht) | #514 | — | ✅ |
 | H5 | `pbp_diagnose` (Gesundheits-Check + Auto-Fix) | mehrere | — | ✅ |
@@ -304,7 +306,7 @@ Solange ein Punkt fehlt, bleibt die Position 🟨 oder ⬜. Diese Disziplin ist 
 - **Wiki-Vollstaendigkeit:** Stub-Verweise werden ergaenzt sobald die Position fertig ist.
 - **Issue-Verlinkung:** Jede Position verweist auf das relevante GitHub-Issue (wenn vorhanden).
 - **Test-Anzahl:** wird im CI gemessen (aktuell **1611 passed, 1 skipped**).
-- **MCP-Tool-Count:** aktuell **176 Tools, 24 Prompts**, `pbp_capabilities` ist die kuratierte Uebersicht.
+- **MCP-Tool-Count:** aktuell **177 Tools, 24 Prompts**, `pbp_capabilities` ist die kuratierte Uebersicht.
 - **QA-Selbsttest (beta.90):** voller Test-Lauf + Migration v43→v45 auf einer Real-DB-Kopie + 10/10 REST-Endpoints (FastAPI-TestClient) gruen. Wiki-Drift (beta.74→beta.90) korrigiert, beta.78-90-Features user-seitig dokumentiert. Details: [`docs/QA-Audit-beta90.md`](https://github.com/MadGapun/PBP/blob/main/docs/QA-Audit-beta90.md).
 
 ---

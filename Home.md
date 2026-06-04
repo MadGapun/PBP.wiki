@@ -23,7 +23,7 @@ Willkommen im Wiki des **Persoenlichen Bewerbungs-Portals (PBP)** — einem KI-g
 | [Tab-Statistiken](Tab-Statistiken) | Charts, Bewerbungsbericht-Export |
 | [Tab-Einstellungen](Tab-Einstellungen) | Quellen, Lokale KI, Elwosa, Gefahrenzone |
 | [Workflows](Workflows) | Gefuehrte Workflows fuer Standard-Aufgaben |
-| [MCP-Tools](MCP-Tools) | Alle 174 Tools nach Modul gegliedert |
+| [MCP-Tools](MCP-Tools) | Alle 177 Tools nach Modul gegliedert |
 | [Jobportale](Jobportale) | 34 konfigurierte Quellen |
 | [Stellen-Qualitaet](Stellen-Qualitaet) | URL-Pflege, is_search_url, was Claude fuer dich tun kann (#645) |
 | [Elwosa](Elwosa) | Live-Statusanzeige der lokalen AI |
@@ -40,7 +40,7 @@ Willkommen im Wiki des **Persoenlichen Bewerbungs-Portals (PBP)** — einem KI-g
 |---|---|
 | **Stable** | v1.6.10 (Hotfix Deinstaller, 2026-05-09) |
 | **Pre-Release** | v1.7.0-beta.93 |
-| **MCP Tools** | 174 |
+| **MCP Tools** | 177 |
 | **Prompts** | 24 |
 | **Quellen** | 34 (davon ~6 aktuell produktiv, siehe [Jobportale](Jobportale)) |
 | **Tests** | 1611 |
