@@ -137,6 +137,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | D20 | `recherche_speichern` Bugfix: Bewerbung-Recherche landete in `applications.fit_analyse` (Kollision + unsichtbar) — jetzt ins anzeigbare `research_notes` der verknuepften Stelle geroutet, Dedupe, klare Meldung ohne Stelle | #672 | [Tab-Bewerbungen](Tab-Bewerbungen) | ✅ (beta.97) |
 | D21 | Recherchen in Timeline/Details sichtbar machen (eigener Abschnitt, alle Kategorien) | #673 | [Tab-Bewerbungen](Tab-Bewerbungen) | ✅ (beta.98 — `recherchen`-Abschnitt in `bewerbung_details` + Detail-Dialog, auf-/zuklappbar pro Kategorie) |
 | D22 | Ein-Schritt-Persistenz fuer Recherche-Tools + Kategorie-Routing (eigene Tabelle `research_notes`, Schema v46) | #674 | [MCP-Tools](MCP-Tools) | ✅ (beta.98 — Tabelle research_notes + add/get-Helper; firmen_recherche/branchen_trends/skill_gap_analyse persistieren optional direkt) |
+| D23 | Aufgaben mit „Erledigt bis"-Datum (Frontend-Datumsfeld) + prominente Dashboard-Warnung bei Ueberfaelligkeit (`get_overdue_tasks` → Workspace-Summary) | #683 | [Tab-Bewerbungen](Tab-Bewerbungen) | ✅ (beta.100) |
 
 ## Teil E — Dokumenten-Pipeline
 
