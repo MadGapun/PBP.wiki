@@ -53,6 +53,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | A14 | Mojibake-Repair fuer doppelt-encodete Strings | — | — | ✅ |
 | A15 | SQLite WAL-Mode + busy_timeout fuer Parallel-Reads | — | — | ✅ |
 | A16 | Skill-Datenqualitaet: Junk-Heuristik verschaerft (Satzfragmente raus) + `skills_bereinigen`-Tool fuer Altbestand + ehrliches Skill-Loeschen | #681 | [Tab-Profil](Tab-Profil) | ✅ (beta.96) |
+| A17 | Informelle Notizen voll editierbar: `profil_bearbeiten(notizen, ...)` kann jetzt `lesen` (strukturiert), `ersetzen` + `loeschen` pro Sektion — vorher nur `anhang`/`aendern` | #680 | [Tab-Profil](Tab-Profil) | ✅ (beta.97) |
 
 ## Teil B — Jobsuche & Quellen
 
@@ -133,9 +134,9 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | D17 | `nachfass_planen` Dubletten-Check (MCP-Teil) | #665 | — | ✅ |
 | D18 | `nachfass_planen` Frontend: Direkt-Abhaken-Button in "Offene Aktionen" | #665 | — | ✅ (Backend beta.85, Frontend beta.90) |
 | D19 | Generisches Task/Todo-System: Schema v45 + 4 MCP-Tools + REST-API + Frontend-Sektion | #666 | — | ✅ (Backend beta.85, Frontend beta.90) |
-| D20 | `recherche_speichern` Bugfix: schreibt ins falsche Feld (`applications.fit_analyse` statt `jobs.research_notes`), ignoriert `kategorie` | #672 | — | ⬜ |
-| D21 | Recherchen in Timeline/Details sichtbar machen (eigener Abschnitt, alle Kategorien) | #673 | — | ⬜ |
-| D22 | Ein-Schritt-Persistenz fuer Recherche-Tools + Kategorie-Routing (ggf. eigene Tabelle `research_notes`) | #674 | — | ⬜ |
+| D20 | `recherche_speichern` Bugfix: Bewerbung-Recherche landete in `applications.fit_analyse` (Kollision + unsichtbar) — jetzt ins anzeigbare `research_notes` der verknuepften Stelle geroutet, Dedupe, klare Meldung ohne Stelle | #672 | [Tab-Bewerbungen](Tab-Bewerbungen) | ✅ (beta.97) |
+| D21 | Recherchen in Timeline/Details sichtbar machen (eigener Abschnitt, alle Kategorien) | #673 | — | 🟨 (Recherche jetzt im Stellen-`research_notes` sichtbar via #672; eigener Timeline-Abschnitt = Frontend-Build offen) |
+| D22 | Ein-Schritt-Persistenz fuer Recherche-Tools + Kategorie-Routing (ggf. eigene Tabelle `research_notes`) | #674 | — | ⬜ (braucht Schema-Migration, eigene Iteration) |
 
 ## Teil E — Dokumenten-Pipeline
 
