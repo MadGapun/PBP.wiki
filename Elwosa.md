@@ -111,6 +111,17 @@ Linien koennen Markup enthalten:
 - `[link:wiki:Tab-Stellen|label]` → oeffnet Wiki-Seite im neuen Tab
 - `` `code` `` → kopierbar in Clipboard
 
+### Platzhalter (werden vor dem Posten ersetzt)
+
+- `{firma}`, `{count}`, `{title}`, `{score}`, `{days}`, `{wochentag}` →
+  aus dem Kontext der Linie
+- **`{zeit}` / `{uhrzeit}`** (beta.95) → die **echte lokale Uhrzeit**, z.B.
+  „Halb fuenf", „Vier Uhr", „4:32 Uhr". `{datum}` → das aktuelle Datum.
+
+> **Wichtig (#679):** Uhrzeiten gehoeren NICHT als fester Text in eine Linie
+> („Halb zwei. Was machst du noch hier.") — sonst nennt Elwosa die falsche
+> Zeit. Stattdessen immer `{zeit}` nutzen: „{zeit}. Was machst du noch hier."
+
 ## MCP-Bridge: Claude liest und schreibt Elwosa
 
 Du kannst NICHT direkt mit Elwosa kommunizieren (User-Vorgabe: kein
