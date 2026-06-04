@@ -201,6 +201,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | G10 | Ollama-Leistung-Card in Einstellungen | #638 | [Lokale-KI](Lokale-KI) | ✅ |
 | G11 | Onboarding-Hints fuer ungenutzte Features (Suchprofile, Aufwand, Reflexion) — Backend: ✅, Frontend folgt | #652 | [MCP-Tools](MCP-Tools) | 🟨 |
 | G12 | App-weite ErrorBoundary (ein Tab-Crash blankt nie die ganze App, Sidebar bleibt) + White-Screen-Fix (fehlender `SelectInput`-Import im Datenschutz-Tab) + Telemetrie-MCP (`telemetrie_status`/`_setzen`) als Recovery. User-Test-Fix | #676 | [Tab-Einstellungen](Tab-Einstellungen) | ✅ (beta.93) |
+| G13 | Outcome-Quoten (expired/rejection/withdrawal) + Segmentierung am PBP-Startdatum (gesamt/seit_pbp/vor_pbp) in `get_statistics`; Statistik-Kachel mit Umschalter. Aktiv-vs-Inbound-Schnitt bewusst offen (kein zuverlaessiger Marker) | #682 | [Tab-Statistiken](Tab-Statistiken) | ✅ (beta.99) |
 
 ## Teil H — MCP-Layer & Diagnose
 
