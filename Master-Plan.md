@@ -1,6 +1,6 @@
 # Master-Plan
 
-> **Stand:** 2026-06-02 (beta.90) · Lebendiges Dokument · Wird mit jedem Schritt aktualisiert.
+> **Stand:** 2026-06-09 (beta.100 + Beta-Stabilisierung) · Lebendiges Dokument · Wird mit jedem Schritt aktualisiert.
 >
 > **Arbeitsprinzip:** Master-Plan-First. Neue Ideen werden erst hier eingeordnet (mit Status ⬜ und ggf. Issue), dann nach Plan abgearbeitet — nicht ad-hoc gebaut und spaeter nachgezogen.
 >
@@ -28,6 +28,52 @@ Detail-Plaene pro Cluster (Issue-Level):
 - [Plan-Roadmap-v18](Plan-Roadmap-v18) (J)
 
 Risiken / Trade-offs / Annahmen: [Master-Plan-Optimierung](Master-Plan-Optimierung).
+
+---
+
+## Beta-Exit-Kriterium (Definition von „Stable")
+
+**Verbindlich seit 2026-06-09 (User-Vorgabe):** v1.7.0 verlaesst die Beta erst,
+wenn das **fertige Produkt fuer komplett unerfahrene Anwender fehlerfrei
+laeuft** — Menschen ohne PBP- und ohne KI-Vorwissen. Das ist schaerfer als
+„Tests gruen": es zielt auf die End-to-End-Erfahrung beim Erstkontakt.
+
+Konkret muss zutreffen:
+
+1. **Lauffaehige, fehlerfreie Suite** — die volle `pytest`-Suite ist mit den
+   vom Installer mitgelieferten Extras (`[docs]`/`[scraper]`) gruen, und der
+   CI-Gate (K5) faengt Regressionen automatisch ab.
+2. **Kein user-sichtbarer Fehler im Normalpfad** — keine White-Screens, keine
+   „Inhalt konnte nicht geladen werden"-Toasts, keine `no such table`-/Schema-
+   Crashes in Tools, die ein Erstnutzer ueber Claude oder das Dashboard
+   ausloest.
+3. **Kern-Workflows ohne Sackgasse** — Ersterfassung → Jobsuche → Bewertung →
+   Bewerbung → Dokumente → Nachfass, jeweils ohne Total-Timeout (B21) und mit
+   verstaendlichen Fehlermeldungen statt Tracebacks.
+4. **Abgeschlossener User-Test** — `--latest` erst nach ausdruecklichem
+   User-Wort (siehe CLAUDE.md).
+
+**Offene Beta-Blocker (Stand 2026-06-09):** #691, #686, #668 (verifizieren) sowie
+die ⬜-Positionen in B (B13/B15/B16), F (F6/F15), G (G8/G11) und I (I8/I9).
+Cluster J ist v1.8 und **kein** Beta-Blocker.
+
+### Teil K — Beta-Stabilisierung (Sweep 2026-06-09)
+
+Gezielter Stabilisierungs-Durchlauf gegen user-sichtbare Fehler, plus der
+bisher fehlende automatische Test-Gate.
+
+| Nr | Funktion | Issue | Status |
+|---|---|---|---|
+| K1 | Prompt-Delegation FastMCP-3.x-robust: `/tipps_und_tricks` + `/profil_sync` luden „Inhalt konnte nicht geladen werden" (FastMCP 3.x kennt `_prompt_manager` nicht mehr, Exception wurde verschluckt). Statische Texte als modul-level Builder (`build_*_prompt`, Single Source), kein Zugriff mehr auf FastMCP-Interna | #692 | ✅ |
+| K2 | `kontakt_verknuepfen` Meeting-Link: `link_contact` fragte Tabelle `meetings` statt `application_meetings` ab → `no such table` | #685 | ✅ |
+| K3 | `kontakt_verknuepfen` akzeptiert `CON-`-Praefix: `IdKind.CONTACT` ergaenzt, damit `parse_id`/`strip_prefix` die Kontakt-ID entprefixen (Output emittierte `CON-`, Input lehnte es ab) | #684 | ✅ |
+| K4 | `stellenbeschreibung_nachladen` kappte bei 2000 Zeichen: `fetch_description_from_detail(max_chars=...)`, explizites Nachladen nutzt 20000 (Bulk-Scraper bleiben bei 2000) | #690 | ✅ |
+| K5 | CI-Test-Gate (`.github/workflows/tests.yml`): volle Suite bei push/PR mit `[docs,dev,scraper]`-Extras + Playwright-Chromium. Schliesst die Luecke, dass Regressionen (fehlende Extras, FastMCP-Major-Bump) bisher unbemerkt blieben | — | ✅ |
+| K6 | `fastmcp` in `pyproject.toml` auf Major-Version begrenzen (`>=3,<4`), damit ein erneuter Major-Bump nicht lautlos Interna bricht | #692 | ⬜ |
+| K7 | Issue-Hygiene: 14 im Code erledigte, aber offen gebliebene Issues geschlossen (beta.81–100) | — | ✅ |
+
+Regressionstests: `test_v167_quickfixes` (#692), `test_v17_kontakt_link_684_685`
+(#684/#685), `test_v17_refetch_690` (#690).
 
 ---
 
@@ -308,9 +354,10 @@ Solange ein Punkt fehlt, bleibt die Position 🟨 oder ⬜. Diese Disziplin ist 
 - **Plan-Fortschritt:** Status-Spalten oben werden mit jedem Schritt aktualisiert.
 - **Wiki-Vollstaendigkeit:** Stub-Verweise werden ergaenzt sobald die Position fertig ist.
 - **Issue-Verlinkung:** Jede Position verweist auf das relevante GitHub-Issue (wenn vorhanden).
-- **Test-Anzahl:** wird im CI gemessen (aktuell **1611 passed, 1 skipped**).
+- **Test-Anzahl:** wird im CI gemessen (aktuell **1677 passed, 1 skipped** — Stand Beta-Stabilisierung 2026-06-09, +7 Regressionstests; automatischer Gate via K5).
 - **MCP-Tool-Count:** aktuell **177 Tools, 24 Prompts**, `pbp_capabilities` ist die kuratierte Uebersicht.
 - **QA-Selbsttest (beta.90):** voller Test-Lauf + Migration v43→v45 auf einer Real-DB-Kopie + 10/10 REST-Endpoints (FastAPI-TestClient) gruen. Wiki-Drift (beta.74→beta.90) korrigiert, beta.78-90-Features user-seitig dokumentiert. Details: [`docs/QA-Audit-beta90.md`](https://github.com/MadGapun/PBP/blob/main/docs/QA-Audit-beta90.md).
+- **Beta-Stabilisierung (2026-06-09):** FastMCP-3.x-Prompt-Bug (#692), `kontakt_verknuepfen` Meeting+CON-Praefix (#685/#684), Nachlade-Cap (#690) gefixt — je mit Regressionstest; CI-Test-Gate eingefuehrt (K5); 14 im Code erledigte Issues geschlossen (Hygiene). Volle Suite gruen (1677 passed). Siehe Teil K.
 
 ---
 
