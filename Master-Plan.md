@@ -53,9 +53,11 @@ Konkret muss zutreffen:
 4. **Abgeschlossener User-Test** — `--latest` erst nach ausdruecklichem
    User-Wort (siehe CLAUDE.md).
 
-**Offene Beta-Blocker (Stand 2026-06-09):** #691, #686, #668 (verifizieren) sowie
-die ⬜-Positionen in B (B13/B15/B16), F (F6/F15), G (G8/G11) und I (I8/I9).
-Cluster J ist v1.8 und **kein** Beta-Blocker.
+**Offene Beta-Blocker (Stand 2026-06-09):** #686 (Doku→Bewerbung-Matching,
+diagnostiziert → K10) sowie die ⬜-Positionen in B (B13/B15/B16), F (F6/F15),
+G (G8/G11) und I (I8/I9). #692, #685, #684, #690, #691 sind gefixt (Teil K);
+#668 ist mit `as_completed` + Phasen-Budget entschaerft (Live-Verifikation durch
+den User offen). Cluster J ist v1.8 und **kein** Beta-Blocker.
 
 ### Teil K — Beta-Stabilisierung (Sweep 2026-06-09)
 
@@ -69,11 +71,15 @@ bisher fehlende automatische Test-Gate.
 | K3 | `kontakt_verknuepfen` akzeptiert `CON-`-Praefix: `IdKind.CONTACT` ergaenzt, damit `parse_id`/`strip_prefix` die Kontakt-ID entprefixen (Output emittierte `CON-`, Input lehnte es ab) | #684 | ✅ |
 | K4 | `stellenbeschreibung_nachladen` kappte bei 2000 Zeichen: `fetch_description_from_detail(max_chars=...)`, explizites Nachladen nutzt 20000 (Bulk-Scraper bleiben bei 2000) | #690 | ✅ |
 | K5 | CI-Test-Gate (`.github/workflows/tests.yml`): volle Suite bei push/PR mit `[docs,dev,scraper]`-Extras + Playwright-Chromium. Schliesst die Luecke, dass Regressionen (fehlende Extras, FastMCP-Major-Bump) bisher unbemerkt blieben | — | ✅ |
-| K6 | `fastmcp` in `pyproject.toml` auf Major-Version begrenzen (`>=3,<4`), damit ein erneuter Major-Bump nicht lautlos Interna bricht | #692 | ⬜ |
+| K6 | `fastmcp` in `pyproject.toml` auf `>=3.0,<4` begrenzt — ein erneuter Major-Bump kann nicht mehr lautlos Interna brechen | #692 | ✅ |
 | K7 | Issue-Hygiene: 14 im Code erledigte, aber offen gebliebene Issues geschlossen (beta.81–100) | — | ✅ |
+| K8 | `stellen_auto_aussortieren` (#691): (a) Platzhalter/leere LLM-Begruendung 'KURZBEGRUENDUNG' wird zentral in `_clean_match_reason` bereinigt; (b) Wall-Clock-Budget-Default 180→50s (unter dem ~60s-MCP-Client-Timeout) + die zwei ungeschuetzten DB-Reads abgesichert → schemakonformes `status='teilweise'` statt hartem outputSchema-Validierungsfehler | #691 | ✅ |
+| K9 | Jobsuche-Orchestrator (#668): Phase-1 (httpx-Quellen) sammelt Ergebnisse jetzt via `as_completed` statt in Submit-Reihenfolge (Fortschritt bewegt sich mit der schnellsten Quelle, statt bis zu 90-180s an der zuerst-submitteten zu haengen) + globales Phasen-Budget fuer haengende Quellen. Behebt "Jobsuche laeuft komplett in Timeout (0%)". Live-Verifikation durch User offen | #668 | ✅ |
+| K10 | Doku→Bewerbung-Matching (#686): `analyse_plan_erstellen` erkennt Firmen NUR aus dem Dateinamen (`_extract_firma_from_filename`), nie aus dem Inhalt, und matcht nie gegen bestehende Bewerbungen → Dubletten-Gefahr. Diagnostiziert; Umsetzung (Content-Firmenerkennung + Zuordnungsvorschlag via vorhandenem `match_email_to_application`-Muster + Dublettenwarnung in `bewerbung_erstellen`) als fokussierter Folge-Schritt | #686 | ⬜ |
 
 Regressionstests: `test_v167_quickfixes` (#692), `test_v17_kontakt_link_684_685`
-(#684/#685), `test_v17_refetch_690` (#690).
+(#684/#685), `test_v17_refetch_690` (#690), `test_v17_auto_aussortieren_691` (#691).
+Volle Suite gruen: **1679 passed, 1 skipped**.
 
 ---
 
@@ -354,10 +360,10 @@ Solange ein Punkt fehlt, bleibt die Position 🟨 oder ⬜. Diese Disziplin ist 
 - **Plan-Fortschritt:** Status-Spalten oben werden mit jedem Schritt aktualisiert.
 - **Wiki-Vollstaendigkeit:** Stub-Verweise werden ergaenzt sobald die Position fertig ist.
 - **Issue-Verlinkung:** Jede Position verweist auf das relevante GitHub-Issue (wenn vorhanden).
-- **Test-Anzahl:** wird im CI gemessen (aktuell **1677 passed, 1 skipped** — Stand Beta-Stabilisierung 2026-06-09, +7 Regressionstests; automatischer Gate via K5).
+- **Test-Anzahl:** wird im CI gemessen (aktuell **1679 passed, 1 skipped** — Stand Beta-Stabilisierung 2026-06-09, +7 Regressionstests; automatischer Gate via K5).
 - **MCP-Tool-Count:** aktuell **177 Tools, 24 Prompts**, `pbp_capabilities` ist die kuratierte Uebersicht.
 - **QA-Selbsttest (beta.90):** voller Test-Lauf + Migration v43→v45 auf einer Real-DB-Kopie + 10/10 REST-Endpoints (FastAPI-TestClient) gruen. Wiki-Drift (beta.74→beta.90) korrigiert, beta.78-90-Features user-seitig dokumentiert. Details: [`docs/QA-Audit-beta90.md`](https://github.com/MadGapun/PBP/blob/main/docs/QA-Audit-beta90.md).
-- **Beta-Stabilisierung (2026-06-09):** FastMCP-3.x-Prompt-Bug (#692), `kontakt_verknuepfen` Meeting+CON-Praefix (#685/#684), Nachlade-Cap (#690) gefixt — je mit Regressionstest; CI-Test-Gate eingefuehrt (K5); 14 im Code erledigte Issues geschlossen (Hygiene). Volle Suite gruen (1677 passed). Siehe Teil K.
+- **Beta-Stabilisierung (2026-06-09):** FastMCP-3.x-Prompt-Bug (#692), `kontakt_verknuepfen` Meeting+CON-Praefix (#685/#684), Nachlade-Cap (#690), auto_aussortieren-Schema+Begruendung (#691) gefixt — je mit Regressionstest; Jobsuche-Timeout (#668) entschaerft; CI-Test-Gate eingefuehrt (K5); fastmcp gepinnt (K6); 14 im Code erledigte Issues geschlossen (Hygiene). Volle Suite gruen (1679 passed). Siehe Teil K.
 
 ---
 
