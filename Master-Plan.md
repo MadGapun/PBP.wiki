@@ -6,7 +6,7 @@
 >
 > **Akzeptanzkriterium:** Eine Position ist nur ✅ wenn **Code im Repo + Tests gruen + Wiki-Eintrag vorhanden** — alle drei. Sonst bleibt sie 🟨 oder ⬜.
 
-PBP ist seit fast einem Jahr in Entwicklung (Erstrelease v0.0.x → aktuell v1.7.0-beta.90). Dieser Plan dokumentiert **was schon da ist** (retroaktiv, ✅) und **was kommt** (⬜). Reihenfolge innerhalb eines Clusters folgt Abhaengigkeit. Reihenfolge zwischen Clustern: A → H → B → C → D → E → F → G → I → J.
+PBP ist seit fast einem Jahr in Entwicklung (Erstrelease v0.0.x → aktuelle v1.7.0-Beta-Reihe). Dieser Plan dokumentiert **was schon da ist** (retroaktiv, ✅) und **was kommt** (⬜). Reihenfolge innerhalb eines Clusters folgt Abhaengigkeit. Reihenfolge zwischen Clustern: A → H → B → C → D → E → F → G → I → J.
 
 **Legende Status:**
 - ⬜ geplant / Roadmap
@@ -55,9 +55,12 @@ Konkret muss zutreffen:
 
 **Offene Beta-Blocker (Stand 2026-06-09):** #686 (Doku→Bewerbung-Matching,
 diagnostiziert → K10) sowie die ⬜-Positionen in B (B13/B15/B16), F (F6/F15),
-G (G8/G11) und I (I8/I9). #692, #685, #684, #690, #691 sind gefixt (Teil K);
-#668 ist mit `as_completed` + Phasen-Budget entschaerft (Live-Verifikation durch
-den User offen). Cluster J ist v1.8 und **kein** Beta-Blocker.
+G (G8/G11) und I (I8/I9). #692, #685, #684, #690, #691 und #686 sind gefixt
+(Teil K); #668 ist mit `as_completed` + Phasen-Budget entschaerft
+(Live-Verifikation durch den User offen). Die Neulings-Audit-Befunde
+2026-06-10 laufen als K11-K15 (#694-#697) in beta.101. Die User-Test-Issues
+#687/#688/#689 sind Enhancements (C23/B24/F21) und **keine** Beta-Blocker.
+Cluster J ist v1.8 und **kein** Beta-Blocker.
 
 ### Teil K — Beta-Stabilisierung (Sweep 2026-06-09)
 
@@ -75,7 +78,12 @@ bisher fehlende automatische Test-Gate.
 | K7 | Issue-Hygiene: 14 im Code erledigte, aber offen gebliebene Issues geschlossen (beta.81–100) | — | ✅ |
 | K8 | `stellen_auto_aussortieren` (#691): (a) Platzhalter/leere LLM-Begruendung 'KURZBEGRUENDUNG' wird zentral in `_clean_match_reason` bereinigt; (b) Wall-Clock-Budget-Default 180→50s (unter dem ~60s-MCP-Client-Timeout) + die zwei ungeschuetzten DB-Reads abgesichert → schemakonformes `status='teilweise'` statt hartem outputSchema-Validierungsfehler | #691 | ✅ |
 | K9 | Jobsuche-Orchestrator (#668): Phase-1 (httpx-Quellen) sammelt Ergebnisse jetzt via `as_completed` statt in Submit-Reihenfolge (Fortschritt bewegt sich mit der schnellsten Quelle, statt bis zu 90-180s an der zuerst-submitteten zu haengen) + globales Phasen-Budget fuer haengende Quellen. Behebt "Jobsuche laeuft komplett in Timeout (0%)". Live-Verifikation durch User offen | #668 | ✅ |
-| K10 | Doku→Bewerbung-Matching (#686): `analyse_plan_erstellen` erkennt Firmen NUR aus dem Dateinamen (`_extract_firma_from_filename`), nie aus dem Inhalt, und matcht nie gegen bestehende Bewerbungen → Dubletten-Gefahr. Diagnostiziert; Umsetzung (Content-Firmenerkennung + Zuordnungsvorschlag via vorhandenem `match_email_to_application`-Muster + Dublettenwarnung in `bewerbung_erstellen`) als fokussierter Folge-Schritt | #686 | ⬜ |
+| K10 | Doku→Bewerbung-Matching (#686): `analyse_plan_erstellen` erkennt Firmen jetzt auch aus dem Dokument-INHALT (`_company_match_key`, Rechtsformen-Stopliste) und matcht gegen bestehende Bewerbungen → neues Feld `bewerbungs_zuordnungen` + Dubletten-Hinweis in der Empfehlung. Regressionstest `test_v17_doku_bewerbung_match_686` | #686 | ✅ |
+| K11 | Onboarding-Sackgassen in gefuehrten Prompts: nicht-existentes `anschreiben_generieren` + falsche `fit_analyse`/`lebenslauf_angepasst_exportieren`-Signaturen im Workflow `bewerbung_vorbereitung`; Umlaut-Toolnamen (`skill_hinzufügen`, `bewerbung_status_ändern`, `position_hinzufügen`) in 4 Live-Prompts; `workflow_starten` normalisiert Umlaut-Namen + klarer Fehler statt status='gestartet' bei unbekanntem Workflow; Kein-Profil-Fall im Ersterfassungs-Prompt; willkommen-Quellen-Zahl; faq-Verweis auf Wiki statt unlesbarem docs/FAQ.md; tote Alt-Prompt-Bloecke entfernt | #694 | ⬜ |
+| K12 | Stille Falsch-Erfolge: Existenz-Guards in `stelle_bewerten` (verhindert Phantom-Statistik) + `bewerbung_status_aendern` (inkl. `APP-`-Praefix-Support + bool-Auswertung); `profil_erstellen` merged Bestandsfelder statt sie mit Leerwerten zu ueberschreiben (Datenverlust-Fix, empirisch belegt); `jobsuche_starten`-Guard ohne Suchkriterien (verhindert BA-Default-Keyword-Flut) | #695 | ⬜ |
+| K13 | Neulings-Robustheit: ehrliche Leere-DB-Antworten der Dokument-Tools (0 Dokumente ≠ "alle analysiert"; kein_profil mit Handlungsanweisung); `pbp_capabilities`-Sync: kennlerngespraech_abschliessen korrekt beschrieben (Onboarding-Wizard, NICHT Interview-Nachgang), King-Features beta.78-100 ergaenzt (Tasks, Dokument-Lifecycle, stelle_reaktivieren, Wiedergaenger, Ablehnungsgruende-Editor, Minus-Keywords, onboarding_hints) | #696 | ⬜ |
+| K14 | Installation fuer Neulinge: macOS-Doku ehrlich (Python-Voraussetzung + Gatekeeper-Hinweis in README/Release-Notes-Template/Wiki); Chromium-Install-Schritt in `INSTALLIEREN.command` (Paritaet zu install.sh); `ServicePointManager`-Typo im BAT-PowerShell-Fallback; Release-Notes-Block um Schritt 6/7 ergaenzt (Claude-Desktop-Neustart + Erstbefehl "Starte die Ersterfassung"); ZIP-Unterordner-Hinweis; Linux-Claude-Desktop-Korrektur | #697 | ⬜ |
+| K15 | Wiki-Sync beta.92-101: User-Doku-Welle (Home, FAQ, Erste-Schritte, MCP-Tools, Workflows, Architektur, Jobportale, Tab-Seiten) + Plan-Begleitseiten (MCP-Layer, Jobsuche B21/B23-Kollision, Bewerbungen D20-D23, Dokumente #643-Dublette) + Zahlen-Normierung (177 Tools, Schema v46, 34 Quellen) | — | ⬜ |
 
 Regressionstests: `test_v167_quickfixes` (#692), `test_v17_kontakt_link_684_685`
 (#684/#685), `test_v17_refetch_690` (#690), `test_v17_auto_aussortieren_691` (#691).
@@ -136,6 +144,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | B21 | Scraper-Auto-Skip bei `consecutive_failures >= 5` (Total-Timeout-Bugfix) | #668 | — | ✅ |
 | B22 | `stelle_manuell_anlegen` Duplikat-Erkennung verfeinern (Titel-Aehnlichkeit statt nur Firma+Keyword, URL als starkes Signal, `force=true`-Override statt hartem Block) | #670 | — | ✅ |
 | B23 | Interne Jobsuche nach Zeitplan (taeglich/woechentlich/alle 3 Tage; nur Scraper-Quellen, Browser-Quellen bleiben manuell). Teil des Automatik-Schedulers | #678 | [Tab-Einstellungen](Tab-Einstellungen) | ✅ (beta.94) |
+| B24 | Snapshot-Nachhol-Trigger: Stellen ohne Volltext-Snapshot in der Tagesroutine nachziehen (Flag + Auto-Engine-Step; deterministischer HTTP-Refetch, Ollama optional) | #688 | — | ⬜ |
 
 ## Teil C — Stellen-Lifecycle & Bewertung
 
@@ -163,6 +172,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | C21 | `stelle_reaktivieren` MCP-Tool (Anti-DB-Bypass-Lueckenschluss) | #664 | — | ✅ |
 | C22 | Ablehnungsgruende loeschen (mit Pflicht-Neuzuordnung) + umbenennen (Cascade auf jobs, Merge) + `ablehnungsgrund_loeschen`-Tool. User-Test-Fix | #663 | [Tab-Einstellungen](Tab-Einstellungen) | ✅ (beta.92) |
 | C17 | Outcome-Signal in `fit_analyse` (Warnung bei aussortierten Aehnlichen) | #648 | [Tab-Stellen](Tab-Stellen) | ✅ |
+| C23 | Volltext-Snapshot beim Anlegen einer Stelle (unveraenderliches Feld `beschreibung_snapshot` + Quelle/Zeitstempel; schuetzt vor Offline-Gehen der URL; Schema-Anteil bei A1) | #687 | — | ⬜ |
 
 ## Teil D — Bewerbungs-Lifecycle
 
@@ -233,7 +243,8 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | F15 | Elwosa Ollama-Live-Generierung + Claude-Eskalation (Ebene 1/2) | #669 | — | ⬜ |
 | F17 | Elwosa KI-freies Safety-Net: Validierungs-Retry + Tageslebenszeichen-Garantie (rotierender Pool) | #669 | — | ✅ |
 | F16 | Wiedergaenger-Erkenner: KI-freier DB-Check (Ebene 0) + Claude-Kontext in fit_analyse (Ebene 2). Firma+Domaene schon X-mal mit Grund Y verworfen | #671 | — | ✅ (Ebene 0+2; Ollama-Ebene 1 optional ⬜) |
-| F15 | Lern-System: Pattern-Analyse aus User-Aktivitaet (LLM, opt-in Telemetrie) | #594 | [Lern-System](Lern-System) | ✅ |
+| F22 | Lern-System: Pattern-Analyse aus User-Aktivitaet (LLM, opt-in Telemetrie) — war faelschlich als zweites F15 nummeriert | #594 | [Lern-System](Lern-System) | ✅ |
+| F21 | Transparenz + Steuerung der lokalen KI: sichtbar machen was Ollama tut und lernt (Lernprotokoll, Insight-Loeschen, Komplett-Reset) | #689 | — | ⬜ |
 | F18 | Ollama-Lern-Automatik: Pattern-Analyse + Doku-Lernen laeuft periodisch (Intervall einstellbar) statt nur bei offenem Dashboard. Teil des Automatik-Schedulers | #677 | [Tab-Einstellungen](Tab-Einstellungen) | ✅ (beta.94) |
 | F19 | Elwosa nennt die echte Uhrzeit: `{zeit}`-Platzhalter (`format_uhrzeit`) statt fester Zeiten im Linientext | #679 | [Elwosa](Elwosa) | ✅ (beta.95) |
 | F20 | Ollama-Zeitkontext: aktuelles Datum vor jeden lokalen LLM-Prompt (`_run_local`), damit Zeitraeume/Aktualitaet gegen das echte Jahr gerechnet werden | #679 | — | ✅ (beta.96) |
