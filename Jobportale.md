@@ -1,6 +1,6 @@
 # Jobportale
 
-PBP hat **34 Jobportale konfiguriert**. Du brauchst fuer die meisten
+PBP hat **35 Jobportale konfiguriert**. Du brauchst fuer die meisten
 keinen Account — Quellen sind oeffentlich zugaenglich. Ausnahmen sind
 LinkedIn und XING (Cookie-basiert) sowie einige Workday-Tenants
 (Direkt-URL).
@@ -36,12 +36,12 @@ Stand der Quellen aus `scraper_diagnose`:
 | `jobspy_glassdoor`, `jobspy_google`, `jobware` | ⛔ auto-deaktiviert | — | nach 5+ silent-Laeufen |
 | `freelance_de`, `linkedin`, `xing` | ⛔ deprecated | — | Bot-Block-Walls, Chrome-Extension nutzen |
 
-→ **Effektiv 6 produktive Quellen** aus 34 konfigurierten. **Workaround:** Chrome-
+→ **Effektiv 6 produktive Quellen** aus 35 konfigurierten. **Workaround:** Chrome-
 Extension fuer LinkedIn/XING/Stepstone, manuelle `stelle_manuell_anlegen`
 fuer alles andere.
 
 > **Aktiver Probe-Check** via `quellen_health_check` deckt nur einen Teil
-> der 34 Quellen ab und nutzt teilweise veraltete Endpoints (gibt z.B.
+> der 35 Quellen ab und nutzt teilweise veraltete Endpoints (gibt z.B.
 > Bundesagentur als „unreachable" obwohl der Production-Scraper laeuft).
 > Verlasse dich primaer auf `scraper_diagnose` fuer den realen Stand.
 

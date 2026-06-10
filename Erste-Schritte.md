@@ -87,7 +87,7 @@ Claude hilft dir, dein Suchprofil zu definieren:
 | **Gehalt** | "55.000 - 70.000 EUR" | Deine Gehaltsvorstellung |
 | **Quellen** | Bundesagentur, Hays, Kimeta | Welche Jobportale durchsucht werden |
 
-> Tipp: Fang mit 2-3 schnellen Quellen an — Bundesagentur, Hays und Kimeta liefern zuverlaessig Ergebnisse. Du kannst spaeter jederzeit weitere Portale aktivieren (insgesamt 34 konfiguriert, siehe [Jobportale](Jobportale)).
+> Tipp: Fang mit 2-3 schnellen Quellen an — Bundesagentur, Hays und Kimeta liefern zuverlaessig Ergebnisse. Du kannst spaeter jederzeit weitere Portale aktivieren (insgesamt 35 konfiguriert, siehe [Jobportale](Jobportale)).
 
 ---
 

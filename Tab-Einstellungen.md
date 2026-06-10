@@ -8,7 +8,7 @@ Zentrale Konfiguration. Sub-Navigation in 9 Bereiche:
 
 ## 1. Quellen
 
-Verwaltung der **34 Jobportale** (siehe [Jobportale](Jobportale)).
+Verwaltung der **35 Jobportale** (siehe [Jobportale](Jobportale)).
 Pro Quelle:
 
 - **Aktiv / Inaktiv** Toggle
