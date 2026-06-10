@@ -1,6 +1,6 @@
 # Master-Plan
 
-> **Stand:** 2026-06-09 (beta.100 + Beta-Stabilisierung) · Lebendiges Dokument · Wird mit jedem Schritt aktualisiert.
+> **Stand:** 2026-06-10 (beta.101) · Lebendiges Dokument · Wird mit jedem Schritt aktualisiert.
 >
 > **Arbeitsprinzip:** Master-Plan-First. Neue Ideen werden erst hier eingeordnet (mit Status ⬜ und ggf. Issue), dann nach Plan abgearbeitet — nicht ad-hoc gebaut und spaeter nachgezogen.
 >
@@ -53,13 +53,14 @@ Konkret muss zutreffen:
 4. **Abgeschlossener User-Test** — `--latest` erst nach ausdruecklichem
    User-Wort (siehe CLAUDE.md).
 
-**Offene Beta-Blocker (Stand 2026-06-09):** #686 (Doku→Bewerbung-Matching,
-diagnostiziert → K10) sowie die ⬜-Positionen in B (B13/B15/B16), F (F6/F15),
-G (G8/G11) und I (I8/I9). #692, #685, #684, #690, #691 und #686 sind gefixt
-(Teil K); #668 ist mit `as_completed` + Phasen-Budget entschaerft
-(Live-Verifikation durch den User offen). Die Neulings-Audit-Befunde
-2026-06-10 laufen als K11-K15 (#694-#697) in beta.101. Die User-Test-Issues
-#687/#688/#689 sind Enhancements (C23/B24/F21) und **keine** Beta-Blocker.
+**Offene Beta-Blocker (Stand 2026-06-10, nach beta.101):** die ⬜-Positionen
+in B (B13/B15/B16), F (F6/F15), G (G8/G11) und I (I8/I9) — plus der
+**Abschlusstest des Users** (Beta-Exit Punkt 4). Alle bekannten Bugs sind
+gefixt: #692/#691/#690/#686/#685/#684 (K1-K10), die Neulings-Audit-Befunde
+#694-#697 (K11-K15) und die User-Test-Funde #699/#700/#701-Teilfix (K16-K18)
+sind in beta.101 enthalten; #668 ist entschaerft (Live-Verifikation durch den
+User offen). #687/#688/#689/#698 sind Enhancements (C23/B24/F21/C24) und
+**keine** Beta-Blocker; #701-Vollausbau laeuft als A18 (beta.102-Kandidat).
 Cluster J ist v1.8 und **kein** Beta-Blocker.
 
 ### Teil K — Beta-Stabilisierung (Sweep 2026-06-09)
@@ -79,18 +80,21 @@ bisher fehlende automatische Test-Gate.
 | K8 | `stellen_auto_aussortieren` (#691): (a) Platzhalter/leere LLM-Begruendung 'KURZBEGRUENDUNG' wird zentral in `_clean_match_reason` bereinigt; (b) Wall-Clock-Budget-Default 180→50s (unter dem ~60s-MCP-Client-Timeout) + die zwei ungeschuetzten DB-Reads abgesichert → schemakonformes `status='teilweise'` statt hartem outputSchema-Validierungsfehler | #691 | ✅ |
 | K9 | Jobsuche-Orchestrator (#668): Phase-1 (httpx-Quellen) sammelt Ergebnisse jetzt via `as_completed` statt in Submit-Reihenfolge (Fortschritt bewegt sich mit der schnellsten Quelle, statt bis zu 90-180s an der zuerst-submitteten zu haengen) + globales Phasen-Budget fuer haengende Quellen. Behebt "Jobsuche laeuft komplett in Timeout (0%)". Live-Verifikation durch User offen | #668 | ✅ |
 | K10 | Doku→Bewerbung-Matching (#686): `analyse_plan_erstellen` erkennt Firmen jetzt auch aus dem Dokument-INHALT (`_company_match_key`, Rechtsformen-Stopliste) und matcht gegen bestehende Bewerbungen → neues Feld `bewerbungs_zuordnungen` + Dubletten-Hinweis in der Empfehlung. Regressionstest `test_v17_doku_bewerbung_match_686` | #686 | ✅ |
-| K11 | Onboarding-Sackgassen in gefuehrten Prompts: nicht-existentes `anschreiben_generieren` + falsche `fit_analyse`/`lebenslauf_angepasst_exportieren`-Signaturen im Workflow `bewerbung_vorbereitung`; Umlaut-Toolnamen (`skill_hinzufügen`, `bewerbung_status_ändern`, `position_hinzufügen`) in 4 Live-Prompts; `workflow_starten` normalisiert Umlaut-Namen + klarer Fehler statt status='gestartet' bei unbekanntem Workflow; Kein-Profil-Fall im Ersterfassungs-Prompt; willkommen-Quellen-Zahl; faq-Verweis auf Wiki statt unlesbarem docs/FAQ.md; tote Alt-Prompt-Bloecke entfernt | #694 | ⬜ |
-| K12 | Stille Falsch-Erfolge: Existenz-Guards in `stelle_bewerten` (verhindert Phantom-Statistik) + `bewerbung_status_aendern` (inkl. `APP-`-Praefix-Support + bool-Auswertung); `profil_erstellen` merged Bestandsfelder statt sie mit Leerwerten zu ueberschreiben (Datenverlust-Fix, empirisch belegt); `jobsuche_starten`-Guard ohne Suchkriterien (verhindert BA-Default-Keyword-Flut) | #695 | ⬜ |
-| K13 | Neulings-Robustheit: ehrliche Leere-DB-Antworten der Dokument-Tools (0 Dokumente ≠ "alle analysiert"; kein_profil mit Handlungsanweisung); `pbp_capabilities`-Sync: kennlerngespraech_abschliessen korrekt beschrieben (Onboarding-Wizard, NICHT Interview-Nachgang), King-Features beta.78-100 ergaenzt (Tasks, Dokument-Lifecycle, stelle_reaktivieren, Wiedergaenger, Ablehnungsgruende-Editor, Minus-Keywords, onboarding_hints) | #696 | ⬜ |
-| K14 | Installation fuer Neulinge: macOS-Doku ehrlich (Python-Voraussetzung + Gatekeeper-Hinweis in README/Release-Notes-Template/Wiki); Chromium-Install-Schritt in `INSTALLIEREN.command` (Paritaet zu install.sh); `ServicePointManager`-Typo im BAT-PowerShell-Fallback; Release-Notes-Block um Schritt 6/7 ergaenzt (Claude-Desktop-Neustart + Erstbefehl "Starte die Ersterfassung"); ZIP-Unterordner-Hinweis; Linux-Claude-Desktop-Korrektur | #697 | ⬜ |
-| K15 | Wiki-Sync beta.92-101: User-Doku-Welle (Home, FAQ, Erste-Schritte, MCP-Tools, Workflows, Architektur, Jobportale, Tab-Seiten) + Plan-Begleitseiten (MCP-Layer, Jobsuche B21/B23-Kollision, Bewerbungen D20-D23, Dokumente #643-Dublette) + Zahlen-Normierung (177 Tools, Schema v46, 34 Quellen) | — | ⬜ |
-| K16 | Blacklist-Schutz fuer laufende Bewerbungen: `blacklist_verwalten(typ='firma')` prueft vor dem Eintragen auf Bewerbungen mit kritischem Status (interview/zweitgespraech/angebot/interview_abgeschlossen) → Warnung mit betroffenen Bewerbungen statt Eintrag; `force=True` uebersteuert. User-Test-Fund 10.06. (beinahe-Verlust einer Interview-Bewerbung) | #699 | ⬜ |
-| K17 | Auto-Reconciler respektiert Termine: (a) kein Auto-Nachfass wenn fuer die Bewerbung ein zukuenftiger Termin (geplant/bestaetigt) existiert; (b) Dashboard trennt echte Termine (Anstehende Termine) von Follow-up-Erinnerungen (eigener Block) | #700 | ⬜ |
-| K18 | Zeitdarstellung Teilfix: relative Datums-Labels im Dashboard (heute/morgen/in X Tagen) rechnen auf lokalem Datum statt UTC (Kipp-Fehler um Mitternacht UTC); Vollausbau Timestamp-Standard siehe A18 | #701 | ⬜ |
+| K11 | Onboarding-Sackgassen in gefuehrten Prompts: nicht-existentes `anschreiben_generieren` + falsche `fit_analyse`/`lebenslauf_angepasst_exportieren`-Signaturen im Workflow `bewerbung_vorbereitung`; Umlaut-Toolnamen (`skill_hinzufügen`, `bewerbung_status_ändern`, `position_hinzufügen`) in 4 Live-Prompts; `workflow_starten` normalisiert Umlaut-Namen + klarer Fehler statt status='gestartet' bei unbekanntem Workflow; Kein-Profil-Fall im Ersterfassungs-Prompt; willkommen-Quellen-Zahl; faq-Verweis auf Wiki statt unlesbarem docs/FAQ.md; tote Alt-Prompt-Bloecke entfernt | #694 | ✅ (beta.101) |
+| K12 | Stille Falsch-Erfolge: Existenz-Guards in `stelle_bewerten` (verhindert Phantom-Statistik) + `bewerbung_status_aendern` (inkl. `APP-`-Praefix-Support + bool-Auswertung); `profil_erstellen` merged Bestandsfelder statt sie mit Leerwerten zu ueberschreiben (Datenverlust-Fix, empirisch belegt); `jobsuche_starten`-Guard ohne Suchkriterien (verhindert BA-Default-Keyword-Flut) | #695 | ✅ (beta.101) |
+| K13 | Neulings-Robustheit: ehrliche Leere-DB-Antworten der Dokument-Tools (0 Dokumente ≠ "alle analysiert"; kein_profil mit Handlungsanweisung); `pbp_capabilities`-Sync: kennlerngespraech_abschliessen korrekt beschrieben (Onboarding-Wizard, NICHT Interview-Nachgang), King-Features beta.78-100 ergaenzt (Tasks, Dokument-Lifecycle, stelle_reaktivieren, Wiedergaenger, Ablehnungsgruende-Editor, Minus-Keywords, onboarding_hints) | #696 | ✅ (beta.101) |
+| K14 | Installation fuer Neulinge: macOS-Doku ehrlich (Python-Voraussetzung + Gatekeeper-Hinweis in README/Release-Notes-Template/Wiki); Chromium-Install-Schritt in `INSTALLIEREN.command` (Paritaet zu install.sh); `ServicePointManager`-Typo im BAT-PowerShell-Fallback; Release-Notes-Block um Schritt 6/7 ergaenzt (Claude-Desktop-Neustart + Erstbefehl "Starte die Ersterfassung"); ZIP-Unterordner-Hinweis; Linux-Claude-Desktop-Korrektur | #697 | ✅ (beta.101) |
+| K15 | Wiki-Sync beta.92-101: User-Doku-Welle (Home, FAQ, Erste-Schritte, MCP-Tools, Workflows, Architektur, Jobportale, Tab-Seiten) + Plan-Begleitseiten (MCP-Layer, Jobsuche B21/B23-Kollision, Bewerbungen D20-D23, Dokumente #643-Dublette) + Zahlen-Normierung (177 Tools, Schema v46, 34 Quellen) | — | ✅ (beta.101) |
+| K16 | Blacklist-Schutz fuer laufende Bewerbungen: `blacklist_verwalten(typ='firma')` prueft vor dem Eintragen auf Bewerbungen mit kritischem Status (interview/zweitgespraech/angebot/interview_abgeschlossen) → Warnung mit betroffenen Bewerbungen statt Eintrag; `force=True` uebersteuert. User-Test-Fund 10.06. (beinahe-Verlust einer Interview-Bewerbung) | #699 | ✅ (beta.101) |
+| K17 | Auto-Reconciler respektiert Termine: (a) kein Auto-Nachfass wenn fuer die Bewerbung ein zukuenftiger Termin (geplant/bestaetigt) existiert; (b) Dashboard trennt echte Termine (Anstehende Termine) von Follow-up-Erinnerungen (eigener Block) | #700 | ✅ (beta.101) |
+| K18 | Zeitdarstellung Teilfix: relative Datums-Labels im Dashboard (heute/morgen/in X Tagen) rechnen auf lokalem Datum statt UTC (Kipp-Fehler um Mitternacht UTC); Vollausbau Timestamp-Standard siehe A18 | #701 | ✅ (beta.101) |
 
 Regressionstests: `test_v167_quickfixes` (#692), `test_v17_kontakt_link_684_685`
-(#684/#685), `test_v17_refetch_690` (#690), `test_v17_auto_aussortieren_691` (#691).
-Volle Suite gruen: **1679 passed, 1 skipped**.
+(#684/#685), `test_v17_refetch_690` (#690), `test_v17_auto_aussortieren_691` (#691),
+`test_v17_doku_bewerbung_match_686` (#686), `test_v17_prompts_workflows_694` (#694),
+`test_v17_guards_695` + `test_v17_profil_merge_695` (#695),
+`test_v17_doku_leere_db_696` + `test_v17_capabilities_696` (#696),
+`test_v17_user_test_699_700` (#699/#700). Volle Suite gruen (Stand beta.101: ueber 1700 Tests).
 
 ---
 

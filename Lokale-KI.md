@@ -102,6 +102,14 @@ den "Status neu pruefen"-Workflow.
 PBP nutzt Ollama nicht nur als Tool wenn du es ansprichst — es laeuft
 **automatisch** mit:
 
+> **Periodisches Lernen:** Pattern-Analyse und Doku-Lernen laufen seit
+> beta.94 (#677) ueber den Automatik-Scheduler — Intervall einstellbar
+> unter [Tab-Einstellungen](Tab-Einstellungen).
+>
+> **Zeitkontext:** Seit beta.96 bekommt jeder lokale LLM-Aufruf das
+> aktuelle Datum mitgeliefert — Zeitangaben wie „seit 2019" werden
+> korrekt gegen das echte Jahr gerechnet (#679-Folge).
+
 ### Auto-Aussortierung nach jeder Jobsuche
 
 Nach jeder erfolgreich abgeschlossenen Jobsuche bewertet Ollama die

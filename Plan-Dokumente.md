@@ -1,7 +1,7 @@
 # Plan E — Dokumenten-Pipeline
 
 > Issue-Level-Detail zu Cluster E aus dem [Master-Plan](Master-Plan).
-> Stand: 2026-06-02 (beta.80).
+> Stand: 2026-06-10 (beta.101).
 
 ## Status-Zusammenfassung
 
@@ -105,13 +105,13 @@ nach `doc_type` und triggert typspezifische Aktionen.
 | #640 | Tiefenanalyse nach Basis-Extraktion | ✅ |
 | #642 | Phantom-Bewerbungen aus CV-Dateinamen verhindert | ✅ |
 | #644 | `email_verknuepfen` mit getrennten ID-Raeumen | ✅ |
-| **#643** | **Doku-Routing: alle bewerbungsrelevanten Typen (Einladungen/Absagen/Termine)** | ⬜ |
 | #649 | Few-Shot fuer Recruiter-Anfrage-Klassifikator (E13) | ✅ |
 | #651 | Auto-Tiefenanalyse-Step (E12) | ✅ |
 | #655 | Doku-Typen erweitern + Per-Typ-Handler-System (E14) | ✅ |
 | #658 | Korrespondenz-Docs bleiben auf `basis_analysiert` haengen (E15) | ✅ |
 | #657 | Lifecycle-Spalte `aktiv`/`archiviert`/`veraltet` (E16) | ✅ |
 | #643 | Doku-Routing nach `doc_type` + typspezifische Aktionen (E11) | ✅ |
+| #686 | `analyse_plan_erstellen` matcht Dokumente gegen bestehende Bewerbungen (`bewerbungs_zuordnungen`, Dublettenschutz; Firmenerkennung auch aus dem Inhalt) | ✅ (beta.101) |
 
 ## Tests
 
