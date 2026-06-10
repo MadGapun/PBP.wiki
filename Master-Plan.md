@@ -84,6 +84,9 @@ bisher fehlende automatische Test-Gate.
 | K13 | Neulings-Robustheit: ehrliche Leere-DB-Antworten der Dokument-Tools (0 Dokumente ≠ "alle analysiert"; kein_profil mit Handlungsanweisung); `pbp_capabilities`-Sync: kennlerngespraech_abschliessen korrekt beschrieben (Onboarding-Wizard, NICHT Interview-Nachgang), King-Features beta.78-100 ergaenzt (Tasks, Dokument-Lifecycle, stelle_reaktivieren, Wiedergaenger, Ablehnungsgruende-Editor, Minus-Keywords, onboarding_hints) | #696 | ⬜ |
 | K14 | Installation fuer Neulinge: macOS-Doku ehrlich (Python-Voraussetzung + Gatekeeper-Hinweis in README/Release-Notes-Template/Wiki); Chromium-Install-Schritt in `INSTALLIEREN.command` (Paritaet zu install.sh); `ServicePointManager`-Typo im BAT-PowerShell-Fallback; Release-Notes-Block um Schritt 6/7 ergaenzt (Claude-Desktop-Neustart + Erstbefehl "Starte die Ersterfassung"); ZIP-Unterordner-Hinweis; Linux-Claude-Desktop-Korrektur | #697 | ⬜ |
 | K15 | Wiki-Sync beta.92-101: User-Doku-Welle (Home, FAQ, Erste-Schritte, MCP-Tools, Workflows, Architektur, Jobportale, Tab-Seiten) + Plan-Begleitseiten (MCP-Layer, Jobsuche B21/B23-Kollision, Bewerbungen D20-D23, Dokumente #643-Dublette) + Zahlen-Normierung (177 Tools, Schema v46, 34 Quellen) | — | ⬜ |
+| K16 | Blacklist-Schutz fuer laufende Bewerbungen: `blacklist_verwalten(typ='firma')` prueft vor dem Eintragen auf Bewerbungen mit kritischem Status (interview/zweitgespraech/angebot/interview_abgeschlossen) → Warnung mit betroffenen Bewerbungen statt Eintrag; `force=True` uebersteuert. User-Test-Fund 10.06. (beinahe-Verlust einer Interview-Bewerbung) | #699 | ⬜ |
+| K17 | Auto-Reconciler respektiert Termine: (a) kein Auto-Nachfass wenn fuer die Bewerbung ein zukuenftiger Termin (geplant/bestaetigt) existiert; (b) Dashboard trennt echte Termine (Anstehende Termine) von Follow-up-Erinnerungen (eigener Block) | #700 | ⬜ |
+| K18 | Zeitdarstellung Teilfix: relative Datums-Labels im Dashboard (heute/morgen/in X Tagen) rechnen auf lokalem Datum statt UTC (Kipp-Fehler um Mitternacht UTC); Vollausbau Timestamp-Standard siehe A18 | #701 | ⬜ |
 
 Regressionstests: `test_v167_quickfixes` (#692), `test_v17_kontakt_link_684_685`
 (#684/#685), `test_v17_refetch_690` (#690), `test_v17_auto_aussortieren_691` (#691).
@@ -114,6 +117,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | A15 | SQLite WAL-Mode + busy_timeout fuer Parallel-Reads | — | — | ✅ |
 | A16 | Skill-Datenqualitaet: Junk-Heuristik verschaerft (Satzfragmente raus) + `skills_bereinigen`-Tool fuer Altbestand + ehrliches Skill-Loeschen | #681 | [Tab-Profil](Tab-Profil) | ✅ (beta.96) |
 | A17 | Informelle Notizen voll editierbar: `profil_bearbeiten(notizen, ...)` kann jetzt `lesen` (strukturiert), `ersetzen` + `loeschen` pro Sektion — vorher nur `anhang`/`aendern` | #680 | [Tab-Profil](Tab-Profil) | ✅ (beta.97) |
+| A18 | Einheitlicher Timestamp-Standard (Cross-Cutting, beta.102-Kandidat): alle DB-Timestamps UTC mit Offset (keine naiven/aware-Mischung in application_events/meetings/follow_ups), zentrales "Jetzt" im Backend, Frontend-Relativlabels auf Europe/Berlin, Serverzeit im Dashboard sichtbar. Teilfix (Dashboard-Labels) in K18/beta.101 | #701 | — | ⬜ |
 
 ## Teil B — Jobsuche & Quellen
 
@@ -173,6 +177,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | C22 | Ablehnungsgruende loeschen (mit Pflicht-Neuzuordnung) + umbenennen (Cascade auf jobs, Merge) + `ablehnungsgrund_loeschen`-Tool. User-Test-Fix | #663 | [Tab-Einstellungen](Tab-Einstellungen) | ✅ (beta.92) |
 | C17 | Outcome-Signal in `fit_analyse` (Warnung bei aussortierten Aehnlichen) | #648 | [Tab-Stellen](Tab-Stellen) | ✅ |
 | C23 | Volltext-Snapshot beim Anlegen einer Stelle (unveraenderliches Feld `beschreibung_snapshot` + Quelle/Zeitstempel; schuetzt vor Offline-Gehen der URL; Schema-Anteil bei A1) | #687 | — | ⬜ |
+| C24 | Hochschulabschluss-Malus konfigurierbar: als Scoring-Dimension in `scoring_konfigurieren` (Default -2 rueckwaertskompatibel, `ignorieren=True` moeglich, wirkt bei `scores_neu_berechnen`). beta.102-Kandidat | #698 | — | ⬜ |
 
 ## Teil D — Bewerbungs-Lifecycle
 
