@@ -95,6 +95,26 @@ Im Bewerbungs-Detail-Dialog gibt es eine eigene **Aufgaben-Sektion**:
 neue Aufgabe anlegen, abhaken, wieder oeffnen, loeschen. Per MCP:
 `todo_anlegen`, `todos_anzeigen`, `todo_erledigen`, `todo_reaktivieren`.
 
+**Faelligkeit (seit beta.100, #683):** Beim Anlegen gibt es ein
+„Erledigt bis"-Datumsfeld. Ueberfaellige Aufgaben werden in der
+Aufgaben-Liste rot markiert („ueberfaellig: ...") — und das Dashboard
+zeigt zusaetzlich eine Warnkarte, sobald offene Aufgaben ihr
+Faelligkeitsdatum ueberschritten haben (siehe
+[Tab-Dashboard](Tab-Dashboard)).
+
+## Recherchen pro Bewerbung (beta.98, #673/#674)
+
+Firmen-Recherche, Branchen-Trends und Skill-Gap-Analysen werden
+strukturiert gespeichert (eigene Tabelle `research_notes`) und im
+Bewerbungs-Detail angezeigt — pro Eintrag Kategorie und Datum, der
+Text ist auf-/zuklappbar.
+
+Speichern geht direkt im Tool-Aufruf: `firmen_recherche`,
+`branchen_trends` und `skill_gap_analyse` nehmen optional eine
+`bewerbung_id` und legen das Ergebnis im selben Aufruf an der
+richtigen Stelle ab — kein separater `recherche_speichern`-Schritt
+mehr noetig.
+
 ## Recruiter-Anfragen
 
 Inbound-Recruiting wird separat behandelt. Eine eingehende Anfrage

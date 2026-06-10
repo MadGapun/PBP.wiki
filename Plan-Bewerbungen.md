@@ -1,11 +1,11 @@
 # Plan D — Bewerbungs-Lifecycle
 
 > Issue-Level-Detail zu Cluster D aus dem [Master-Plan](Master-Plan).
-> Stand: 2026-06-02 (beta.90).
+> Stand: 2026-06-10 (beta.100/101).
 
 ## Status-Zusammenfassung
 
-D1-D19 sind ✅ (Bewerbungs-Lifecycle stabil und produktiv, ~92 Bewerbungen in der Real-DB; D17-D19 aus beta.83-90). D20-D22 sind ⬜ — Recherche-Persistenz-Cluster, aufgenommen am 2026-06-03 (siehe unten).
+D1-D19 sind ✅ (Bewerbungs-Lifecycle stabil und produktiv, ~92 Bewerbungen in der Real-DB; D17-D19 aus beta.83-90). D20-D22 sind ✅ — Recherche-Persistenz-Cluster, aufgenommen am 2026-06-03, abgeschlossen: D20 in beta.97 (#672), D21+D22 in beta.98 (#673/#674, neue Tabelle `research_notes`, Schema v46; siehe unten). D23 ✅ (beta.100, #683).
 
 ### Ergaenzungen seit beta.74
 

@@ -13,15 +13,15 @@ Ergaenzt um **24 Prompts** (vorgefertigte Workflow-Starter wie
 
 ## Tool-Module
 
-PBP teilt seine Tools in 11 Domain-Module auf (Stand beta.90):
+PBP teilt seine Tools in 11 Domain-Module auf (Stand beta.101):
 
 | Modul | Tools | Schwerpunkt |
 |---|---|---|
 | **bewerbungen** | 30 | Lifecycle, Status, Notizen, Nachfass, TODOs |
-| **analyse** | 29 | Fit, Keyword, Gehalt, Stilarchiv, Patterns, Diagnose, Telemetrie |
+| **analyse** | 31 | Fit, Keyword, Gehalt, Stilarchiv, Patterns, Diagnose, Telemetrie |
 | **jobs** | 26 | Stellen-Verwaltung, Scoring, Refetch, Reaktivieren, Wiedergaenger |
 | **dokumente** | 22 | Upload, Auto-Klassifikation, Lifecycle, Routing |
-| **profil** | 20 | Profil-Verwaltung, Skills mit Zeitraeumen, Cluster |
+| **profil** | 21 | Profil-Verwaltung, Skills mit Zeitraeumen, Cluster |
 | **kontakte** | 14 | Recruiter, Hiring Manager, Kategorien |
 | **suche** | 13 | Suchprofile, Suchkriterien (inkl. Minus-Keywords), Ablehnungsgruende, Blacklist |
 | **export_tools** | 7 | PDF/DOCX/ZIP/Bericht-Export |
@@ -41,6 +41,8 @@ PBP teilt seine Tools in 11 Domain-Module auf (Stand beta.90):
 - `profil_status`, `profil_zusammenfassung`, `profil_bearbeiten`
 - `profile_auflisten`, `profil_wechseln`, `neues_profil_erstellen`
 - `skill_hinzufuegen`, `skill_zeitraum_hinzufuegen`, `skill_zeitraeume_anzeigen`
+- `skills_bereinigen` (beta.96) — Dubletten und Fragmente im
+  Skill-Bestand aufraeumen
 - `position_hinzufuegen`, `ausbildung_hinzufuegen`, `projekt_hinzufuegen`
 - `profil_exportieren`, `profil_importieren`
 - `profil_report_exportieren`
@@ -54,12 +56,15 @@ PBP teilt seine Tools in 11 Domain-Module auf (Stand beta.90):
   - **beta.74 (#646):** `stellen_bulk_bewerten` hat ein 90s-Wall-Clock-
     Budget mit `status='timeout'` statt stillem Haengen.
 - `stellen_auto_aussortieren` (Profil-Match)
-  - **beta.74 (#646):** Hard-Cap auf 10 Stellen/Lauf (war 50), 180s-
-    Budget mit `status='teilweise'` und Teil-Ergebnis. Idempotent
+  - **beta.74 (#646):** Hard-Cap auf 10 Stellen/Lauf (war 50),
+    Zeit-Budget mit `status='teilweise'` und Teil-Ergebnis. Idempotent
     fortsetzbar — einfach erneut aufrufen.
+  - **Budget:** 50s Default, bis 90s via `max_dauer_sek` (seit
+    beta.101/#691; davor 180s).
 - `stellenbeschreibung_nachladen` (#622, v1.7.0-beta.44)
   - **beta.71 (#645):** Sauberer Fehler-Pfad wenn URL fehlt oder
     Such-URL ist — verweist auf `stelle_bearbeiten(..., url=...)`.
+  - Laedt seit beta.101 bis 20000 Zeichen (#690).
 - `stelle_vergleichen`, `stelle_mergen`, `aehnliche_stellen_finden`
 - `fit_analyse`, `scoring_konfigurieren`, `scores_neu_berechnen`
 - `jobsuche_starten`, `jobsuche_status`, `jobsuche_workflow_starten`
@@ -124,6 +129,8 @@ REST-Pendant: `GET/POST /api/applications/{id}/tasks`,
 - `kontakt_anlegen`, `kontakt_bearbeiten`, `kontakt_loeschen`
 - `kontakte_auflisten`, `kontakt_anzeigen`
 - `kontakt_verknuepfen`, `kontakt_entknuepfen`, `kontakte_zu_bewerbung`
+  - `kontakt_verknuepfen` akzeptiert das CON-Praefix bei Kontakt-IDs;
+    Ziel `meeting` funktioniert (beta.101, #684/#685).
 - `kontakt_kategorie_anlegen` / `bearbeiten` / `loeschen` / `auflisten`
 - `kontakte_aus_bestand_importieren`
 
@@ -135,6 +142,10 @@ REST-Pendant: `GET/POST /api/applications/{id}/tasks`,
     Pflicht + Ausschluss (hart) + **Minus (weich)**. Siehe
     [Suchkriterien](Suchkriterien).
 - `suchprofil_aktualisieren`, `suchprofil_lesen`, `suchprofile_auflisten`
+- `ablehnungsgruende_anzeigen`, `ablehnungsgrund_anlegen`,
+  `ablehnungsgrund_umbenennen`, `ablehnungsgrund_aktivieren_setzen`
+  (Editor, #663) — plus `ablehnungsgrund_loeschen` mit
+  Pflicht-Neuzuordnung (beta.92)
 - `blacklist_anwenden`, `blacklist_verwalten`
 - `keyword_vorschlaege`, `jobtitel_verwalten`, `jobtitel_vorschlagen`
 - `linkedin_browser_search`, `google_jobs_url`
@@ -143,8 +154,15 @@ REST-Pendant: `GET/POST /api/applications/{id}/tasks`,
 
 - `fit_analyse`, `skill_gap_analyse`, `lebenslauf_bewerten`
 - `analyse_plan_erstellen`, `antwort_formulieren`
+  - Seit beta.101 (#686) liefert `analyse_plan_erstellen`
+    `bewerbungs_zuordnungen` — Vorschlaege, welches Dokument zu welcher
+    bestehenden Bewerbung gehoert (Dublettenschutz).
 - `firmen_recherche`, `recherche_speichern`
 - `branchen_trends`, `gehalt_extrahieren`, `gehalt_marktanalyse`
+- **Ein-Schritt-Persistenz (beta.98/#674):** `firmen_recherche`,
+  `branchen_trends` und `skill_gap_analyse` nehmen optional eine
+  `bewerbung_id` und persistieren das Ergebnis direkt in
+  `research_notes` — kein separater Speicher-Aufruf noetig.
 - `stilarchiv_speichern`, `stilarchiv_kontext`, `stilarchiv_outcome_setzen`
 - `stil_auswertung`, `bewerbung_stil_tracken`
 
@@ -210,6 +228,16 @@ Mehr unter [Lokale KI & KI-Steuerung](Lokale-KI).
   als WARNING ins Server-Log geschrieben.
 - `pbp_grenze_melden` — Edge-Case-Reporter wenn Claude ein nicht-
   existierendes Tool braucht
+- `telemetrie_status` / `telemetrie_setzen` (beta.93) — Telemetrie-
+  Opt-in lesen und schalten, direkt aus dem Chat
+
+### Automatik im Hintergrund (beta.94)
+
+- `automatik_status` — zeigt den Stand des Automatik-Schedulers
+  (welche Hintergrund-Jobs laufen, mit welchem Intervall)
+- `automatik_setzen` — Automatik-Einstellungen aendern
+
+Konfigurierbar auch im Dashboard unter [Tab-Einstellungen](Tab-Einstellungen).
 
 ### Bewerbungs-Datums-Editing (seit beta.60 / #631)
 
@@ -231,7 +259,7 @@ und routet:
 `/profil_erweiterung` bleibt fuer reine Profil-Power-User. Mehr unter
 [Profil aus Dokumenten](Profil-aus-Dokumenten).
 
-## Ablebnungs-Muster und Bulk-Ops (#514 Anti-DB-Bypass)
+## Ablehnungs-Muster und Bulk-Ops (#514 Anti-DB-Bypass)
 
 Claude darf NICHT direkt in die SQLite schreiben. Alle Mutationen
 laufen ueber MCP-Tools, damit Lifecycle (Audit, dismiss_counts,

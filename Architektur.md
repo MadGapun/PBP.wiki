@@ -11,7 +11,7 @@ Browser-Oberflaeche fuer Visualisierung und Interaktion.
 │  Claude Desktop  │◄───────────────────►│   PBP MCP-Server │
 └──────────────────┘                      │   (FastMCP 2.x)  │
                                           │                  │
-┌──────────────────┐      HTTP/JSON       │   - 171 Tools    │
+┌──────────────────┐      HTTP/JSON       │   - 177 Tools    │
 │  Web-Dashboard   │◄────────────────────►│   - 24 Prompts   │
 │   (FastAPI +     │                      │   - Auto-Engine  │
 │    React/Vite)   │                      │   - Elwosa       │
@@ -19,7 +19,7 @@ Browser-Oberflaeche fuer Visualisierung und Interaktion.
                                                    │
                                           ┌────────┴─────────┐
                                           │   SQLite (WAL)   │
-                                          │   Schema v45     │
+                                          │   Schema v46     │
                                           └──────────────────┘
                                                    │
                                           ┌────────┴─────────┐
@@ -35,7 +35,7 @@ Browser-Oberflaeche fuer Visualisierung und Interaktion.
 | **MCP-Server** | Python 3.11+, FastMCP 2.12+ |
 | **Web-Dashboard Backend** | FastAPI (im selben Process) |
 | **Web-Dashboard Frontend** | React 18 + Vite + Tailwind |
-| **Datenbank** | SQLite (WAL-Mode), Schema v45 |
+| **Datenbank** | SQLite (WAL-Mode), Schema v46 |
 | **Lokale AI** | Ollama (optional, modular per Task) |
 | **Scraper** | httpx (parallel) + Playwright (sequenziell) |
 | **CV/Doku-Parsing** | Mammoth (DOCX), pypdfium2 (PDF), Pillow (Bild) |
@@ -43,7 +43,7 @@ Browser-Oberflaeche fuer Visualisierung und Interaktion.
 | **Excel-Export** | openpyxl |
 | **MCP Bridge** | stdio Transport |
 
-## Daten-Modell (Schema v45)
+## Daten-Modell (Schema v46)
 
 Wichtigste Tabellen:
 
@@ -67,6 +67,7 @@ Wichtigste Tabellen:
 | `contact_categories` | Farbige Kategorien (#607) |
 | `dismiss_reasons` | Editierbare Ablehnungsgründe, `is_active` (#663, Schema v45) |
 | `search_criteria` | Suchkriterien inkl. `keywords_minus` weiche Abwertung (#667) |
+| `research_notes` | Strukturierte Recherchen pro Bewerbung/Stelle (#674, Schema v46) |
 | `emails` | Klassifizierte Mails |
 | `user_activity_events` | Lern-System: User-Aktionen (#594) |
 | `learning_insights` | Lern-System: aggregierte Patterns |

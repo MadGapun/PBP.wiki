@@ -1,7 +1,7 @@
 # Plan H — MCP-Layer & Diagnose
 
 > Issue-Level-Detail zu Cluster H aus dem [Master-Plan](Master-Plan).
-> Stand: 2026-06-02 (beta.90) · **171 Tools, 24 Prompts**.
+> Stand: 2026-06-10 (beta.101) · **177 Tools, 24 Prompts**.
 
 ## H1 — FastMCP-Server-Setup
 
@@ -13,28 +13,31 @@
 | H1.4 | Server-Instructions in `server.py` (Anti-DB-Bypass-Pattern, Bulk-Empfehlung) | #514 | dito | ✅ |
 | H1.5 | Tool-Counts per Modul (siehe `test_mcp_registry.py`) | — | dito | ✅ |
 
-## H2 — 171 MCP-Tools (volle UI-Parity)
+## H2 — 177 MCP-Tools (volle UI-Parity)
 
-**Tools je Modul (Stand beta.90, verifiziert via `test_mcp_registry.py`):**
+**Tools je Modul (Stand beta.101, verifiziert via `test_mcp_registry.py`):**
 
 | Modul | Tool-Count | Beispiele |
 |---|---|---|
 | bewerbungen | 30 | `bewerbung_erstellen`, `bewerbung_status_aendern`, `nachfass_planen`, `follow_up_erledigen`, ... |
-| analyse | 27 | `fit_analyse`, `firmen_recherche`, `gehalt_marktanalyse`, `stilarchiv_*`, `pbp_capabilities`, `pbp_diagnose`, ... |
+| analyse | 31 | `fit_analyse`, `firmen_recherche`, `gehalt_marktanalyse`, `stilarchiv_*`, `pbp_capabilities`, `pbp_diagnose`, `telemetrie_status`/`setzen` (#677), `automatik_status`/`setzen` (#677/#678), ... |
 | jobs | 26 | `stellen_anzeigen`, `stelle_bewerten`, `stellen_bulk_bewerten`, `stelle_reaktivieren` (#664), `stelle_wiedergaenger_pruefen` (#671), ... |
 | dokumente | 22 | `dokumente_zur_analyse`, `dokument_archivieren`/`reaktivieren` (#657), `dokumente_routing_plan_erstellen` (#643), ... |
-| profil | 20 | `profil_status`, `skill_zeitraum_*`, `profile_auflisten`, ... |
+| profil | 21 | `profil_status`, `skill_zeitraum_*`, `skills_bereinigen` (#681), `profile_auflisten`, ... |
 | kontakte | 14 | `kontakt_anlegen`, `kontakte_aus_bestand_importieren`, ... |
-| suche | 12 | `suchkriterien_setzen` (inkl. `keywords_minus` #667), `suchprofile_auflisten`, `blacklist_*`, ... |
+| suche | 13 | `suchkriterien_setzen` (inkl. `keywords_minus` #667), `suchprofile_auflisten`, `blacklist_*`, ... |
 | export_tools | 7 | `bewerbungsbericht_exportieren`, `lebenslauf_angepasst_exportieren`, ... |
 | elwosa | 6 | `elwosa_lesen`, `elwosa_schreiben`, `elwosa_pause`, `elwosa_tonfall`, ... |
 | tasks | 4 | `todo_anlegen`, `todos_anzeigen`, `todo_erledigen`, `todo_reaktivieren` (#666) |
 | workflows | 3 | `workflow_starten`, `ersterfassung_starten`, ... |
 
-**Gesamt: 171.** Die System-/Diagnose-Tools (`pbp_*`) sind im
+**Gesamt: 177.** Die System-/Diagnose-Tools (`pbp_*`) sind im
 `analyse`-Modul registriert. Verlauf seit beta.74: +`stelle_reaktivieren`
 (beta.82), +`stelle_wiedergaenger_pruefen` (beta.86), +Doku-Lifecycle-
-und Routing-Tools (#657/#643), +Tasks-Modul (#666).
+und Routing-Tools (#657/#643), +Tasks-Modul (#666),
++`ablehnungsgrund_loeschen` (beta.92), +`telemetrie_status`/`telemetrie_setzen`
+(beta.93), +`automatik_status`/`automatik_setzen` (beta.94),
++`skills_bereinigen` (beta.96).
 
 Vollstaendige Liste: [MCP-Tools](MCP-Tools).
 
@@ -136,6 +139,19 @@ Pflege: `prompts.py`.
 | H12.1 | `tools_gesamt` + `tools_kuratiert` getrennt in Response | #647 | `tools/analyse.py` | ✅ |
 | H12.2 | Hinweis-Text wenn Diskrepanz vorhanden | #647 | dito | ✅ |
 | H12.3 | Test in `test_v17_optimierungen_beta75.py`: getrennte Counts + ueberblick-Text | #647 | dito | ✅ |
+
+## H13 — Umlaut-Normalisierung `profil_bearbeiten` (beta.81)
+
+| Sub | Funktion | Issue | Code | Status |
+|---|---|---|---|---|
+| H13.1 | Mojibake-/Umlaut-Normalisierung der Eingaben in `profil_bearbeiten` | #659 | `tools/profil.py` | ✅ (beta.81) |
+
+## H14 — CLAUDE.md-Regeln: Ablehnungsgruende-Whitelist + Verdict-Zitieren
+
+| Sub | Funktion | Issue | Code | Status |
+|---|---|---|---|---|
+| H14.1 | STRENG-Regel: keine eigenen Ablehnungsgruende erfinden — nur Whitelist-Werte bei `stelle_bewerten`/`stellen_bulk_bewerten` | #663 | `CLAUDE.md` | ✅ |
+| H14.2 | Fit-Analyse-Verdict (EMPFOHLEN/BEDINGT/NICHT_EMPFOHLEN) scharf zitieren, keine Weichspueler | #662 | `CLAUDE.md` | ✅ |
 
 ---
 

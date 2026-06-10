@@ -4,6 +4,8 @@ Du hast PBP installiert und Claude Desktop ist bereit? Dann kann es losgehen. Di
 
 > Keine Sorge, du musst nichts vorbereiten. PBP fuehrt dich durch alles. Und wenn du irgendwo nicht weiterweisst, frag einfach Claude — genau dafuer ist er da.
 
+> Unsicher, was du tippen sollst? Sag Claude einfach **"Starte die Ersterfassung"** — oder **"Willkommen"** fuer einen Ueberblick.
+
 ---
 
 ## Voraussetzungen
@@ -85,7 +87,7 @@ Claude hilft dir, dein Suchprofil zu definieren:
 | **Gehalt** | "55.000 - 70.000 EUR" | Deine Gehaltsvorstellung |
 | **Quellen** | Bundesagentur, Hays, Kimeta | Welche Jobportale durchsucht werden |
 
-> Tipp: Fang mit 2-3 schnellen Quellen an — Bundesagentur, Hays und Kimeta liefern zuverlaessig Ergebnisse. Du kannst spaeter jederzeit weitere Portale aktivieren (insgesamt 18 verfuegbar).
+> Tipp: Fang mit 2-3 schnellen Quellen an — Bundesagentur, Hays und Kimeta liefern zuverlaessig Ergebnisse. Du kannst spaeter jederzeit weitere Portale aktivieren (insgesamt 34 konfiguriert, siehe [Jobportale](Jobportale)).
 
 ---
 

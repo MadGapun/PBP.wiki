@@ -43,7 +43,7 @@ Willkommen im Wiki des **Persoenlichen Bewerbungs-Portals (PBP)** — einem KI-g
 | **MCP Tools** | 177 |
 | **Prompts** | 24 |
 | **Quellen** | 34 (davon ~6 aktuell produktiv, siehe [Jobportale](Jobportale)) |
-| **Tests** | 1611 |
+| **Tests** | ueber 1680 |
 | **Schema** | v46 |
 | **Plattformen** | Windows (empfohlen), macOS, Linux |
 
@@ -79,6 +79,19 @@ Hauptthema der 1.7-Linie: **die lokale AI wird sichtbar und nuetzlich**.
 - **#671 Wiedergaenger-Erkenner (beta.86)** — erkennt KI-frei (reiner DB-Abgleich), wenn eine „neue" Stelle in Wahrheit ein Repost einer schon abgelehnten ist (gleiche Firma + Titel-Ueberschneidung). Fliesst als Kontext in `fit_analyse`. Siehe [Tab-Stellen](Tab-Stellen).
 - **#670 Duplikat-Erkennung verfeinert (beta.87)** — Titel-Aehnlichkeit als Hauptsignal (Schwelle 0.5, bzw. 0.85 bei abweichender URL), Domain-Keyword nur noch als Bonus, `force=true` als Override. Siehe [Stellen-Qualitaet](Stellen-Qualitaet).
 - **#669 Elwosa-Safety-Net (beta.88)** — garantierte Tages-Lebenszeichen + Validierungs-Retry, damit Elwosa auch ohne lokale KI nie stumm bleibt. Siehe [Elwosa](Elwosa).
+
+### Neu seit beta.90
+
+- **#663 Ablehnungsgruende-Editor erweitert (beta.92)** — eigene Gruende lassen sich jetzt auch loeschen und umbenennen.
+- **#676 ErrorBoundary + Telemetrie-Tools (beta.93)** — Frontend-Fehler crashen nicht mehr die ganze Seite; Telemetrie per MCP-Tool steuerbar.
+- **#677/#678 Automatik-Scheduler (beta.94)** — Jobsuche und Ollama-Lernen laufen nach Zeitplan.
+- **#679 Elwosa nennt echte Uhrzeit (beta.95/96)** — keine erfundenen Zeitangaben mehr in Elwosa-Linien.
+- **#681 skills_bereinigen (beta.96)** — Dubletten und Varianten im Skill-Bestand aufraeumen.
+- **#680 Notizen editierbar + #672 Recherche-Routing (beta.97)** — Bewerbungs-Notizen nachtraeglich aenderbar; Recherche-Ergebnisse landen am richtigen Objekt.
+- **#673/#674 Recherchen sichtbar + research_notes (beta.98)** — gespeicherte Recherchen erscheinen im Frontend; neue Tabelle `research_notes` (Schema v46).
+- **#682 Outcome-Quoten (beta.99)** — Erfolgsquoten pro Ablehnungsgrund/Stil in der Statistik.
+- **#683 Aufgaben-Faelligkeit + Dashboard-Warnung (beta.100)** — TODOs mit Faelligkeit im Frontend, Dashboard warnt bei Ueberfaelligkeit.
+- **Beta-Stabilisierung (beta.101)** — 7 Bugfixes + Onboarding-Haertung + CI (#692/#691/#690/#686/#685/#684/#668, #694-#697).
 
 Vollstaendige Liste aller Beta-Iterationen: [CHANGELOG.md](https://github.com/MadGapun/PBP/blob/main/CHANGELOG.md)
 

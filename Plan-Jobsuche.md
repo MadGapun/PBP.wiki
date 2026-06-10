@@ -1,7 +1,7 @@
 # Plan B — Jobsuche & Quellen
 
 > Issue-Level-Detail zu Cluster B aus dem [Master-Plan](Master-Plan).
-> Stand: 2026-06-02 (beta.90).
+> Stand: 2026-06-10 (beta.101).
 
 ## Ergaenzungen seit beta.74
 
@@ -9,7 +9,9 @@
 |---|---|---|---|---|
 | B19/B20 | MINUS-Keywords: weiche Score-Abwertung (`keywords_minus`, Schema v45) + `gewichtung_minus`-Slider — Backend + Frontend | #667 | 84/89 | `tools/suche.py`, `services/scoring_service.py`, `ProfilePage.jsx` |
 | B22 | Duplikat-Erkennung verfeinert: Titel-Aehnlichkeit (0.5 / 0.85 bei abw. URL) statt Firma+Keyword, Domain-Keyword nur Bonus, `force=true`-Override | #670 | 87 | `duplicate_detection.py`, `tools/jobs.py` |
-| B23 | Pro-Scraper-Timeout + Auto-Skip defekter Quellen im Job-Runner | #668 | 85 | `job_runner` / `services/scraper_health.py` |
+| B21 | Pro-Scraper-Timeout + Auto-Skip defekter Quellen im Job-Runner. beta.101: Phase-1 via `as_completed` + globales Phasen-Budget — kein 0%-Haenger mehr | #668 | 85/101 | `job_runner` / `services/scraper_health.py` |
+| B23 | Interne Jobsuche nach Zeitplan | #678 | 94 | `services/automatik_scheduler.py` |
+| B24 | Snapshot-Nachhol-Trigger (Tagesroutine) | #688 | offen (Stub) | — |
 
 ## B1 — Scraper-Plugin-Architektur
 

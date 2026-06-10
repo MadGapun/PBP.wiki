@@ -23,6 +23,10 @@ dem Slash-Menu in Claude Desktop oder rufst sie ueber den
 - **`kennlerngespraech_abschliessen`** — nach dem ersten
   Bewerbungs-Gespraech: Eindrucke festhalten, Lerneffekte, naechste
   Schritte planen
+- **`tipps_und_tricks`** — Bedien-Tipps fuer die AI-gestuetzte
+  Jobsuche (seit beta.101 wieder ladbar, #692)
+- **`profil_sync`** — Profil-Abgleich mit LinkedIn/XING/Freelance.de
+  (seit beta.101 wieder ladbar, #692)
 
 ### Bewerbungs-Lifecycle
 
@@ -82,7 +86,7 @@ dem Slash-Menu in Claude Desktop oder rufst sie ueber den
 - **Workflow** = ganzer Prozess mit Schritten + Fragen + mehreren
   Tool-Aufrufen
 
-Workflows sind dafuer da, dass User die nicht alle 171 Tools im Kopf
+Workflows sind dafuer da, dass User die nicht alle 177 Tools im Kopf
 haben trotzdem produktiv sein koennen. Wenn du einen Workflow startest,
 erklaert Claude was als naechstes passiert.
 

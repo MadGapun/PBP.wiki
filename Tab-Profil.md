@@ -28,6 +28,14 @@ Das macht Auto-Aussortieren und Score-Berechnung treffsicherer:
 Tools: `skill_hinzufuegen`, `skill_zeitraum_hinzufuegen`,
 `skill_zeitraeume_anzeigen`.
 
+## Skills bereinigen (beta.96, #681)
+
+Aeltere Skill-Extraktionen liessen gelegentlich Satzfragmente als
+„Skills" durch (z.B. „in Systemen wie Creo", „SAP oder vergleichbar)").
+`skills_bereinigen(anwenden=False)` zeigt eine Vorschau dieser
+Junk-Skills, `anwenden=True` entfernt sie. Skill-Loeschen meldet
+seitdem ehrlich `nicht_gefunden`, wenn die ID nicht existiert.
+
 ## Profile-Cluster (#590)
 
 PBP klassifiziert dein Profil heuristisch in einen von 9 Clustern:
@@ -79,6 +87,12 @@ Du kannst mehrere Profile pflegen (z.B. „Tech-Profil" und
 
 Per `profil_report_exportieren` erzeugst du eine PDF-Zusammenfassung
 deines Profils — fuer Beratung, Job-Center, Mentor-Gespraeche.
+
+## Informelle Notizen (beta.97, #680)
+
+`profil_bearbeiten(bereich='notizen')` kann Sektionen jetzt auch
+lesen, gezielt ersetzen und loeschen — vorher ging nur anhaengen.
+Loeschen einer unbekannten Sektion meldet `nicht_gefunden`.
 
 ## Mit Claude
 

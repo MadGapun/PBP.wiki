@@ -101,6 +101,13 @@ Claude klassifiziert jedes Dokument in eine der vier Kategorien:
 Mehrfach-Klassifikation ist erlaubt — eine Interview-Einladung ist
 typisch Mail + Termin gleichzeitig.
 
+Seit beta.101 (#686) prueft der Analyse-Plan
+(`analyse_plan_erstellen`) zusaetzlich, ob ein Dokument zu einer
+bestehenden Bewerbung gehoert — der Firmenname wird auch im
+Dokument-INHALT gesucht, nicht nur im Dateinamen — und liefert
+`bewerbungs_zuordnungen` mit. So entstehen aus alter Korrespondenz
+keine doppelten Bewerbungen.
+
 Wer nur Profil-Daten extrahieren will: `/profil_erweiterung` ist der
 schmale Pfad. Mehr unter [Profil aus Dokumenten](Profil-aus-Dokumenten).
 

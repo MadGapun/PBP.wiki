@@ -34,19 +34,21 @@ PBP laesst sich auf **Windows**, **macOS** und **Linux** installieren. Auf Windo
 
 ### Was der Installer macht
 
-Der Installer (v0.11.0) fuehrt folgende Schritte automatisch durch:
+Der Installer fuehrt folgende Schritte automatisch durch:
 
 1. **Python herunterladen** — Embedded Python 3.12 wird heruntergeladen und eingerichtet (nur wenn noch nicht vorhanden)
 2. **Pakete installieren** — Alle Abhaengigkeiten werden installiert (inkl. setuptools, wheel)
 3. **Claude Desktop konfigurieren** — Der MCP-Server-Eintrag `bewerbungs-assistent` wird in die Claude-Konfiguration geschrieben
 4. **Desktop-Verknuepfung erstellen** — "PBP Bewerbungs-Portal" erscheint auf dem Desktop
+5. **Backup deiner Datenbank** — vor jedem Update wird automatisch ein Backup erstellt (`data\backups\`)
+6. **Automatischer Start** — am Ende werden Claude Desktop und das Dashboard automatisch gestartet
 
 Du musst **nichts** selber installieren oder konfigurieren.
 
 ### Nach Abschluss
 
 - Claude Desktop **beenden** und **neu starten**
-- In Claude eingeben: *"Starte den Bewerbungs-Assistenten"*
+- In Claude eingeben: *"Starte die Ersterfassung"*
 
 ---
 
@@ -62,12 +64,22 @@ Du musst **nichts** selber installieren oder konfigurieren.
 
 1. **Claude Desktop installieren** von [claude.ai/download](https://claude.ai/download)
 
-2. **Python 3.11+ installieren** (falls nicht vorhanden):
+2. **Python 3.11+ installieren** (falls nicht vorhanden) — entweder mit dem [Installer von python.org](https://www.python.org/downloads/) oder per Homebrew:
    ```bash
    brew install python@3.12
    ```
 
-3. **Repository klonen und Installer starten:**
+3. **PBP installieren** — eine der beiden folgenden Varianten.
+
+#### Variante A — ZIP + Doppelklick (empfohlen)
+
+1. **ZIP herunterladen** von der [Release-Seite](https://github.com/MadGapun/PBP/releases/latest) (unter *Assets* → „Source code (zip)")
+2. **Entpacken** (Doppelklick reicht)
+3. **Doppelklick auf `INSTALLIEREN.command`** — falls macOS warnt: Rechtsklick auf die Datei → *„Oeffnen"*
+
+#### Variante B — fuer Entwickler (Terminal)
+
+**Repository klonen und Installer starten:**
    ```bash
    git clone https://github.com/MadGapun/PBP.git
    cd PBP
@@ -91,7 +103,7 @@ Der Installer (`install.sh` v2.0) fuehrt 7 Schritte durch:
 ### Nach Abschluss
 
 - Claude Desktop **beenden** (Menueleiste > Claude > Beenden) und **neu starten**
-- In Claude eingeben: *"Starte den Bewerbungs-Assistenten"*
+- In Claude eingeben: *"Starte die Ersterfassung"*
 
 ### Dashboard starten
 
@@ -253,7 +265,7 @@ Du kannst das Datenverzeichnis ueber die Umgebungsvariable `BA_DATA_DIR` aendern
 
 1. **Claude Desktop starten** (nach Neustart)
 2. Unten links bei den MCP-Tools pruefen, ob **"bewerbungs-assistent"** aufgefuehrt wird
-3. Eingeben: **"Starte den Bewerbungs-Assistenten"** — PBP sollte sich melden
+3. Eingeben: **"Starte die Ersterfassung"** — PBP sollte sich melden
 
 ### Erste Schritte
 

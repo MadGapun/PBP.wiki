@@ -38,6 +38,21 @@ Tool: `bewerbungsbericht_exportieren`.
 > zuverlaessig ist, kommen nicht in den Bericht. Lieber eine Sektion
 > weglassen als eine irrefuehrende Zahl drucken.
 
+## Outcome-Quoten (beta.99, #682)
+
+Eine eigene Kachel zeigt fuenf Quoten — **Abgelaufen, Abgelehnt,
+Zurueckgezogen, Interview erreicht, Angebot** — jeweils mit absoluter
+Anzahl und Basis (abgeschickte Bewerbungen). Ein Umschalter wechselt
+zwischen **Seit PBP** (Default), **Vor PBP** und **Gesamt**;
+segmentiert wird am PBP-Startdatum (Settings/System) nach dem
+Bewerbungsdatum. So wird sichtbar, ob seit der systematischen
+PBP-Nutzung anteilig weniger Bewerbungen versanden.
+
+Ein Schnitt **aktiv beworben vs. Inbound-Anfrage** fehlt bewusst:
+dafuer gibt es kein zuverlaessiges Unterscheidungs-Merkmal in den
+Daten — gemaess Bericht-Designprinzip bleibt so eine Kennzahl weg,
+statt eine irrefuehrende zu drucken.
+
 ## Branchen-Trends
 
 Pro Branche siehst du wie viele Bewerbungen + Antworten du dort hast.

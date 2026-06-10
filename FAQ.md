@@ -14,7 +14,7 @@
 - E-Mails importieren (automatische Zuordnung, Status-Erkennung)
 - Statistiken auswerten (Charts, Conversion-Rates, Trends)
 - Follow-ups tracken (Erinnerungen, Fristen)
-- Stellenangebote durchsuchen (24 Jobportale (17 aktiv, 7 als defekt sichtbar), Scoring, Filter)
+- Stellenangebote durchsuchen (34 Jobportale konfiguriert, ~6 liefern aktuell zuverlaessig, defekte sind sichtbar markiert — Details: [Jobportale](Jobportale); Scoring, Filter)
 
 Claude ist ein **optionaler Sparringspartner**. Er kann dir Feedback zu deinem Lebenslauf geben, Anschreiben formulieren, Interviews simulieren oder Fit-Analysen erstellen. Aber die Kernfunktionen — alles was im Dashboard passiert — laufen komplett ohne KI.
 
@@ -53,7 +53,7 @@ Zum Vergleich: Ein einziger professioneller Bewerbungscheck kostet oft 50-150 Eu
 
 | Plattform | Pfad |
 |-----------|------|
-| Windows | `%LOCALAPPDATA%\BewerbungsAssistent\pbp.db` |
+| Windows | `%LOCALAPPDATA%\BewerbungsAssistent\data\pbp.db` |
 | macOS / Linux | `~/.bewerbungs-assistent/pbp.db` |
 
 ---
@@ -75,7 +75,7 @@ So kannst du dein Profil zwischen mehreren Rechnern mitnehmen.
 
 ### Brauche ich Accounts bei den Jobportalen?
 
-**Nein.** PBP durchsucht ausschliesslich oeffentlich zugaengliche Stellenanzeigen. Bei keinem der 15 Portale ist ein Account noetig, um Stellen zu finden.
+**Nein.** PBP durchsucht ausschliesslich oeffentlich zugaengliche Stellenanzeigen. Bei keinem der Portale ist ein Account noetig, um Stellen zu finden.
 
 Fuer die **Bewerbung selbst** kann es sein, dass einzelne Portale einen Account verlangen (z.B. freelance.de, StepStone). Das ist kein PBP-Limit, sondern eine Regel der Stellenboersen. Siehe auch die Wiki-Seite [Jobportale](Jobportale).
 
@@ -109,7 +109,9 @@ Deine Daten (Profil, Bewerbungen, Dokumente) bleiben erhalten -- sie liegen im D
 
 Im Dashboard steht der Profil-Wechsler direkt in der Navigationsleiste (Sidebar). Jedes Profil hat eigene Daten, eigene Bewerbungen und eigene Dokumente.
 
----### Wie sage ich Claude, welche Bewerbung/Stelle/Dokument ich meine?
+---
+
+### Wie sage ich Claude, welche Bewerbung/Stelle/Dokument ich meine?
 
 Jedes Objekt in PBP — Stelle, Bewerbung, Dokument — hat eine
 eindeutige ID. Im Dashboard siehst du sie an der jeweiligen Karte
@@ -146,6 +148,8 @@ die ID ist eindeutig, Titel oder Firmenname oft nicht.
    | macOS | `~/Library/Application Support/Claude/claude_desktop_config.json` |
    | Linux | `~/.config/Claude/claude_desktop_config.json` |
 
+   > **Achtung:** Vergleiche nur, ob der Eintrag `bewerbungs-assistent` existiert — die Werte NICHT von Hand aendern. Bei kaputter Config einfach `INSTALLIEREN.bat` erneut ausfuehren.
+
    Die Datei muss einen Eintrag wie diesen haben:
    ```json
    {
@@ -158,7 +162,7 @@ die ID ist eindeutig, Titel oder Firmenname oft nicht.
    }
    ```
 
-2. **Claude Desktop komplett beenden und neu starten.** Nicht nur das Fenster schliessen, sondern ueber die Menueleiste: Claude > Beenden (Windows/Linux) bzw. Claude > Quit (macOS). Dann neu starten.
+2. **Claude Desktop komplett beenden und neu starten.** Fenster schliessen reicht NICHT. Windows: Rechtsklick aufs Claude-Tray-Symbol unten rechts in der Taskleiste (ggf. erst auf den Pfeil „ausgeblendete Symbole" klicken) → *Beenden*. macOS: Menueleiste → *Claude* → *Quit*. Dann neu starten.
 
 3. **Installer erneut ausfuehren.** Der Installer konfiguriert Claude Desktop automatisch. Wenn die Config fehlt oder beschaedigt ist, loest ein erneuter Installerlauf das Problem.
 
@@ -206,6 +210,8 @@ die ID ist eindeutig, Titel oder Firmenname oft nicht.
 
 4. **Jobsuche-Workflow nutzen.** Sage Claude: *"Starte den Jobsuche-Workflow"* -- er hilft dir Schritt fuer Schritt bei der optimalen Konfiguration.
 
+5. **Haengt die Suche bei 0%?** beta.101 installieren — der #668-Fix behebt das Haengenbleiben beim Suchstart.
+
 ---
 
 ### .msg-Upload funktioniert nicht
@@ -240,7 +246,7 @@ die ID ist eindeutig, Titel oder Firmenname oft nicht.
 
 3. **Selbst suchen und Link teilen.** Oeffne das Portal im Browser, finde interessante Stellen und teile Claude den Link. Er liest die Stellenanzeige und legt sie fuer dich an.
 
-4. **Schnelle Quellen bevorzugen.** Die 11 HTTP/API-Quellen (Bundesagentur, Hays, Kimeta, Heise Jobs etc.) sind deutlich zuverlaessiger und schneller. Fuer die meisten Suchen reichen sie aus.
+4. **Schnelle Quellen bevorzugen.** Die schnellen HTTP/API-Quellen (Bundesagentur, Hays, Kimeta, Heise Jobs etc.) sind deutlich zuverlaessiger und schneller. Fuer die meisten Suchen reichen sie aus.
 
 ### Eine Stelle hat keine URL oder zeigt nur auf die Suchseite (#645)
 
@@ -293,6 +299,10 @@ Auto-Engine-Step `_run_auto_refetch_descriptions`.
 - `stellen_bulk_bewerten` hat ein **90s-Budget** mit klarem
   `status='timeout'`-Return. Bei Timeout: engere Filter (`max_treffer`,
   `min_score`) oder kurz warten bis Auto-Engine-Step durch ist.
+
+**Update:** Seit beta.101 (#691) liegt das Budget von
+`stellen_auto_aussortieren` bei **50s** Default (bis 90s via
+`max_dauer_sek`); bei Erreichen kommt ein sauberes Teil-Ergebnis.
 
 **Workaround bei aelteren Versionen:** Einzelne `stelle_bewerten`-Calls
 in Schleife — funktioniert, ist aber langsamer.

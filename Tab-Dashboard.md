@@ -6,6 +6,16 @@ Erste Anlaufstelle nach dem Start. Drei Bereiche: **Workspace-Card** mit dem
 naechsten sinnvollen Schritt, **AdaptiveHintBanner** mit gelernten Mustern,
 darunter **Pipeline-Statistiken**.
 
+## Warnung bei ueberfaelligen Aufgaben (beta.100, #683)
+
+Ganz oben im Dashboard erscheint eine rote Karte, sobald offene
+Aufgaben ihr Faelligkeitsdatum ueberschritten haben. Die Karte zeigt
+die Anzahl, die Titel (inkl. Bewerbung/Firma) und das jeweilige
+Faelligkeitsdatum — mit Sprung direkt zur betroffenen Bewerbung.
+Aufgaben mit „Erledigt bis"-Datum legst du im Bewerbungs-Detail an;
+ueberfaellige werden dort ebenfalls rot markiert — siehe
+[Tab-Bewerbungen](Tab-Bewerbungen).
+
 ## Workspace-Card („Naechster sinnvoller Schritt")
 
 Oben auf dem Dashboard: ein Banner mit Status-Badge plus klar formuliertem
