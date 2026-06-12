@@ -110,6 +110,19 @@ PBP nutzt Ollama nicht nur als Tool wenn du es ansprichst — es laeuft
 > aktuelle Datum mitgeliefert — Zeitangaben wie „seit 2019" werden
 > korrekt gegen das echte Jahr gerechnet (#679-Folge).
 
+### Transparenz: Was wurde aussortiert, was wurde gelernt (beta.104, #689 Teil 1)
+
+In **Einstellungen → Lokale KI** gibt es zwei aufklappbare Bereiche:
+
+- **„Was wurde aussortiert?"** — listet jede Auto-Aussortierung mit Titel,
+  Firma und der KI-Begruendung. Pro Stelle ein **Zurueckholen**-Button;
+  jede Korrektur fliesst als Few-Shot-Beispiel ins Lernen zurueck.
+- **„Lernprotokoll"** — zeigt dauerhaft, was die lokale KI aus deinem
+  Verhalten gelernt hat (`learning_insights`). Loeschen einzelner
+  Erkenntnisse + Komplett-Reset folgen (#689 Teil 2).
+
+Endpoint fuer eigene Auswertungen: `GET /api/local-ai/auto-dismissed`.
+
 ### Auto-Aussortierung nach jeder Jobsuche
 
 Nach jeder erfolgreich abgeschlossenen Jobsuche bewertet Ollama die

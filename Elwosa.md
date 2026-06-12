@@ -156,3 +156,17 @@ fuer dieses Profil. Beobachtbar in `learning_insights`-Tabelle.
 > *„Sag Elwosa er soll mal eine Stunde Ruhe geben"*
 > *„Stell Elwosa-Tonfall auf sachlich"*
 > *„Schlag eine Elwosa-Linie vor: 'Markiert. Schlaft gut.'"*
+
+## Nutzungsbasierte Feature-Tipps (beta.104, #713)
+
+Elwosa stellt Funktionen vor, die du noch nie genutzt hast — auf Basis
+deiner echten Nutzung (z.B. „Termine vorhanden, aber nie Aufwand erfasst").
+Jeder Tipp traegt zwei Klick-Aktionen direkt in der Nachricht:
+
+- **Ansehen** — springt in den passenden Dashboard-Tab
+- **Claude-Prompt kopieren** — legt einen fertigen Prompt in die
+  Zwischenablage (neues Markup `[link:prompt:...|...]`)
+
+Feature-Tipps laufen als Tipp-Klasse: Tonfall-Modus, Frequenz-Slider,
+Tages-Drossel und Anti-Repeat gelten unveraendert. Quelle sind die
+nutzungsbasierten Hints aus #652.
