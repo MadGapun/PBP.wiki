@@ -89,6 +89,11 @@ bisher fehlende automatische Test-Gate.
 | K17 | Auto-Reconciler respektiert Termine: (a) kein Auto-Nachfass wenn fuer die Bewerbung ein zukuenftiger Termin (geplant/bestaetigt) existiert; (b) Dashboard trennt echte Termine (Anstehende Termine) von Follow-up-Erinnerungen (eigener Block) | #700 | ✅ (beta.101) |
 | K18 | Zeitdarstellung Teilfix: relative Datums-Labels im Dashboard (heute/morgen/in X Tagen) rechnen auf lokalem Datum statt UTC (Kipp-Fehler um Mitternacht UTC); Vollausbau Timestamp-Standard siehe A18 | #701 | ✅ (beta.101) |
 | K19 | Feinschliff-Welle aus der eigenen Dashboard-Tour (beta.101 gegen DB-Kopie, alle 8 Bereiche geklickt, 0 JS-Fehler): nackte React-0 (`is_private`-Integer), stale `hints.json` (v1.6.2-Banner), Follow-ups ohne Uhrzeit statt "02:00", Singular/Plural + n=1-Hinweis bei Gehaltskennzahl, Elwosa-Pick ueberspringt Linien mit leeren Platzhaltern, Wiki-Snippets-Zahlen, Hilfe-Text + MINUS-Keywords, KPI-Label "Faellige Nachfaesse", Quellen-Zahl auf 35 normiert (len(SOURCE_REGISTRY)). Nebenbei live verifiziert: #668 + #701-Teilfix | #702 | ✅ (beta.102) |
+| K20 | DB-Lock-Haertung (User-Test 11.06., kritisch): `busy_timeout=5000` auf der Haupt-Connection (fehlte — Write scheiterte sofort statt zu warten) + Rollback-Sicherheitsnetz in der Tool-Middleware (`on_call_tool`: offene Transaktion nach Tool-Ende → rollback + WARNING) + gleiches Netz um Auto-Engine-Zyklen. Vorher liess ein geleakter Write-Lock alle Folge-Writes bis zum Neustart scheitern | #708 | ⬜ |
+| K21 | Dedup-Gate ehrlich: der in der Fehlermeldung versprochene notes-Override war NIE implementiert → expliziter `force=True`-Parameter; `endkunde`-Parameter in `bewerbung_erstellen`/`bewerbung_bearbeiten` durchgereicht (Spalte existiert seit Schema v14!) und Dedup vergleicht bei gesetztem Endkunden company+endkunde statt nur company+title (Vermittler-Mehrfach-Engagements) | #709 #710 | ⬜ |
+| K22 | Release-Banner = Update-Hinweis (Regression aus K19-hints.json-Update): Hint nur anzeigen wenn Hint-Version NEUER als installierte Version (Semantik wie 1.6.x); `hints.json` bekommt `version`-Feld, Endpoint filtert per Versionsvergleich | #711 | ⬜ |
+| K23 | Profil-Datenverlust-Haertung: Migrationen leeren nachweislich keine Felder (ALTER-only) — wahrscheinliche Ursachen des Reports sind der erst in beta.101 gefixte `profil_erstellen`-Bug (User lief beta.99/100) bzw. die Backup-Wiederherstellung vom 10.06.; Haertung trotzdem: Profil-Integritaets-Check nach Migration (warnt wenn vorher gefuellte Pflichtfelder/`informal_notes` leer wurden) + Wiederherstellungs-Weg aus `data/backups` dokumentiert | #705 | ⬜ |
+| K24 | Jobsuche-Workflow schliesst manuelle Quellen ein: Workflow-Prompt + `jobsuche_starten`-Hinweis weisen Claude an, die in `manuelle_quellen` genannten Portale automatisch via Claude-in-Chrome abzuarbeiten (wenn verbunden) statt auf Nachfrage zu warten | #704 | ⬜ |
 
 Regressionstests: `test_v167_quickfixes` (#692), `test_v17_kontakt_link_684_685`
 (#684/#685), `test_v17_refetch_690` (#690), `test_v17_auto_aussortieren_691` (#691),
@@ -275,6 +280,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | G10 | Ollama-Leistung-Card in Einstellungen | #638 | [Lokale-KI](Lokale-KI) | ✅ |
 | G11 | Onboarding-Hints fuer ungenutzte Features (Suchprofile, Aufwand, Reflexion) — Backend: ✅, Frontend folgt | #652 | [MCP-Tools](MCP-Tools) | 🟨 |
 | G12 | App-weite ErrorBoundary (ein Tab-Crash blankt nie die ganze App, Sidebar bleibt) + White-Screen-Fix (fehlender `SelectInput`-Import im Datenschutz-Tab) + Telemetrie-MCP (`telemetrie_status`/`_setzen`) als Recovery. User-Test-Fix | #676 | [Tab-Einstellungen](Tab-Einstellungen) | ✅ (beta.93) |
+| G16 | Interview-Vorbereitung direkt aus der Bewerbung: Button in Uebersicht + Timeline (Status interview/zweitgespraech), startet den Workflow vorbefuellt + legt Todo mit Faelligkeit an | #706 | — | ⬜ |
 | G13 | Outcome-Quoten (expired/rejection/withdrawal) + Segmentierung am PBP-Startdatum (gesamt/seit_pbp/vor_pbp) in `get_statistics`; Statistik-Kachel mit Umschalter. Aktiv-vs-Inbound-Schnitt bewusst offen (kein zuverlaessiger Marker) | #682 | [Tab-Statistiken](Tab-Statistiken) | ✅ (beta.99) |
 
 ## Teil H — MCP-Layer & Diagnose
@@ -294,6 +300,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | H11 | Wall-Clock-Budget fuer Bulk-Tools (90s/180s) | #646 | [FAQ](FAQ#646) | ✅ |
 | H12 | `pbp_capabilities` Tool-Count-Sync (gesamt 152 vs. kuratiert 95 transparent) | #647 | — | ✅ |
 | H13 | `profil_bearbeiten`: Umlaut-Normalisierung fuer aktion/bereich | #659 | — | ✅ |
+| H15 | informal_notes aktiv pflegen: Prompt-Guidance (Claude notiert persoenliche Erkenntnisse proaktiv via profil_bearbeiten) + Dashboard-Hint bei leeren/kurzen Notizen + UI-Tooltip | #707 | — | ⬜ |
 | H14 | CLAUDE.md: hartes Verbot eigener Ablehnungsgruende + Fit-Verdict-Stil | #663 #662 | — | ✅ |
 
 ## Teil I — Distribution & Installer
