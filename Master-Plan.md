@@ -5,6 +5,31 @@
 > **Arbeitsprinzip:** Master-Plan-First. Neue Ideen werden erst hier eingeordnet (mit Status ⬜ und ggf. Issue), dann nach Plan abgearbeitet — nicht ad-hoc gebaut und spaeter nachgezogen.
 >
 > **Akzeptanzkriterium:** Eine Position ist nur ✅ wenn **Code im Repo + Tests gruen + Wiki-Eintrag vorhanden** — alle drei. Sonst bleibt sie 🟨 oder ⬜.
+>
+> ---
+>
+> **Pflege-Anleitung fuer Claude (wie dieser Plan zu aktualisieren ist):**
+>
+> Das Wiki liegt NICHT in der GitHub-API (der github-MCP kann keine Wiki-Seiten, nur Issues/Code). Es ist ein eigenes Git-Repo. Gepflegt wird ueber den lokalen Klon mit Desktop Commander:
+>
+> 1. **Klon-Pfad:** `D:\MAD\Documents\Entwicklung\pbp-wiki` (vollstaendiger Git-Klon von `https://github.com/MadGapun/PBP.wiki.git`).
+> 2. **IMMER zuerst aktualisieren:** `git -C "D:\MAD\Documents\Entwicklung\pbp-wiki" pull --rebase origin master`. Der lokale Klon haengt oft hinterher, weil parallel (User / Claude-Code) gepusht wird. Ohne dieses Pull scheitert der spaetere Push mit `[rejected] fetch first`.
+> 3. **Bearbeiten:** Master-Plan.md (Cluster-Tabelle) und den passenden Detail-Plan (`Plan-<Cluster>.md`). Echte Umlaute verwenden. Status-Datum im Kopf nachziehen.
+> 4. **Committen:** `git -C "<pfad>" add <dateien>` dann `git -C "<pfad>" commit -m "Master-Plan + Plan-X: <Aenderung> (#issue) aufgenommen"`.
+> 5. **Pushen:** `git -C "<pfad>" push origin master`.
+>
+> **PowerShell-Stolperfallen (Default-Shell ist powershell.exe):**
+> - KEIN `&&` als Befehlstrenner — stattdessen `;` verwenden.
+> - KEIN `cd /d` — stattdessen `git -C "<pfad>"` nutzen (kein Verzeichniswechsel noetig).
+> - Konsole zeigt Umlaute teils als `?`/Mojibake an — das ist nur Anzeige, die Datei selbst ist sauberes UTF-8. Nicht "korrigieren".
+>
+> **Wenn der Push mit `[rejected] (fetch first)` scheitert** (jemand hat zwischenzeitlich gepusht):
+> 1. `git -C "<pfad>" pull --rebase origin master`
+> 2. Bei Konflikt (meist nur die Stand-Zeile im Kopf): Datei oeffnen, Konfliktmarker `<<<<<<< / ======= / >>>>>>>` aufloesen (aktuelle Versionsnummer behalten, heutiges Datum nehmen), dann `git -C "<pfad>" add <datei>`.
+> 3. Rebase abschliessen mit gesetztem Editor, sonst haengt der Prozess im interaktiven Editor: `$env:GIT_EDITOR="true"; git -C "<pfad>" rebase --continue`.
+> 4. Dann erneut pushen.
+>
+> So ist es in EINEM Durchlauf erledigt, ohne mehrere Fehlversuche.
 
 PBP ist seit fast einem Jahr in Entwicklung (Erstrelease v0.0.x → aktuelle v1.7.0-Beta-Reihe). Dieser Plan dokumentiert **was schon da ist** (retroaktiv, ✅) und **was kommt** (⬜). Reihenfolge innerhalb eines Clusters folgt Abhaengigkeit. Reihenfolge zwischen Clustern: A → H → B → C → D → E → F → G → I → J.
 
