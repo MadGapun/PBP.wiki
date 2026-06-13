@@ -248,6 +248,25 @@ die ID ist eindeutig, Titel oder Firmenname oft nicht.
 
 4. **Schnelle Quellen bevorzugen.** Die schnellen HTTP/API-Quellen (Bundesagentur, Hays, Kimeta, Heise Jobs etc.) sind deutlich zuverlaessiger und schneller. Fuer die meisten Suchen reichen sie aus.
 
+### Scraper-Status verstehen (ab beta.106, #719)
+
+Unter **Einstellungen -> Quellen** zeigt jede Job-Quelle einen Status. Seit
+beta.106 wird zwischen "kurz weg" und "dauerhaft kaputt" unterschieden — eine
+nur temporaer gestoerte Quelle wird nicht mehr dauerhaft abgeschaltet:
+
+| Badge | Bedeutung | Was tun |
+|---|---|---|
+| **OK** | Letzter Lauf erfolgreich, Treffer geliefert | nichts |
+| **Stumm / Leer** | Lief durch, aber 0 Treffer | meist normal (Suchbegriffe?) |
+| **Pausiert** | Quelle war kurz weg (Timeout/5xx/Verbindung) — automatischer Probe-Run geplant, kommt von selbst zurueck | abwarten, oder "Jetzt reaktivieren" |
+| **Blockiert** | Quelle hat geblockt (403/429) — pausiert, respektiert Retry-After | abwarten; bei Login-Quellen ggf. neu anmelden |
+| **Tot** | Endpoint weg (404/410) — hart deaktiviert | Quelle ist umgezogen/eingestellt; manueller Weg via Chrome-Extension |
+| **Kaputt** | Adapter/Parser-Fehler — hart deaktiviert | braucht einen Code-Fix (gern als Issue melden) |
+
+Der Button **"Jetzt reaktivieren"** schaltet eine pausierte/deaktivierte Quelle
+sofort wieder scharf (ohne auf den geplanten Probe-Run zu warten). Bei **Tot**
+und **Kaputt** lohnt das meist nicht — die kommen nicht von selbst zurueck.
+
 ### Eine Stelle hat keine URL oder zeigt nur auf die Suchseite (#645)
 
 **Symptom:** Bei einer Stelle steht nichts im URL-Feld, oder der Link
