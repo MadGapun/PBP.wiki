@@ -43,3 +43,4 @@
 **Reference**
 - [MCP-Tools](MCP-Tools)
 - [Architektur](Architektur)
+- [Wiki-Pflege](Wiki-Pflege)
