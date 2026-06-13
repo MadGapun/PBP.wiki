@@ -306,3 +306,13 @@ Auto-Engine-Step `_run_auto_refetch_descriptions`.
 
 **Workaround bei aelteren Versionen:** Einzelne `stelle_bewerten`-Calls
 in Schleife — funktioniert, ist aber langsamer.
+
+**Allgemeine Wurzel behoben in beta.105 (#723):** Dashboard und MCP-Server
+sind zwei Prozesse, die sich dieselbe `pbp.db` teilen — SQLite erlaubt nur
+einen Schreiber. Pflegtest du im Dashboard, waehrend Claude ueber den MCP
+schreibt, konnte ein Write sporadisch in den 4-Minuten-Client-Timeout laufen
+("MCP antwortet nicht"). Jetzt wartet ein Write bis zu 30s auf die Freigabe
+des anderen (`busy_timeout`, WAL-Modus) und geht dann durch, statt zu haengen
+oder sofort zu scheitern. Ein geleakter Write-Lock wird zusaetzlich am
+Tool-Ende automatisch zurueckgerollt (#708). Falls doch mal etwas haengt:
+Dashboard-Tab kurz schliessen oder Claude Desktop neu starten loest es.
