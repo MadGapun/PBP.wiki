@@ -1,13 +1,13 @@
 # Plan J — Roadmap v1.8 (Plugin-Plattform & Integrationen)
 
 > Issue-Level-Detail zu Cluster J aus dem [Master-Plan](Master-Plan).
-> Stand: 2026-06-02 (beta.90) — keine Aenderung seit beta.74, weiterhin gueltig.
+> Stand: 2026-06-13 — J8 (Branchen-Radar & Tools-News, #718) aufgenommen. Davor unveraendert seit beta.74.
 >
 > **Explizit User-Vorgabe (in CLAUDE.md):** Diese Features sollen als **Plug-Ins** kommen, nicht als Kern-Code. Erst muss die Plugin-Plattform stehen (J1), dann werden die einzelnen Integrationen drauf gebaut.
 
 ## Status-Zusammenfassung
 
-Alle 7 Positionen ⬜ (Roadmap). v1.8 ist die naechste Major-Linie nach v1.7-Stabilisierung.
+Alle 8 Positionen ⬜ (Roadmap). v1.8 ist die naechste Major-Linie nach v1.7-Stabilisierung.
 
 ## J1 — Plugin-Plattform v1.7
 
@@ -70,6 +70,25 @@ Alle 7 Positionen ⬜ (Roadmap). v1.8 ist die naechste Major-Linie nach v1.7-Sta
 | J7.2 | Periodischer Sync ins Wiki | #513 | ⬜ |
 | J7.3 | Daily-Impulse-Service nutzt Pool | #513 | ⬜ |
 
+## J8 — Branchen-Radar & Tools-News
+
+> Master: #718. Konsolidiert #716 (Tools-News im Dossier) + #717 (Branchen-Newsletter).
+> Ausloeser: ECTR-"abgekuendigt"-Patzer im Adesso-Interview 12.06.2026. Wer eine Stelle sucht, verliert den taeglichen Branchenkontakt genau dann, wenn er ihn im Fachgespraech am dringendsten braucht.
+> Kernprinzip: **eine gemeinsame Recherche- und Bewertungs-Engine, zwei duenne Ausgabe-Kanaele.** Nicht zwei parallele Pipelines.
+
+| Sub | Funktion | Issue | Status |
+|---|---|---|---|
+| J8.1 | Recherche-Schicht: aktuelles, herstellernahes Rohmaterial holen (Feeds, Hersteller-Blogs, gezielte Suchen) | #718 | ⬜ |
+| J8.2 | Ollama als Tuersteher: Rohmaterial gegen Skill-Profil filtern + verdichten (nicht Autor — Ollama hat keinen Web-Zugang/aktuellen Stand) | #718 | ⬜ |
+| J8.3 | Claude als Kurator: lesbare Endfassung + tiefere Rueckfragen | #718 | ⬜ |
+| J8.4 | Skill-Steuerung: Haken pro Profil-Skill, danach aufklappend Tiefe/Aspekte/Grund (Progressive Disclosure) | #717 | ⬜ |
+| J8.5 | Kanal A — Tools-News-Abschnitt im Interview-Dossier (on-demand, pro Bewerbung; Tool-Liste aus Stellenbeschreibung + Profil-Skills + Firmenrecherche) | #716 | ⬜ |
+| J8.6 | Kanal B — Branchen-Radar mit konfigurierbarer Erinnerung (1/2/4 Wochen), Generierung nur auf aktives Ja (Trigger wie Jobsuche, kein Auto-Versand) | #717 | ⬜ |
+| J8.7 | Zustellung Kanal B: Dashboard / Download (PDF/MD) / optional Mail | #717 | ⬜ |
+| J8.8 | Dauerwert-Charakter: traegt auch in Festanstellung (Tool-Aktualitaet im Alltag), nicht nur Suchphasen-Kruecke | #718 | ⬜ |
+
+Abgrenzung zu J5: J5 (#525) ingestiert Job-Postings in den jobs-Pool. J8 liefert fachliche Tool-/Skill-News, keine Stellen. Verschiedene Pipelines.
+
 ---
 
 ## Akzeptanzkriterium
@@ -81,4 +100,6 @@ Pro Sub-Position gilt:
 
 ## Naechste Schritte
 
-J1 (Plugin-Plattform) ist Voraussetzung fuer alle anderen. Reihenfolge danach: **J2 (Thunderbird, FOSS, einfachster)** → **J5 (Newsletter)** → **J4 (Calendar)** → **J3 (Outlook)** → **J6 (Interview)** → **J7 (Community)**.
+J1 (Plugin-Plattform) ist Voraussetzung fuer alle anderen. Reihenfolge danach: **J2 (Thunderbird, FOSS, einfachster)** → **J5 (Newsletter)** → **J4 (Calendar)** → **J3 (Outlook)** → **J6 (Interview)** → **J7 (Community)** → **J8 (Branchen-Radar)**.
+
+J8 bewusst spaet: der harte Teil ist die Recherche-/Bewertungs-Schicht (J8.1/J8.2), die auf reifer Lokaler-KI-Infrastruktur (Cluster F, Local LLM Phase C+D) aufsetzt. Nicht in v1.7 vorziehen.

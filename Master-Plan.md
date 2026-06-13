@@ -1,6 +1,6 @@
 # Master-Plan
 
-> **Stand:** 2026-06-12 (beta.104) · Lebendiges Dokument · Wird mit jedem Schritt aktualisiert.
+> **Stand:** 2026-06-13 (beta.104) · Lebendiges Dokument · Wird mit jedem Schritt aktualisiert.
 >
 > **Arbeitsprinzip:** Master-Plan-First. Neue Ideen werden erst hier eingeordnet (mit Status ⬜ und ggf. Issue), dann nach Plan abgearbeitet — nicht ad-hoc gebaut und spaeter nachgezogen.
 >
@@ -332,6 +332,7 @@ Explizit User-Vorgabe: das soll als Plug-Ins kommen, nicht als Kern-Code.
 | J5 | Newsletter-Ingest (StepStone/JobLeads/freelance.de/LinkedIn/XING) | #525 | — | ⬜ |
 | J6 | Interview-Training-Arc (eigener PBP-Bereich) | #452 | — | ⬜ |
 | J7 | Community-Tagesimpulse (User koennen Sprueche beisteuern) | #513 | — | ⬜ |
+| J8 | Branchen-Radar & Tools-News (gemeinsame Recherche-Engine, 2 Kanaele: Dossier-Abschnitt on-demand + erinnerungsbasierter Radar als Dauerwert) | #718 (Master), #716, #717 | <Plan-Roadmap-v18> | ⬜ |
 
 ---
 
