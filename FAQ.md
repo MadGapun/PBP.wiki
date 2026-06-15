@@ -111,6 +111,26 @@ Im Dashboard steht der Profil-Wechsler direkt in der Navigationsleiste (Sidebar)
 
 ---
 
+### Wann muss ich das Dashboard aktualisieren? (ab beta.107, #630)
+
+Claude schreibt Aenderungen **sofort** in die Datenbank — sie sind also direkt
+gespeichert. Das **Dashboard** laedt seine Anzeige aber beim Oeffnen einer Seite
+und aktualisiert sich nicht von selbst, waehrend Claude im Hintergrund arbeitet.
+
+**Konkret:** Legt Claude im Chat eine neue Stelle oder Bewerbung an, waehrend du
+das Dashboard offen hast, erscheint sie **nicht automatisch** in der Liste.
+
+**Loesung:** Oben rechts in der Kopfzeile gibt es einen **Aktualisieren-Knopf**
+(Kreis-Pfeil-Symbol). Ein Klick laedt die aktuelle Seite neu und zeigt alle
+Aenderungen. Daneben steht **„Letzter Sync: HH:MM"** — so siehst du, wie aktuell
+die Anzeige ist. Alternativ kannst du wie gewohnt den Browser neu laden (Strg+F5)
+oder kurz den Tab wechseln.
+
+> Hinweis: Eine automatische Live-Aktualisierung (ohne Knopfdruck) ist als
+> spaetere Ausbaustufe geplant.
+
+---
+
 ### Wie sage ich Claude, welche Bewerbung/Stelle/Dokument ich meine?
 
 Jedes Objekt in PBP — Stelle, Bewerbung, Dokument — hat eine
