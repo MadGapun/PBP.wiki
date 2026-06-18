@@ -1,6 +1,6 @@
 # Statistiken
 
-![Statistiken](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/07_statistiken.png)
+![Statistiken](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/07_statistiken.png?v=171)
 
 Visualisiert deinen Bewerbungsprozess mit interaktiven Charts und
 liefert den vollstaendigen **Bewerbungsbericht** als PDF/XLSX.

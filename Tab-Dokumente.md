@@ -1,6 +1,6 @@
 # Dokumente
 
-![Dokumente](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/05_dokumente.png)
+![Dokumente](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/05_dokumente.png?v=171)
 
 Verwaltung aller bewerbungsrelevanten Dokumente. Mit lokaler AI laeuft
 viel Arbeit von alleine.

@@ -1,6 +1,6 @@
 # Dashboard
 
-![Dashboard](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/01_dashboard.png)
+![Dashboard](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/01_dashboard.png?v=171)
 
 Erste Anlaufstelle nach dem Start. Drei Bereiche: **Workspace-Card** mit dem
 naechsten sinnvollen Schritt, **AdaptiveHintBanner** mit gelernten Mustern,
