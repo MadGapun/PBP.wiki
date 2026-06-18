@@ -24,6 +24,7 @@
 - [Profil](Tab-Profil)
 - [Stellen](Tab-Stellen)
 - [Bewerbungen](Tab-Bewerbungen)
+- [Kontakte](Tab-Kontakte)
 - [Dokumente](Tab-Dokumente)
 - [Kalender](Tab-Kalender)
 - [Statistiken](Tab-Statistiken)

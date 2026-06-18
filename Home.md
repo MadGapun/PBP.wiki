@@ -18,6 +18,7 @@ Willkommen im Wiki des **Persoenlichen Bewerbungs-Portals (PBP)** — einem KI-g
 | [Tab-Profil](Tab-Profil) | Skills mit Zeitraeumen, Profile-Cluster, Vollstaendigkeit |
 | [Tab-Stellen](Tab-Stellen) | Treffer, Score, Beschreibung nachladen, Adaptive Hints |
 | [Tab-Bewerbungen](Tab-Bewerbungen) | TODOs, Follow-ups, Lifecycle |
+| [Tab-Kontakte](Tab-Kontakte) | Recruiter, Hiring Manager, farbige Kategorien |
 | [Tab-Dokumente](Tab-Dokumente) | Auto-Extraktion durch lokale AI |
 | [Tab-Kalender](Tab-Kalender) | Termine, Auto-Followup |
 | [Tab-Statistiken](Tab-Statistiken) | Charts, Bewerbungsbericht-Export |
