@@ -1,6 +1,6 @@
 # Master-Plan
 
-> **Stand:** 2026-06-13 (beta.104) · Lebendiges Dokument · Wird mit jedem Schritt aktualisiert.
+> **Stand:** 2026-06-18 — **v1.7.0 Stable** veroeffentlicht (`--latest`, promotet aus beta.108) · Lebendiges Dokument · Wird mit jedem Schritt aktualisiert.
 >
 > **Arbeitsprinzip:** Master-Plan-First. Neue Ideen werden erst hier eingeordnet (mit Status ⬜ und ggf. Issue), dann nach Plan abgearbeitet — nicht ad-hoc gebaut und spaeter nachgezogen.
 >
@@ -34,6 +34,12 @@ Risiken / Trade-offs / Annahmen: [Master-Plan-Optimierung](Master-Plan-Optimieru
 ---
 
 ## Beta-Exit-Kriterium (Definition von „Stable")
+
+> ✅ **ERREICHT am 2026-06-18:** v1.7.0 wurde als Stable (`--latest`)
+> veroeffentlicht — promotet aus beta.108 nach mehrtaegigem Realbetrieb und
+> ausdruecklichem User-Wort. Release-Gates A1–A3 (#705/#723/#701, K25–K27)
+> erfuellt, Migrations-Generalprobe verifiziert, volle Suite gruen. v1.6.10
+> bleibt als aelterer Release verfuegbar. Naechster Zyklus: **v1.8** (Cluster J).
 
 **Verbindlich seit 2026-06-09 (User-Vorgabe):** v1.7.0 verlaesst die Beta erst,
 wenn das **fertige Produkt fuer komplett unerfahrene Anwender fehlerfrei
