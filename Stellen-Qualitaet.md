@@ -109,7 +109,7 @@ die `is_search_url=1`-Markierung mit einer Such-URL der Vermittlungs-
 Agentur (z.B. `https://www.michaelpage.de/jobs/interim-it/hamburg`)
 hilft zumindest beim Wiederfinden im Kontext.
 
-## Verwandte Tools (Stand beta.90)
+## Verwandte Tools (Stand v1.7.1)
 
 - `stelle_bearbeiten(hash, url=...)` — URL nachpflegen
 - `stellenbeschreibung_nachladen(hash)` — Beschreibung holen

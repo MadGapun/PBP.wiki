@@ -8,7 +8,7 @@ PBP ist dein KI-gestuetzter Bewerbungsbegleiter. Die Anwendung laeuft lokal auf 
 
 Die Sidebar ist auf allen Tabs sichtbar und bietet:
 
-- **Navigation** zu allen 8 Tabs
+- **Navigation** zu allen 9 Tabs
 - **Multi-Profil-Wechsler** — Zwischen verschiedenen Profilen umschalten (z.B. Festanstellung vs. Freelance)
 - **Schnellaktionen** — Direktzugriff auf haeufige Funktionen
 
@@ -20,7 +20,7 @@ Du kannst mehrere Profile anlegen und jederzeit wechseln. Jedes Profil hat eigen
 
 ---
 
-## Die 8 Tabs
+## Die 9 Tabs
 
 | Tab | Beschreibung |
 |-----|-------------|
@@ -28,6 +28,7 @@ Du kannst mehrere Profile anlegen und jederzeit wechseln. Jedes Profil hat eigen
 | [Profil](Tab-Profil) | Berufserfahrung, Skills, Ausbildung |
 | [Stellen](Tab-Stellen) | Scoring, Filter, Fit-Analyse |
 | [Bewerbungen](Tab-Bewerbungen) | Pipeline, Dossier, E-Mails, Termine |
+| [Kontakte](Tab-Kontakte) | Recruiter, Hiring Manager, farbige Kategorien |
 | [Dokumente](Tab-Dokumente) | Upload, Verknuepfung, Analyse |
 | [Kalender](Tab-Kalender) | Grid, CRUD, Kategorien, .ics-Export |
 | [Statistiken](Tab-Statistiken) | 5 Charts, flexible Zeitraeume |

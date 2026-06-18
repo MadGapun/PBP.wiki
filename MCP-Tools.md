@@ -13,7 +13,7 @@ Ergaenzt um **24 Prompts** (vorgefertigte Workflow-Starter wie
 
 ## Tool-Module
 
-PBP teilt seine Tools in 11 Domain-Module auf (Stand beta.101):
+PBP teilt seine Tools in 11 Domain-Module auf (Stand v1.7.1):
 
 | Modul | Tools | Schwerpunkt |
 |---|---|---|
