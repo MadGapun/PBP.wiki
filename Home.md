@@ -38,7 +38,7 @@ Willkommen im Wiki des **Persoenlichen Bewerbungs-Portals (PBP)** — einem KI-g
 
 | | |
 |---|---|
-| **Stable** | v1.7.0 (2026-06-18) — promotet aus beta.108 |
+| **Stable** | v1.7.1 (2026-06-18) — Hotfix auf v1.7.0 (#737) |
 | **Vorige Version** | v1.6.10 |
 | **MCP Tools** | 177 |
 | **Prompts** | 24 |
