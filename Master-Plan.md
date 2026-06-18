@@ -8,7 +8,7 @@
 >
 > _Hinweis fuer Claude: Wie dieser Plan technisch gepflegt wird (Wiki-Klon, Push, Konflikt-Aufloesung), steht in [Wiki-Pflege](Wiki-Pflege)._
 
-PBP ist seit Ende Februar 2026 in Entwicklung (gut drei Monate, Erstrelease v0.0.x → aktuelle v1.7.0-Beta-Reihe — die hohe Versionsnummer spiegelt das schnelle Iterationstempo, nicht die Kalenderzeit). Dieser Plan dokumentiert **was schon da ist** (retroaktiv, ✅) und **was kommt** (⬜). Reihenfolge innerhalb eines Clusters folgt Abhaengigkeit. Reihenfolge zwischen Clustern: A → H → B → C → D → E → F → G → I → J.
+PBP ist seit Ende Februar 2026 in Entwicklung (gut drei Monate, Erstrelease v0.0.x → v1.7.0, seit 2026-06-18 Stable — die hohe Versionsnummer spiegelt das schnelle Iterationstempo, nicht die Kalenderzeit). Dieser Plan dokumentiert **was schon da ist** (retroaktiv, ✅) und **was kommt** (⬜). Reihenfolge innerhalb eines Clusters folgt Abhaengigkeit. Reihenfolge zwischen Clustern: A → H → B → C → D → E → F → G → I → J.
 
 **Legende Status:**
 - ⬜ geplant / Roadmap

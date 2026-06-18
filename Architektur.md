@@ -19,7 +19,7 @@ Browser-Oberflaeche fuer Visualisierung und Interaktion.
                                                    │
                                           ┌────────┴─────────┐
                                           │   SQLite (WAL)   │
-                                          │   Schema v46     │
+                                          │   Schema v48     │
                                           └──────────────────┘
                                                    │
                                           ┌────────┴─────────┐
@@ -35,7 +35,7 @@ Browser-Oberflaeche fuer Visualisierung und Interaktion.
 | **MCP-Server** | Python 3.11+, FastMCP 2.12+ |
 | **Web-Dashboard Backend** | FastAPI (im selben Process) |
 | **Web-Dashboard Frontend** | React 18 + Vite + Tailwind |
-| **Datenbank** | SQLite (WAL-Mode), Schema v46 |
+| **Datenbank** | SQLite (WAL-Mode), Schema v48 |
 | **Lokale AI** | Ollama (optional, modular per Task) |
 | **Scraper** | httpx (parallel) + Playwright (sequenziell) |
 | **CV/Doku-Parsing** | Mammoth (DOCX), pypdfium2 (PDF), Pillow (Bild) |
@@ -43,7 +43,7 @@ Browser-Oberflaeche fuer Visualisierung und Interaktion.
 | **Excel-Export** | openpyxl |
 | **MCP Bridge** | stdio Transport |
 
-## Daten-Modell (Schema v46)
+## Daten-Modell (Schema v48)
 
 Wichtigste Tabellen:
 

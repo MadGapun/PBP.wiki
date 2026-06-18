@@ -38,16 +38,16 @@ Willkommen im Wiki des **Persoenlichen Bewerbungs-Portals (PBP)** — einem KI-g
 
 | | |
 |---|---|
-| **Stable** | v1.6.10 (Hotfix Deinstaller, 2026-05-09) |
-| **Pre-Release** | v1.7.0-beta.102 |
+| **Stable** | v1.7.0 (2026-06-18) — promotet aus beta.108 |
+| **Vorige Version** | v1.6.10 |
 | **MCP Tools** | 177 |
 | **Prompts** | 24 |
 | **Quellen** | 35 (davon ~6 aktuell produktiv, siehe [Jobportale](Jobportale)) |
-| **Tests** | ueber 1680 |
-| **Schema** | v46 |
+| **Tests** | ueber 1800 |
+| **Schema** | v48 |
 | **Plattformen** | Windows (empfohlen), macOS, Linux |
 
-### Was ist neu in v1.7 (Beta)
+### Was ist neu in v1.7 (Stable)
 
 Hauptthema der 1.7-Linie: **die lokale AI wird sichtbar und nuetzlich**.
 
@@ -92,6 +92,8 @@ Hauptthema der 1.7-Linie: **die lokale AI wird sichtbar und nuetzlich**.
 - **#682 Outcome-Quoten (beta.99)** — Abgelaufen-/Abgelehnt-/Interview-Quoten, segmentiert am PBP-Startdatum (Seit PBP / Vor PBP / Gesamt).
 - **#683 Aufgaben-Faelligkeit + Dashboard-Warnung (beta.100)** — TODOs mit Faelligkeit im Frontend, Dashboard warnt bei Ueberfaelligkeit.
 - **Beta-Stabilisierung (beta.101)** — 7 Bugfixes + Onboarding-Haertung + CI (#692/#691/#690/#686/#685/#684/#668, #694-#697).
+- **Release-Gate + Bugfix-Wellen (beta.102–108)** — Datenintegritaet (#705), DB-Kontention (#723), Zeitanzeige Europe/Berlin (#701), Scraper-Robustheit (#719–722), Geo-Filter fuer nicht-DACH Stellen (#732), Stilarchiv-Autosave (#734), korrekte Interview-Quote (#736).
+- **v1.7.0 Stable (2026-06-18)** — aus beta.108 promotet, loest v1.6.10 als `--latest` ab.
 
 Vollstaendige Liste aller Beta-Iterationen: [CHANGELOG.md](https://github.com/MadGapun/PBP/blob/main/CHANGELOG.md)
 
