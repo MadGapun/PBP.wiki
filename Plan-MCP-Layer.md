@@ -153,6 +153,16 @@ Pflege: `prompts.py`.
 | H14.1 | STRENG-Regel: keine eigenen Ablehnungsgruende erfinden — nur Whitelist-Werte bei `stelle_bewerten`/`stellen_bulk_bewerten` | #663 | `CLAUDE.md` | ✅ |
 | H14.2 | Fit-Analyse-Verdict (EMPFOHLEN/BEDINGT/NICHT_EMPFOHLEN) scharf zitieren, keine Weichspueler | #662 | `CLAUDE.md` | ✅ |
 
+## H16 — `projekte_anzeigen`: STAR-Volltext als Profil-Abfrage (#741) — v1.7.3-Kandidat
+
+Befund: `profil_zusammenfassung` kuerzt `description`/`result` auf 100 Zeichen und laesst `situation`/`task`/`action` komplett weg; kein Tool liefert Projekt-Volltext oder Projekt-IDs (letztere braucht `profil_bearbeiten(bereich='projekt')`). Schwaechere Modelle generieren dadurch unkonkretere Anschreiben, obwohl die vollen STAR-Texte in der DB liegen.
+
+| Sub | Funktion | Issue | Code | Status |
+|---|---|---|---|---|
+| H16.1 | Neues Tool `projekte_anzeigen(position_id='')`: pro Projekt id, Kontext (Firma/Position), name, role, Zeitraum, technologies, customer_name (`is_confidential`-maskiert) + STAR-Felder UNGEKUERZT | #741 | `tools/profil.py` | ⬜ |
+| H16.2 | Hinweis in `profil_zusammenfassung`-Response: Projektbeschreibungen gekuerzt, Volltext via `projekte_anzeigen` | #741 | `tools/profil.py` | ⬜ |
+| H16.3 | Prompt-Guidance: `bewerbung_schreiben` + Workflow-Prompts ziehen vor dem Formulieren `projekte_anzeigen()` | #741 | `prompts.py`, `tools/workflows.py` | ⬜ |
+
 ---
 
 ## Akzeptanzkriterium

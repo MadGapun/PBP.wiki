@@ -60,6 +60,10 @@ Reihenfolge: D20 (Routing fixen) -> D22 (saubere Ablage/Tabelle) -> D21 (Anzeige
 
 Manueller Workaround bereits angewendet (eine Bewerbung): Recherche-Text aus `fit_analyse` extrahiert, nach `jobs.research_notes` umgezogen, `fit_analyse` auf NULL. DB-Sicherung vorher. Schreiben lief NICHT ueber das Anti-DB-Bypass-Pattern (#514) — bewusste Ausnahme zur Reparatur eines Tool-Bugs, kein Normalbetrieb.
 
+## Offen: D24 — Kontakte-Untermenue „Referenzen" (#740) — aufgenommen 2026-07-02
+
+Kontakte als Referenzgeber markieren (Art aus Whitelist + Zeitraum + Bemerkung, optional Bewerbungs-/Projektbezug), filtern und als Referenzliste (DOCX/PDF) exportieren. Datenmodell-Entscheid aus der Vorab-Analyse: eigene Tabelle `contact_references` (Migration v49) — `contact_links` scheidet aus (harte `target_kind`-Whitelist in `db.link_contact`, NOT-NULL-Ziel verhindert globale Referenzen, keine Felder fuer Art/Zeitraum). Stolpersteine: Fresh-Install-Parity (`_migrate` UND `SCHEMA_SQL`, siehe A19/#738), FastAPI-Route-Ordering unter `/api/contacts/...` (#578), Verhaeltnis zur bestehenden System-Kategorie `referenz` (Tabelle = Quelle der Wahrheit, Kategorie = Auto-Tag), DSGVO-Maskierungs-Option im Export („Kontaktdaten auf Anfrage"). Geplant fuer v1.8. Aufwand L (Migration + 5 Tools + Frontend-Untermenue + Export).
+
 ## Naechste Iteration
 
 Issue-Level-Detail pro Status-Uebergang ist Roadmap. Aktuell ist der Cluster stabil und produktiv im Einsatz.

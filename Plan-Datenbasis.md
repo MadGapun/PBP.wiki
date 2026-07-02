@@ -1,11 +1,24 @@
 # Plan A — Datenbasis & Persistenz
 
 > Issue-Level-Detail zu Cluster A aus dem [Master-Plan](Master-Plan).
-> Stand: 2026-06-18 (v1.7.1 Stable) · **Schema v48, 15 Sub-Cluster**.
+> Stand: 2026-07-02 (v1.7.2 Stable, Hotfix v1.7.3 in Arbeit) · **Schema v48**.
 
 ## Status-Zusammenfassung
 
-Alle 15 Positionen aus dem Master-Plan-Cluster A sind ✅. Schema-Migration ist ALTER-only-Disziplin (siehe [R5](Master-Plan-Optimierung#r5--schema-migration-alter-only)). Keine Roadmap-Items offen.
+Die historischen Positionen aus dem Master-Plan-Cluster A sind ✅. Schema-Migration ist ALTER-only-Disziplin (siehe [R5](Master-Plan-Optimierung#r5--schema-migration-alter-only)). Offen: A18 (Timestamp-Umbau, DB-Teil), A19 (Schema-Parity-Test, #738 — v1.7.3-Kandidat) und A20 (Umlaut-Restaurierung Altbestand, #742 — v1.8).
+
+## Offen: A19 — Fresh-Install-Schema-Parity-Test (#738)
+
+Sicherheitsnetz gegen die #737-Fehlerklasse (Spalte per Migration angelegt, aber nicht im `CREATE TABLE` gespiegelt → Fresh-Installs crashen). Zwei komplementaere Tests in `tests/test_schema_parity_738.py`:
+
+| Sub | Test | Ansatz |
+|---|---|---|
+| A19.1 | `test_fresh_schema_enthaelt_alle_migrations_spalten` | Doppel-Migrations-Trick: frische DB → `PRAGMA table_info`-Snapshot → `_migrate(1, SCHEMA_VERSION)` idempotent drueberlaufen lassen → Diff muss leer sein. Deckt die komplette Kette v1→aktuell ohne Fixture ab |
+| A19.2 | `test_migrierte_v31_db_ist_spaltenidentisch_zu_fresh_install` | v31-Fixture aus der Migrations-Generalprobe (#705) hochziehen vs. Fresh-Install, Spaltensets pro Tabelle zweiseitig vergleichen — faengt auch die Gegenrichtung (Spalte nur in SCHEMA_SQL, kein Migrationspfad) |
+
+## Offen: A20 — Umlaut-Restaurierung Altbestand (#742)
+
+Profil-/Projekttexte aus der Fruehzeit enthalten ASCII-Umschreibungen (Mehrjaehrige, Oekosystem, fuer). Kuratierte Wortlisten-Korrektur mit Dry-Run-Vorschau (`profil_umlaute_reparieren(anwenden=False)` nach `skills_bereinigen`-Muster), Schreiben ausschliesslich ueber die bestehenden `db.update_*`-Whitelists (Anti-DB-Bypass #514). `ss`→`ß` nie automatisch, `technologies`-Felder ausgenommen, Pflicht-Backup via `export_profile_json` vor dem Anwenden. Geplant fuer v1.8.
 
 ## Schluessel-Module
 

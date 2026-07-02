@@ -123,9 +123,22 @@ nach `doc_type` und triggert typspezifische Aktionen.
 - `tests/test_v17_lifecycle_657.py` (E16, beta.79)
 - `tests/test_v17_routing_643.py` (E11, beta.80)
 
+## Offen: E17 — Auto-Matching haerten (#743) — aufgenommen 2026-07-02, v1.7.3-Kandidat
+
+User-Fund vom 2026-07-02: eingehende Vermittler-Mails (Hays, SThree) wurden mit Konfidenz 70% an inhaltlich fremde, laengst abgeschlossene Bewerbungen gehaengt. Befund der Code-Analyse: es sind **zwei** Matcher beteiligt —
+
+| Sub | Baustein | Code | Problem / Soll |
+|---|---|---|---|
+| E17.1 | Status-Daempfung | `database.py:auto_assign_document`, `services/email_service.py:match_email_to_application` | Bewerbungen mit Archiv-Status (abgelehnt/zurueckgezogen/abgelaufen) matchen gleichberechtigt (Status wirkt nur als Tie-Break, #389). Soll: Archiv-Status nie auto-verknuepfen, nur als Vorschlag; im E-Mail-Matcher Auto-Match auf Archiv-Bewerbungen nur bei exaktem kontakt_email-Match |
+| E17.2 | Schwellen-Angleich | `database.py:auto_assign_document` (Auto-Link ab 0.7, reiner Dateiname-Firmenname) | Die gemeldeten 70% stammen aus DIESEM aelteren Matcher (#177) — #523 hat nur den E-Mail-Matcher auf 0.90 gehoben. Soll: 0.7-Zweig wird reiner Vorschlag, Auto-Link erst ab 0.9 |
+| E17.3 | Ambiguitaets-Check | `services/email_service.py` (Domain-Signale) | Bei Vermittler-Agenturen ist die Sender-Domain nicht diskriminierend (jede Mail kommt von derselben Domain). Soll: teilen sich mehrere Bewerbungen denselben Match-Key, Auto-Match nur bei eindeutigem inhaltlichem Signal (Ansprechpartner/Titel), sonst unverknuepft |
+| E17.4 | Transparenz | `tools/dokumente.py:analyse_plan_erstellen` (#686) | Zuordnungs-Vorschlaege auf abgeschlossene Bewerbungen bekommen einen Warnhinweis |
+
+Leitprinzip bleibt #523: „im Zweifel unverknuepft". Bestandsdaten werden NICHT automatisch aufgeraeumt (manuelle Korrektur via `dokument_entverknuepfen`). Regression-Pflicht: Absage-Mails an noch aktive Bewerbungen muessen weiterhin matchen.
+
 ## Naechste Iteration
 
-Cluster E ist abgeschlossen. Naechste Iterationen koennten betreffen:
+Cluster E ist mit E17 wieder in Arbeit. Weitere Iterationen koennten betreffen:
 
 - **Frontend-UI** fuer Routing-Plan + Aktion-Ausfuehrer + Archiv-Toggle.
   Aktuell laeuft alles ueber den Claude-Workflow + MCP-Tools.
