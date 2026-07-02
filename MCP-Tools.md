@@ -1,10 +1,10 @@
-# MCP-Tools — Die 177 Werkzeuge von PBP
+# MCP-Tools — Die 178 Werkzeuge von PBP
 
 ## Was ist MCP?
 
 Das **Model Context Protocol (MCP)** ist ein offener Standard, der es
 KI-Assistenten wie Claude ermoeglicht, auf lokale Werkzeuge und
-Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **177
+Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **178
 spezialisierten Tools** auszustatten — von der Profilverwaltung ueber
 die Jobsuche bis hin zum Bewerbungs-Tracking.
 
@@ -13,7 +13,7 @@ Ergaenzt um **24 Prompts** (vorgefertigte Workflow-Starter wie
 
 ## Tool-Module
 
-PBP teilt seine Tools in 11 Domain-Module auf (Stand v1.7.1):
+PBP teilt seine Tools in 11 Domain-Module auf (Stand v1.7.3):
 
 | Modul | Tools | Schwerpunkt |
 |---|---|---|
@@ -21,7 +21,7 @@ PBP teilt seine Tools in 11 Domain-Module auf (Stand v1.7.1):
 | **analyse** | 31 | Fit, Keyword, Gehalt, Stilarchiv, Patterns, Diagnose, Telemetrie |
 | **jobs** | 26 | Stellen-Verwaltung, Scoring, Refetch, Reaktivieren, Wiedergaenger |
 | **dokumente** | 22 | Upload, Auto-Klassifikation, Lifecycle, Routing |
-| **profil** | 21 | Profil-Verwaltung, Skills mit Zeitraeumen, Cluster |
+| **profil** | 22 | Profil-Verwaltung, Skills mit Zeitraeumen, Cluster, Projekt-Volltext |
 | **kontakte** | 14 | Recruiter, Hiring Manager, Kategorien |
 | **suche** | 13 | Suchprofile, Suchkriterien (inkl. Minus-Keywords), Ablehnungsgruende, Blacklist |
 | **export_tools** | 7 | PDF/DOCX/ZIP/Bericht-Export |
@@ -29,7 +29,7 @@ PBP teilt seine Tools in 11 Domain-Module auf (Stand v1.7.1):
 | **tasks** | 4 | TODOs pro Bewerbung |
 | **workflows** | 3 | Workflow-Starter und Erfassung |
 
-> Summe: **177** registrierte Tools (verifiziert via
+> Summe: **178** registrierte Tools (verifiziert via
 > `test_mcp_registry.py`). Die Diagnose-/System-Tools (`pbp_capabilities`,
 > `pbp_diagnose`, `pbp_mcp_diagnose`, `pbp_grenze_melden`) sind im
 > `analyse`-Modul mitgezaehlt.
@@ -39,6 +39,9 @@ PBP teilt seine Tools in 11 Domain-Module auf (Stand v1.7.1):
 ### Profil
 
 - `profil_status`, `profil_zusammenfassung`, `profil_bearbeiten`
+- `projekte_anzeigen` (v1.7.3, #741) — alle Projekte mit UNGEKUERZTEN
+  STAR-Feldern (Volltext) + Projekt-IDs; die Basis fuer konkrete
+  Anschreiben/Lebenslaeufe (profil_zusammenfassung kuerzt bewusst)
 - `profile_auflisten`, `profil_wechseln`, `neues_profil_erstellen`
 - `skill_hinzufuegen`, `skill_zeitraum_hinzufuegen`, `skill_zeitraeume_anzeigen`
 - `skills_bereinigen` (beta.96) — Dubletten und Fragmente im

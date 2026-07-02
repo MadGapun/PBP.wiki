@@ -1,13 +1,13 @@
 # Plan A — Datenbasis & Persistenz
 
 > Issue-Level-Detail zu Cluster A aus dem [Master-Plan](Master-Plan).
-> Stand: 2026-07-02 (v1.7.2 Stable, Hotfix v1.7.3 in Arbeit) · **Schema v48**.
+> Stand: 2026-07-02 (v1.7.3 Stable) · **Schema v48**.
 
 ## Status-Zusammenfassung
 
-Die historischen Positionen aus dem Master-Plan-Cluster A sind ✅. Schema-Migration ist ALTER-only-Disziplin (siehe [R5](Master-Plan-Optimierung#r5--schema-migration-alter-only)). Offen: A18 (Timestamp-Umbau, DB-Teil), A19 (Schema-Parity-Test, #738 — v1.7.3-Kandidat) und A20 (Umlaut-Restaurierung Altbestand, #742 — v1.8).
+Die historischen Positionen aus dem Master-Plan-Cluster A sind ✅. Schema-Migration ist ALTER-only-Disziplin (siehe [R5](Master-Plan-Optimierung#r5--schema-migration-alter-only)). Offen: A18 (Timestamp-Umbau, DB-Teil) und A20 (Umlaut-Restaurierung Altbestand, #742 — v1.8). A19 (#738) ist seit v1.7.3 ✅.
 
-## Offen: A19 — Fresh-Install-Schema-Parity-Test (#738)
+## A19 — Fresh-Install-Schema-Parity-Test (#738) — ✅ (v1.7.3)
 
 Sicherheitsnetz gegen die #737-Fehlerklasse (Spalte per Migration angelegt, aber nicht im `CREATE TABLE` gespiegelt → Fresh-Installs crashen). Zwei komplementaere Tests in `tests/test_schema_parity_738.py`:
 
@@ -15,6 +15,9 @@ Sicherheitsnetz gegen die #737-Fehlerklasse (Spalte per Migration angelegt, aber
 |---|---|---|
 | A19.1 | `test_fresh_schema_enthaelt_alle_migrations_spalten` | Doppel-Migrations-Trick: frische DB → `PRAGMA table_info`-Snapshot → `_migrate(1, SCHEMA_VERSION)` idempotent drueberlaufen lassen → Diff muss leer sein. Deckt die komplette Kette v1→aktuell ohne Fixture ab |
 | A19.2 | `test_migrierte_v31_db_ist_spaltenidentisch_zu_fresh_install` | v31-Fixture aus der Migrations-Generalprobe (#705) hochziehen vs. Fresh-Install, Spaltensets pro Tabelle zweiseitig vergleichen — faengt auch die Gegenrichtung (Spalte nur in SCHEMA_SQL, kein Migrationspfad) |
+| A19.3 | Selbsttest: kuenstlich aus SCHEMA_SQL entfernte Spalte (Sentinel `dismiss_reasons.is_active`) wird nachweislich als Drift erkannt |
+
+**Fund beim Einbau (2026-07-02):** Der Parity-Test deckte sofort die #737-RESTLUECKE auf — das echte v1.6.10-SCHEMA_SQL (via Git-Historie verifiziert) enthielt `applications.is_imported` NICHT. v1.6.x-Fresh-Install-Upgrader starteten mit schema_version 31, die v22-Migration lief nie mehr, der Statistik-Tab crashte trotz v1.7.1-Hotfix weiter. Fix: idempotentes is_imported-Safety-Net in `initialize()` (Muster `is_pinned`). Die #705-Fixture wurde dabei originalgetreu zum echten v1.6.10-Schema korrigiert (blacklist.reason, dismiss_reasons.id/usage_count, application_meetings-Spalten, scoring_config.id; profile_settings entfernt). Tests: `tests/test_schema_parity_738.py` (4 Tests).
 
 ## Offen: A20 — Umlaut-Restaurierung Altbestand (#742)
 

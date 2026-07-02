@@ -1,7 +1,7 @@
 # Plan H — MCP-Layer & Diagnose
 
 > Issue-Level-Detail zu Cluster H aus dem [Master-Plan](Master-Plan).
-> Stand: 2026-06-10 (beta.101) · **177 Tools, 24 Prompts**.
+> Stand: 2026-07-02 (v1.7.3) · **178 Tools, 24 Prompts**.
 
 ## H1 — FastMCP-Server-Setup
 
@@ -13,9 +13,9 @@
 | H1.4 | Server-Instructions in `server.py` (Anti-DB-Bypass-Pattern, Bulk-Empfehlung) | #514 | dito | ✅ |
 | H1.5 | Tool-Counts per Modul (siehe `test_mcp_registry.py`) | — | dito | ✅ |
 
-## H2 — 177 MCP-Tools (volle UI-Parity)
+## H2 — 178 MCP-Tools (volle UI-Parity)
 
-**Tools je Modul (Stand beta.101, verifiziert via `test_mcp_registry.py`):**
+**Tools je Modul (Stand v1.7.3, verifiziert via `test_mcp_registry.py`):**
 
 | Modul | Tool-Count | Beispiele |
 |---|---|---|
@@ -23,7 +23,7 @@
 | analyse | 31 | `fit_analyse`, `firmen_recherche`, `gehalt_marktanalyse`, `stilarchiv_*`, `pbp_capabilities`, `pbp_diagnose`, `telemetrie_status`/`setzen` (#677), `automatik_status`/`setzen` (#677/#678), ... |
 | jobs | 26 | `stellen_anzeigen`, `stelle_bewerten`, `stellen_bulk_bewerten`, `stelle_reaktivieren` (#664), `stelle_wiedergaenger_pruefen` (#671), ... |
 | dokumente | 22 | `dokumente_zur_analyse`, `dokument_archivieren`/`reaktivieren` (#657), `dokumente_routing_plan_erstellen` (#643), ... |
-| profil | 21 | `profil_status`, `skill_zeitraum_*`, `skills_bereinigen` (#681), `profile_auflisten`, ... |
+| profil | 22 | `profil_status`, `projekte_anzeigen` (#741), `skill_zeitraum_*`, `skills_bereinigen` (#681), `profile_auflisten`, ... |
 | kontakte | 14 | `kontakt_anlegen`, `kontakte_aus_bestand_importieren`, ... |
 | suche | 13 | `suchkriterien_setzen` (inkl. `keywords_minus` #667), `suchprofile_auflisten`, `blacklist_*`, ... |
 | export_tools | 7 | `bewerbungsbericht_exportieren`, `lebenslauf_angepasst_exportieren`, ... |
@@ -31,13 +31,13 @@
 | tasks | 4 | `todo_anlegen`, `todos_anzeigen`, `todo_erledigen`, `todo_reaktivieren` (#666) |
 | workflows | 3 | `workflow_starten`, `ersterfassung_starten`, ... |
 
-**Gesamt: 177.** Die System-/Diagnose-Tools (`pbp_*`) sind im
+**Gesamt: 178.** Die System-/Diagnose-Tools (`pbp_*`) sind im
 `analyse`-Modul registriert. Verlauf seit beta.74: +`stelle_reaktivieren`
 (beta.82), +`stelle_wiedergaenger_pruefen` (beta.86), +Doku-Lifecycle-
 und Routing-Tools (#657/#643), +Tasks-Modul (#666),
 +`ablehnungsgrund_loeschen` (beta.92), +`telemetrie_status`/`telemetrie_setzen`
 (beta.93), +`automatik_status`/`automatik_setzen` (beta.94),
-+`skills_bereinigen` (beta.96).
++`skills_bereinigen` (beta.96), +`projekte_anzeigen` (v1.7.3, #741).
 
 Vollstaendige Liste: [MCP-Tools](MCP-Tools).
 
@@ -153,15 +153,15 @@ Pflege: `prompts.py`.
 | H14.1 | STRENG-Regel: keine eigenen Ablehnungsgruende erfinden — nur Whitelist-Werte bei `stelle_bewerten`/`stellen_bulk_bewerten` | #663 | `CLAUDE.md` | ✅ |
 | H14.2 | Fit-Analyse-Verdict (EMPFOHLEN/BEDINGT/NICHT_EMPFOHLEN) scharf zitieren, keine Weichspueler | #662 | `CLAUDE.md` | ✅ |
 
-## H16 — `projekte_anzeigen`: STAR-Volltext als Profil-Abfrage (#741) — v1.7.3-Kandidat
+## H16 — `projekte_anzeigen`: STAR-Volltext als Profil-Abfrage (#741) — ✅ (v1.7.3)
 
 Befund: `profil_zusammenfassung` kuerzt `description`/`result` auf 100 Zeichen und laesst `situation`/`task`/`action` komplett weg; kein Tool liefert Projekt-Volltext oder Projekt-IDs (letztere braucht `profil_bearbeiten(bereich='projekt')`). Schwaechere Modelle generieren dadurch unkonkretere Anschreiben, obwohl die vollen STAR-Texte in der DB liegen.
 
 | Sub | Funktion | Issue | Code | Status |
 |---|---|---|---|---|
-| H16.1 | Neues Tool `projekte_anzeigen(position_id='')`: pro Projekt id, Kontext (Firma/Position), name, role, Zeitraum, technologies, customer_name (`is_confidential`-maskiert) + STAR-Felder UNGEKUERZT | #741 | `tools/profil.py` | ⬜ |
-| H16.2 | Hinweis in `profil_zusammenfassung`-Response: Projektbeschreibungen gekuerzt, Volltext via `projekte_anzeigen` | #741 | `tools/profil.py` | ⬜ |
-| H16.3 | Prompt-Guidance: `bewerbung_schreiben` + Workflow-Prompts ziehen vor dem Formulieren `projekte_anzeigen()` | #741 | `prompts.py`, `tools/workflows.py` | ⬜ |
+| H16.1 | Neues Tool `projekte_anzeigen(position_id='')`: pro Projekt id, Kontext (Firma/Position), name, role, Zeitraum, technologies, customer_name (`is_confidential`-maskiert) + STAR-Felder UNGEKUERZT | #741 | `tools/profil.py` | ✅ (v1.7.3) |
+| H16.2 | Hinweis in `profil_zusammenfassung`-Response: Projektbeschreibungen gekuerzt (mit `…`-Marker), Volltext via `projekte_anzeigen` | #741 | `tools/profil.py` | ✅ (v1.7.3) |
+| H16.3 | Prompt-Guidance: `bewerbung_schreiben` + Workflow-Prompts ziehen vor dem Formulieren `projekte_anzeigen()` | #741 | `prompts.py`, `tools/workflows.py` | ✅ (v1.7.3) |
 
 ---
 

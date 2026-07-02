@@ -1,12 +1,13 @@
 # Plan E — Dokumenten-Pipeline
 
 > Issue-Level-Detail zu Cluster E aus dem [Master-Plan](Master-Plan).
-> Stand: 2026-06-10 (beta.101).
+> Stand: 2026-07-02 (v1.7.3).
 
 ## Status-Zusammenfassung
 
-**Cluster E komplett: 13 von 13 ✅.** Phase 1 (#658, beta.78), Phase 2
-(#657, beta.79), Phase 3 (#643, beta.80) abgeschlossen.
+**Cluster E komplett: 14 von 14 ✅** (inkl. E17, v1.7.3). Phase 1 (#658,
+beta.78), Phase 2 (#657, beta.79), Phase 3 (#643, beta.80), Matching-
+Haertung E17 (#743, v1.7.3) abgeschlossen.
 
 ## Phase 3 abgeschlossen (beta.80, E11, #643)
 
@@ -123,7 +124,7 @@ nach `doc_type` und triggert typspezifische Aktionen.
 - `tests/test_v17_lifecycle_657.py` (E16, beta.79)
 - `tests/test_v17_routing_643.py` (E11, beta.80)
 
-## Offen: E17 — Auto-Matching haerten (#743) — aufgenommen 2026-07-02, v1.7.3-Kandidat
+## E17 — Auto-Matching haerten (#743) — ✅ (v1.7.3)
 
 User-Fund vom 2026-07-02: eingehende Vermittler-Mails (Hays, SThree) wurden mit Konfidenz 70% an inhaltlich fremde, laengst abgeschlossene Bewerbungen gehaengt. Befund der Code-Analyse: es sind **zwei** Matcher beteiligt —
 
@@ -134,11 +135,11 @@ User-Fund vom 2026-07-02: eingehende Vermittler-Mails (Hays, SThree) wurden mit 
 | E17.3 | Ambiguitaets-Check | `services/email_service.py` (Domain-Signale) | Bei Vermittler-Agenturen ist die Sender-Domain nicht diskriminierend (jede Mail kommt von derselben Domain). Soll: teilen sich mehrere Bewerbungen denselben Match-Key, Auto-Match nur bei eindeutigem inhaltlichem Signal (Ansprechpartner/Titel), sonst unverknuepft |
 | E17.4 | Transparenz | `tools/dokumente.py:analyse_plan_erstellen` (#686) | Zuordnungs-Vorschlaege auf abgeschlossene Bewerbungen bekommen einen Warnhinweis |
 
-Leitprinzip bleibt #523: „im Zweifel unverknuepft". Bestandsdaten werden NICHT automatisch aufgeraeumt (manuelle Korrektur via `dokument_entverknuepfen`). Regression-Pflicht: Absage-Mails an noch aktive Bewerbungen muessen weiterhin matchen.
+Leitprinzip bleibt #523: „im Zweifel unverknuepft". Bestandsdaten werden NICHT automatisch aufgeraeumt (manuelle Korrektur via `dokument_entverknuepfen`). Regression abgesichert: Absage-Mails an noch aktive Bewerbungen matchen weiterhin; eine aktive + eine alte abgelehnte Bewerbung derselben normalen Firma blockt den Auto-Match NICHT (Ambiguitaet zaehlt nur zulaessige Kandidaten). Umgesetzt in v1.7.3, Tests: `tests/test_v173_matching_743.py` (21 Tests). Vermittler-Domain-Liste: `RECRUITER_DOMAIN_KEYWORDS` in `services/email_service.py` (erweiterbar).
 
 ## Naechste Iteration
 
-Cluster E ist mit E17 wieder in Arbeit. Weitere Iterationen koennten betreffen:
+Cluster E ist mit E17 (v1.7.3) wieder komplett. Weitere Iterationen koennten betreffen:
 
 - **Frontend-UI** fuer Routing-Plan + Aktion-Ausfuehrer + Archiv-Toggle.
   Aktuell laeuft alles ueber den Claude-Workflow + MCP-Tools.

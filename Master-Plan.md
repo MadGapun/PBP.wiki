@@ -1,6 +1,6 @@
 # Master-Plan
 
-> **Stand:** 2026-07-02 — **v1.7.2 Stable** (`--latest`); Hotfix v1.7.3 in Arbeit (E17 Matching-Haertung, H16 STAR-Volltext, A19 Schema-Parity-Test) · Lebendiges Dokument · Wird mit jedem Schritt aktualisiert.
+> **Stand:** 2026-07-02 — **v1.7.3 Stable** (`--latest`): E17 Matching-Haertung (#743), H16 STAR-Volltext (#741), A19 Schema-Parity-Test (#738) inkl. #737-Restluecken-Fix · Lebendiges Dokument · Wird mit jedem Schritt aktualisiert.
 >
 > **Arbeitsprinzip:** Master-Plan-First. Neue Ideen werden erst hier eingeordnet (mit Status ⬜ und ggf. Issue), dann nach Plan abgearbeitet — nicht ad-hoc gebaut und spaeter nachgezogen.
 >
@@ -143,7 +143,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | A16 | Skill-Datenqualitaet: Junk-Heuristik verschaerft (Satzfragmente raus) + `skills_bereinigen`-Tool fuer Altbestand + ehrliches Skill-Loeschen | #681 | [Tab-Profil](Tab-Profil) | ✅ (beta.96) |
 | A17 | Informelle Notizen voll editierbar: `profil_bearbeiten(notizen, ...)` kann jetzt `lesen` (strukturiert), `ersetzen` + `loeschen` pro Sektion — vorher nur `anhang`/`aendern` | #680 | [Tab-Profil](Tab-Profil) | ✅ (beta.97) |
 | A18 | Einheitlicher Timestamp-Standard (Cross-Cutting, beta.102-Kandidat): alle DB-Timestamps UTC mit Offset (keine naiven/aware-Mischung in application_events/meetings/follow_ups), zentrales "Jetzt" im Backend, Frontend-Relativlabels auf Europe/Berlin, Serverzeit im Dashboard sichtbar. Anzeige-Teil komplett (relative Labels Europe/Berlin + Uhrzeit + Serverzeit, K27/K30, beta.105-107); offen bleibt nur der DB-weite naive/aware-Umbau | #701 | — | ⬜ |
-| A19 | Generischer Fresh-Install-Schema-Parity-Test: Doppel-Migrations-Trick (frische DB → `_migrate(1, SCHEMA_VERSION)` → Snapshot-Diff leer) + v31-Fixture-Vergleich (migrierte Alt-DB spaltenidentisch zu Fresh-Install). Sichert die #737-Fehlerklasse (Spalte per Migration, fehlt im CREATE TABLE) dauerhaft in der CI ab | #738 | [Plan-Datenbasis](Plan-Datenbasis) | ⬜ |
+| A19 | Generischer Fresh-Install-Schema-Parity-Test: Doppel-Migrations-Trick (frische DB → `_migrate(1, SCHEMA_VERSION)` → Snapshot-Diff leer) + v31-Fixture-Vergleich (migrierte Alt-DB spaltenidentisch zu Fresh-Install). Sichert die #737-Fehlerklasse (Spalte per Migration, fehlt im CREATE TABLE) dauerhaft in der CI ab. Fund beim Einbau: #737-Restluecke fuer v1.6.x-Fresh-Install-Upgrader → is_imported-Safety-Net in initialize() | #738 | [Plan-Datenbasis](Plan-Datenbasis) | ✅ (v1.7.3) |
 | A20 | Umlaut-Restaurierung Altbestand: kuratierte Wortlisten-Korrektur (ae/oe/ue → echte Umlaute) in Profil-/Projekttexten. Neues Tool `profil_umlaute_reparieren(anwenden=False)` nach `skills_bereinigen`-Dry-Run-Muster; Schreiben nur ueber bestehende `db.update_*`-Whitelists (Anti-DB-Bypass #514); ss→ß nie automatisch; technologies-Felder ausgenommen | #742 | [Plan-Datenbasis](Plan-Datenbasis) | ⬜ |
 
 ## Teil B — Jobsuche & Quellen
@@ -254,7 +254,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | E14 | Doku-Typen erweitern + Per-Typ-Handler-System | #655 | [Profil-aus-Dokumenten](Profil-aus-Dokumenten) | ✅ |
 | E15 | Dokument-Lifecycle Reparatur: `basis_analysiert` → `angewendet` fuer Korrespondenz entkoppeln | #658 | [Plan-Dokumente](Plan-Dokumente) | ✅ |
 | E16 | Lifecycle-Spalte `aktiv`/`archiviert`/`veraltet` + Auto-Veralten | #657 | [Plan-Dokumente](Plan-Dokumente) | ✅ |
-| E17 | Dokument-/E-Mail-Auto-Matching haerten: Bewerbungen mit Archiv-Status (abgelehnt/zurueckgezogen/abgelaufen) nie auto-verknuepfen (nur Vorschlag); Dateiname-Matcher `auto_assign_document` Schwelle 0.7→0.9 (Angleich an #523 „im Zweifel unverknuepft"); Ambiguitaets-Check bei Domain-Signalen (Vermittler-Agenturen wie Hays/SThree); Warnhinweis im Analyse-Plan (#686) bei abgeschlossenen Bewerbungen | #743 | [Plan-Dokumente](Plan-Dokumente) | ⬜ |
+| E17 | Dokument-/E-Mail-Auto-Matching haerten: Bewerbungen mit Archiv-Status (abgelehnt/zurueckgezogen/abgelaufen) nie auto-verknuepfen (nur Vorschlag); Dateiname-Matcher `auto_assign_document` Schwelle 0.7→0.9 (Angleich an #523 „im Zweifel unverknuepft"); Ambiguitaets-Check bei Domain-Signalen (Vermittler-Agenturen wie Hays/SThree); Warnhinweis im Analyse-Plan (#686) bei abgeschlossenen Bewerbungen | #743 | [Plan-Dokumente](Plan-Dokumente) | ✅ (v1.7.3) |
 
 ## Teil F — Lokale KI & Elwosa
 
@@ -323,7 +323,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | H13 | `profil_bearbeiten`: Umlaut-Normalisierung fuer aktion/bereich | #659 | — | ✅ |
 | H15 | informal_notes aktiv pflegen: Prompt-Guidance (Claude notiert persoenliche Erkenntnisse proaktiv via profil_bearbeiten) + Dashboard-Hint bei leeren/kurzen Notizen + UI-Tooltip | #707 | — | ⬜ |
 | H14 | CLAUDE.md: hartes Verbot eigener Ablehnungsgruende + Fit-Verdict-Stil | #663 #662 | — | ✅ |
-| H16 | `projekte_anzeigen`: STAR-Volltext aller Projekte als strukturierte Profil-Abfrage (+ Projekt-IDs fuer `profil_bearbeiten`, `is_confidential`-Maskierung, `position_id`-Filter). Schliesst die Luecke, dass `profil_zusammenfassung` kuerzt und kein Tool Volltext liefert; Prompt-Guidance in `bewerbung_schreiben` + Workflow-Prompts | #741 | [MCP-Tools](MCP-Tools) | ⬜ |
+| H16 | `projekte_anzeigen`: STAR-Volltext aller Projekte als strukturierte Profil-Abfrage (+ Projekt-IDs fuer `profil_bearbeiten`, `is_confidential`-Maskierung, `position_id`-Filter). Schliesst die Luecke, dass `profil_zusammenfassung` kuerzt und kein Tool Volltext liefert; Prompt-Guidance in `bewerbung_schreiben` + Workflow-Prompts | #741 | [MCP-Tools](MCP-Tools) | ✅ (v1.7.3) |
 
 ## Teil I — Distribution & Installer
 
