@@ -1,7 +1,7 @@
 # Plan H — MCP-Layer & Diagnose
 
 > Issue-Level-Detail zu Cluster H aus dem [Master-Plan](Master-Plan).
-> Stand: 2026-07-02 (v1.7.3) · **178 Tools, 24 Prompts**.
+> Stand: 2026-07-03 (v1.7.4) · **178 Tools, 25 Prompts**.
 
 ## H1 — FastMCP-Server-Setup
 
@@ -41,7 +41,7 @@ und Routing-Tools (#657/#643), +Tasks-Modul (#666),
 
 Vollstaendige Liste: [MCP-Tools](MCP-Tools).
 
-## H3 — 24 Prompts (vorgefertigte Workflow-Starter)
+## H3 — 25 Prompts (vorgefertigte Workflow-Starter)
 
 | Prompt | Zweck |
 |---|---|
@@ -162,6 +162,16 @@ Befund: `profil_zusammenfassung` kuerzt `description`/`result` auf 100 Zeichen u
 | H16.1 | Neues Tool `projekte_anzeigen(position_id='')`: pro Projekt id, Kontext (Firma/Position), name, role, Zeitraum, technologies, customer_name (`is_confidential`-maskiert) + STAR-Felder UNGEKUERZT | #741 | `tools/profil.py` | ✅ (v1.7.3) |
 | H16.2 | Hinweis in `profil_zusammenfassung`-Response: Projektbeschreibungen gekuerzt (mit `…`-Marker), Volltext via `projekte_anzeigen` | #741 | `tools/profil.py` | ✅ (v1.7.3) |
 | H16.3 | Prompt-Guidance: `bewerbung_schreiben` + Workflow-Prompts ziehen vor dem Formulieren `projekte_anzeigen()` | #741 | `prompts.py`, `tools/workflows.py` | ✅ (v1.7.3) |
+
+---
+
+## H17 — Melde-Hilfe: `problem_melden` (#746) — ✅ (v1.7.4)
+
+| Sub | Funktion | Issue | Code | Status |
+|---|---|---|---|---|
+| H17.1 | Prompt `problem_melden`: erst Sofortloesung (pbp_diagnose/quellen_health_check/FAQ), dann fertiger, PII-gescrubbter Report-Text zum Einfuegen auf GitHub (24→25 Prompts) | #746 | `prompts.py` | ✅ (v1.7.4) |
+| H17.2 | `tipps_und_tricks` verweist auf die Melde-Hilfe | #746 | `prompts.py` | ✅ (v1.7.4) |
+| H17.3 | Wiki-Guidance: FAQ-Troubleshooting + Erste-Schritte-Tipps | #746 | Wiki | ✅ (v1.7.4) |
 
 ---
 

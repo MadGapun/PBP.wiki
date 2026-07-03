@@ -173,6 +173,12 @@ Hier ein paar Beispiele:
 
 ## Tipps fuer den Einstieg
 
+- **Etwas klemmt oder dir fehlt was?** Sag es einfach Claude — er versucht
+  zuerst eine Sofortloesung und formuliert dir sonst den fertigen,
+  anonymisierten Fehler-/Wunsch-Report zum Einfuegen auf GitHub
+  (Prompt `problem_melden`, siehe [FAQ](FAQ)). Ohne GitHub-Konto: Mail an **PBP-Service@Elwosa.de**.
+
+
 - **Lade deinen bestehenden Lebenslauf hoch** — Das spart dir 80% der Ersterfassung. PBP extrahiert alles Relevante und fragt nur nach, was fehlt.
 
 - **Fang mit 2-3 schnellen Quellen an** — Bundesagentur, Hays und Kimeta liefern zuverlaessig Ergebnisse. Du kannst spaeter jederzeit mehr aktivieren.

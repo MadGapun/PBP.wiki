@@ -154,6 +154,27 @@ die ID ist eindeutig, Titel oder Firmenname oft nicht.
 
 ## Troubleshooting
 
+### Fehler gefunden oder eine Idee? Sag es einfach Claude (v1.7.4, #746)
+
+Du musst kein GitHub-Profi sein, um zu helfen: Beschreibe Claude einfach im
+Chat, was kaputt ist oder was dir fehlt (oder starte den Prompt
+`problem_melden`). Claude geht dann so vor:
+
+1. **Sofortloesung zuerst** — oft laesst sich das Problem direkt beheben
+   (Diagnose-Tools, bekannte Workarounds aus diesem FAQ).
+2. **Report formulieren** — wenn Melden sinnvoll bleibt, schreibt Claude den
+   fertigen Issue-Text fuer dich: Titel, Beschreibung, Schritte zum
+   Nachstellen, Version.
+3. **Automatisch anonymisiert** — Namen, Firmen und Kontaktdaten werden durch
+   Platzhalter ersetzt (Issues sind oeffentlich).
+4. **Du fuegst nur noch ein** — zwei gleichwertige Wege:
+   - GitHub: <https://github.com/MadGapun/PBP/issues/new> (kostenloses Konto noetig)
+   - Ohne GitHub: denselben Text per Mail an **PBP-Service@Elwosa.de**
+
+So geht keine Beobachtung verloren — und du bekommst haeufig sofort eine
+Loesung statt auf einen Fix zu warten.
+
+
 ### Claude zeigt keine PBP-Tools
 
 **Symptom:** Claude Desktop ist geoeffnet, aber die PBP-Tools (wie `profil_status`, `stellen_suchen` etc.) erscheinen nicht.

@@ -179,7 +179,11 @@ Status per Quelle (Stand 2026-06 aus `scraper_diagnose`):
 | B18.2 | `kimeta` Playwright | #656 | ⬜ |
 | B18.3 | `heise_jobs` Playwright oder Adzuna als Ersatz | #656 | ⬜ |
 
-## B13 — `quellen_health_check` Probe-URLs aktualisieren (Roadmap)
+## B13 — `quellen_health_check` Probe-URLs aktualisieren — 🟨 (Teil 1 ✅ v1.7.4, #747)
+
+Probes fuer `ingenieur_de` und `ferchau` ergaenzt (URLs identisch zu den Adapter-Requests nach der #653-Migration) + Konsistenz-Tests Probe/SOURCE_REGISTRY in `tests/test_v174_probe_urls_747.py`. Defekte Quellen bleiben bewusst ohne Probe (wuerden falsch-gruen melden).
+
+Offen bleibt der Alt-Drift der BESTEHENDEN Probes (unten) — mehrere melden 403/404, obwohl die Production-Scraper laufen. Eigener Folge-Schritt (B13.4: Probe-URLs generisch aus den Adapter-Pfaden ableiten).
 
 | Sub | Funktion | Issue | Status |
 |---|---|---|---|
