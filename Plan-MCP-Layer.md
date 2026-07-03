@@ -1,7 +1,7 @@
 # Plan H — MCP-Layer & Diagnose
 
 > Issue-Level-Detail zu Cluster H aus dem [Master-Plan](Master-Plan).
-> Stand: 2026-07-03 (v1.7.4) · **178 Tools, 25 Prompts**.
+> Stand: 2026-07-03 (v1.7.5) · **179 Tools, 25 Prompts**.
 
 ## H1 — FastMCP-Server-Setup
 
@@ -13,9 +13,9 @@
 | H1.4 | Server-Instructions in `server.py` (Anti-DB-Bypass-Pattern, Bulk-Empfehlung) | #514 | dito | ✅ |
 | H1.5 | Tool-Counts per Modul (siehe `test_mcp_registry.py`) | — | dito | ✅ |
 
-## H2 — 178 MCP-Tools (volle UI-Parity)
+## H2 — 179 MCP-Tools (volle UI-Parity)
 
-**Tools je Modul (Stand v1.7.3, verifiziert via `test_mcp_registry.py`):**
+**Tools je Modul (Stand v1.7.5, verifiziert via `test_mcp_registry.py`):**
 
 | Modul | Tool-Count | Beispiele |
 |---|---|---|
@@ -23,7 +23,7 @@
 | analyse | 31 | `fit_analyse`, `firmen_recherche`, `gehalt_marktanalyse`, `stilarchiv_*`, `pbp_capabilities`, `pbp_diagnose`, `telemetrie_status`/`setzen` (#677), `automatik_status`/`setzen` (#677/#678), ... |
 | jobs | 26 | `stellen_anzeigen`, `stelle_bewerten`, `stellen_bulk_bewerten`, `stelle_reaktivieren` (#664), `stelle_wiedergaenger_pruefen` (#671), ... |
 | dokumente | 22 | `dokumente_zur_analyse`, `dokument_archivieren`/`reaktivieren` (#657), `dokumente_routing_plan_erstellen` (#643), ... |
-| profil | 22 | `profil_status`, `projekte_anzeigen` (#741), `skill_zeitraum_*`, `skills_bereinigen` (#681), `profile_auflisten`, ... |
+| profil | 23 | `profil_status`, `projekte_anzeigen` (#741), `profil_umlaute_reparieren` (#742), `skill_zeitraum_*`, `skills_bereinigen` (#681), ... |
 | kontakte | 14 | `kontakt_anlegen`, `kontakte_aus_bestand_importieren`, ... |
 | suche | 13 | `suchkriterien_setzen` (inkl. `keywords_minus` #667), `suchprofile_auflisten`, `blacklist_*`, ... |
 | export_tools | 7 | `bewerbungsbericht_exportieren`, `lebenslauf_angepasst_exportieren`, ... |
@@ -31,13 +31,14 @@
 | tasks | 4 | `todo_anlegen`, `todos_anzeigen`, `todo_erledigen`, `todo_reaktivieren` (#666) |
 | workflows | 3 | `workflow_starten`, `ersterfassung_starten`, ... |
 
-**Gesamt: 178.** Die System-/Diagnose-Tools (`pbp_*`) sind im
+**Gesamt: 179.** Die System-/Diagnose-Tools (`pbp_*`) sind im
 `analyse`-Modul registriert. Verlauf seit beta.74: +`stelle_reaktivieren`
 (beta.82), +`stelle_wiedergaenger_pruefen` (beta.86), +Doku-Lifecycle-
 und Routing-Tools (#657/#643), +Tasks-Modul (#666),
 +`ablehnungsgrund_loeschen` (beta.92), +`telemetrie_status`/`telemetrie_setzen`
 (beta.93), +`automatik_status`/`automatik_setzen` (beta.94),
-+`skills_bereinigen` (beta.96), +`projekte_anzeigen` (v1.7.3, #741).
++`skills_bereinigen` (beta.96), +`projekte_anzeigen` (v1.7.3, #741),
++`profil_umlaute_reparieren` (v1.7.5, #742).
 
 Vollstaendige Liste: [MCP-Tools](MCP-Tools).
 

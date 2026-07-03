@@ -1,6 +1,6 @@
 # Master-Plan
 
-> **Stand:** 2026-07-03 — **v1.7.4 Stable** (`--latest`): Einsteiger-Welle — G17 gefuehrte Kette bis zur ersten Suche, F24 Ollama-Vorschlaege, B13 Probe-URLs, H17 Melde-Hilfe · Lebendiges Dokument · Wird mit jedem Schritt aktualisiert.
+> **Stand:** 2026-07-03 — **v1.7.5 Stable** (`--latest`): Fuehrung & Pflege — G11 Onboarding-Hints im Frontend, B13 Probes adapter-konsistent (#748), A20 Umlaut-Restaurierung (#742) · Lebendiges Dokument · Wird mit jedem Schritt aktualisiert.
 >
 > **Arbeitsprinzip:** Master-Plan-First. Neue Ideen werden erst hier eingeordnet (mit Status ⬜ und ggf. Issue), dann nach Plan abgearbeitet — nicht ad-hoc gebaut und spaeter nachgezogen.
 >
@@ -144,7 +144,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | A17 | Informelle Notizen voll editierbar: `profil_bearbeiten(notizen, ...)` kann jetzt `lesen` (strukturiert), `ersetzen` + `loeschen` pro Sektion — vorher nur `anhang`/`aendern` | #680 | [Tab-Profil](Tab-Profil) | ✅ (beta.97) |
 | A18 | Einheitlicher Timestamp-Standard (Cross-Cutting, beta.102-Kandidat): alle DB-Timestamps UTC mit Offset (keine naiven/aware-Mischung in application_events/meetings/follow_ups), zentrales "Jetzt" im Backend, Frontend-Relativlabels auf Europe/Berlin, Serverzeit im Dashboard sichtbar. Anzeige-Teil komplett (relative Labels Europe/Berlin + Uhrzeit + Serverzeit, K27/K30, beta.105-107); offen bleibt nur der DB-weite naive/aware-Umbau | #701 | — | ⬜ |
 | A19 | Generischer Fresh-Install-Schema-Parity-Test: Doppel-Migrations-Trick (frische DB → `_migrate(1, SCHEMA_VERSION)` → Snapshot-Diff leer) + v31-Fixture-Vergleich (migrierte Alt-DB spaltenidentisch zu Fresh-Install). Sichert die #737-Fehlerklasse (Spalte per Migration, fehlt im CREATE TABLE) dauerhaft in der CI ab. Fund beim Einbau: #737-Restluecke fuer v1.6.x-Fresh-Install-Upgrader → is_imported-Safety-Net in initialize() | #738 | [Plan-Datenbasis](Plan-Datenbasis) | ✅ (v1.7.3) |
-| A20 | Umlaut-Restaurierung Altbestand: kuratierte Wortlisten-Korrektur (ae/oe/ue → echte Umlaute) in Profil-/Projekttexten. Neues Tool `profil_umlaute_reparieren(anwenden=False)` nach `skills_bereinigen`-Dry-Run-Muster; Schreiben nur ueber bestehende `db.update_*`-Whitelists (Anti-DB-Bypass #514); ss→ß nie automatisch; technologies-Felder ausgenommen | #742 | [Plan-Datenbasis](Plan-Datenbasis) | ⬜ |
+| A20 | Umlaut-Restaurierung Altbestand: kuratierte Wortlisten-Korrektur (ae/oe/ue → echte Umlaute) in Profil-/Projekttexten. Neues Tool `profil_umlaute_reparieren(anwenden=False)` nach `skills_bereinigen`-Dry-Run-Muster; Schreiben nur ueber bestehende `db.update_*`-Whitelists (Anti-DB-Bypass #514); ss→ß nie automatisch; technologies-Felder ausgenommen; Pflicht-Backup vor Anwenden; ungemappte Kandidaten als Kuratierungs-Liste | #742 | [Plan-Datenbasis](Plan-Datenbasis) | ✅ (v1.7.5, 179 Tools) |
 
 ## Teil B — Jobsuche & Quellen
 
@@ -164,7 +164,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | B10 | Stellenbeschreibung-Auto-Refetch (max 8/Lauf, Backoff bei 3 Fehlern) | #622 | [Tab-Stellen](Tab-Stellen) | ✅ |
 | B11 | URL-Aging-Auto-Cleanup (404/expired → dismiss `veraltet_url`) | #645 | [Stellen-Qualitaet](Stellen-Qualitaet) | 🟨 (beta.73 ausgespielt, beta.72 hat es noch nicht) |
 | B12 | 7 defekte Quellen — URL-Updates fuer ferchau/ingenieur_de, Deprecation fuer monster/solcom | #653 | [Jobportale](Jobportale) | 🟨 (URL-Fixes + Deprecation ✅ beta.77; gulp/kimeta/heise_jobs in B18) |
-| B13 | `quellen_health_check` Probe-URLs aktualisieren: fehlende Probes ingenieur_de + ferchau ergaenzt + Konsistenz-Tests (#747, v1.7.4); offen bleibt der Alt-Drift B13.1-B13.4 (403/404-Probes vs. Production-Pfade, siehe [Plan-Jobsuche](Plan-Jobsuche)) | #747 | [Plan-Jobsuche](Plan-Jobsuche) | 🟨 |
+| B13 | `quellen_health_check` Probe-URLs aktualisieren: fehlende Probes ingenieur_de + ferchau ergaenzt + Konsistenz-Tests (#747, v1.7.4); Alt-Drift in v1.7.5 geschlossen (#748: Probe == Adapter — bundesagentur X-API-Key, workable v1-Widget-API, personio Adapter-Firma; RSS-Probes waren korrekt) | #747 #748 | [Plan-Jobsuche](Plan-Jobsuche) | ✅ (v1.7.5) |
 | B14 | Chrome-Extension-Fallback fuer Login-Wall-Quellen | — | [Jobportale](Jobportale) | ✅ |
 | B15 | Quellen-Rotation im job_runner | #590-C.4 | — | ⬜ |
 | B16 | Eigene Karriereseiten-URLs als Custom-Source | #627 | — | ⬜ |
@@ -300,7 +300,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | G8 | Live-Updates Frontend zeigt Claude-Aenderungen ohne Refresh | #630 | — | ⬜ |
 | G9 | Sidebar-Menue-Vorrang-Fix | #625 | — | ✅ |
 | G10 | Ollama-Leistung-Card in Einstellungen | #638 | [Lokale-KI](Lokale-KI) | ✅ |
-| G11 | Onboarding-Hints fuer ungenutzte Features (Suchprofile, Aufwand, Reflexion) — Backend: ✅, Frontend folgt | #652 | [MCP-Tools](MCP-Tools) | 🟨 |
+| G11 | Onboarding-Hints fuer ungenutzte Features — Backend seit beta.76, Frontend seit v1.7.5: REST-Endpoints + `OnboardingHintBanner` auf 4 Tabs, Hover-Erklaerungen, persistentes Dismiss (REST↔MCP synchron), neuer Hint `g11_erste_suche_starten` (G17-Anschluss) | #652 | [MCP-Tools](MCP-Tools) | ✅ (v1.7.5) |
 | G12 | App-weite ErrorBoundary (ein Tab-Crash blankt nie die ganze App, Sidebar bleibt) + White-Screen-Fix (fehlender `SelectInput`-Import im Datenschutz-Tab) + Telemetrie-MCP (`telemetrie_status`/`_setzen`) als Recovery. User-Test-Fix | #676 | [Tab-Einstellungen](Tab-Einstellungen) | ✅ (beta.93) |
 | G16 | Interview-Vorbereitung direkt aus der Bewerbung: Button in Uebersicht + Timeline (Status interview/zweitgespraech), startet den Workflow vorbefuellt + legt Todo mit Faelligkeit an | #706 | — | ⬜ |
 | G17 | Gefuehrte Einsteiger-Kette (CV-Upload → Profil → Keywords → erste Suche): Wizard-Phase 5 (keyword_vorschlaege → suchkriterien_setzen → quellen_health_check + Smart-Default-Quellen bundesagentur/arbeitnow/jobspy_indeed → jobsuche_starten → Treffer-Vorschau), 0-Treffer-Diagnostik, Ollama-fehlt-Hinweis; UI: CV-Upload prominent im Welcome; Quellen-Defekt-Badges existierten bereits (SourceSelectionList) | #744 | [Erste-Schritte](Erste-Schritte) | ✅ (v1.7.4) |

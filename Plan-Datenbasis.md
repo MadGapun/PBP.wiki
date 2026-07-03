@@ -5,7 +5,7 @@
 
 ## Status-Zusammenfassung
 
-Die historischen Positionen aus dem Master-Plan-Cluster A sind ✅. Schema-Migration ist ALTER-only-Disziplin (siehe [R5](Master-Plan-Optimierung#r5--schema-migration-alter-only)). Offen: A18 (Timestamp-Umbau, DB-Teil) und A20 (Umlaut-Restaurierung Altbestand, #742 — v1.8). A19 (#738) ist seit v1.7.3 ✅.
+Die historischen Positionen aus dem Master-Plan-Cluster A sind ✅. Schema-Migration ist ALTER-only-Disziplin (siehe [R5](Master-Plan-Optimierung#r5--schema-migration-alter-only)). Offen: nur noch A18 (Timestamp-Umbau, DB-Teil). A19 (#738) seit v1.7.3 ✅, A20 (#742) seit v1.7.5 ✅.
 
 ## A19 — Fresh-Install-Schema-Parity-Test (#738) — ✅ (v1.7.3)
 
@@ -19,9 +19,9 @@ Sicherheitsnetz gegen die #737-Fehlerklasse (Spalte per Migration angelegt, aber
 
 **Fund beim Einbau (2026-07-02):** Der Parity-Test deckte sofort die #737-RESTLUECKE auf — das echte v1.6.10-SCHEMA_SQL (via Git-Historie verifiziert) enthielt `applications.is_imported` NICHT. v1.6.x-Fresh-Install-Upgrader starteten mit schema_version 31, die v22-Migration lief nie mehr, der Statistik-Tab crashte trotz v1.7.1-Hotfix weiter. Fix: idempotentes is_imported-Safety-Net in `initialize()` (Muster `is_pinned`). Die #705-Fixture wurde dabei originalgetreu zum echten v1.6.10-Schema korrigiert (blacklist.reason, dismiss_reasons.id/usage_count, application_meetings-Spalten, scoring_config.id; profile_settings entfernt). Tests: `tests/test_schema_parity_738.py` (4 Tests).
 
-## Offen: A20 — Umlaut-Restaurierung Altbestand (#742)
+## A20 — Umlaut-Restaurierung Altbestand (#742) — ✅ (v1.7.5)
 
-Profil-/Projekttexte aus der Fruehzeit enthalten ASCII-Umschreibungen (Mehrjaehrige, Oekosystem, fuer). Kuratierte Wortlisten-Korrektur mit Dry-Run-Vorschau (`profil_umlaute_reparieren(anwenden=False)` nach `skills_bereinigen`-Muster), Schreiben ausschliesslich ueber die bestehenden `db.update_*`-Whitelists (Anti-DB-Bypass #514). `ss`→`ß` nie automatisch, `technologies`-Felder ausgenommen, Pflicht-Backup via `export_profile_json` vor dem Anwenden. Geplant fuer v1.8.
+Profil-/Projekttexte aus der Fruehzeit enthalten ASCII-Umschreibungen (Mehrjaehrige, Oekosystem, fuer). Kuratierte Wortlisten-Korrektur mit Dry-Run-Vorschau (`profil_umlaute_reparieren(anwenden=False)` nach `skills_bereinigen`-Muster), Schreiben ausschliesslich ueber die bestehenden `db.update_*`-Whitelists (Anti-DB-Bypass #514). `ss`→`ß` nie automatisch, `technologies`-Felder ausgenommen, Pflicht-Backup via `export_profile_json` vor dem Anwenden. Umgesetzt in v1.7.5 als `profil_umlaute_reparieren` (~150 kuratierte Woerter, ungemappte ae/oe/ue-Woerter werden als Kuratierungs-Kandidaten gelistet). Tests: `tests/test_v175_umlaut_reparatur_742.py` (17 Tests).
 
 ## Schluessel-Module
 

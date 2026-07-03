@@ -1,10 +1,10 @@
-# MCP-Tools — Die 178 Werkzeuge von PBP
+# MCP-Tools — Die 179 Werkzeuge von PBP
 
 ## Was ist MCP?
 
 Das **Model Context Protocol (MCP)** ist ein offener Standard, der es
 KI-Assistenten wie Claude ermoeglicht, auf lokale Werkzeuge und
-Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **178
+Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **179
 spezialisierten Tools** auszustatten — von der Profilverwaltung ueber
 die Jobsuche bis hin zum Bewerbungs-Tracking.
 
@@ -13,7 +13,7 @@ Ergaenzt um **24 Prompts** (vorgefertigte Workflow-Starter wie
 
 ## Tool-Module
 
-PBP teilt seine Tools in 11 Domain-Module auf (Stand v1.7.3):
+PBP teilt seine Tools in 11 Domain-Module auf (Stand v1.7.5):
 
 | Modul | Tools | Schwerpunkt |
 |---|---|---|
@@ -21,7 +21,7 @@ PBP teilt seine Tools in 11 Domain-Module auf (Stand v1.7.3):
 | **analyse** | 31 | Fit, Keyword, Gehalt, Stilarchiv, Patterns, Diagnose, Telemetrie |
 | **jobs** | 26 | Stellen-Verwaltung, Scoring, Refetch, Reaktivieren, Wiedergaenger |
 | **dokumente** | 22 | Upload, Auto-Klassifikation, Lifecycle, Routing |
-| **profil** | 22 | Profil-Verwaltung, Skills mit Zeitraeumen, Cluster, Projekt-Volltext |
+| **profil** | 23 | Profil-Verwaltung, Skills mit Zeitraeumen, Cluster, Projekt-Volltext, Umlaut-Reparatur |
 | **kontakte** | 14 | Recruiter, Hiring Manager, Kategorien |
 | **suche** | 13 | Suchprofile, Suchkriterien (inkl. Minus-Keywords), Ablehnungsgruende, Blacklist |
 | **export_tools** | 7 | PDF/DOCX/ZIP/Bericht-Export |
@@ -29,7 +29,7 @@ PBP teilt seine Tools in 11 Domain-Module auf (Stand v1.7.3):
 | **tasks** | 4 | TODOs pro Bewerbung |
 | **workflows** | 3 | Workflow-Starter und Erfassung |
 
-> Summe: **178** registrierte Tools (verifiziert via
+> Summe: **179** registrierte Tools (verifiziert via
 > `test_mcp_registry.py`). Die Diagnose-/System-Tools (`pbp_capabilities`,
 > `pbp_diagnose`, `pbp_mcp_diagnose`, `pbp_grenze_melden`) sind im
 > `analyse`-Modul mitgezaehlt.
@@ -46,6 +46,9 @@ PBP teilt seine Tools in 11 Domain-Module auf (Stand v1.7.3):
 - `skill_hinzufuegen`, `skill_zeitraum_hinzufuegen`, `skill_zeitraeume_anzeigen`
 - `skills_bereinigen` (beta.96) — Dubletten und Fragmente im
   Skill-Bestand aufraeumen
+- `profil_umlaute_reparieren` (v1.7.5, #742) — ASCII-Umschreibungen
+  (Mehrjaehrige, fuer, Oekosystem) kuratiert durch echte Umlaute ersetzen;
+  Dry-Run-Default mit Diff-Vorschau, Backup vor dem Schreiben
 - `position_hinzufuegen`, `ausbildung_hinzufuegen`, `projekt_hinzufuegen`
 - `profil_exportieren`, `profil_importieren`
 - `profil_report_exportieren`
