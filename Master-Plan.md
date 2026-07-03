@@ -1,6 +1,6 @@
 # Master-Plan
 
-> **Stand:** 2026-07-02 — **v1.7.3 Stable** (`--latest`): E17 Matching-Haertung (#743), H16 STAR-Volltext (#741), A19 Schema-Parity-Test (#738) inkl. #737-Restluecken-Fix · Lebendiges Dokument · Wird mit jedem Schritt aktualisiert.
+> **Stand:** 2026-07-03 — **v1.7.3 Stable** (`--latest`); v1.7.4 in Arbeit: Einsteiger-Welle (G17 gefuehrte Kette, F24 Ollama-Vorschlaege, B13 Probe-URLs, H17 Melde-Hilfe) · Lebendiges Dokument · Wird mit jedem Schritt aktualisiert.
 >
 > **Arbeitsprinzip:** Master-Plan-First. Neue Ideen werden erst hier eingeordnet (mit Status ⬜ und ggf. Issue), dann nach Plan abgearbeitet — nicht ad-hoc gebaut und spaeter nachgezogen.
 >
@@ -164,7 +164,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | B10 | Stellenbeschreibung-Auto-Refetch (max 8/Lauf, Backoff bei 3 Fehlern) | #622 | [Tab-Stellen](Tab-Stellen) | ✅ |
 | B11 | URL-Aging-Auto-Cleanup (404/expired → dismiss `veraltet_url`) | #645 | [Stellen-Qualitaet](Stellen-Qualitaet) | 🟨 (beta.73 ausgespielt, beta.72 hat es noch nicht) |
 | B12 | 7 defekte Quellen — URL-Updates fuer ferchau/ingenieur_de, Deprecation fuer monster/solcom | #653 | [Jobportale](Jobportale) | 🟨 (URL-Fixes + Deprecation ✅ beta.77; gulp/kimeta/heise_jobs in B18) |
-| B13 | `quellen_health_check` Probe-URLs aktualisieren | offen | — | ⬜ |
+| B13 | `quellen_health_check` Probe-URLs aktualisieren (ingenieur_de + ferchau fehlen seit URL-Migration #653) | #747 | — | ⬜ |
 | B14 | Chrome-Extension-Fallback fuer Login-Wall-Quellen | — | [Jobportale](Jobportale) | ✅ |
 | B15 | Quellen-Rotation im job_runner | #590-C.4 | — | ⬜ |
 | B16 | Eigene Karriereseiten-URLs als Custom-Source | #627 | — | ⬜ |
@@ -280,6 +280,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | F22 | Lern-System: Pattern-Analyse aus User-Aktivitaet (LLM, opt-in Telemetrie) — war faelschlich als zweites F15 nummeriert | #594 | [Lern-System](Lern-System) | ✅ |
 | F21 | Transparenz + Steuerung der lokalen KI (konkretisiert 12.06.): eigener Bereich "Was wurde aussortiert" (Liste der Auto-Aussortierungen mit KI-Begruendung + Zurueckholen-Aktion; Minimal: Leistungs-Kachel klickbar → Ausgeblendet-Filter) + Lernprotokoll in den Einstellungen (learning_insights + Few-Shot-Basis) + Insight-Loeschen/Reset | #689 | — | 🟨 (Teil 1 beta.104; offen: Insight-Loeschen/Reset) |
 | F23 | Empfehlungs-Kanal: Ollama-Erkenntnisse, Empfehlungen-an-Claude und Bug-/Feature-Kandidaten sammeln + anzeigen; pro Eintrag auf User-Klick als GitHub-Issue (PII-gescrubbt) oder Mail an den Maintainer melden — nie automatisch. v1.7.1/v1.8-Kandidat | #714 | — | ⬜ |
+| F24 | Ollama-gestuetzte Keyword- und Jobtitel-Vorschlaege: neue TaskKinds EXTRACT_KEYWORDS/SUGGEST_JOB_TITLES (LOCAL bevorzugt, Heuristik-Fallback unveraendert), `keyword_vorschlaege` auch auf Profil-Basis (0 Bewerbungen), Quelle in Response gekennzeichnet, Feature-Gate ki_features. Zubringer fuer G17 | #745 | — | ⬜ |
 | F24 | Elwosa: nutzungsbasierte, anklickbare Feature-Tipps — user_activity_events erkennt selten/nie genutzte Funktionen, Elwosa stellt sie gezielt vor ([link:]-Markup zur Navigation bzw. copyPrompt fuer den fertigen Claude-Prompt). Spielt endlich die onboarding_hints (#652/G11) aus | #713 | — | ✅ (beta.104) |
 | F18 | Ollama-Lern-Automatik: Pattern-Analyse + Doku-Lernen laeuft periodisch (Intervall einstellbar) statt nur bei offenem Dashboard. Teil des Automatik-Schedulers | #677 | [Tab-Einstellungen](Tab-Einstellungen) | ✅ (beta.94) |
 | F19 | Elwosa nennt die echte Uhrzeit: `{zeit}`-Platzhalter (`format_uhrzeit`) statt fester Zeiten im Linientext | #679 | [Elwosa](Elwosa) | ✅ (beta.95) |
@@ -302,6 +303,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | G11 | Onboarding-Hints fuer ungenutzte Features (Suchprofile, Aufwand, Reflexion) — Backend: ✅, Frontend folgt | #652 | [MCP-Tools](MCP-Tools) | 🟨 |
 | G12 | App-weite ErrorBoundary (ein Tab-Crash blankt nie die ganze App, Sidebar bleibt) + White-Screen-Fix (fehlender `SelectInput`-Import im Datenschutz-Tab) + Telemetrie-MCP (`telemetrie_status`/`_setzen`) als Recovery. User-Test-Fix | #676 | [Tab-Einstellungen](Tab-Einstellungen) | ✅ (beta.93) |
 | G16 | Interview-Vorbereitung direkt aus der Bewerbung: Button in Uebersicht + Timeline (Status interview/zweitgespraech), startet den Workflow vorbefuellt + legt Todo mit Faelligkeit an | #706 | — | ⬜ |
+| G17 | Gefuehrte Einsteiger-Kette (CV-Upload → Profil → Keywords → erste Suche): Wizard-Phase 5 (keyword_vorschlaege → suchkriterien_setzen → quellen_health_check + Smart-Default-Quellen bundesagentur/arbeitnow/jobspy_indeed → jobsuche_starten → Treffer-Vorschau), 0-Treffer-Diagnostik, Ollama-fehlt-Hinweis; UI: CV-Upload prominent im Welcome, Routing nach Abschluss, Quellen-Defekt-Badges | #744 | [Erste-Schritte](Erste-Schritte) | ⬜ |
 | G13 | Outcome-Quoten (expired/rejection/withdrawal) + Segmentierung am PBP-Startdatum (gesamt/seit_pbp/vor_pbp) in `get_statistics`; Statistik-Kachel mit Umschalter. Aktiv-vs-Inbound-Schnitt bewusst offen (kein zuverlaessiger Marker) | #682 | [Tab-Statistiken](Tab-Statistiken) | ✅ (beta.99) |
 
 ## Teil H — MCP-Layer & Diagnose
@@ -324,6 +326,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | H15 | informal_notes aktiv pflegen: Prompt-Guidance (Claude notiert persoenliche Erkenntnisse proaktiv via profil_bearbeiten) + Dashboard-Hint bei leeren/kurzen Notizen + UI-Tooltip | #707 | — | ⬜ |
 | H14 | CLAUDE.md: hartes Verbot eigener Ablehnungsgruende + Fit-Verdict-Stil | #663 #662 | — | ✅ |
 | H16 | `projekte_anzeigen`: STAR-Volltext aller Projekte als strukturierte Profil-Abfrage (+ Projekt-IDs fuer `profil_bearbeiten`, `is_confidential`-Maskierung, `position_id`-Filter). Schliesst die Luecke, dass `profil_zusammenfassung` kuerzt und kein Tool Volltext liefert; Prompt-Guidance in `bewerbung_schreiben` + Workflow-Prompts | #741 | [MCP-Tools](MCP-Tools) | ✅ (v1.7.3) |
+| H17 | Melde-Hilfe: Prompt `problem_melden` — Claude versucht erst eine Sofortloesung, formuliert dann den PII-gescrubbten Bug-/Feature-Report fuer den Anwender (24→25 Prompts); Wiki-Guidance in FAQ + Erste-Schritte. Leichtgewichtige Vorstufe zu F23/#714 | #746 | [FAQ](FAQ) | ⬜ |
 
 ## Teil I — Distribution & Installer
 
