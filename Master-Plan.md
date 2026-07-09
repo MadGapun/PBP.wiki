@@ -1,6 +1,6 @@
 # Master-Plan
 
-> **Stand:** 2026-07-03 — **v1.7.5 Stable** (`--latest`): Fuehrung & Pflege — G11 Onboarding-Hints im Frontend, B13 Probes adapter-konsistent (#748), A20 Umlaut-Restaurierung (#742) · Lebendiges Dokument · Wird mit jedem Schritt aktualisiert.
+> **Stand:** 2026-07-03 — **v1.7.5 Stable** (`--latest`); v1.7.6 in Arbeit: Alltags-Fuehrung — G16 Interview-Button (#706), H15 Notizen-Pflege (#707), F21-Rest Lernprotokoll-Steuerung (#689) · Lebendiges Dokument · Wird mit jedem Schritt aktualisiert.
 >
 > **Arbeitsprinzip:** Master-Plan-First. Neue Ideen werden erst hier eingeordnet (mit Status ⬜ und ggf. Issue), dann nach Plan abgearbeitet — nicht ad-hoc gebaut und spaeter nachgezogen.
 >
@@ -204,7 +204,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | C22 | Ablehnungsgruende loeschen (mit Pflicht-Neuzuordnung) + umbenennen (Cascade auf jobs, Merge) + `ablehnungsgrund_loeschen`-Tool. User-Test-Fix | #663 | [Tab-Einstellungen](Tab-Einstellungen) | ✅ (beta.92) |
 | C17 | Outcome-Signal in `fit_analyse` (Warnung bei aussortierten Aehnlichen) | #648 | [Tab-Stellen](Tab-Stellen) | ✅ |
 | C23 | Volltext-Snapshot beim Anlegen einer Stelle (unveraenderliches Feld `beschreibung_snapshot` + Quelle/Zeitstempel; schuetzt vor Offline-Gehen der URL; Schema-Anteil bei A1) | #687 | — | ⬜ |
-| C24 | Hochschulabschluss-Malus konfigurierbar: als Scoring-Dimension in `scoring_konfigurieren` (Default -2 rueckwaertskompatibel, `ignorieren=True` moeglich, wirkt bei `scores_neu_berechnen`). beta.102-Kandidat | #698 | — | ⬜ |
+| C24 | Hochschulabschluss-Malus konfigurierbar: als Scoring-Dimension (Default -2 rueckwaertskompatibel, ignorierbar, wirkt bei `scores_neu_berechnen`). Umgesetzt in beta.107 mit Schema v48 (`scoring_config`-Eintrag, Migration `if from_ver < 48`); Status war hier nur nicht nachgezogen (Plan-Hygiene 2026-07-03) | #698 | — | ✅ (beta.107, Tests: test_v17_hochschul_malus_698.py) |
 
 ## Teil D — Bewerbungs-Lifecycle
 
