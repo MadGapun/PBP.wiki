@@ -1,6 +1,6 @@
 # Master-Plan
 
-> **Stand:** 2026-07-03 — **v1.7.5 Stable** (`--latest`); v1.7.6 in Arbeit: Alltags-Fuehrung — G16 Interview-Button (#706), H15 Notizen-Pflege (#707), F21-Rest Lernprotokoll-Steuerung (#689) · Lebendiges Dokument · Wird mit jedem Schritt aktualisiert.
+> **Stand:** 2026-07-03 — **v1.7.6 Stable** (`--latest`): Alltags-Fuehrung — G16 Interview-Button (#706), H15 Notizen-Pflege (#707), F21 komplett (#689), G18 Verbindungscheck (#749) · Lebendiges Dokument · Wird mit jedem Schritt aktualisiert.
 >
 > **Arbeitsprinzip:** Master-Plan-First. Neue Ideen werden erst hier eingeordnet (mit Status ⬜ und ggf. Issue), dann nach Plan abgearbeitet — nicht ad-hoc gebaut und spaeter nachgezogen.
 >
@@ -278,7 +278,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | F17 | Elwosa KI-freies Safety-Net: Validierungs-Retry + Tageslebenszeichen-Garantie (rotierender Pool) | #669 | — | ✅ |
 | F16 | Wiedergaenger-Erkenner: KI-freier DB-Check (Ebene 0) + Claude-Kontext in fit_analyse (Ebene 2). Firma+Domaene schon X-mal mit Grund Y verworfen | #671 | — | ✅ (Ebene 0+2; Ollama-Ebene 1 optional ⬜) |
 | F22 | Lern-System: Pattern-Analyse aus User-Aktivitaet (LLM, opt-in Telemetrie) — war faelschlich als zweites F15 nummeriert | #594 | [Lern-System](Lern-System) | ✅ |
-| F21 | Transparenz + Steuerung der lokalen KI (konkretisiert 12.06.): eigener Bereich "Was wurde aussortiert" (Liste der Auto-Aussortierungen mit KI-Begruendung + Zurueckholen-Aktion; Minimal: Leistungs-Kachel klickbar → Ausgeblendet-Filter) + Lernprotokoll in den Einstellungen (learning_insights + Few-Shot-Basis) + Insight-Loeschen/Reset | #689 | — | 🟨 (Teil 1 beta.104; offen: Insight-Loeschen/Reset) |
+| F21 | Transparenz + Steuerung der lokalen KI: Bereich "Was wurde aussortiert" + Lernprotokoll in den Einstellungen (Teil 1, beta.104); Insight-Stummschalten je Eintrag + kompletter Reset (POST /api/learning/insights/reset, Doppel-Klick-Bestaetigung) seit v1.7.6 | #689 | — | ✅ (v1.7.6) |
 | F23 | Empfehlungs-Kanal: Ollama-Erkenntnisse, Empfehlungen-an-Claude und Bug-/Feature-Kandidaten sammeln + anzeigen; pro Eintrag auf User-Klick als GitHub-Issue (PII-gescrubbt) oder Mail an den Maintainer melden — nie automatisch. v1.7.1/v1.8-Kandidat | #714 | — | ⬜ |
 | F24 | Ollama-gestuetzte Keyword- und Jobtitel-Vorschlaege: neue TaskKinds EXTRACT_KEYWORDS/SUGGEST_JOB_TITLES (LOCAL bevorzugt, Heuristik-Fallback unveraendert), `keyword_vorschlaege` auch auf Profil-Basis (0 Bewerbungen), Quelle in Response gekennzeichnet, Feature-Gate ki_features. Zubringer fuer G17 | #745 | [Plan-Lokale-KI](Plan-Lokale-KI) | ✅ (v1.7.4) |
 | F24 | Elwosa: nutzungsbasierte, anklickbare Feature-Tipps — user_activity_events erkennt selten/nie genutzte Funktionen, Elwosa stellt sie gezielt vor ([link:]-Markup zur Navigation bzw. copyPrompt fuer den fertigen Claude-Prompt). Spielt endlich die onboarding_hints (#652/G11) aus | #713 | — | ✅ (beta.104) |
@@ -302,8 +302,9 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | G10 | Ollama-Leistung-Card in Einstellungen | #638 | [Lokale-KI](Lokale-KI) | ✅ |
 | G11 | Onboarding-Hints fuer ungenutzte Features — Backend seit beta.76, Frontend seit v1.7.5: REST-Endpoints + `OnboardingHintBanner` auf 4 Tabs, Hover-Erklaerungen, persistentes Dismiss (REST↔MCP synchron), neuer Hint `g11_erste_suche_starten` (G17-Anschluss) | #652 | [MCP-Tools](MCP-Tools) | ✅ (v1.7.5) |
 | G12 | App-weite ErrorBoundary (ein Tab-Crash blankt nie die ganze App, Sidebar bleibt) + White-Screen-Fix (fehlender `SelectInput`-Import im Datenschutz-Tab) + Telemetrie-MCP (`telemetrie_status`/`_setzen`) als Recovery. User-Test-Fix | #676 | [Tab-Einstellungen](Tab-Einstellungen) | ✅ (beta.93) |
-| G16 | Interview-Vorbereitung direkt aus der Bewerbung: Button in Uebersicht + Timeline (Status interview/zweitgespraech), startet den Workflow vorbefuellt + legt Todo mit Faelligkeit an | #706 | — | ⬜ |
+| G16 | Interview-Vorbereitung direkt aus der Bewerbung: Button in Uebersicht + Timeline (Status interview/zweitgespraech), kopiert die vorbefuellte Anleitung (Stelle+Firma) fuer Claude Desktop; Anleitung legt Todo mit Faelligkeit an (Meeting-Datum). Unterbau: /api/workflow-prompt nimmt signatur-geprueft Query-Args | #706 | — | ✅ (v1.7.6) |
 | G17 | Gefuehrte Einsteiger-Kette (CV-Upload → Profil → Keywords → erste Suche): Wizard-Phase 5 (keyword_vorschlaege → suchkriterien_setzen → quellen_health_check + Smart-Default-Quellen bundesagentur/arbeitnow/jobspy_indeed → jobsuche_starten → Treffer-Vorschau), 0-Treffer-Diagnostik, Ollama-fehlt-Hinweis; UI: CV-Upload prominent im Welcome; Quellen-Defekt-Badges existierten bereits (SourceSelectionList) | #744 | [Erste-Schritte](Erste-Schritte) | ✅ (v1.7.4) |
+| G18 | Erster-Start-Verbindungscheck: Claude-Desktop-Status prominent auf dem Welcome-Screen (gruen: loslegen; amber: 3-Schritte-Anleitung komplett-beenden→neu-starten→auto-gruen + jetzt-pruefen-Button). Datenquelle: bestehender Heartbeat mcp_connection | #749 | [FAQ](FAQ) | ✅ (v1.7.6) |
 | G13 | Outcome-Quoten (expired/rejection/withdrawal) + Segmentierung am PBP-Startdatum (gesamt/seit_pbp/vor_pbp) in `get_statistics`; Statistik-Kachel mit Umschalter. Aktiv-vs-Inbound-Schnitt bewusst offen (kein zuverlaessiger Marker) | #682 | [Tab-Statistiken](Tab-Statistiken) | ✅ (beta.99) |
 
 ## Teil H — MCP-Layer & Diagnose
@@ -323,7 +324,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | H11 | Wall-Clock-Budget fuer Bulk-Tools (90s/180s) | #646 | [FAQ](FAQ#646) | ✅ |
 | H12 | `pbp_capabilities` Tool-Count-Sync (gesamt 152 vs. kuratiert 95 transparent) | #647 | — | ✅ |
 | H13 | `profil_bearbeiten`: Umlaut-Normalisierung fuer aktion/bereich | #659 | — | ✅ |
-| H15 | informal_notes aktiv pflegen: Prompt-Guidance (Claude notiert persoenliche Erkenntnisse proaktiv via profil_bearbeiten) + Dashboard-Hint bei leeren/kurzen Notizen + UI-Tooltip | #707 | — | ⬜ |
+| H15 | informal_notes aktiv pflegen: Prompt-Guidance in ersterfassung (Regel 6b) + willkommen (sofort via profil_bearbeiten(notizen) speichern), Onboarding-Hint g11_notizen_pflegen auf dem Profil-Tab (Notizen leer/kurz), Hilfetext + Hover am Feld | #707 | [FAQ](FAQ) | ✅ (v1.7.6) |
 | H14 | CLAUDE.md: hartes Verbot eigener Ablehnungsgruende + Fit-Verdict-Stil | #663 #662 | — | ✅ |
 | H16 | `projekte_anzeigen`: STAR-Volltext aller Projekte als strukturierte Profil-Abfrage (+ Projekt-IDs fuer `profil_bearbeiten`, `is_confidential`-Maskierung, `position_id`-Filter). Schliesst die Luecke, dass `profil_zusammenfassung` kuerzt und kein Tool Volltext liefert; Prompt-Guidance in `bewerbung_schreiben` + Workflow-Prompts | #741 | [MCP-Tools](MCP-Tools) | ✅ (v1.7.3) |
 | H17 | Melde-Hilfe: Prompt `problem_melden` — Claude versucht erst eine Sofortloesung, formuliert dann den PII-gescrubbten Bug-/Feature-Report fuer den Anwender (24→25 Prompts); Wiki-Guidance in FAQ + Erste-Schritte. Leichtgewichtige Vorstufe zu F23/#714 | #746 | [FAQ](FAQ) | ✅ (v1.7.4) |
