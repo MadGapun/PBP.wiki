@@ -1,24 +1,105 @@
 # Plan J — Roadmap v1.8 (Plugin-Plattform & Integrationen)
 
 > Issue-Level-Detail zu Cluster J aus dem [Master-Plan](Master-Plan).
-> Stand: 2026-06-13 — J8 (Branchen-Radar & Tools-News, #718) aufgenommen. Davor unveraendert seit beta.74.
+> Stand: 2026-07-14 — **v1.8-Planungswelle**: Architektur-Entwurf (Entscheidungen D1–D5),
+> J1 auf das Externe-Prozesse-Modell praezisiert, Beta-Fahrplan beta.0–beta.3,
+> Komponenten-Framework (I10/E19) als beta.0-Schnitt verlinkt. Davor: 2026-06-13 (J8 aufgenommen).
 >
 > **Explizit User-Vorgabe (in CLAUDE.md):** Diese Features sollen als **Plug-Ins** kommen, nicht als Kern-Code. Erst muss die Plugin-Plattform stehen (J1), dann werden die einzelnen Integrationen drauf gebaut.
 
 ## Status-Zusammenfassung
 
-Alle 8 Positionen ⬜ (Roadmap). v1.8 ist die naechste Major-Linie nach v1.7-Stabilisierung.
+Alle 8 Positionen ⬜ (Roadmap). v1.7.7 ist Stable — v1.8 laeuft als Beta-Linie
+(GitHub-**Prerelease**, `--latest` bleibt auf v1.7.7). Erster Schritt war die
+**Planungswelle 2026-07-14** (dieses Dokument + [Master-Plan-Optimierung](Master-Plan-Optimierung)
+Abschnitt v1.8): erst Architektur festziehen, dann beta.0 schneiden.
 
-## J1 — Plugin-Plattform v1.7
+---
+
+## Architektur-Entscheidungen (Entwurf 2026-07-14 — zur Diskussion in #504/#751)
+
+Diese fuenf Entscheidungen sind der Vorschlag aus der Planungswelle. Sie werden
+erst mit dem ersten beta-Release verbindlich; Einwaende bitte in den Issues.
+
+### D1 — Plugins sind EXTERNE Prozesse gegen eine versionierte Ingest-API. Kein Code-Loading.
+
+PBP laedt niemals fremden Code in den eigenen Prozess (kein `import`-Plugin-System,
+kein Marketplace-Code-Download). Ein „Plugin" ist ein externes Programm — ein
+Thunderbird-Add-on, ein Outlook-Add-in, ein Watch-Folder-Skript — das ueber eine
+**versionierte lokale REST-API** (`/api/v1/ingest/...`) mit PBP spricht.
+
+- **Sandbox by architecture** (J1.4): kein Direkt-DB-Zugriff ist keine Policy,
+  sondern physisch unmoeglich — Plugins kennen nur die API.
+- Absturz/Fehlverhalten eines Plugins kann PBP nicht mitreissen.
+- Sprachfrei: Add-ons in JS, Skripte in Python/PowerShell — egal.
+- Konsequenz: „Plugin-Discovery + Loading" (alt J1.3) wird zu **Registrierung/Pairing** (neu, siehe D3).
+
+### D2 — Komponenten (I10) sind NICHT Plugins (J1). Zwei Mechaniken, eine UI-Heimat.
+
+| | Komponente (I10, #751) | Plugin (J1, #504) |
+|---|---|---|
+| Was | Lokales Binary/Runtime/Modell, das eine PBP-**Kern**-Funktion freischaltet | Externes Programm, das PBP **zubringt** oder von PBP **abnimmt** |
+| Beispiele | Tesseract-OCR (E19), perspektivisch Playwright-Browser (#656) | Thunderbird-Add-on (J2), Outlook (J3), Newsletter-Skript (J5) |
+| Richtung | PBP ruft die Komponente auf (subprocess) | Das Plugin ruft PBP auf (REST) |
+| Installation | PBP bietet Download **on-demand** an, nie ohne Zustimmung | User installiert extern (Add-on-Store, Skript), koppelt per Pairing |
+| Praezedenzfall | Ollama (bleibt eigenstaendig verwaltet, wird in der UI nur mit-angezeigt) | — |
+
+Gemeinsame UI-Heimat: **Settings-Tab „Erweiterungen"** mit zwei Sektionen
+(Komponenten / Gekoppelte Plugins). Getrennte Mechanik, ein Ort fuer den User.
+
+### D3 — Kopplung per API-Key-Pairing statt Discovery.
+
+Plugin-Registrierung laeuft wie Geraete-Kopplung: User erzeugt in den
+Einstellungen einen **Pairing-Code/API-Key** (lokal generiert, pro Plugin),
+traegt ihn im Plugin ein, fertig. Die „Erweiterungen"-UI zeigt pro Key:
+Name, Capabilities, letzter Ingest, Widerruf-Button. Die API bindet an
+`127.0.0.1` (wie das Dashboard) — kein Netz-Exposure.
+
+### D4 — Capability-Manifest + Semver auf der Ingest-API.
+
+Jedes Plugin deklariert sich beim Pairing mit einem **Manifest** (`pbp-plugin.json`):
+`name`, `version`, `ingest_api: "^1"`, `capabilities` (z.B. `ingest:email`,
+`ingest:job`, `export:calendar`), `beschreibung`. PBP prueft die API-Major-Version
+beim Pairing UND bei jedem Call. Die Ingest-API `v1` wird mit dem 1.8-Stable
+**eingefroren** — Breaking Changes danach nur als `/api/v2/` parallel.
+
+### D5 — Ehrliche Einordnung: J6/J8 sind Kern-Features, J7 ist Content-Pipeline.
+
+Interview-Training (J6) und Branchen-Radar (J8) docken tief an Profil, Stellen
+und Lokale-KI-Routing an — als „Plugin" wuerden sie nur eine kuenstliche API-Schicht
+erzwingen. Sie bleiben Kern-Features und bekommen eigene Wellen. J7
+(Community-Tagesimpulse) ist eine Content-Pipeline ueber GitHub-Issues, kein
+Code-Plugin. Die User-Vorgabe „als Plug-Ins, nicht Kern-Code" zielt auf die
+**Mail-/Kalender-/Newsletter-Integrationen (J2–J5)** — und genau die laufen ueber D1.
+
+---
+
+## Beta-Fahrplan (Entwurf — jede Beta ist ein GitHub-Prerelease, `--latest` bleibt 1.7.7)
+
+| Beta | Inhalt | Positionen |
+|---|---|---|
+| **beta.0** | **Komponenten-Framework + Auto-OCR end-to-end**: Schema v49 (`components`-Status), Registry, REST+MCP-Tools, Settings-Sektion, On-Demand-Angebot beim Scan-PDF-Import, Tesseract als erste Komponente, Deinstaller entfernt Komponenten mit | I10 (#751), E19 (#750-T2) |
+| **beta.1** | **Ingest-API v1 + Pairing**: `/api/v1/ingest/email` + `/api/v1/ingest/job`, Manifest-Format, API-Key-UI „Erweiterungen", Referenz-Plugin Watch-Folder (deckt J2.3-Alternative ab) | J1.1–J1.6 (#504) |
+| **beta.2** | **Erste echte Integrationen**: Thunderbird-Add-on „An PBP senden" (Thread-Upload), iCalendar-Export `.ics` | J2 (#478), J4.1 (#481) |
+| **beta.3** | **Newsletter-Ingest** (Sender-/Subject-Lernen + Extraktion via Lokale KI ueber die Ingest-API) | J5 (#525) |
+| danach | Outlook-Add-in (J3), CalDAV/Graph (J4.2/J4.3); J6/J8 als Kern-Wellen nach User-Prio | #480, #481, #452, #718 |
+
+Beta-Exit-Kriterium v1.8: siehe [Master-Plan](Master-Plan) (eigene Sektion) —
+u.a. Ingest-API-`v1`-Freeze, Komponenten-Install ohne Adminrechte auf frischem
+Win11-24H2 verifiziert, Deinstaller-Symmetrie (#739-Anschluss), Migrations-Generalprobe 1.7→1.8.
+
+---
+
+## J1 — Plugin-Plattform (praezisiert nach D1–D4)
 
 | Sub | Funktion | Issue | Status |
 |---|---|---|---|
-| J1.1 | Capability-Manifest-Format (`pbp-plugin.json` Schema) | #504 | ⬜ |
-| J1.2 | Stabile Ingest-API mit Semver | #504 | ⬜ |
-| J1.3 | Plugin-Discovery + Loading-Mechanismus | #504 | ⬜ |
-| J1.4 | Plugin-Sandbox (kein Direkt-DB-Zugriff, nur via Ingest-API) | #504 | ⬜ |
-| J1.5 | Plugin-Registry-UI in Settings | #504 | ⬜ |
-| J1.6 | 1-2 Reference-Plugins als Beispiele | #504 | ⬜ |
+| J1.1 | Capability-Manifest-Format (`pbp-plugin.json` Schema, `ingest_api`-Semver-Anforderung) | #504 | ⬜ |
+| J1.2 | Stabile Ingest-API v1 (`/api/v1/ingest/email`, `/api/v1/ingest/job`; 127.0.0.1-bound) | #504 | ⬜ |
+| J1.3 | Pairing/Registrierung: API-Key pro Plugin, Manifest-Pruefung beim Koppeln (ersetzt „Discovery+Loading", D1/D3) | #504 | ⬜ |
+| J1.4 | Sandbox by architecture: Plugins sind externe Prozesse, kein Direkt-DB-Zugriff moeglich (D1) | #504 | ⬜ |
+| J1.5 | Settings-Tab „Erweiterungen": Komponenten + gekoppelte Plugins (Name, Capabilities, letzter Ingest, Widerruf) | #504 | ⬜ |
+| J1.6 | Referenz-Plugin: Watch-Folder-Skript (Ordner → Ingest-API; dient zugleich als J2.3-Alternative und API-Doku-Beispiel) | #504 | ⬜ |
 
 ## J2 — Thunderbird-Add-On
 
@@ -73,7 +154,7 @@ Alle 8 Positionen ⬜ (Roadmap). v1.8 ist die naechste Major-Linie nach v1.7-Sta
 ## J8 — Branchen-Radar & Tools-News
 
 > Master: #718. Konsolidiert #716 (Tools-News im Dossier) + #717 (Branchen-Newsletter).
-> Ausloeser: ECTR-"abgekuendigt"-Patzer im Adesso-Interview 12.06.2026. Wer eine Stelle sucht, verliert den taeglichen Branchenkontakt genau dann, wenn er ihn im Fachgespraech am dringendsten braucht.
+> Ausloeser: ECTR-"abgekuendigt"-Patzer in einem Interview am 12.06.2026. Wer eine Stelle sucht, verliert den taeglichen Branchenkontakt genau dann, wenn er ihn im Fachgespraech am dringendsten braucht.
 > Kernprinzip: **eine gemeinsame Recherche- und Bewertungs-Engine, zwei duenne Ausgabe-Kanaele.** Nicht zwei parallele Pipelines.
 
 | Sub | Funktion | Issue | Status |
@@ -96,10 +177,14 @@ Abgrenzung zu J5: J5 (#525) ingestiert Job-Postings in den jobs-Pool. J8 liefert
 Pro Sub-Position gilt:
 1. Code im Repo (Pfad in Tabelle).
 2. Tests gruen (Test-Datei in Tabelle wo relevant).
-3. Wiki-Eintrag in einer dedizierten Plugin-Doku-Seite (noch zu erstellen).
+3. Wiki-Eintrag in einer dedizierten Plugin-Doku-Seite (entsteht mit beta.1).
 
 ## Naechste Schritte
 
-J1 (Plugin-Plattform) ist Voraussetzung fuer alle anderen. Reihenfolge danach: **J2 (Thunderbird, FOSS, einfachster)** → **J5 (Newsletter)** → **J4 (Calendar)** → **J3 (Outlook)** → **J6 (Interview)** → **J7 (Community)** → **J8 (Branchen-Radar)**.
+**beta.0 ist NICHT J1**, sondern das Komponenten-Framework (I10 + E19, Cluster I/E) —
+Begruendung und Risiken in [Master-Plan-Optimierung](Master-Plan-Optimierung)
+(Abschnitt v1.8). Reihenfolge innerhalb J danach unveraendert:
+**J1 (Plattform)** → **J2 (Thunderbird, FOSS, einfachster)** → **J5 (Newsletter)** → **J4 (Calendar)** → **J3 (Outlook)**.
+J6/J8 als Kern-Wellen (D5), Termin nach User-Prio.
 
-J8 bewusst spaet: der harte Teil ist die Recherche-/Bewertungs-Schicht (J8.1/J8.2), die auf reifer Lokaler-KI-Infrastruktur (Cluster F, Local LLM Phase C+D) aufsetzt. Nicht in v1.7 vorziehen.
+J8 bewusst spaet: der harte Teil ist die Recherche-/Bewertungs-Schicht (J8.1/J8.2), die auf reifer Lokaler-KI-Infrastruktur (Cluster F, Local LLM Phase C+D) aufsetzt. Nicht vorziehen.

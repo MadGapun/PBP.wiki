@@ -1,6 +1,6 @@
 # Master-Plan
 
-> **Stand:** 2026-07-14 — **v1.7.7 Stable** (`--latest`): Scoring-Fairness & Praxis-Funde vom 13.07. — C25 ✅ Minus-Wortgrenzen (#755), F25 ✅ Wiedergaenger rollen-sensitiv (#754/#757 Stufe 1), F26 ✅ Beschreibung-zuerst (#756), F27 ✅ Elwosa-Datum (#752), H18 ✅ firma_kontext (#753), E18 ✅ dokument_text_setzen (#750 Teil 1). Offen Richtung v1.8: E19 Auto-OCR, I10 Komponenten-Framework (#751), Plugin-Plattform #504 · Lebendiges Dokument.
+> **Stand:** 2026-07-14 — **v1.7.7 Stable** (`--latest`): Scoring-Fairness & Praxis-Funde vom 13.07. — C25 ✅ Minus-Wortgrenzen (#755), F25 ✅ Wiedergaenger rollen-sensitiv (#754/#757 Stufe 1), F26 ✅ Beschreibung-zuerst (#756), F27 ✅ Elwosa-Datum (#752), H18 ✅ firma_kontext (#753), E18 ✅ dokument_text_setzen (#750 Teil 1). Offen Richtung v1.8: E19 Auto-OCR, I10 Komponenten-Framework (#751), Plugin-Plattform #504. **v1.8-Planungswelle 2026-07-14 abgeschlossen**: Architektur-Entwurf D1–D5 + Beta-Fahrplan in [Plan-Roadmap-v18](Plan-Roadmap-v18), Beta-Exit-Kriterium v1.8 unten definiert; beta.0-Schnitt = I10+E19 (Komponenten-Framework + Auto-OCR) · Lebendiges Dokument.
 >
 > **Arbeitsprinzip:** Master-Plan-First. Neue Ideen werden erst hier eingeordnet (mit Status ⬜ und ggf. Issue), dann nach Plan abgearbeitet — nicht ad-hoc gebaut und spaeter nachgezogen.
 >
@@ -116,6 +116,30 @@ Regressionstests: `test_v167_quickfixes` (#692), `test_v17_kontakt_link_684_685`
 `test_v17_guards_695` + `test_v17_profil_merge_695` (#695),
 `test_v17_doku_leere_db_696` + `test_v17_capabilities_696` (#696),
 `test_v17_user_test_699_700` (#699/#700). Volle Suite gruen (Stand beta.101: ueber 1700 Tests).
+
+---
+
+## Beta-Exit-Kriterium v1.8 (Entwurf der Planungswelle 2026-07-14)
+
+v1.8-Betas laufen als GitHub-**Prerelease** neben Stable v1.7.7 (`--latest`
+bleibt unangetastet, Hotfix-Pfad: Branch vom Tag v1.7.7 bei Bedarf).
+v1.8.0 wird erst Stable (`--latest`), wenn ALLE Punkte erfuellt sind:
+
+1. **Alle beta-Positionen ✅** nach Standard-Akzeptanz (Code + Tests gruen + Wiki).
+2. **Ingest-API v1 eingefroren:** zwischen Release-Candidate und Stable keine
+   Breaking Changes an `/api/v1/ingest/*` und am Manifest-Schema
+   (`pbp-plugin.json`); danach nur additive Aenderungen oder `/api/v2/` parallel.
+3. **Komponenten-Pfad verifiziert auf frischem Windows 11 24H2 ohne
+   Adminrechte:** Install on-demand, Funktion (OCR end-to-end), Deinstallation —
+   der Deinstaller entfernt installierte Komponenten mit (Anschluss an #739;
+   dessen Tester-Verifikation zaehlt hier hinein).
+4. **Migrations-Generalprobe** v1.7.x → v1.8 auf einer KOPIE der Real-DB
+   (BA_DATA_DIR-isoliert), inkl. Backup-Pfad.
+5. **Erstkontakt-Kriterium von v1.7 gilt fort:** fehlerfrei fuer komplett
+   unerfahrene Anwender ohne PBP-/KI-Vorwissen; neue Flaechen (Erweiterungen-Tab,
+   OCR-Angebot) folgen der Benutzerfuehrungs-Leitlinie (naechster logischer
+   Schritt, Hover-Hilfen, nie Auto-Install ohne Zustimmung).
+6. **User-Wort** — wie bei v1.7.0 entscheidet der User nach Realbetrieb.
 
 ---
 
@@ -258,7 +282,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | E16 | Lifecycle-Spalte `aktiv`/`archiviert`/`veraltet` + Auto-Veralten | #657 | [Plan-Dokumente](Plan-Dokumente) | ✅ |
 | E17 | Dokument-/E-Mail-Auto-Matching haerten: Bewerbungen mit Archiv-Status (abgelehnt/zurueckgezogen/abgelaufen) nie auto-verknuepfen (nur Vorschlag); Dateiname-Matcher `auto_assign_document` Schwelle 0.7→0.9 (Angleich an #523 „im Zweifel unverknuepft"); Ambiguitaets-Check bei Domain-Signalen (Vermittler-Agenturen wie Hays/SThree); Warnhinweis im Analyse-Plan (#686) bei abgeschlossenen Bewerbungen | #743 | [Plan-Dokumente](Plan-Dokumente) | ✅ (v1.7.3) |
 | E18 | `dokument_text_setzen`: extracted_text nachtraeglich per MCP setzen (OCR-Ergebnisse) mit Provenienz-Pflicht — schliesst den Direkt-SQL-Bypass aus #750 | #750 | v1.7.7 | ✅ |
-| E19 | Auto-OCR beim Import fuer gescannte PDFs (Tesseract, OSD-Rotation) — setzt E18 + I10-Komponenten-Framework voraus | #750 | — | ⬜ (v1.8) |
+| E19 | Auto-OCR beim Import fuer gescannte PDFs (Tesseract, OSD-Rotation) — setzt E18 (✅ v1.7.7) + I10-Komponenten-Framework voraus; Referenz-Komponente die I10 end-to-end beweist | #750 | [Plan-Roadmap-v18](Plan-Roadmap-v18) | ⬜ (**beta.0**) |
 
 ## Teil F — Lokale KI & Elwosa
 
@@ -350,7 +374,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | I7 | Cross-Platform-Build-Pipeline (GitHub Actions) | — | — | ✅ |
 | I8 | Code-Signing (Win + macOS) | — | — | ⬜ |
 | I9 | Auto-Updater | — | — | ⬜ |
-| I10 | Optionale-Komponenten-Framework: nachinstallierbare Module (OCR/Tesseract wie Ollama) mit Registry, Settings-Kachel, On-Demand-Angebot, Status je Komponente — nie Auto-Install ohne Zustimmung | #751 | — | ⬜ (v1.8) |
+| I10 | Optionale-Komponenten-Framework: nachinstallierbare Module (OCR/Tesseract wie Ollama) mit Registry, Settings-Kachel, On-Demand-Angebot, Status je Komponente — nie Auto-Install ohne Zustimmung; Abgrenzung zu Plugins: D2 in [Plan-Roadmap-v18](Plan-Roadmap-v18) | #751 | [Plan-Roadmap-v18](Plan-Roadmap-v18) | ⬜ (**beta.0**) |
 
 ## Teil J — Roadmap v1.8 (Plugin-Plattform & Integrationen)
 
@@ -358,7 +382,7 @@ Explizit User-Vorgabe: das soll als Plug-Ins kommen, nicht als Kern-Code.
 
 | Nr | Funktion | Issue | Wiki | Status |
 |---|---|---|---|---|
-| J1 | Plugin-Plattform v1.7 (Sub-Add-Ins, Capability-Manifest, stabile Ingest-API) | #504 | — | ⬜ |
+| J1 | Plugin-Plattform (Capability-Manifest, Ingest-API v1, Pairing statt Code-Loading — Architektur D1–D4) | #504 | [Plan-Roadmap-v18](Plan-Roadmap-v18) | ⬜ (beta.1) |
 | J2 | Thunderbird-Add-On "An PBP senden" | #478 | — | ⬜ |
 | J3 | Outlook-Office-Add-In "An PBP senden" | #480 | — | ⬜ |
 | J4 | Calendar-Sync (iCalendar-Export, optional CalDAV/Graph) | #481 | — | ⬜ |
@@ -432,5 +456,11 @@ Solange ein Punkt fehlt, bleibt die Position 🟨 oder ⬜. Diese Disziplin ist 
 ---
 
 ## Naechste Schritte
+
+**v1.8-Beta-Linie (seit 2026-07-14):** beta.0 = I10 + E19 (Komponenten-Framework
++ Auto-OCR, Schema v49), beta.1 = J1 Ingest-API v1, beta.2 = J2 Thunderbird +
+J4.1 ics-Export, beta.3 = J5 Newsletter — Fahrplan und Architektur-Entwurf
+D1–D5 in [Plan-Roadmap-v18](Plan-Roadmap-v18), Reihenfolge-Begruendung und
+Risiken in [Master-Plan-Optimierung](Master-Plan-Optimierung) (Abschnitt v1.8).
 
 Priorisierung + Zeitschaetzung in [Master-Plan-Optimierung](Master-Plan-Optimierung).

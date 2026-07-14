@@ -174,3 +174,42 @@ Diese Seite enthaelt die kritische Analyse des [Master-Plans](Master-Plan). Sie 
 | Datum | Aenderung |
 |---|---|
 | 2026-06-01 | Erstanlage. Plan A–J mit Risiken R1–R14 und Optimierungen O1–O8. Retroaktiv aus 590 Issues + CLAUDE.md + Bugfix-Sessions (#642, #645, #646) extrahiert. |
+
+## v1.8 — Reihenfolge & Risiken (Planungswelle 2026-07-14)
+
+### Warum beta.0 = I10+E19 (Komponenten) und NICHT J1 (Plugin-Plattform)?
+
+1. **Der Master-Plan verlangt es selbst:** „Plugins docken gegen eine STABILE
+   Ingest-API an" (Reihenfolge-Logik). Eine API, die im selben Release entsteht
+   und sofort extern versprochen wird, ist nicht stabil. I10 hat keine externe
+   API-Flaeche — der risikoaermere Start fuer die Beta-Linie.
+2. **Sofortiger Endanwender-Nutzen:** gescannte Zeugnisse/Arbeitszeugnisse sind
+   ein realer Erstkontakt-Stolperstein (#750). E19 macht sie ohne Handarbeit
+   nutzbar und beweist das Framework end-to-end an einem echten Fall.
+3. **Benutzerfuehrungs-Leitlinie:** Das On-Demand-Muster (Scan-PDF erkannt →
+   Angebot → Zustimmung → Install → Weiterfuehrung des Imports) ist exakt der
+   „naechste logische Schritt" — und etabliert das Muster, das spaeter auch
+   Playwright (#656) und weitere Komponenten nutzen.
+4. J1 profitiert von der Wartezeit: das Manifest-/Pairing-Design (D1–D4) liegt
+   waehrend beta.0 oeffentlich im Wiki und in #504 zur Diskussion.
+
+### Risiken / Trade-offs v1.8
+
+| Risiko | Einschaetzung / Gegenmassnahme |
+|---|---|
+| **Schema-Bump v49** (erster seit v48) | ALTER-only-Regel gilt; `components`-Status-Tabelle ist rein additiv; Migrations-Generalprobe ist Beta-Exit-Pflicht (Punkt 4) |
+| **Tesseract-Download** (~50–90 MB, portable UB-Mannheim-Build) | Nur on-demand mit expliziter Zustimmung + Groessenangabe VOR dem Download; Proxy-/Offline-Fall: ehrliche Fehlermeldung + manueller Pfad-Eintrag als Fallback; Lizenz Apache-2.0 unkritisch |
+| **Windows Defender/SmartScreen bei Binary-Downloads** | Download aus offizieller Quelle, Checksum-Pruefung, kein Selbst-Entpacken von EXE-Installern (portable ZIP bevorzugt); dokumentierter Warnhinweis wie beim Installer |
+| **Deinstaller-Symmetrie** | Komponenten liegen unter `%LOCALAPPDATA%\BewerbungsAssistent\components\` — der bestehende Deinstaller-Pfad entfernt sie mit; #739-Tester-Verifikation steht noch aus und ist in das Beta-Exit-Kriterium uebernommen |
+| **API-Freeze-Disziplin (ab beta.1)** | Ingest-API v1 erst mit RC einfrieren, davor explizit als „beta, kann brechen" markiert; Manifest traegt `ingest_api`-Semver, PBP prueft bei jedem Call |
+| **Pairing-Sicherheit** | 127.0.0.1-Bind wie Dashboard; API-Key pro Plugin einzeln widerrufbar; kein Key im Klartext-Log |
+| **Scope-Creep „Ollama als Komponente umbauen"** | Bewusst NICHT: Ollama bleibt eigenstaendig verwaltet (funktioniert, #638-Warmup etc.), wird in der Erweiterungen-UI nur mit-ANGEZEIGT (D2) |
+| **1.7-Hotfix waehrend Beta** | Kein Vorab-Branch; bei Bedarf Branch vom Tag v1.7.7 (`release/1.7`), Fix dort + cherry-pick nach main |
+
+### Aufwands-Groessenordnung (grob)
+
+- beta.0 (I10+E19): ueberschaubar — Registry+REST+MCP+Settings-Sektion+OCR-Service;
+  groesster Einzelposten ist der robuste Download-/Install-Pfad unter Windows.
+- beta.1 (J1): mittel — API-Design steht (D1–D4), Aufwand liegt in Pairing-UI + Doku.
+- beta.2 (J2 Thunderbird): mittel — erstes echtes Add-on, eigener Store-Prozess.
+- beta.3 (J5): mittel — haengt an Mail-Zubringern (J2) und Lokale-KI-Extraktion.
