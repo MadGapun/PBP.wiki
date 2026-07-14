@@ -1,6 +1,6 @@
 # Master-Plan
 
-> **Stand:** 2026-07-03 — **v1.7.6 Stable** (`--latest`): Alltags-Fuehrung — G16 Interview-Button (#706), H15 Notizen-Pflege (#707), F21 komplett (#689), G18 Verbindungscheck (#749) · Lebendiges Dokument · Wird mit jedem Schritt aktualisiert.
+> **Stand:** 2026-07-14 — **v1.7.6 Stable** (`--latest`); v1.7.7 in Arbeit: Scoring-Fairness & Praxis-Funde vom 13.07. — C25 Minus-Wortgrenzen (#755), F25 Wiedergaenger rollen-sensitiv (#754/#757), F26 Beschreibung-zuerst (#756), F27 Elwosa-Datum (#752), H18 firma_kontext (#753), E18 dokument_text_setzen (#750) · Lebendiges Dokument.
 >
 > **Arbeitsprinzip:** Master-Plan-First. Neue Ideen werden erst hier eingeordnet (mit Status ⬜ und ggf. Issue), dann nach Plan abgearbeitet — nicht ad-hoc gebaut und spaeter nachgezogen.
 >
@@ -205,6 +205,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | C17 | Outcome-Signal in `fit_analyse` (Warnung bei aussortierten Aehnlichen) | #648 | [Tab-Stellen](Tab-Stellen) | ✅ |
 | C23 | Volltext-Snapshot beim Anlegen einer Stelle (unveraenderliches Feld `beschreibung_snapshot` + Quelle/Zeitstempel; schuetzt vor Offline-Gehen der URL; Schema-Anteil bei A1) | #687 | — | ⬜ |
 | C24 | Hochschulabschluss-Malus konfigurierbar: als Scoring-Dimension (Default -2 rueckwaertskompatibel, ignorierbar, wirkt bei `scores_neu_berechnen`). Umgesetzt in beta.107 mit Schema v48 (`scoring_config`-Eintrag, Migration `if from_ver < 48`); Status war hier nur nicht nachgezogen (Plan-Hygiene 2026-07-03) | #698 | — | ✅ (beta.107, Tests: test_v17_hochschul_malus_698.py) |
+| C25 | MINUS-Keyword-Matching mit Wortgrenzen + Phrasen-Match fuer Mehrwort-Keywords ('Product Manager' darf nicht in 'Project Manager'-Stellen feuern, -12-Punkte-Fehlabwertung) | #755 | — | ⬜ |
 
 ## Teil D — Bewerbungs-Lifecycle
 
@@ -255,6 +256,8 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | E15 | Dokument-Lifecycle Reparatur: `basis_analysiert` → `angewendet` fuer Korrespondenz entkoppeln | #658 | [Plan-Dokumente](Plan-Dokumente) | ✅ |
 | E16 | Lifecycle-Spalte `aktiv`/`archiviert`/`veraltet` + Auto-Veralten | #657 | [Plan-Dokumente](Plan-Dokumente) | ✅ |
 | E17 | Dokument-/E-Mail-Auto-Matching haerten: Bewerbungen mit Archiv-Status (abgelehnt/zurueckgezogen/abgelaufen) nie auto-verknuepfen (nur Vorschlag); Dateiname-Matcher `auto_assign_document` Schwelle 0.7→0.9 (Angleich an #523 „im Zweifel unverknuepft"); Ambiguitaets-Check bei Domain-Signalen (Vermittler-Agenturen wie Hays/SThree); Warnhinweis im Analyse-Plan (#686) bei abgeschlossenen Bewerbungen | #743 | [Plan-Dokumente](Plan-Dokumente) | ✅ (v1.7.3) |
+| E18 | `dokument_text_setzen`: extracted_text nachtraeglich per MCP setzen (OCR-Ergebnisse) mit Provenienz-Pflicht — schliesst den Direkt-SQL-Bypass aus #750 | #750 | — | ⬜ |
+| E19 | Auto-OCR beim Import fuer gescannte PDFs (Tesseract, OSD-Rotation) — setzt E18 + I10-Komponenten-Framework voraus | #750 | — | ⬜ (v1.8) |
 
 ## Teil F — Lokale KI & Elwosa
 
@@ -281,6 +284,9 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | F21 | Transparenz + Steuerung der lokalen KI: Bereich "Was wurde aussortiert" + Lernprotokoll in den Einstellungen (Teil 1, beta.104); Insight-Stummschalten je Eintrag + kompletter Reset (POST /api/learning/insights/reset, Doppel-Klick-Bestaetigung) seit v1.7.6 | #689 | — | ✅ (v1.7.6) |
 | F23 | Empfehlungs-Kanal: Ollama-Erkenntnisse, Empfehlungen-an-Claude und Bug-/Feature-Kandidaten sammeln + anzeigen; pro Eintrag auf User-Klick als GitHub-Issue (PII-gescrubbt) oder Mail an den Maintainer melden — nie automatisch. v1.7.1/v1.8-Kandidat | #714 | — | ⬜ |
 | F24 | Ollama-gestuetzte Keyword- und Jobtitel-Vorschlaege: neue TaskKinds EXTRACT_KEYWORDS/SUGGEST_JOB_TITLES (LOCAL bevorzugt, Heuristik-Fallback unveraendert), `keyword_vorschlaege` auch auf Profil-Basis (0 Bewerbungen), Quelle in Response gekennzeichnet, Feature-Gate ki_features. Zubringer fuer G17 | #745 | [Plan-Lokale-KI](Plan-Lokale-KI) | ✅ (v1.7.4) |
+| F25 | Wiedergaenger rollen-sensitiv (#757 Stufe 1): k.o.-Warnung nur bei Rollen-Aehnlichkeit zu frueheren Aussortierungen derselben Firma — eine Firma kann passende UND unpassende Rollen ausschreiben (Nexperia-Fall) | #754 #757 | — | ⬜ |
+| F26 | Beschreibung-zuerst-Regel: keine fachliche Auto-Aussortierung ohne Stellenbeschreibung (erst nachladen), Score 0 ohne Beschreibung als 'unbewertet' kennzeichnen statt als Urteil | #756 | — | ⬜ |
+| F27 | Elwosa-Trigger-Engine bekommt Datums-Kontext: saisonale Linien monatsgenau (August-Linie nie im Juli), paused_until-Berechnung korrigiert | #752 | — | ⬜ |
 | F24 | Elwosa: nutzungsbasierte, anklickbare Feature-Tipps — user_activity_events erkennt selten/nie genutzte Funktionen, Elwosa stellt sie gezielt vor ([link:]-Markup zur Navigation bzw. copyPrompt fuer den fertigen Claude-Prompt). Spielt endlich die onboarding_hints (#652/G11) aus | #713 | — | ✅ (beta.104) |
 | F18 | Ollama-Lern-Automatik: Pattern-Analyse + Doku-Lernen laeuft periodisch (Intervall einstellbar) statt nur bei offenem Dashboard. Teil des Automatik-Schedulers | #677 | [Tab-Einstellungen](Tab-Einstellungen) | ✅ (beta.94) |
 | F19 | Elwosa nennt die echte Uhrzeit: `{zeit}`-Platzhalter (`format_uhrzeit`) statt fester Zeiten im Linientext | #679 | [Elwosa](Elwosa) | ✅ (beta.95) |
@@ -328,6 +334,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | H14 | CLAUDE.md: hartes Verbot eigener Ablehnungsgruende + Fit-Verdict-Stil | #663 #662 | — | ✅ |
 | H16 | `projekte_anzeigen`: STAR-Volltext aller Projekte als strukturierte Profil-Abfrage (+ Projekt-IDs fuer `profil_bearbeiten`, `is_confidential`-Maskierung, `position_id`-Filter). Schliesst die Luecke, dass `profil_zusammenfassung` kuerzt und kein Tool Volltext liefert; Prompt-Guidance in `bewerbung_schreiben` + Workflow-Prompts | #741 | [MCP-Tools](MCP-Tools) | ✅ (v1.7.3) |
 | H17 | Melde-Hilfe: Prompt `problem_melden` — Claude versucht erst eine Sofortloesung, formuliert dann den PII-gescrubbten Bug-/Feature-Report fuer den Anwender (24→25 Prompts); Wiki-Guidance in FAQ + Erste-Schritte. Leichtgewichtige Vorstufe zu F23/#714 | #746 | [FAQ](FAQ) | ✅ (v1.7.4) |
+| H18 | `firma_kontext(firmenname)`: kompletter dokumentierter Stand zu einer Firma in EINEM Call (Bewerbungen+Status, aktive/aussortierte Stellen, Wiedergaenger-Historie) + verschaerfte Regel: bewerteter Firmenname → ZUERST Lookup, nie aus Gedaechtnis (TKMS-Fall) | #753 | — | ⬜ |
 
 ## Teil I — Distribution & Installer
 
@@ -342,6 +349,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | I7 | Cross-Platform-Build-Pipeline (GitHub Actions) | — | — | ✅ |
 | I8 | Code-Signing (Win + macOS) | — | — | ⬜ |
 | I9 | Auto-Updater | — | — | ⬜ |
+| I10 | Optionale-Komponenten-Framework: nachinstallierbare Module (OCR/Tesseract wie Ollama) mit Registry, Settings-Kachel, On-Demand-Angebot, Status je Komponente — nie Auto-Install ohne Zustimmung | #751 | — | ⬜ (v1.8) |
 
 ## Teil J — Roadmap v1.8 (Plugin-Plattform & Integrationen)
 
