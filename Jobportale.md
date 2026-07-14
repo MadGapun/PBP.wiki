@@ -1,0 +1,154 @@
+# Jobportale
+
+PBP hat **35 Jobportale konfiguriert**. Du brauchst fuer die meisten
+keinen Account — Quellen sind oeffentlich zugaenglich. Ausnahmen sind
+LinkedIn und XING (Cookie-basiert) sowie einige Workday-Tenants
+(Direkt-URL).
+
+> **Wichtig:** Tote oder schweigsame Quellen werden NICHT heimlich
+> entfernt. Sie bleiben ausgegraut sichtbar mit Auto-Reactivate-Backoff
+> (24h/48h/72h/168h). So weisst du wo der Chrome-Extension-Workaround
+> noch gebraucht wird.
+
+## Health-Stand 2026-06 (aus laufendem System)
+
+Stand der Quellen aus `scraper_diagnose`:
+
+| Quelle | Status | Letzter Erfolg | Hinweis |
+|---|---|---|---|
+| `arbeitnow` | ✅ aktiv | 2026-05-30 | 100% Erfolgsrate |
+| `bundesagentur` | ✅ aktiv | 2026-05-30 | 83% — gelegentlich Timeout |
+| `greenhouse` | ✅ aktiv | 2026-05-30 | 89% |
+| `hays` | ✅ aktiv | 2026-05-30 | 100% |
+| `jobspy_indeed` | ✅ aktiv | 2026-05-30 | 80% |
+| `stellenanzeigen_de` | ✅ aktiv | 2026-05-30 | 85% |
+| `ferchau` | ❌ defekt | 2026-04-23 | URL 404 seit 25.04. |
+| `gulp` | ❌ defekt | 2026-04-23 | URL 404 (SPA-Migration) |
+| `heise_jobs` | ❌ defekt | 2026-04-23 | SSR-HTML nur Kategorien |
+| `ingenieur_de` | ❌ defekt | 2026-04-23 | URL 404 seit 25.04. |
+| `kimeta` | ❌ defekt | 2026-04-23 | SSR-HTML nur Kategorien |
+| `monster` | ❌ defekt | nie | Connect-Timeout |
+| `solcom` | ❌ defekt | 2026-04-23 | Anti-Bot HTTP 403 |
+| `stepstone` | ⚠️ Timeout | 2026-04-23 | Bot-Block, manuell via Chrome-Extension |
+| `jobspy_linkedin` | ⚠️ silent | nie | 9 Fehler-Serie |
+| `indeed` | ⚠️ silent | nie | Timeout |
+| `freelancermap` | ⚠️ 33% | 2026-05-05 | 5 Fehler-Serie |
+| `jobspy_glassdoor`, `jobspy_google`, `jobware` | ⛔ auto-deaktiviert | — | nach 5+ silent-Laeufen |
+| `freelance_de`, `linkedin`, `xing` | ⛔ deprecated | — | Bot-Block-Walls, Chrome-Extension nutzen |
+
+→ **Effektiv 6 produktive Quellen** aus 35 konfigurierten. **Workaround:** Chrome-
+Extension fuer LinkedIn/XING/Stepstone, manuelle `stelle_manuell_anlegen`
+fuer alles andere.
+
+> **Aktiver Probe-Check** via `quellen_health_check` deckt nur einen Teil
+> der 35 Quellen ab und nutzt teilweise veraltete Endpoints (gibt z.B.
+> Bundesagentur als „unreachable" obwohl der Production-Scraper laeuft).
+> Verlasse dich primaer auf `scraper_diagnose` fuer den realen Stand.
+
+## Schnelle Quellen (HTTP/API, parallel, < 10s)
+
+| Quelle | Beschreibung |
+|---|---|
+| `bundesagentur` | Bundesagentur fuer Arbeit (offizielle API) |
+| `arbeitnow` | Arbeitnow (Remote, EU) |
+| `remoteok` | RemoteOK (Remote, global) |
+| `remotive` | Remotive (Remote, global) |
+| `himalayas` | Himalayas (Remote, global) |
+| `greenhouse` | Greenhouse Boards (Tech-Firmen) |
+| `workable` | Workable Public Postings |
+| `personio` | Personio (DACH-Mittelstand) |
+
+## Etablierte Portale (Scraper-basiert)
+
+| Quelle | Schwerpunkt |
+|---|---|
+| `stepstone` | StepStone — DACH, breite Branchen |
+| `monster` | Monster — international |
+| `indeed` | Indeed — Aggregator, viele Branchen |
+| `xing` | XING — DACH, Tech + Mittelstand |
+| `linkedin` | LinkedIn — international, Login noetig |
+| `stellenanzeigen_de` | Stellenanzeigen.de — DACH-Allrounder |
+| `kimeta` | Kimeta — DACH-Aggregator |
+| `jobware` | Jobware — DACH |
+| `meinestadt` | meinestadt.de — Regional |
+
+## Tech & Engineering
+
+| Quelle | Schwerpunkt |
+|---|---|
+| `heise_jobs` | Heise Jobs — IT, Engineering |
+| `ingenieur_de` | ingenieur.de (VDI) — Maschinenbau, Engineering |
+| `workday_dax` | Workday-DAX-Cluster (#590) — Konzern-Bewerbungen |
+| `ferchau` | FERCHAU — Engineering Dienstleister |
+
+## Freelance
+
+| Quelle | Schwerpunkt |
+|---|---|
+| `freelance_de` | freelance.de — DACH, Tech-lastig |
+| `freelancermap` | Freelancermap — DACH, Tech + Engineering |
+| `gulp` | GULP — DACH, Tech + Sales |
+| `solcom` | SOLCOM — DACH, Tech-Dienstleister |
+| `hays` | Hays — Recruitment/Vermittlung |
+
+## Studenten / Praktikum / Berufseinstieg
+
+| Quelle | Schwerpunkt |
+|---|---|
+| `studentjob` | StudentJob.de — Werkstudent + Praktikum |
+| `praktikum_de` | Praktikum.de — Praktika |
+| `berufsstart` | Berufsstart.de — Trainees + Junior |
+
+## JobSpy-Aggregator
+
+JobSpy ist eine Python-Library die mehrere Boards parallel abfragt. PBP
+nutzt sie als zusaetzlichen Kanal:
+
+| Quelle | Schwerpunkt |
+|---|---|
+| `jobspy_indeed` | Indeed.de via JobSpy |
+| `jobspy_linkedin` | LinkedIn via JobSpy |
+| `jobspy_glassdoor` | Glassdoor via JobSpy |
+| `jobspy_google` | Google Jobs via JobSpy |
+
+## Browser-only
+
+| Quelle | Schwerpunkt |
+|---|---|
+| `google_jobs` | Google Jobs (via Chrome Browser-Erweiterung) |
+
+## Profile-Cluster-Empfehlungen (#590)
+
+Die [Profile-Cluster](Profile-Cluster) bestimmen welche Quellen
+primaer empfohlen werden:
+
+- **student / service / trade**: Bundesagentur, meinestadt, regionale
+- **tech_junior / tech_senior**: Greenhouse, RemoteOK, Workday-DAX,
+  StepStone, jobspy_*
+- **engineering_senior**: VDI, ingenieur.de, Workday-DAX, Hays
+- **freelance**: freelance.de, freelancermap, GULP, SOLCOM
+- **executive**: Hays, Personio, LinkedIn, XING
+
+## Auto-Reactivate (#590)
+
+Wenn ein Scraper 3-mal in Folge nichts liefert, wird er pausiert:
+
+- Pause 1: 24h
+- Pause 2: 48h
+- Pause 3: 72h
+- Pause 4+: 168h (1 Woche)
+
+Bei einem erfolgreichen Lauf wird der Counter zurueckgesetzt.
+
+## Chrome-Extension-Fallback
+
+Fuer Quellen die durch Cookie-Walls / Bot-Detection nicht gut scrapbar
+sind, gibt es eine Chrome-Browser-Erweiterung. Du oeffnest die
+Stellen-Seite manuell, ein Klick zieht die Stelle in PBP.
+
+## Mit Claude
+
+> *„Jobsuche starten"*
+> *„Welche Quellen sind aktiv?"*
+> *„scraper_diagnose fuer linkedin"*
+> *„Empfohlene Quellen fuer mein Profile-Cluster"*

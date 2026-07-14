@@ -1,0 +1,334 @@
+# Installation
+
+PBP laesst sich auf **Windows**, **macOS** und **Linux** installieren. Auf Windows geht es am einfachsten — ein Doppelklick auf `INSTALLIEREN.bat` reicht.
+
+---
+
+## Inhaltsverzeichnis
+
+- [Windows (Empfohlen)](#windows-empfohlen)
+- [macOS](#macos)
+- [Linux / Manuell](#linux--manuell)
+- [Claude Desktop konfigurieren](#claude-desktop-konfigurieren)
+- [Datenverzeichnis](#datenverzeichnis)
+- [Nach der Installation](#nach-der-installation)
+- [Deinstallation](#deinstallation)
+
+---
+
+## Windows (Empfohlen)
+
+### Voraussetzungen
+
+- Windows 10 oder 11 (64-Bit)
+- Internetverbindung
+- [Claude Desktop](https://claude.ai/download) (Free reicht zum Ausprobieren, Pro empfohlen fuer taegliche Nutzung)
+
+### Schritt fuer Schritt
+
+1. **Lade die [neueste Version](https://github.com/MadGapun/PBP/releases/latest) herunter** (ZIP-Datei unter "Source code (zip)")
+2. **Entpacke** das ZIP in einen Ordner deiner Wahl, z.B. `C:\PBP`
+3. **Doppelklicke `INSTALLIEREN.bat`** — der Rest passiert automatisch
+
+> **Wichtig:** Das ZIP muss vollstaendig entpackt werden. Die BAT-Datei darf **nicht** direkt aus dem ZIP heraus gestartet werden.
+
+### Was der Installer macht
+
+Der Installer fuehrt folgende Schritte automatisch durch:
+
+1. **Python herunterladen** — Embedded Python 3.12 wird heruntergeladen und eingerichtet (nur wenn noch nicht vorhanden)
+2. **Pakete installieren** — Alle Abhaengigkeiten werden installiert (inkl. setuptools, wheel)
+3. **Claude Desktop konfigurieren** — Der MCP-Server-Eintrag `bewerbungs-assistent` wird in die Claude-Konfiguration geschrieben
+4. **Desktop-Verknuepfung erstellen** — "PBP Bewerbungs-Portal" erscheint auf dem Desktop
+5. **Backup deiner Datenbank** — vor jedem Update wird automatisch ein Backup erstellt (`data\backups\`)
+6. **Automatischer Start** — am Ende werden Claude Desktop und das Dashboard automatisch gestartet
+
+Du musst **nichts** selber installieren oder konfigurieren.
+
+### Nach Abschluss
+
+- Claude Desktop **beenden** und **neu starten**
+- In Claude eingeben: *"Starte die Ersterfassung"*
+
+---
+
+## macOS
+
+### Voraussetzungen
+
+- macOS 12 oder neuer
+- Python 3.11+ (Installation siehe unten)
+- [Claude Desktop fuer Mac](https://claude.ai/download)
+
+### Schritt fuer Schritt
+
+1. **Claude Desktop installieren** von [claude.ai/download](https://claude.ai/download)
+
+2. **Python 3.11+ installieren** (falls nicht vorhanden) — entweder mit dem [Installer von python.org](https://www.python.org/downloads/) oder per Homebrew:
+   ```bash
+   brew install python@3.12
+   ```
+
+3. **PBP installieren** — eine der beiden folgenden Varianten.
+
+#### Variante A — ZIP + Doppelklick (empfohlen)
+
+1. **ZIP herunterladen** von der [Release-Seite](https://github.com/MadGapun/PBP/releases/latest) (unter *Assets* → „Source code (zip)")
+2. **Entpacken** (Doppelklick reicht)
+3. **Doppelklick auf `INSTALLIEREN.command`** — falls macOS warnt: Rechtsklick auf die Datei → *„Oeffnen"*
+
+#### Variante B — fuer Entwickler (Terminal)
+
+**Repository klonen und Installer starten:**
+   ```bash
+   git clone https://github.com/MadGapun/PBP.git
+   cd PBP
+   bash installer/install.sh
+   ```
+
+### Was der Installer macht
+
+Der Installer (`install.sh` v2.0) fuehrt 7 Schritte durch:
+
+| Schritt | Beschreibung |
+|---------|-------------|
+| 1/7 | Python-Version pruefen (mind. 3.11) |
+| 2/7 | Virtuelle Umgebung (`.venv`) erstellen |
+| 3/7 | Core- und optionale Pakete installieren |
+| 4/7 | React-Frontend bauen (falls Node.js/pnpm vorhanden) |
+| 5/7 | Automatischer Funktionstest |
+| 6/7 | Datenverzeichnis anlegen |
+| 7/7 | Claude Desktop konfigurieren |
+
+### Nach Abschluss
+
+- Claude Desktop **beenden** (Menueleiste > Claude > Beenden) und **neu starten**
+- In Claude eingeben: *"Starte die Ersterfassung"*
+
+### Dashboard starten
+
+Doppelklick auf `Dashboard starten.command` oder:
+```bash
+.venv/bin/python start_dashboard.py
+```
+
+---
+
+## Linux / Manuell
+
+### Voraussetzungen
+
+- Python 3.11+
+- git
+- Optional: Node.js + pnpm (fuer das React-Frontend)
+
+### Mit Installer (empfohlen)
+
+```bash
+# Repository klonen
+git clone https://github.com/MadGapun/PBP.git
+cd PBP
+
+# Installer starten (inkl. Claude Desktop Config)
+bash installer/install.sh
+```
+
+Der Installer funktioniert identisch wie auf macOS (siehe [oben](#was-der-installer-macht-1)).
+
+> **Hinweis:** Claude Desktop ist fuer Linux nicht offiziell verfuegbar. Als Alternative funktioniert Claude Code (CLI) mit MCP-Support. Der Installer erkennt das automatisch und zeigt einen Hinweis.
+
+### Manuelle Installation
+
+```bash
+# Repository klonen
+git clone https://github.com/MadGapun/PBP.git
+cd PBP
+
+# Virtuelle Umgebung erstellen
+python3 -m venv .venv
+source .venv/bin/activate
+
+# Core installieren
+pip install -e ".[docs]"
+
+# Optional: Scraper mit Playwright (fuer StepStone, Indeed, Monster etc.)
+pip install -e ".[all]"
+playwright install chromium
+```
+
+### MCP Server starten
+
+```bash
+.venv/bin/python -m bewerbungs_assistent
+```
+
+### Dashboard starten
+
+```bash
+.venv/bin/python start_dashboard.py
+```
+
+---
+
+## Claude Desktop konfigurieren
+
+Die Installer (`INSTALLIEREN.bat` bzw. `install.sh`) konfigurieren Claude Desktop **automatisch**. Dieser Abschnitt ist nur fuer manuelle Konfiguration relevant.
+
+### Config-Pfade
+
+| Plattform | Config-Datei |
+|-----------|-------------|
+| Windows | `%APPDATA%\Claude\claude_desktop_config.json` |
+| macOS | `~/Library/Application Support/Claude/claude_desktop_config.json` |
+| Linux | `~/.config/Claude/claude_desktop_config.json` |
+
+### JSON-Konfiguration
+
+Fuege folgenden Eintrag in die Datei ein (oder ergaenze den bestehenden `mcpServers`-Block):
+
+```json
+{
+  "mcpServers": {
+    "bewerbungs-assistent": {
+      "command": "python",
+      "args": ["-m", "bewerbungs_assistent"],
+      "env": {
+        "BA_DATA_DIR": "/pfad/zu/deinen/daten"
+      }
+    }
+  }
+}
+```
+
+**Wichtig:**
+- `command` muss auf das Python in deiner virtuellen Umgebung zeigen (z.B. `.venv/bin/python` oder der volle Pfad)
+- `BA_DATA_DIR` ist optional — ohne diesen Eintrag wird der Standardpfad verwendet (siehe [Datenverzeichnis](#datenverzeichnis))
+- Nach Aenderungen Claude Desktop **komplett beenden** und **neu starten**
+
+---
+
+## Datenverzeichnis
+
+PBP speichert alle deine Daten **lokal** auf deinem Rechner. Nichts wird in die Cloud hochgeladen.
+
+### Standard-Pfade
+
+| Plattform | Datenverzeichnis |
+|-----------|-----------------|
+| Windows | `%LOCALAPPDATA%\BewerbungsAssistent\data` |
+| macOS | `~/.bewerbungs-assistent` |
+| Linux | `~/.bewerbungs-assistent` |
+
+### Verzeichnisstruktur
+
+**Windows:**
+```
+%LOCALAPPDATA%\BewerbungsAssistent\
+├── app\             ← PBP Runtime (Python + Source Code)
+├── data\
+│   ├── pbp.db       ← Deine Datenbank (Profil, Jobs, Bewerbungen)
+│   ├── dokumente\   ← Hochgeladene Dokumente
+│   ├── export\      ← Generierte Lebenslaeufe und Anschreiben
+│   └── logs\        ← Protokolle
+```
+
+**macOS / Linux:**
+```
+~/.bewerbungs-assistent/
+├── pbp.db           ← Deine Datenbank
+├── dokumente\       ← Hochgeladene Dokumente
+├── export\          ← Generierte Lebenslaeufe und Anschreiben
+└── logs\            ← Protokolle
+```
+
+### Eigenes Datenverzeichnis
+
+Du kannst das Datenverzeichnis ueber die Umgebungsvariable `BA_DATA_DIR` aendern:
+
+```json
+{
+  "mcpServers": {
+    "bewerbungs-assistent": {
+      "env": {
+        "BA_DATA_DIR": "D:\\MeineBewerbungen"
+      }
+    }
+  }
+}
+```
+
+---
+
+## Nach der Installation
+
+### Pruefen ob alles funktioniert
+
+1. **Claude Desktop starten** (nach Neustart)
+2. Unten links bei den MCP-Tools pruefen, ob **"bewerbungs-assistent"** aufgefuehrt wird
+3. Eingeben: **"Starte die Ersterfassung"** — PBP sollte sich melden
+
+### Erste Schritte
+
+| Schritt | Was du sagst | Was passiert |
+|---------|-------------|-------------|
+| 1 | *"Starte die Ersterfassung"* | Claude fuehrt dich durch ein Gespraech (ca. 10-15 Min.) und erstellt dein Profil |
+| 2 | *"Starte den Jobsuche-Workflow"* | Du legst Suchkriterien fest (Keywords, Standort, Gehalt) |
+| 3 | *"Suche nach Stellen"* | PBP durchsucht alle aktiven Portale |
+| 4 | *"Schreibe eine Bewerbung fuer [Firma]"* | PBP erstellt CV + Anschreiben |
+
+> **Tipp:** Du kannst auch deinen Lebenslauf als PDF oder DOCX hochladen — PBP extrahiert die Daten automatisch und fragt nur noch nach, was fehlt.
+
+### Dashboard
+
+Das Web-Dashboard startet automatisch auf [http://localhost:8200](http://localhost:8200) und bietet eine grafische Oberflaeche fuer Profil, Stellen, Bewerbungen, Statistiken und Einstellungen.
+
+---
+
+## Deinstallation
+
+### Windows
+
+1. **Doppelklicke `DEINSTALLIEREN.bat`** im PBP-Ordner
+
+Der Deinstaller fuehrt 7 Schritte durch:
+
+| Schritt | Beschreibung |
+|---------|-------------|
+| 1/7 | Laufende PBP-Prozesse beenden |
+| 2/7 | MCP-Eintrag aus Claude Desktop entfernen |
+| 3/7 | Desktop-Verknuepfung entfernen |
+| 4/7 | Runtime-Dateien (Python, Source) entfernen |
+| 5/7 | Windows Apps & Features Eintrag (Registry) entfernen |
+| 6/7 | **Optional:** Backup der Bewerbungsdaten auf dem Desktop erstellen |
+| 7/7 | **Optional:** Alle Bewerbungsdaten loeschen (muss mit "LOESCHEN" bestaetigt werden) |
+
+> **Standardmaessig bleiben deine Bewerbungsdaten erhalten.** Du wirst explizit gefragt, ob du sie loeschen moechtest. Ein Desktop-Backup kann vorher erstellt werden.
+
+Nach der Deinstallation: Claude Desktop einmal komplett neu starten.
+
+### macOS / Linux
+
+```bash
+cd PBP
+bash installer/deinstallieren.sh
+```
+
+Der Deinstaller:
+
+| Schritt | Beschreibung |
+|---------|-------------|
+| 1/2 | MCP-Eintrag `bewerbungs-assistent` aus Claude Desktop Config entfernen |
+| 2/2 | **Optional:** Datenverzeichnis `~/.bewerbungs-assistent` loeschen (du wirst gefragt) |
+
+> **Hinweis:** Der Quellcode (das geklonte Repository) wird **nicht** automatisch entfernt. Den PBP-Ordner kannst du manuell loeschen.
+
+Nach der Deinstallation: Claude Desktop einmal komplett neu starten.
+
+### Manuelle Deinstallation
+
+Falls die Deinstaller nicht funktionieren:
+
+1. **MCP-Eintrag entfernen:** Oeffne die [Claude Desktop Config](#config-pfade) und loesche den `bewerbungs-assistent`-Eintrag aus `mcpServers`
+2. **Datenverzeichnis loeschen:** Siehe [Standard-Pfade](#standard-pfade) oben
+3. **PBP-Ordner loeschen:** Den entpackten/geklonten Ordner entfernen
+4. **Claude Desktop neu starten**
