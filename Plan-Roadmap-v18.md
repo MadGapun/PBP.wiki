@@ -9,7 +9,7 @@
 
 ## Status-Zusammenfassung
 
-**beta.0 ist veroeffentlicht (2026-07-14):** I10 + E19 + A21 ✅. J-Positionen weiter ⬜ (beta.1 = J1). v1.7.7 ist Stable — v1.8 laeuft als Beta-Linie
+**beta.0/beta.1 sind veroeffentlicht (2026-07-14, beta.1 = PDFium-Hotfix):** I10 + E19 + A21 ✅. J-Positionen weiter ⬜ (beta.1 = J1). v1.7.7 ist Stable — v1.8 laeuft als Beta-Linie
 (GitHub-**Prerelease**, `--latest` bleibt auf v1.7.7). Erster Schritt war die
 **Planungswelle 2026-07-14** (dieses Dokument + [Master-Plan-Optimierung](Master-Plan-Optimierung)
 Abschnitt v1.8): erst Architektur festziehen, dann beta.0 schneiden.
