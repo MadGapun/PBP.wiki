@@ -61,3 +61,12 @@ Issue-Level-Detail pro Tool (Args, Beispiel-Calls, Edge-Cases) ist Roadmap. Aktu
 ---
 
 Wiki-Anchor: [Tab-Stellen](Tab-Stellen), [Stellen-Qualitaet](Stellen-Qualitaet).
+
+## v1.7.7 — Scoring-Fairness (2026-07-14)
+
+| Pos | Issue | Funktion | Status |
+|---|---|---|---|
+| C25 | #755 | MINUS-Keywords strikt: Wortgrenzen + zusammenhaengende Phrase, keine Synonym-/Teilwort-Aufweichung (betrifft `calculate_score` + `fit_analyse`) | ✅ |
+
+Tests: `tests/test_v177_minus_keywords_755.py` (17 Tests, inkl.
+Nexperia-Regression „product portfolio … project management").

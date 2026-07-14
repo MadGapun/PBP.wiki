@@ -168,3 +168,15 @@ Pro Sub-Position gilt:
 1. Code im Repo (Pfad in Tabelle).
 2. Tests gruen (Test-Datei in Tabelle wo relevant).
 3. Wiki-Eintrag in [Lokale-KI](Lokale-KI), [Elwosa](Elwosa), [Lern-System](Lern-System) oder [Stellen-Qualitaet](Stellen-Qualitaet).
+
+## v1.7.7 — Faire Urteile (2026-07-14)
+
+| Pos | Issue | Funktion | Status |
+|---|---|---|---|
+| F25 | #754 #757 | Wiedergaenger rollen-sensitiv: Fach-Domaene traegt allein (#671 bleibt); ohne Fach-Signal zaehlt nur dieselbe Rollen-Familie; neue neutrale `firmen_historie()` (Gruende gelten je STELLE) | ✅ |
+| F26 | #756 | Beschreibung-zuerst: `stellen_auto_aussortieren` ueberspringt beschreibungslose Stellen (< 50 Zeichen) statt die LLM raten zu lassen; `stellen_anzeigen` markiert Score 0 ohne Beschreibung als `unbewertet`; Frontend-Badge greift auch bei Score 0 | ✅ |
+| F27 | #752 | Elwosa Datums-Kontext: `{monat}`-Platzhalter, Guard gegen Linien die mit falschem Monat BEGINNEN (Zukunfts-Bezuege bleiben), `paused_until` nur bei aktiver Pause | ✅ |
+
+Tests: `tests/test_v177_wiedergaenger_754.py` (10),
+`tests/test_v177_beschreibung_756.py` (4),
+`tests/test_v177_elwosa_datum_752.py`.

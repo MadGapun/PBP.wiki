@@ -1,10 +1,10 @@
-# MCP-Tools — Die 179 Werkzeuge von PBP
+# MCP-Tools — Die 181 Werkzeuge von PBP
 
 ## Was ist MCP?
 
 Das **Model Context Protocol (MCP)** ist ein offener Standard, der es
 KI-Assistenten wie Claude ermoeglicht, auf lokale Werkzeuge und
-Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **179
+Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **181
 spezialisierten Tools** auszustatten — von der Profilverwaltung ueber
 die Jobsuche bis hin zum Bewerbungs-Tracking.
 
@@ -17,10 +17,10 @@ PBP teilt seine Tools in 11 Domain-Module auf (Stand v1.7.5):
 
 | Modul | Tools | Schwerpunkt |
 |---|---|---|
-| **bewerbungen** | 30 | Lifecycle, Status, Notizen, Nachfass, TODOs |
+| **bewerbungen** | 31 | Lifecycle, Status, Notizen, Nachfass, TODOs, Firmen-Kontext |
 | **analyse** | 31 | Fit, Keyword, Gehalt, Stilarchiv, Patterns, Diagnose, Telemetrie |
 | **jobs** | 26 | Stellen-Verwaltung, Scoring, Refetch, Reaktivieren, Wiedergaenger |
-| **dokumente** | 22 | Upload, Auto-Klassifikation, Lifecycle, Routing |
+| **dokumente** | 23 | Upload, Auto-Klassifikation, Lifecycle, Routing, OCR-Nachtrag |
 | **profil** | 23 | Profil-Verwaltung, Skills mit Zeitraeumen, Cluster, Projekt-Volltext, Umlaut-Reparatur |
 | **kontakte** | 14 | Recruiter, Hiring Manager, Kategorien |
 | **suche** | 13 | Suchprofile, Suchkriterien (inkl. Minus-Keywords), Ablehnungsgruende, Blacklist |
@@ -29,7 +29,7 @@ PBP teilt seine Tools in 11 Domain-Module auf (Stand v1.7.5):
 | **tasks** | 4 | TODOs pro Bewerbung |
 | **workflows** | 3 | Workflow-Starter und Erfassung |
 
-> Summe: **179** registrierte Tools (verifiziert via
+> Summe: **181** registrierte Tools (verifiziert via
 > `test_mcp_registry.py`). Die Diagnose-/System-Tools (`pbp_capabilities`,
 > `pbp_diagnose`, `pbp_mcp_diagnose`, `pbp_grenze_melden`) sind im
 > `analyse`-Modul mitgezaehlt.
@@ -281,3 +281,13 @@ Tool.
 > *„Welche Tools hast du?"*
 > *„pbp_capabilities"*
 > *„Verwende stelle_bewerten fuer S-0042"*
+
+## Neu in v1.7.7
+
+- `firma_kontext(firmenname)` (#753) — dokumentierter Stand zu einer
+  Firma in einem Call: Bewerbungen (Status, Datum, Termine), aktive
+  Stellen, Aussortierungen mit Gruenden. Pflicht-Lookup bevor ein
+  Firmen-Status behauptet wird — Gruende gelten je Stelle (#757).
+- `dokument_text_setzen(dokument_id, text, quelle)` (#750) —
+  OCR-/Extraktions-Text mit Provenienz-Pflicht nachtragen, ohne
+  Direkt-SQL (Anti-DB-Bypass #514).

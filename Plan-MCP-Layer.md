@@ -182,3 +182,11 @@ Pro Sub-Position gilt:
 1. Code im Repo (Pfad in Tabelle).
 2. Tests gruen (Test-Datei in Tabelle wo relevant).
 3. Wiki-Eintrag in [MCP-Tools](MCP-Tools), [Architektur](Architektur) oder [FAQ](FAQ).
+
+## v1.7.7 — Ehrliche Firmen-Auskunft (2026-07-14)
+
+| Pos | Issue | Funktion | Status |
+|---|---|---|---|
+| H18 | #753 | `firma_kontext(firmenname)`: dokumentierter Firmen-Stand in einem Call (Bewerbungen+Status+Termine, aktive Stellen, Aussortierungen mit Gruenden je Stelle). PFLICHT-Regel „Firmen-Status nie aus dem Gedaechtnis" in Server-Instructions, `willkommen`-Prompt und CLAUDE.md | ✅ |
+
+Tests: `tests/test_v177_tools_750_753.py` (TestFirmaKontext).
