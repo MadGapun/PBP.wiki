@@ -9,7 +9,7 @@
 
 ## Status-Zusammenfassung
 
-Alle 8 Positionen ⬜ (Roadmap). v1.7.7 ist Stable — v1.8 laeuft als Beta-Linie
+**beta.0 ist veroeffentlicht (2026-07-14):** I10 + E19 + A21 ✅. J-Positionen weiter ⬜ (beta.1 = J1). v1.7.7 ist Stable — v1.8 laeuft als Beta-Linie
 (GitHub-**Prerelease**, `--latest` bleibt auf v1.7.7). Erster Schritt war die
 **Planungswelle 2026-07-14** (dieses Dokument + [Master-Plan-Optimierung](Master-Plan-Optimierung)
 Abschnitt v1.8): erst Architektur festziehen, dann beta.0 schneiden.
@@ -78,7 +78,7 @@ Code-Plugin. Die User-Vorgabe „als Plug-Ins, nicht Kern-Code" zielt auf die
 
 | Beta | Inhalt | Positionen |
 |---|---|---|
-| **beta.0** | **Komponenten-Framework + Auto-OCR end-to-end**: Schema v49 (`components`-Status), Registry, REST+MCP-Tools, Settings-Sektion, On-Demand-Angebot beim Scan-PDF-Import, Tesseract als erste Komponente, Deinstaller entfernt Komponenten mit; Beipack: PII-Altbestand-Sweep | I10 (#751), E19 (#750-T2), A21 (#758) |
+| **beta.0** ✅ 2026-07-14 | **Komponenten-Framework + Auto-OCR end-to-end**: Schema v49 (`components`-Status), Registry, REST+MCP-Tools (185), Settings-Tab „Erweiterungen", On-Demand-Angebot beim Scan-PDF-Import, Tesseract als erste Komponente (+deu-Sprachpaket automatisch), `dokument_ocr_ausfuehren`, Deinstaller entfernt Komponenten mit; Beipack: PII-Altbestand-Sweep | I10 (#751) ✅, E19 (#750-T2) ✅, A21 (#758) ✅ |
 | **beta.1** | **Ingest-API v1 + Pairing**: `/api/v1/ingest/email` + `/api/v1/ingest/job`, Manifest-Format, API-Key-UI „Erweiterungen", Referenz-Plugin Watch-Folder (deckt J2.3-Alternative ab); parallel Daten-Haertung: Volltext-Snapshot + Nachhol-Trigger | J1.1–J1.6 (#504), C23 (#687), B24 (#688) |
 | **beta.2** | **Erste echte Integrationen**: Thunderbird-Add-on „An PBP senden" (Thread-Upload), iCalendar-Export `.ics` | J2 (#478), J4.1 (#481) |
 | **beta.3** | **Newsletter-Ingest** (Sender-/Subject-Lernen + Extraktion via Lokale KI ueber die Ingest-API) | J5 (#525) |

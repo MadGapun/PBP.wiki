@@ -1,6 +1,6 @@
 # Master-Plan
 
-> **Stand:** 2026-07-14 — **v1.7.7 Stable** (`--latest`): Scoring-Fairness & Praxis-Funde vom 13.07. — C25 ✅ Minus-Wortgrenzen (#755), F25 ✅ Wiedergaenger rollen-sensitiv (#754/#757 Stufe 1), F26 ✅ Beschreibung-zuerst (#756), F27 ✅ Elwosa-Datum (#752), H18 ✅ firma_kontext (#753), E18 ✅ dokument_text_setzen (#750 Teil 1). Offen Richtung v1.8: E19 Auto-OCR, I10 Komponenten-Framework (#751), Plugin-Plattform #504. **v1.8-Planungswelle 2026-07-14 abgeschlossen**: Architektur-Entwurf D1–D5 + Beta-Fahrplan in [Plan-Roadmap-v18](Plan-Roadmap-v18), Beta-Exit-Kriterium v1.8 unten definiert; beta.0-Schnitt = I10+E19 (Komponenten-Framework + Auto-OCR) · Lebendiges Dokument.
+> **Stand:** 2026-07-14 — **v1.7.7 Stable** (`--latest`): Scoring-Fairness & Praxis-Funde vom 13.07. — C25 ✅ Minus-Wortgrenzen (#755), F25 ✅ Wiedergaenger rollen-sensitiv (#754/#757 Stufe 1), F26 ✅ Beschreibung-zuerst (#756), F27 ✅ Elwosa-Datum (#752), H18 ✅ firma_kontext (#753), E18 ✅ dokument_text_setzen (#750 Teil 1). Offen Richtung v1.8: E19 Auto-OCR, I10 Komponenten-Framework (#751), Plugin-Plattform #504. **v1.8-Planungswelle 2026-07-14 abgeschlossen**: Architektur-Entwurf D1–D5 + Beta-Fahrplan in [Plan-Roadmap-v18](Plan-Roadmap-v18), Beta-Exit-Kriterium v1.8 unten definiert; beta.0-Schnitt = I10+E19 (Komponenten-Framework + Auto-OCR). **v1.8.0-beta.0 veroeffentlicht am 2026-07-14 (Prerelease)** — I10 ✅, E19 ✅, A21 ✅; 185 MCP-Tools, Schema v49 · Lebendiges Dokument.
 >
 > **Arbeitsprinzip:** Master-Plan-First. Neue Ideen werden erst hier eingeordnet (mit Status ⬜ und ggf. Issue), dann nach Plan abgearbeitet — nicht ad-hoc gebaut und spaeter nachgezogen.
 >
@@ -169,7 +169,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | A18 | Einheitlicher Timestamp-Standard (Cross-Cutting, beta.102-Kandidat): alle DB-Timestamps UTC mit Offset (keine naiven/aware-Mischung in application_events/meetings/follow_ups), zentrales "Jetzt" im Backend, Frontend-Relativlabels auf Europe/Berlin, Serverzeit im Dashboard sichtbar. Anzeige-Teil komplett (relative Labels Europe/Berlin + Uhrzeit + Serverzeit, K27/K30, beta.105-107); offen bleibt nur der DB-weite naive/aware-Umbau | #701 | — | ⬜ |
 | A19 | Generischer Fresh-Install-Schema-Parity-Test: Doppel-Migrations-Trick (frische DB → `_migrate(1, SCHEMA_VERSION)` → Snapshot-Diff leer) + v31-Fixture-Vergleich (migrierte Alt-DB spaltenidentisch zu Fresh-Install). Sichert die #737-Fehlerklasse (Spalte per Migration, fehlt im CREATE TABLE) dauerhaft in der CI ab. Fund beim Einbau: #737-Restluecke fuer v1.6.x-Fresh-Install-Upgrader → is_imported-Safety-Net in initialize() | #738 | [Plan-Datenbasis](Plan-Datenbasis) | ✅ (v1.7.3) |
 | A20 | Umlaut-Restaurierung Altbestand: kuratierte Wortlisten-Korrektur (ae/oe/ue → echte Umlaute) in Profil-/Projekttexten. Neues Tool `profil_umlaute_reparieren(anwenden=False)` nach `skills_bereinigen`-Dry-Run-Muster; Schreiben nur ueber bestehende `db.update_*`-Whitelists (Anti-DB-Bypass #514); ss→ß nie automatisch; technologies-Felder ausgenommen; Pflicht-Backup vor Anwenden; ungemappte Kandidaten als Kuratierungs-Liste | #742 | [Plan-Datenbasis](Plan-Datenbasis) | ✅ (v1.7.5, 179 Tools) |
-| A21 | PII-Altbestand-Sweep: reale Firmennamen aus der Bewerbungshistorie in Alt-Tests (test_v120_simulations), Skripten (check_urls_645), CHANGELOG-Alt-Eintrag und Code-Kommentar (email_service) durch fiktive Namen/<FIRMA> ersetzen; Abschluss-Check per grep gegen scrub_pii-Patterns. Neue Artefakte sind seit v1.7.7 per DoD-Punkt 7 (#675) abgedeckt | #758 | — | ⬜ (beta.0-Beipack) |
+| A21 | PII-Altbestand-Sweep: reale Firmennamen aus der Bewerbungshistorie in Alt-Tests (test_v120_simulations), Skripten (check_urls_645), CHANGELOG-Alt-Eintrag und Code-Kommentar (email_service) durch fiktive Namen/<FIRMA> ersetzen; Abschluss-Check per grep gegen scrub_pii-Patterns. Neue Artefakte sind seit v1.7.7 per DoD-Punkt 7 (#675) abgedeckt. Ausnahmen dokumentiert: Portale/Vermittler als Quellen, Tchibo-Referenzfall #671 | #758 | — | ✅ (v1.8.0-beta.0) |
 
 ## Teil B — Jobsuche & Quellen
 
@@ -283,7 +283,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | E16 | Lifecycle-Spalte `aktiv`/`archiviert`/`veraltet` + Auto-Veralten | #657 | [Plan-Dokumente](Plan-Dokumente) | ✅ |
 | E17 | Dokument-/E-Mail-Auto-Matching haerten: Bewerbungen mit Archiv-Status (abgelehnt/zurueckgezogen/abgelaufen) nie auto-verknuepfen (nur Vorschlag); Dateiname-Matcher `auto_assign_document` Schwelle 0.7→0.9 (Angleich an #523 „im Zweifel unverknuepft"); Ambiguitaets-Check bei Domain-Signalen (Vermittler-Agenturen wie Hays/SThree); Warnhinweis im Analyse-Plan (#686) bei abgeschlossenen Bewerbungen | #743 | [Plan-Dokumente](Plan-Dokumente) | ✅ (v1.7.3) |
 | E18 | `dokument_text_setzen`: extracted_text nachtraeglich per MCP setzen (OCR-Ergebnisse) mit Provenienz-Pflicht — schliesst den Direkt-SQL-Bypass aus #750 | #750 | v1.7.7 | ✅ |
-| E19 | Auto-OCR beim Import fuer gescannte PDFs (Tesseract, OSD-Rotation) — setzt E18 (✅ v1.7.7) + I10-Komponenten-Framework voraus; Referenz-Komponente die I10 end-to-end beweist | #750 | [Plan-Roadmap-v18](Plan-Roadmap-v18) | ⬜ (**beta.0**) |
+| E19 | Auto-OCR beim Import fuer gescannte PDFs (Tesseract via I10-Komponente, pypdfium2-Rendering, deu+eng, OSD-Rotation, Provenienz-Header, `dokument_ocr_ausfuehren` fuer Altbestand) — setzt E18 (✅ v1.7.7) voraus | #750 | [Plan-Roadmap-v18](Plan-Roadmap-v18) | ✅ (v1.8.0-beta.0) |
 
 ## Teil F — Lokale KI & Elwosa
 
@@ -375,7 +375,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | I7 | Cross-Platform-Build-Pipeline (GitHub Actions) | — | — | ✅ |
 | I8 | Code-Signing (Win + macOS) | — | — | ⬜ |
 | I9 | Auto-Updater | — | — | ⬜ |
-| I10 | Optionale-Komponenten-Framework: nachinstallierbare Module (OCR/Tesseract wie Ollama) mit Registry, Settings-Kachel, On-Demand-Angebot, Status je Komponente — nie Auto-Install ohne Zustimmung; Abgrenzung zu Plugins: D2 in [Plan-Roadmap-v18](Plan-Roadmap-v18) | #751 | [Plan-Roadmap-v18](Plan-Roadmap-v18) | ⬜ (**beta.0**) |
+| I10 | Optionale-Komponenten-Framework: nachinstallierbare Module (OCR/Tesseract wie Ollama) mit Registry, Settings-Tab „Erweiterungen", On-Demand-Angebot, Status je Komponente, manueller Pfad, Deinstaller-Symmetrie — nie Auto-Install ohne Zustimmung; Abgrenzung zu Plugins: D2 in [Plan-Roadmap-v18](Plan-Roadmap-v18) | #751 | [Plan-Roadmap-v18](Plan-Roadmap-v18) | ✅ (v1.8.0-beta.0; Real-Install-Verifikation = Beta-Exit Punkt 3) |
 
 ## Teil J — Roadmap v1.8 (Plugin-Plattform & Integrationen)
 

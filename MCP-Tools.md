@@ -1,10 +1,10 @@
-# MCP-Tools — Die 181 Werkzeuge von PBP
+# MCP-Tools — Die 185 Werkzeuge von PBP (Stand v1.8.0-beta.0; Stable v1.7.7: 181)
 
 ## Was ist MCP?
 
 Das **Model Context Protocol (MCP)** ist ein offener Standard, der es
 KI-Assistenten wie Claude ermoeglicht, auf lokale Werkzeuge und
-Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **181
+Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **185
 spezialisierten Tools** auszustatten — von der Profilverwaltung ueber
 die Jobsuche bis hin zum Bewerbungs-Tracking.
 
@@ -20,7 +20,8 @@ PBP teilt seine Tools in 11 Domain-Module auf (Stand v1.7.5):
 | **bewerbungen** | 31 | Lifecycle, Status, Notizen, Nachfass, TODOs, Firmen-Kontext |
 | **analyse** | 31 | Fit, Keyword, Gehalt, Stilarchiv, Patterns, Diagnose, Telemetrie |
 | **jobs** | 26 | Stellen-Verwaltung, Scoring, Refetch, Reaktivieren, Wiedergaenger |
-| **dokumente** | 23 | Upload, Auto-Klassifikation, Lifecycle, Routing, OCR-Nachtrag |
+| **dokumente** | 24 | Upload, Auto-Klassifikation, Lifecycle, Routing, OCR-Nachtrag, Auto-OCR |
+| **komponenten** | 3 | Optionale Komponenten: Status, Install (Zustimmungs-Pflicht), manueller Pfad |
 | **profil** | 23 | Profil-Verwaltung, Skills mit Zeitraeumen, Cluster, Projekt-Volltext, Umlaut-Reparatur |
 | **kontakte** | 14 | Recruiter, Hiring Manager, Kategorien |
 | **suche** | 13 | Suchprofile, Suchkriterien (inkl. Minus-Keywords), Ablehnungsgruende, Blacklist |
@@ -29,7 +30,7 @@ PBP teilt seine Tools in 11 Domain-Module auf (Stand v1.7.5):
 | **tasks** | 4 | TODOs pro Bewerbung |
 | **workflows** | 3 | Workflow-Starter und Erfassung |
 
-> Summe: **181** registrierte Tools (verifiziert via
+> Summe: **185** registrierte Tools (verifiziert via
 > `test_mcp_registry.py`). Die Diagnose-/System-Tools (`pbp_capabilities`,
 > `pbp_diagnose`, `pbp_mcp_diagnose`, `pbp_grenze_melden`) sind im
 > `analyse`-Modul mitgezaehlt.
@@ -291,3 +292,17 @@ Tool.
 - `dokument_text_setzen(dokument_id, text, quelle)` (#750) —
   OCR-/Extraktions-Text mit Provenienz-Pflicht nachtragen, ohne
   Direkt-SQL (Anti-DB-Bypass #514).
+
+## Neu in v1.8.0-beta.0
+
+- `komponenten_status()` (#751) — alle optionalen Komponenten + Zustand
+  (installiert von PBP / extern gefunden / nicht installiert), Ollama
+  wird mit-angezeigt.
+- `komponente_installieren(name, bestaetigt=False)` (#751) — ohne
+  `bestaetigt` kommt NUR das Angebot (Groesse, Quelle, Lizenz); Install
+  erst nach ausdruecklicher User-Zustimmung, laeuft im Hintergrund.
+- `komponente_pfad_setzen(name, pfad)` (#751) — extern installierte
+  Programme registrieren (Offline-Weg).
+- `dokument_ocr_ausfuehren(dokument_id, max_seiten=15)` (#750 E19) —
+  OCR fuer bereits hochgeladene Scan-PDFs, speichert mit
+  Provenienz-Header.
