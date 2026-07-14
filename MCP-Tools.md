@@ -1,10 +1,10 @@
-# MCP-Tools — Die 185 Werkzeuge von PBP (Stand v1.8.0-beta.0; Stable v1.7.7: 181)
+# MCP-Tools — Die 186 Werkzeuge von PBP (Stand v1.8.0-beta.2; Stable v1.7.7: 181)
 
 ## Was ist MCP?
 
 Das **Model Context Protocol (MCP)** ist ein offener Standard, der es
 KI-Assistenten wie Claude ermoeglicht, auf lokale Werkzeuge und
-Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **185
+Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **186
 spezialisierten Tools** auszustatten — von der Profilverwaltung ueber
 die Jobsuche bis hin zum Bewerbungs-Tracking.
 
@@ -21,7 +21,7 @@ PBP teilt seine Tools in 11 Domain-Module auf (Stand v1.7.5):
 | **analyse** | 31 | Fit, Keyword, Gehalt, Stilarchiv, Patterns, Diagnose, Telemetrie |
 | **jobs** | 26 | Stellen-Verwaltung, Scoring, Refetch, Reaktivieren, Wiedergaenger |
 | **dokumente** | 24 | Upload, Auto-Klassifikation, Lifecycle, Routing, OCR-Nachtrag, Auto-OCR |
-| **komponenten** | 3 | Optionale Komponenten: Status, Install (Zustimmungs-Pflicht), manueller Pfad |
+| **komponenten** | 4 | Erweiterungen: Komponenten-Status/Install (Zustimmungs-Pflicht)/Pfad + gekoppelte Plugins |
 | **profil** | 23 | Profil-Verwaltung, Skills mit Zeitraeumen, Cluster, Projekt-Volltext, Umlaut-Reparatur |
 | **kontakte** | 14 | Recruiter, Hiring Manager, Kategorien |
 | **suche** | 13 | Suchprofile, Suchkriterien (inkl. Minus-Keywords), Ablehnungsgruende, Blacklist |
@@ -30,7 +30,7 @@ PBP teilt seine Tools in 11 Domain-Module auf (Stand v1.7.5):
 | **tasks** | 4 | TODOs pro Bewerbung |
 | **workflows** | 3 | Workflow-Starter und Erfassung |
 
-> Summe: **185** registrierte Tools (verifiziert via
+> Summe: **186** registrierte Tools (verifiziert via
 > `test_mcp_registry.py`). Die Diagnose-/System-Tools (`pbp_capabilities`,
 > `pbp_diagnose`, `pbp_mcp_diagnose`, `pbp_grenze_melden`) sind im
 > `analyse`-Modul mitgezaehlt.
@@ -306,3 +306,9 @@ Tool.
 - `dokument_ocr_ausfuehren(dokument_id, max_seiten=15)` (#750 E19) —
   OCR fuer bereits hochgeladene Scan-PDFs, speichert mit
   Provenienz-Header.
+
+## Neu in v1.8.0-beta.2
+
+- `plugins_anzeigen()` (#504 J1) — gekoppelte Plugins mit Capabilities
+  und letztem Ingest; Kopplung/Widerruf bewusst nur in der UI
+  (Einstellungen → Erweiterungen). Details: [Plugins](Plugins).

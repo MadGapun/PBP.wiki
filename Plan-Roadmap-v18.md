@@ -9,7 +9,7 @@
 
 ## Status-Zusammenfassung
 
-**beta.0/beta.1 sind veroeffentlicht (2026-07-14, beta.1 = PDFium-Hotfix):** I10 + E19 + A21 ✅. J-Positionen weiter ⬜ (beta.1 = J1). v1.7.7 ist Stable — v1.8 laeuft als Beta-Linie
+**beta.0–beta.2 sind veroeffentlicht (2026-07-14):** I10 + E19 + A21 ✅ (beta.0/1), **J1 + C23 + B24 ✅ (beta.2)** — Doku: [Plugins](Plugins). Naechste Feature-Beta: J2 Thunderbird + J4.1 ics. v1.7.7 ist Stable — v1.8 laeuft als Beta-Linie
 (GitHub-**Prerelease**, `--latest` bleibt auf v1.7.7). Erster Schritt war die
 **Planungswelle 2026-07-14** (dieses Dokument + [Master-Plan-Optimierung](Master-Plan-Optimierung)
 Abschnitt v1.8): erst Architektur festziehen, dann beta.0 schneiden.
@@ -79,7 +79,7 @@ Code-Plugin. Die User-Vorgabe „als Plug-Ins, nicht Kern-Code" zielt auf die
 | Beta | Inhalt | Positionen |
 |---|---|---|
 | **beta.0** ✅ 2026-07-14 | **Komponenten-Framework + Auto-OCR end-to-end**: Schema v49 (`components`-Status), Registry, REST+MCP-Tools (185), Settings-Tab „Erweiterungen", On-Demand-Angebot beim Scan-PDF-Import, Tesseract als erste Komponente (+deu-Sprachpaket automatisch), `dokument_ocr_ausfuehren`, Deinstaller entfernt Komponenten mit; Beipack: PII-Altbestand-Sweep | I10 (#751) ✅, E19 (#750-T2) ✅, A21 (#758) ✅ |
-| **beta.1** | **Ingest-API v1 + Pairing**: `/api/v1/ingest/email` + `/api/v1/ingest/job`, Manifest-Format, API-Key-UI „Erweiterungen", Referenz-Plugin Watch-Folder (deckt J2.3-Alternative ab); parallel Daten-Haertung: Volltext-Snapshot + Nachhol-Trigger | J1.1–J1.6 (#504), C23 (#687), B24 (#688) |
+| **beta.2** ✅ 2026-07-14 (Tag beta.2; „beta.1" war der PDFium-Hotfix) | **Ingest-API v1 + Pairing**: `/api/v1/ingest/ping|email|job`, Manifest-Format (^1-Semver), API-Key sha256 + Einmal-Anzeige + Widerruf in „Erweiterungen", Referenz-Plugin Watch-Folder (deckt J2.3-Alternative ab), MCP `plugins_anzeigen`; parallel Daten-Haertung: Volltext-Snapshot (C23) + Nachhol-Step (B24), Schema v50. Doku: [Plugins](Plugins) | J1.1–J1.6 (#504) ✅, C23 (#687) ✅, B24 (#688) ✅ |
 | **beta.2** | **Erste echte Integrationen**: Thunderbird-Add-on „An PBP senden" (Thread-Upload), iCalendar-Export `.ics` | J2 (#478), J4.1 (#481) |
 | **beta.3** | **Newsletter-Ingest** (Sender-/Subject-Lernen + Extraktion via Lokale KI ueber die Ingest-API) | J5 (#525) |
 | danach | **Kern-Wellen nach User-Prio** — Welle B: Playwright-Komponente + Claude-Handoff + Custom-Sources; Welle F: Elwosa-Live + Empfehlungs-Kanal + Pre-Flight-Schaetzung; Welle D: Referenzen + Interview-Arc; Welle J8 zuletzt. Opportunistisch: J3 Outlook, J4.2/4.3 CalDAV/Graph, J7 Community. Volltabelle: [Master-Plan → Naechste Schritte](Master-Plan) | #656 #735 #627 · #669 #714 #632 · #740 #452 · #718 #716 #717 · #480 #481 #513 |
@@ -94,12 +94,12 @@ Win11-24H2 verifiziert, Deinstaller-Symmetrie (#739-Anschluss), Migrations-Gener
 
 | Sub | Funktion | Issue | Status |
 |---|---|---|---|
-| J1.1 | Capability-Manifest-Format (`pbp-plugin.json` Schema, `ingest_api`-Semver-Anforderung) | #504 | ⬜ |
-| J1.2 | Stabile Ingest-API v1 (`/api/v1/ingest/email`, `/api/v1/ingest/job`; 127.0.0.1-bound) | #504 | ⬜ |
-| J1.3 | Pairing/Registrierung: API-Key pro Plugin, Manifest-Pruefung beim Koppeln (ersetzt „Discovery+Loading", D1/D3) | #504 | ⬜ |
-| J1.4 | Sandbox by architecture: Plugins sind externe Prozesse, kein Direkt-DB-Zugriff moeglich (D1) | #504 | ⬜ |
-| J1.5 | Settings-Tab „Erweiterungen": Komponenten + gekoppelte Plugins (Name, Capabilities, letzter Ingest, Widerruf) | #504 | ⬜ |
-| J1.6 | Referenz-Plugin: Watch-Folder-Skript (Ordner → Ingest-API; dient zugleich als J2.3-Alternative und API-Doku-Beispiel) | #504 | ⬜ |
+| J1.1 | Capability-Manifest-Format (`pbp-plugin.json` Schema, `ingest_api`-Semver-Anforderung) | #504 | ✅ (beta.2) |
+| J1.2 | Ingest-API v1 (`/api/v1/ingest/ping|email|job`; 127.0.0.1-bound; Freeze mit Stable) | #504 | ✅ (beta.2) |
+| J1.3 | Pairing/Registrierung: API-Key (sha256, Einmal-Anzeige) pro Plugin, Manifest-Pruefung beim Koppeln | #504 | ✅ (beta.2) |
+| J1.4 | Sandbox by architecture: Plugins sind externe Prozesse, kein Direkt-DB-Zugriff moeglich (D1) | #504 | ✅ (beta.2) |
+| J1.5 | Settings-Tab „Erweiterungen": Komponenten + gekoppelte Plugins (Name, Capabilities, letzter Ingest, Widerruf) | #504 | ✅ (beta.2) |
+| J1.6 | Referenz-Plugin: Watch-Folder-Skript (`plugins/watch-folder/`, README = API-Doku, J2.3-Alternative) | #504 | ✅ (beta.2) |
 
 ## J2 — Thunderbird-Add-On
 

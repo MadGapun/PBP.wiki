@@ -1,6 +1,6 @@
 # Master-Plan
 
-> **Stand:** 2026-07-14 — **v1.7.7 Stable** (`--latest`): Scoring-Fairness & Praxis-Funde vom 13.07. — C25 ✅ Minus-Wortgrenzen (#755), F25 ✅ Wiedergaenger rollen-sensitiv (#754/#757 Stufe 1), F26 ✅ Beschreibung-zuerst (#756), F27 ✅ Elwosa-Datum (#752), H18 ✅ firma_kontext (#753), E18 ✅ dokument_text_setzen (#750 Teil 1). Offen Richtung v1.8: E19 Auto-OCR, I10 Komponenten-Framework (#751), Plugin-Plattform #504. **v1.8-Planungswelle 2026-07-14 abgeschlossen**: Architektur-Entwurf D1–D5 + Beta-Fahrplan in [Plan-Roadmap-v18](Plan-Roadmap-v18), Beta-Exit-Kriterium v1.8 unten definiert; beta.0-Schnitt = I10+E19 (Komponenten-Framework + Auto-OCR). **v1.8.0-beta.1 veroeffentlicht am 2026-07-14 (Prerelease; beta.0 durch Hotfix ersetzt — PDFium-Speicherfehler im OCR-Pfad, vom Linux-CI gefunden)** — I10 ✅, E19 ✅, A21 ✅; 185 MCP-Tools, Schema v49 · Lebendiges Dokument.
+> **Stand:** 2026-07-14 — **v1.7.7 Stable** (`--latest`): Scoring-Fairness & Praxis-Funde vom 13.07. — C25 ✅ Minus-Wortgrenzen (#755), F25 ✅ Wiedergaenger rollen-sensitiv (#754/#757 Stufe 1), F26 ✅ Beschreibung-zuerst (#756), F27 ✅ Elwosa-Datum (#752), H18 ✅ firma_kontext (#753), E18 ✅ dokument_text_setzen (#750 Teil 1). Offen Richtung v1.8: E19 Auto-OCR, I10 Komponenten-Framework (#751), Plugin-Plattform #504. **v1.8-Planungswelle 2026-07-14 abgeschlossen**: Architektur-Entwurf D1–D5 + Beta-Fahrplan in [Plan-Roadmap-v18](Plan-Roadmap-v18), Beta-Exit-Kriterium v1.8 unten definiert; beta.0-Schnitt = I10+E19 (Komponenten-Framework + Auto-OCR). **v1.8.0-beta.2 veroeffentlicht am 2026-07-14 (Prerelease)** — J1 ✅ (Ingest-API v1 + Pairing + Watch-Folder-Referenzplugin, [Plugins](Plugins)), C23 ✅ + B24 ✅ (Volltext-Snapshot + Nachhol-Step); davor beta.0/beta.1 (I10 ✅, E19 ✅, A21 ✅). 186 MCP-Tools, Schema v50 · Lebendiges Dokument.
 >
 > **Arbeitsprinzip:** Master-Plan-First. Neue Ideen werden erst hier eingeordnet (mit Status ⬜ und ggf. Issue), dann nach Plan abgearbeitet — nicht ad-hoc gebaut und spaeter nachgezogen.
 >
@@ -200,7 +200,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | B21 | Scraper-Auto-Skip bei `consecutive_failures >= 5` (Total-Timeout-Bugfix) | #668 | — | ✅ |
 | B22 | `stelle_manuell_anlegen` Duplikat-Erkennung verfeinern (Titel-Aehnlichkeit statt nur Firma+Keyword, URL als starkes Signal, `force=true`-Override statt hartem Block) | #670 | — | ✅ |
 | B23 | Interne Jobsuche nach Zeitplan (taeglich/woechentlich/alle 3 Tage; nur Scraper-Quellen, Browser-Quellen bleiben manuell). Teil des Automatik-Schedulers | #678 | [Tab-Einstellungen](Tab-Einstellungen) | ✅ (beta.94) |
-| B24 | Snapshot-Nachhol-Trigger: Stellen ohne Volltext-Snapshot in der Tagesroutine nachziehen (Flag + Auto-Engine-Step; deterministischer HTTP-Refetch, Ollama optional) | #688 | — | ⬜ (beta.1) |
+| B24 | Snapshot-Nachhol-Trigger: Auto-Engine-Step `snapshot_backfill` zieht den Bestand nach (DB-only, deterministisch; HTTP-Refetch beschreibungsloser Stellen laeuft im bestehenden #622-Step); Flag `auto_snapshot_backfill` | #688 | [Plan-Roadmap-v18](Plan-Roadmap-v18) | ✅ (v1.8.0-beta.2) |
 | B25 | Scraper-Ausbau v1.8: Claude-Handoff bei blockierten/SPA-toten Quellen (URL + Extraktions-JS wie google_jobs_url) + Langzeit-Auswertung pro Quelle (Treffer/Aufwand-Trend aus scraper_health-Historie) — 1.8-Folge aus #719/K29 | #735 | — | ⬜ (Welle B) |
 
 ## Teil C — Stellen-Lifecycle & Bewertung
@@ -229,7 +229,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | C21 | `stelle_reaktivieren` MCP-Tool (Anti-DB-Bypass-Lueckenschluss) | #664 | — | ✅ |
 | C22 | Ablehnungsgruende loeschen (mit Pflicht-Neuzuordnung) + umbenennen (Cascade auf jobs, Merge) + `ablehnungsgrund_loeschen`-Tool. User-Test-Fix | #663 | [Tab-Einstellungen](Tab-Einstellungen) | ✅ (beta.92) |
 | C17 | Outcome-Signal in `fit_analyse` (Warnung bei aussortierten Aehnlichen) | #648 | [Tab-Stellen](Tab-Stellen) | ✅ |
-| C23 | Volltext-Snapshot beim Anlegen einer Stelle (unveraenderliches Feld `beschreibung_snapshot` + Quelle/Zeitstempel; schuetzt vor Offline-Gehen der URL; Schema-Anteil bei A1) | #687 | — | ⬜ (beta.1) |
+| C23 | Volltext-Snapshot beim Anlegen einer Stelle (unveraenderliches Feld `description_snapshot` + Quelle/Zeitstempel, Schema v50; fit_analyse-Fallback bei weggebrochener Live-Beschreibung; kein Setter kann ueberschreiben) | #687 | [Plan-Roadmap-v18](Plan-Roadmap-v18) | ✅ (v1.8.0-beta.2) |
 | C24 | Hochschulabschluss-Malus konfigurierbar: als Scoring-Dimension (Default -2 rueckwaertskompatibel, ignorierbar, wirkt bei `scores_neu_berechnen`). Umgesetzt in beta.107 mit Schema v48 (`scoring_config`-Eintrag, Migration `if from_ver < 48`); Status war hier nur nicht nachgezogen (Plan-Hygiene 2026-07-03) | #698 | — | ✅ (beta.107, Tests: test_v17_hochschul_malus_698.py) |
 | C25 | MINUS-Keyword-Matching mit Wortgrenzen + Phrasen-Match fuer Mehrwort-Keywords ('Product Manager' darf nicht in 'Project Manager'-Stellen feuern, -12-Punkte-Fehlabwertung) | #755 | v1.7.7 | ✅ |
 
@@ -383,7 +383,7 @@ Explizit User-Vorgabe: das soll als Plug-Ins kommen, nicht als Kern-Code.
 
 | Nr | Funktion | Issue | Wiki | Status |
 |---|---|---|---|---|
-| J1 | Plugin-Plattform (Capability-Manifest, Ingest-API v1, Pairing statt Code-Loading — Architektur D1–D4) | #504 | [Plan-Roadmap-v18](Plan-Roadmap-v18) | ⬜ (beta.1) |
+| J1 | Plugin-Plattform (Capability-Manifest, Ingest-API v1, Pairing statt Code-Loading — Architektur D1–D4) | #504 | [Plugins](Plugins) | ✅ (v1.8.0-beta.2; API-v1-Freeze mit Stable = Beta-Exit Punkt 2) |
 | J2 | Thunderbird-Add-On "An PBP senden" | #478 | — | ⬜ |
 | J3 | Outlook-Office-Add-In "An PBP senden" | #480 | — | ⬜ |
 | J4 | Calendar-Sync (iCalendar-Export, optional CalDAV/Graph) | #481 | — | ⬜ |
