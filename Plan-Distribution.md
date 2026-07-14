@@ -27,7 +27,7 @@
 
 ## Naechste Iteration
 
-**I8 Code-Signing:** ohne Cert (~99 EUR/Jahr) warnt Windows bei jedem Install. Ist das Aufwand wert? Markus klaert (siehe [Master-Plan-Optimierung — Annahmen](Master-Plan-Optimierung#annahmen-die-noch-zu-pruefen-sind)).
+**I8 Code-Signing:** ohne Cert (~99 EUR/Jahr) warnt Windows bei jedem Install. Ist das Aufwand wert? der User klaert (siehe [Master-Plan-Optimierung — Annahmen](Master-Plan-Optimierung#annahmen-die-noch-zu-pruefen-sind)).
 
 **I9 Auto-Updater:** PBP ist Python-Backend + Static-Frontend, kein Electron. Squirrel/electron-updater passen nicht. Vorschlag: Custom Bash/Batch der das ZIP entpackt und Python-venv neu macht. Issue muss noch angelegt werden.
 

@@ -69,4 +69,4 @@ Wiki-Anchor: [Tab-Stellen](Tab-Stellen), [Stellen-Qualitaet](Stellen-Qualitaet).
 | C25 | #755 | MINUS-Keywords strikt: Wortgrenzen + zusammenhaengende Phrase, keine Synonym-/Teilwort-Aufweichung (betrifft `calculate_score` + `fit_analyse`) | ✅ |
 
 Tests: `tests/test_v177_minus_keywords_755.py` (17 Tests, inkl.
-Nexperia-Regression „product portfolio … project management").
+Praxisfall-Regression „product portfolio … project management").

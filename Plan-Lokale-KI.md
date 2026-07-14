@@ -102,7 +102,7 @@
 | F9.5 | `claude_action`-Enum: `nachladen` / `manuell_ergaenzen` / `keine` | #645 | dito | dito | ✅ |
 | F9.6 | Integration in `stellen_qualitaet_pruefen(mit_ollama_validierung=True)` | #645 | `tools/jobs.py` | dito | ✅ |
 
-**Hinweis:** beta.73 ausgespielt, beta.72 (was bei Markus laeuft) hat es noch nicht.
+**Hinweis:** beta.73 ausgespielt, beta.72 (was beim User laeuft) hat es noch nicht.
 
 ## F10 — Ollama aus PBP heraus starten
 

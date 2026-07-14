@@ -80,7 +80,7 @@ Diese Seite enthaelt die kritische Analyse des [Master-Plans](Master-Plan). Sie 
 - **Lehre:** Defense-in-Depth in der DB-Schicht zusaetzlich zum Scraper-Fix.
 
 ### R11 — Workday-SPA-URLs liefern 200 OK auch fuer vergebene Stellen
-**Risiko:** Bei Workday-Sites ist das HTML nur ein JS-Skeleton. Selbst vergebene Stellen liefern 200 OK, der eigentliche "Job not found" kommt erst aus dem JS-API-Call. War der Hintergrund warum Markus die Nexperia-Stelle b9f0bbe25d09 manuell als veraltet aussortieren musste.
+**Risiko:** Bei Workday-Sites ist das HTML nur ein JS-Skeleton. Selbst vergebene Stellen liefern 200 OK, der eigentliche "Job not found" kommt erst aus dem JS-API-Call. War der Hintergrund warum der User die Stelle b9f0bbe25d09 manuell als veraltet aussortieren musste.
 **Maßnahme:**
 - `services/url_health.py` mit Workday-API-Cross-Check (B11, beta.73): wenn `wday/cxs/{tenant}/{site}/job/{path}` 404 liefert, ist die Stelle weg — auch wenn HTML 200 OK ist.
 - Title-Token-Cross-Check fuer statisches HTML als zweiter Sicherheitsnetz.
@@ -159,7 +159,7 @@ Diese Seite enthaelt die kritische Analyse des [Master-Plans](Master-Plan). Sie 
 
 ## Annahmen die noch zu pruefen sind
 
-- [ ] **Code-Signing (I8):** Ohne Code-Signing warnt Windows bei jedem Install. Ist das Aufwand wert (~99 EUR/Jahr Cert)? Markus klaert.
+- [ ] **Code-Signing (I8):** Ohne Code-Signing warnt Windows bei jedem Install. Ist das Aufwand wert (~99 EUR/Jahr Cert)? der User klaert.
 - [ ] **Auto-Updater (I9):** Squirrel.Windows / electron-updater / eigenes? PBP ist Python-Backend + Static-Frontend — kein Electron. Welcher Updater passt? Vorschlag: Custom Bash/Batch der das ZIP entpackt und Python-venv neu macht.
 - [ ] **Plugin-Plattform (J1) Stabilitaets-Pflicht:** Welche API-Garantien geben wir Plugin-Autoren? Semver fuer die Ingest-API noetig.
 - [ ] **Mail-Add-Ons (J2/J3):** Microsoft 365 vs. Exchange-on-Prem vs. Thunderbird → drei verschiedene Welten. Reihenfolge: Thunderbird zuerst (FOSS, eigene API), Outlook spaeter.

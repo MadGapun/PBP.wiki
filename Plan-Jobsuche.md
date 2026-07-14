@@ -146,7 +146,7 @@ Status per Quelle (Stand 2026-06 aus `scraper_diagnose`):
 | B11.6 | 17 lokalisierte Expired-Marker (DE+EN) | #645 | dito | tests | ✅ |
 | B11.7 | Elwosa-Linie `auto_url_aging` (4 Varianten) | #645 | `services/elwosa_lines.py` | — | ✅ |
 
-**Hinweis:** B11 ist in beta.73 ausgespielt. beta.72 (was bei Markus laeuft) hat es noch nicht.
+**Hinweis:** B11 ist in beta.73 ausgespielt. beta.72 (was beim User laeuft) hat es noch nicht.
 
 ## B12 — 7 defekte Quellen reanimieren (Roadmap)
 
