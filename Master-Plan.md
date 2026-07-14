@@ -169,7 +169,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | A18 | Einheitlicher Timestamp-Standard (Cross-Cutting, beta.102-Kandidat): alle DB-Timestamps UTC mit Offset (keine naiven/aware-Mischung in application_events/meetings/follow_ups), zentrales "Jetzt" im Backend, Frontend-Relativlabels auf Europe/Berlin, Serverzeit im Dashboard sichtbar. Anzeige-Teil komplett (relative Labels Europe/Berlin + Uhrzeit + Serverzeit, K27/K30, beta.105-107); offen bleibt nur der DB-weite naive/aware-Umbau | #701 | — | ⬜ |
 | A19 | Generischer Fresh-Install-Schema-Parity-Test: Doppel-Migrations-Trick (frische DB → `_migrate(1, SCHEMA_VERSION)` → Snapshot-Diff leer) + v31-Fixture-Vergleich (migrierte Alt-DB spaltenidentisch zu Fresh-Install). Sichert die #737-Fehlerklasse (Spalte per Migration, fehlt im CREATE TABLE) dauerhaft in der CI ab. Fund beim Einbau: #737-Restluecke fuer v1.6.x-Fresh-Install-Upgrader → is_imported-Safety-Net in initialize() | #738 | [Plan-Datenbasis](Plan-Datenbasis) | ✅ (v1.7.3) |
 | A20 | Umlaut-Restaurierung Altbestand: kuratierte Wortlisten-Korrektur (ae/oe/ue → echte Umlaute) in Profil-/Projekttexten. Neues Tool `profil_umlaute_reparieren(anwenden=False)` nach `skills_bereinigen`-Dry-Run-Muster; Schreiben nur ueber bestehende `db.update_*`-Whitelists (Anti-DB-Bypass #514); ss→ß nie automatisch; technologies-Felder ausgenommen; Pflicht-Backup vor Anwenden; ungemappte Kandidaten als Kuratierungs-Liste | #742 | [Plan-Datenbasis](Plan-Datenbasis) | ✅ (v1.7.5, 179 Tools) |
-| A21 | PII-Altbestand-Sweep: reale Firmennamen aus der Bewerbungshistorie in Alt-Tests (test_v120_simulations), Skripten (check_urls_645), CHANGELOG-Alt-Eintrag und Code-Kommentar (email_service) durch fiktive Namen/<FIRMA> ersetzen; Abschluss-Check per grep gegen scrub_pii-Patterns. Neue Artefakte sind seit v1.7.7 per DoD-Punkt 7 (#675) abgedeckt | #758 | — | ⬜ (v1.8) |
+| A21 | PII-Altbestand-Sweep: reale Firmennamen aus der Bewerbungshistorie in Alt-Tests (test_v120_simulations), Skripten (check_urls_645), CHANGELOG-Alt-Eintrag und Code-Kommentar (email_service) durch fiktive Namen/<FIRMA> ersetzen; Abschluss-Check per grep gegen scrub_pii-Patterns. Neue Artefakte sind seit v1.7.7 per DoD-Punkt 7 (#675) abgedeckt | #758 | — | ⬜ (beta.0-Beipack) |
 
 ## Teil B — Jobsuche & Quellen
 
@@ -192,15 +192,16 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | B13 | `quellen_health_check` Probe-URLs aktualisieren: fehlende Probes ingenieur_de + ferchau ergaenzt + Konsistenz-Tests (#747, v1.7.4); Alt-Drift in v1.7.5 geschlossen (#748: Probe == Adapter — bundesagentur X-API-Key, workable v1-Widget-API, personio Adapter-Firma; RSS-Probes waren korrekt) | #747 #748 | [Plan-Jobsuche](Plan-Jobsuche) | ✅ (v1.7.5) |
 | B14 | Chrome-Extension-Fallback fuer Login-Wall-Quellen | — | [Jobportale](Jobportale) | ✅ |
 | B15 | Quellen-Rotation im job_runner | #590-C.4 | — | ⬜ |
-| B16 | Eigene Karriereseiten-URLs als Custom-Source | #627 | — | ⬜ |
+| B16 | Eigene Karriereseiten-URLs als Custom-Source | #627 | — | ⬜ (Welle B) |
 | B17 | **Neuer Adapter: Adzuna API** (REST, kostenlos, deutsche Stellen) | #654 | [Jobportale](Jobportale) | ✅ |
-| B18 | Playwright-Adapter fuer SPA-Quellen (gulp/kimeta/heise_jobs) — bewusst zurueckgestellt, siehe [Optimierung](Master-Plan-Optimierung#reihenfolge-trade-offs) | #656 | — | ⏸ |
+| B18 | Playwright-Adapter fuer SPA-Quellen (gulp/kimeta/heise_jobs) — reaktiviert fuer v1.8: Chromium/Playwright kommt als ZWEITE Komponente ueber das I10-Framework (beta.0-Voraussetzung), kein Bundling fuer alle | #656 | [Plan-Roadmap-v18](Plan-Roadmap-v18) | ⬜ (Welle B) |
 | B19 | Minus-Keywords: weiche Score-Abwertung zusaetzlich zu harten Ausschluss-Keywords (Backend: Tools + Scoring) | #667 | — | ✅ |
 | B20 | Minus-Keywords Frontend-Sektion + Gewicht-Slider | #667 | — | ✅ (Backend beta.84, Frontend beta.89) |
 | B21 | Scraper-Auto-Skip bei `consecutive_failures >= 5` (Total-Timeout-Bugfix) | #668 | — | ✅ |
 | B22 | `stelle_manuell_anlegen` Duplikat-Erkennung verfeinern (Titel-Aehnlichkeit statt nur Firma+Keyword, URL als starkes Signal, `force=true`-Override statt hartem Block) | #670 | — | ✅ |
 | B23 | Interne Jobsuche nach Zeitplan (taeglich/woechentlich/alle 3 Tage; nur Scraper-Quellen, Browser-Quellen bleiben manuell). Teil des Automatik-Schedulers | #678 | [Tab-Einstellungen](Tab-Einstellungen) | ✅ (beta.94) |
-| B24 | Snapshot-Nachhol-Trigger: Stellen ohne Volltext-Snapshot in der Tagesroutine nachziehen (Flag + Auto-Engine-Step; deterministischer HTTP-Refetch, Ollama optional) | #688 | — | ⬜ |
+| B24 | Snapshot-Nachhol-Trigger: Stellen ohne Volltext-Snapshot in der Tagesroutine nachziehen (Flag + Auto-Engine-Step; deterministischer HTTP-Refetch, Ollama optional) | #688 | — | ⬜ (beta.1) |
+| B25 | Scraper-Ausbau v1.8: Claude-Handoff bei blockierten/SPA-toten Quellen (URL + Extraktions-JS wie google_jobs_url) + Langzeit-Auswertung pro Quelle (Treffer/Aufwand-Trend aus scraper_health-Historie) — 1.8-Folge aus #719/K29 | #735 | — | ⬜ (Welle B) |
 
 ## Teil C — Stellen-Lifecycle & Bewertung
 
@@ -228,7 +229,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | C21 | `stelle_reaktivieren` MCP-Tool (Anti-DB-Bypass-Lueckenschluss) | #664 | — | ✅ |
 | C22 | Ablehnungsgruende loeschen (mit Pflicht-Neuzuordnung) + umbenennen (Cascade auf jobs, Merge) + `ablehnungsgrund_loeschen`-Tool. User-Test-Fix | #663 | [Tab-Einstellungen](Tab-Einstellungen) | ✅ (beta.92) |
 | C17 | Outcome-Signal in `fit_analyse` (Warnung bei aussortierten Aehnlichen) | #648 | [Tab-Stellen](Tab-Stellen) | ✅ |
-| C23 | Volltext-Snapshot beim Anlegen einer Stelle (unveraenderliches Feld `beschreibung_snapshot` + Quelle/Zeitstempel; schuetzt vor Offline-Gehen der URL; Schema-Anteil bei A1) | #687 | — | ⬜ |
+| C23 | Volltext-Snapshot beim Anlegen einer Stelle (unveraenderliches Feld `beschreibung_snapshot` + Quelle/Zeitstempel; schuetzt vor Offline-Gehen der URL; Schema-Anteil bei A1) | #687 | — | ⬜ (beta.1) |
 | C24 | Hochschulabschluss-Malus konfigurierbar: als Scoring-Dimension (Default -2 rueckwaertskompatibel, ignorierbar, wirkt bei `scores_neu_berechnen`). Umgesetzt in beta.107 mit Schema v48 (`scoring_config`-Eintrag, Migration `if from_ver < 48`); Status war hier nur nicht nachgezogen (Plan-Hygiene 2026-07-03) | #698 | — | ✅ (beta.107, Tests: test_v17_hochschul_malus_698.py) |
 | C25 | MINUS-Keyword-Matching mit Wortgrenzen + Phrasen-Match fuer Mehrwort-Keywords ('Product Manager' darf nicht in 'Project Manager'-Stellen feuern, -12-Punkte-Fehlabwertung) | #755 | v1.7.7 | ✅ |
 
@@ -258,7 +259,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | D21 | Recherchen in Timeline/Details sichtbar machen (eigener Abschnitt, alle Kategorien) | #673 | [Tab-Bewerbungen](Tab-Bewerbungen) | ✅ (beta.98 — `recherchen`-Abschnitt in `bewerbung_details` + Detail-Dialog, auf-/zuklappbar pro Kategorie) |
 | D22 | Ein-Schritt-Persistenz fuer Recherche-Tools + Kategorie-Routing (eigene Tabelle `research_notes`, Schema v46) | #674 | [MCP-Tools](MCP-Tools) | ✅ (beta.98 — Tabelle research_notes + add/get-Helper; firmen_recherche/branchen_trends/skill_gap_analyse persistieren optional direkt) |
 | D23 | Aufgaben mit „Erledigt bis"-Datum (Frontend-Datumsfeld) + prominente Dashboard-Warnung bei Ueberfaelligkeit (`get_overdue_tasks` → Workspace-Summary) | #683 | [Tab-Bewerbungen](Tab-Bewerbungen) | ✅ (beta.100) |
-| D24 | Kontakte-Untermenue „Referenzen": Kontakte als Referenz markieren (Art aus Whitelist + Zeitraum + Bemerkung, optional Bewerbungs-/Projektbezug), Filter + Referenzliste-Export (DOCX/PDF). Eigene Tabelle `contact_references` (Migration v49, in `_migrate` UND `SCHEMA_SQL` — A19-Parity beachten); Verhaeltnis zur bestehenden System-Kategorie `referenz` definieren (Tabelle = Quelle der Wahrheit) | #740 | [Tab-Kontakte](Tab-Kontakte) | ⬜ |
+| D24 | Kontakte-Untermenue „Referenzen": Kontakte als Referenz markieren (Art aus Whitelist + Zeitraum + Bemerkung, optional Bewerbungs-/Projektbezug), Filter + Referenzliste-Export (DOCX/PDF). Eigene Tabelle `contact_references` (Migration: naechste freie Schema-Nummer bei Umsetzung — v49 ist fuer die `components`-Tabelle aus beta.0 reserviert; in `_migrate` UND `SCHEMA_SQL` — A19-Parity beachten); Verhaeltnis zur bestehenden System-Kategorie `referenz` definieren (Tabelle = Quelle der Wahrheit) | #740 | [Tab-Kontakte](Tab-Kontakte) | ⬜ (Welle D) |
 
 ## Teil E — Dokumenten-Pipeline
 
@@ -293,7 +294,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | F3 | Ollama-Modell-Selection mit `models_detail` (Name, Size, Family) | #592 | [Lokale-KI](Lokale-KI) | ✅ |
 | F4 | Ollama Cold-Start-Fix (keep_alive 60min, Pre-Warmup) | #638 | [Lokale-KI](Lokale-KI) | ✅ |
 | F5 | Ollama als permanente KI-Backbone fuer Hintergrund-Tasks | #638 | [Lokale-KI](Lokale-KI) | ✅ |
-| F6 | Token-Klassen-Anzeige + Pre-Flight-Schaetzung pro Tool | #632 | — | 🟨 (Stufe 1 ✅, Pre-Flight-Schaetzung ⬜) |
+| F6 | Token-Klassen-Anzeige + Pre-Flight-Schaetzung pro Tool | #632 | — | 🟨 (Stufe 1 ✅, Pre-Flight-Schaetzung ⬜ Welle F) |
 | F7 | Ollama-Genauigkeits-Statistik (auto-aussortiert vs. spaeter reaktiviert/beworben) | #638 | [Lokale-KI](Lokale-KI) | ✅ |
 | F8 | Few-Shot-Beispiele aus User-History fuer match_job_to_skills | #638 | — | ✅ |
 | F9 | `validate_job_quality` TaskKind (Stelle vollstaendig genug?) | #645 | [Stellen-Qualitaet](Stellen-Qualitaet) | 🟨 (beta.73, beta.72 noch nicht) |
@@ -302,12 +303,12 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | F12 | Elwosa Tonfall-Modi (aus/sachlich/minimal/humorvoll) | #612 | [Elwosa](Elwosa) | ✅ |
 | F13 | Elwosa Varianz-Pools (Same-Day-Anti-Repeat) | #614 | [Elwosa](Elwosa) | ✅ |
 | F14 | Elwosa Wiki-Snippets pro Page-Wechsel | #594 | [Elwosa](Elwosa) | ✅ |
-| F15 | Elwosa Ollama-Live-Generierung + Claude-Eskalation (Ebene 1/2) | #669 | — | ⬜ |
+| F15 | Elwosa Ollama-Live-Generierung + Claude-Eskalation (Ebene 1/2) | #669 | — | ⬜ (Welle F) |
 | F17 | Elwosa KI-freies Safety-Net: Validierungs-Retry + Tageslebenszeichen-Garantie (rotierender Pool) | #669 | — | ✅ |
-| F16 | Wiedergaenger-Erkenner: KI-freier DB-Check (Ebene 0) + Claude-Kontext in fit_analyse (Ebene 2). Firma+Domaene schon X-mal mit Grund Y verworfen | #671 | — | ✅ (Ebene 0+2; Ollama-Ebene 1 optional ⬜) |
+| F16 | Wiedergaenger-Erkenner: KI-freier DB-Check (Ebene 0) + Claude-Kontext in fit_analyse (Ebene 2). Firma+Domaene schon X-mal mit Grund Y verworfen. v1.7.7: rollen-sensitiv (F25) | #671 | — | ✅ (Ebene 0+2, Issue 2026-07-14 geschlossen; optionale Ollama-Ebene 1 als Rest-⬜ in Welle F) |
 | F22 | Lern-System: Pattern-Analyse aus User-Aktivitaet (LLM, opt-in Telemetrie) — war faelschlich als zweites F15 nummeriert | #594 | [Lern-System](Lern-System) | ✅ |
 | F21 | Transparenz + Steuerung der lokalen KI: Bereich "Was wurde aussortiert" + Lernprotokoll in den Einstellungen (Teil 1, beta.104); Insight-Stummschalten je Eintrag + kompletter Reset (POST /api/learning/insights/reset, Doppel-Klick-Bestaetigung) seit v1.7.6 | #689 | — | ✅ (v1.7.6) |
-| F23 | Empfehlungs-Kanal: Ollama-Erkenntnisse, Empfehlungen-an-Claude und Bug-/Feature-Kandidaten sammeln + anzeigen; pro Eintrag auf User-Klick als GitHub-Issue (PII-gescrubbt) oder Mail an den Maintainer melden — nie automatisch. v1.7.1/v1.8-Kandidat | #714 | — | ⬜ |
+| F23 | Empfehlungs-Kanal: Ollama-Erkenntnisse, Empfehlungen-an-Claude und Bug-/Feature-Kandidaten sammeln + anzeigen; pro Eintrag auf User-Klick als GitHub-Issue (PII-gescrubbt) oder Mail an den Maintainer melden — nie automatisch; baut auf H17/problem_melden (v1.7.4) auf | #714 | — | ⬜ (Welle F) |
 | F24 | Ollama-gestuetzte Keyword- und Jobtitel-Vorschlaege: neue TaskKinds EXTRACT_KEYWORDS/SUGGEST_JOB_TITLES (LOCAL bevorzugt, Heuristik-Fallback unveraendert), `keyword_vorschlaege` auch auf Profil-Basis (0 Bewerbungen), Quelle in Response gekennzeichnet, Feature-Gate ki_features. Zubringer fuer G17 | #745 | [Plan-Lokale-KI](Plan-Lokale-KI) | ✅ (v1.7.4) |
 | F25 | Wiedergaenger rollen-sensitiv (#757 Stufe 1): k.o.-Warnung nur bei Rollen-Aehnlichkeit zu frueheren Aussortierungen derselben Firma — eine Firma kann passende UND unpassende Rollen ausschreiben (Praxis-Fall 13.07.) | #754 #757 | v1.7.7 | ✅ |
 | F26 | Beschreibung-zuerst-Regel: keine fachliche Auto-Aussortierung ohne Stellenbeschreibung (erst nachladen), Score 0 ohne Beschreibung als 'unbewertet' kennzeichnen statt als Urteil | #756 | v1.7.7 | ✅ |
@@ -462,5 +463,24 @@ Solange ein Punkt fehlt, bleibt die Position 🟨 oder ⬜. Diese Disziplin ist 
 J4.1 ics-Export, beta.3 = J5 Newsletter — Fahrplan und Architektur-Entwurf
 D1–D5 in [Plan-Roadmap-v18](Plan-Roadmap-v18), Reihenfolge-Begruendung und
 Risiken in [Master-Plan-Optimierung](Master-Plan-Optimierung) (Abschnitt v1.8).
+
+### Zuordnung ALLER offenen Issues zur v1.8-Linie (Stand 2026-07-14)
+
+Jedes offene Issue hat eine Position und eine Welle. Beta-Zuschnitte sind
+verbindlicher Vorschlag; die Reihenfolge der Kern-Wellen B/F/D/J8 entscheidet
+der User unterwegs.
+
+| Welle | Positionen (Issues) | Charakter |
+|---|---|---|
+| **beta.0 — Fundament** | I10 (#751), E19 (#750-T2), Beipack A21 (#758) | Komponenten-Framework + Auto-OCR end-to-end, Schema v49; PII-Altbestand als Repo-Hygiene nebenher |
+| **beta.1 — Ingest-API + Daten-Haertung** | J1.1–J1.6 (#504); C23 (#687), B24 (#688) | API v1 + Pairing + Referenz-Plugin; Snapshot-Duo ist unabhaengig und schuetzt die Datenbasis |
+| **beta.2 — Erste Integrationen** | J2 (#478), J4.1 (#481) | Thunderbird-Add-on, ics-Export |
+| **beta.3 — Newsletter** | J5 (#525) | Sender-Lernen + Extraktion via Lokale KI |
+| **Welle B — Quellen** | B18 (#656, Playwright als 2. Komponente), B25 (#735, Claude-Handoff + Langzeit-Auswertung), B16 (#627, Custom-Sources) | braucht beta.0 (Komponenten); Scraper-Zukunft |
+| **Welle F — Lokale KI sichtbar & sparsam** | F15 (#669, Elwosa-Live), F23 (#714, Empfehlungs-Kanal auf H17-Basis), F6-Rest (#632, Pre-Flight-Schaetzung), F16-Rest (optionale Ollama-Ebene 1 aus #671) | mehr Ollama-Automatik, Kosten-Transparenz, Melde-DNA |
+| **Welle D — Bewerbungs-Mehrwert** | D24 (#740, Referenzen; Schema-Nummer NACH v49), J6 (#452, Interview-Arc — Kern-Feature per D5) | direkte Bewerber-Features |
+| **Welle J8 — Branchen-Radar (zuletzt)** | J8.1–J8.8 (#718 Master, #716, #717) | braucht reife Lokale-KI-Schicht (Welle F zuerst) |
+| **Opportunistisch / klein** | J7 (#513, Community-Tagesimpulse); J3 (#480, Outlook nach Thunderbird-Lessons); J4.2/J4.3 (#481-Rest, CalDAV/Graph) | ohne festen Slot, wenn es passt |
+| **Dauerlaeufer** | #675 (DoD, bleibt offen); #739 (Deinstaller-Verifikation, im Beta-Exit-Kriterium Punkt 3 verankert) | kein Feature-Slot |
 
 Priorisierung + Zeitschaetzung in [Master-Plan-Optimierung](Master-Plan-Optimierung).

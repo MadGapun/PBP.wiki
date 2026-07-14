@@ -78,11 +78,11 @@ Code-Plugin. Die User-Vorgabe „als Plug-Ins, nicht Kern-Code" zielt auf die
 
 | Beta | Inhalt | Positionen |
 |---|---|---|
-| **beta.0** | **Komponenten-Framework + Auto-OCR end-to-end**: Schema v49 (`components`-Status), Registry, REST+MCP-Tools, Settings-Sektion, On-Demand-Angebot beim Scan-PDF-Import, Tesseract als erste Komponente, Deinstaller entfernt Komponenten mit | I10 (#751), E19 (#750-T2) |
-| **beta.1** | **Ingest-API v1 + Pairing**: `/api/v1/ingest/email` + `/api/v1/ingest/job`, Manifest-Format, API-Key-UI „Erweiterungen", Referenz-Plugin Watch-Folder (deckt J2.3-Alternative ab) | J1.1–J1.6 (#504) |
+| **beta.0** | **Komponenten-Framework + Auto-OCR end-to-end**: Schema v49 (`components`-Status), Registry, REST+MCP-Tools, Settings-Sektion, On-Demand-Angebot beim Scan-PDF-Import, Tesseract als erste Komponente, Deinstaller entfernt Komponenten mit; Beipack: PII-Altbestand-Sweep | I10 (#751), E19 (#750-T2), A21 (#758) |
+| **beta.1** | **Ingest-API v1 + Pairing**: `/api/v1/ingest/email` + `/api/v1/ingest/job`, Manifest-Format, API-Key-UI „Erweiterungen", Referenz-Plugin Watch-Folder (deckt J2.3-Alternative ab); parallel Daten-Haertung: Volltext-Snapshot + Nachhol-Trigger | J1.1–J1.6 (#504), C23 (#687), B24 (#688) |
 | **beta.2** | **Erste echte Integrationen**: Thunderbird-Add-on „An PBP senden" (Thread-Upload), iCalendar-Export `.ics` | J2 (#478), J4.1 (#481) |
 | **beta.3** | **Newsletter-Ingest** (Sender-/Subject-Lernen + Extraktion via Lokale KI ueber die Ingest-API) | J5 (#525) |
-| danach | Outlook-Add-in (J3), CalDAV/Graph (J4.2/J4.3); J6/J8 als Kern-Wellen nach User-Prio | #480, #481, #452, #718 |
+| danach | **Kern-Wellen nach User-Prio** — Welle B: Playwright-Komponente + Claude-Handoff + Custom-Sources; Welle F: Elwosa-Live + Empfehlungs-Kanal + Pre-Flight-Schaetzung; Welle D: Referenzen + Interview-Arc; Welle J8 zuletzt. Opportunistisch: J3 Outlook, J4.2/4.3 CalDAV/Graph, J7 Community. Volltabelle: [Master-Plan → Naechste Schritte](Master-Plan) | #656 #735 #627 · #669 #714 #632 · #740 #452 · #718 #716 #717 · #480 #481 #513 |
 
 Beta-Exit-Kriterium v1.8: siehe [Master-Plan](Master-Plan) (eigene Sektion) —
 u.a. Ingest-API-`v1`-Freeze, Komponenten-Install ohne Adminrechte auf frischem
