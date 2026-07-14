@@ -21,6 +21,15 @@ Direkt-DB-Zugriff. Alles bleibt lokal auf dem Rechner (127.0.0.1).
 Die Liste zeigt pro Plugin: Faehigkeiten, Kopplungs-Datum und den letzten
 Ingest. In Claude: `plugins_anzeigen` liefert dieselbe Diagnose.
 
+### Thunderbird-Add-on „An PBP senden" (seit beta.3)
+
+[`plugins/thunderbird-pbp/`](https://github.com/MadGapun/PBP/tree/main/plugins/thunderbird-pbp):
+markierte Nachrichten (auch ganze Threads per Mehrfachauswahl) per
+Rechtsklick an PBP uebergeben. Installation ohne Store: Ordner-Inhalt
+zippen → `.xpi` → in Thunderbird „Add-on aus Datei installieren";
+danach koppeln (siehe oben) und den Key in den Add-on-Einstellungen
+eintragen (mit Verbindungstest). 4-Schritte-Anleitung im README.
+
 ### Watch-Folder — der einfachste Mail-Zubringer
 
 Das Referenz-Plugin liegt im Repo unter

@@ -1,6 +1,6 @@
 # Master-Plan
 
-> **Stand:** 2026-07-14 — **v1.7.7 Stable** (`--latest`): Scoring-Fairness & Praxis-Funde vom 13.07. — C25 ✅ Minus-Wortgrenzen (#755), F25 ✅ Wiedergaenger rollen-sensitiv (#754/#757 Stufe 1), F26 ✅ Beschreibung-zuerst (#756), F27 ✅ Elwosa-Datum (#752), H18 ✅ firma_kontext (#753), E18 ✅ dokument_text_setzen (#750 Teil 1). Offen Richtung v1.8: E19 Auto-OCR, I10 Komponenten-Framework (#751), Plugin-Plattform #504. **v1.8-Planungswelle 2026-07-14 abgeschlossen**: Architektur-Entwurf D1–D5 + Beta-Fahrplan in [Plan-Roadmap-v18](Plan-Roadmap-v18), Beta-Exit-Kriterium v1.8 unten definiert; beta.0-Schnitt = I10+E19 (Komponenten-Framework + Auto-OCR). **v1.8.0-beta.2 veroeffentlicht am 2026-07-14 (Prerelease)** — J1 ✅ (Ingest-API v1 + Pairing + Watch-Folder-Referenzplugin, [Plugins](Plugins)), C23 ✅ + B24 ✅ (Volltext-Snapshot + Nachhol-Step); davor beta.0/beta.1 (I10 ✅, E19 ✅, A21 ✅). 186 MCP-Tools, Schema v50 · Lebendiges Dokument.
+> **Stand:** 2026-07-14 — **v1.7.7 Stable** (`--latest`): Scoring-Fairness & Praxis-Funde vom 13.07. — C25 ✅ Minus-Wortgrenzen (#755), F25 ✅ Wiedergaenger rollen-sensitiv (#754/#757 Stufe 1), F26 ✅ Beschreibung-zuerst (#756), F27 ✅ Elwosa-Datum (#752), H18 ✅ firma_kontext (#753), E18 ✅ dokument_text_setzen (#750 Teil 1). Offen Richtung v1.8: E19 Auto-OCR, I10 Komponenten-Framework (#751), Plugin-Plattform #504. **v1.8-Planungswelle 2026-07-14 abgeschlossen**: Architektur-Entwurf D1–D5 + Beta-Fahrplan in [Plan-Roadmap-v18](Plan-Roadmap-v18), Beta-Exit-Kriterium v1.8 unten definiert; beta.0-Schnitt = I10+E19 (Komponenten-Framework + Auto-OCR). **v1.8.0-beta.3 veroeffentlicht am 2026-07-14 (Prerelease)** — J2 ✅ (Thunderbird-Add-on) + J4.1 ✅ (ics-Export gehaertet + MCP-Tool); davor beta.2 (J1 ✅ Ingest-API + Pairing, C23/B24 ✅ Snapshot, [Plugins](Plugins)) und beta.0/1 (I10 ✅, E19 ✅, A21 ✅). 187 MCP-Tools, Schema v50 · Lebendiges Dokument.
 >
 > **Arbeitsprinzip:** Master-Plan-First. Neue Ideen werden erst hier eingeordnet (mit Status ⬜ und ggf. Issue), dann nach Plan abgearbeitet — nicht ad-hoc gebaut und spaeter nachgezogen.
 >
@@ -384,9 +384,9 @@ Explizit User-Vorgabe: das soll als Plug-Ins kommen, nicht als Kern-Code.
 | Nr | Funktion | Issue | Wiki | Status |
 |---|---|---|---|---|
 | J1 | Plugin-Plattform (Capability-Manifest, Ingest-API v1, Pairing statt Code-Loading — Architektur D1–D4) | #504 | [Plugins](Plugins) | ✅ (v1.8.0-beta.2; API-v1-Freeze mit Stable = Beta-Exit Punkt 2) |
-| J2 | Thunderbird-Add-On "An PBP senden" | #478 | — | ⬜ |
+| J2 | Thunderbird-Add-On "An PBP senden" (MailExtension, Thread via Mehrfachauswahl, byte-treuer .eml-Transfer, Options-Seite mit Verbindungstest) | #478 | [Plugins](Plugins) | ✅ (v1.8.0-beta.3) |
 | J3 | Outlook-Office-Add-In "An PBP senden" | #480 | — | ⬜ |
-| J4 | Calendar-Sync (iCalendar-Export, optional CalDAV/Graph) | #481 | — | ⬜ |
+| J4 | Calendar-Sync: J4.1 ics-Export ✅ (Basis #310, beta.3: RFC-5545-Escaping/Folding + MCP-Tool `termine_ics_exportieren`); J4.2 CalDAV + J4.3 Graph opportunistisch | #481 | [Plugins](Plugins) | 🟨 (J4.1 ✅ v1.8.0-beta.3) |
 | J5 | Newsletter-Ingest (StepStone/JobLeads/freelance.de/LinkedIn/XING) | #525 | — | ⬜ |
 | J6 | Interview-Training-Arc (eigener PBP-Bereich) | #452 | — | ⬜ |
 | J7 | Community-Tagesimpulse (User koennen Sprueche beisteuern) | #513 | — | ⬜ |

@@ -9,7 +9,7 @@
 
 ## Status-Zusammenfassung
 
-**beta.0–beta.2 sind veroeffentlicht (2026-07-14):** I10 + E19 + A21 ✅ (beta.0/1), **J1 + C23 + B24 ✅ (beta.2)** — Doku: [Plugins](Plugins). Naechste Feature-Beta: J2 Thunderbird + J4.1 ics. v1.7.7 ist Stable — v1.8 laeuft als Beta-Linie
+**beta.0–beta.3 sind veroeffentlicht (2026-07-14):** I10 + E19 + A21 ✅ (beta.0/1), J1 + C23 + B24 ✅ (beta.2), **J2 + J4.1 ✅ (beta.3)** — Doku: [Plugins](Plugins). Naechste Feature-Beta laut Fahrplan: J5 Newsletter-Ingest. v1.7.7 ist Stable — v1.8 laeuft als Beta-Linie
 (GitHub-**Prerelease**, `--latest` bleibt auf v1.7.7). Erster Schritt war die
 **Planungswelle 2026-07-14** (dieses Dokument + [Master-Plan-Optimierung](Master-Plan-Optimierung)
 Abschnitt v1.8): erst Architektur festziehen, dann beta.0 schneiden.
@@ -80,7 +80,7 @@ Code-Plugin. Die User-Vorgabe „als Plug-Ins, nicht Kern-Code" zielt auf die
 |---|---|---|
 | **beta.0** ✅ 2026-07-14 | **Komponenten-Framework + Auto-OCR end-to-end**: Schema v49 (`components`-Status), Registry, REST+MCP-Tools (185), Settings-Tab „Erweiterungen", On-Demand-Angebot beim Scan-PDF-Import, Tesseract als erste Komponente (+deu-Sprachpaket automatisch), `dokument_ocr_ausfuehren`, Deinstaller entfernt Komponenten mit; Beipack: PII-Altbestand-Sweep | I10 (#751) ✅, E19 (#750-T2) ✅, A21 (#758) ✅ |
 | **beta.2** ✅ 2026-07-14 (Tag beta.2; „beta.1" war der PDFium-Hotfix) | **Ingest-API v1 + Pairing**: `/api/v1/ingest/ping|email|job`, Manifest-Format (^1-Semver), API-Key sha256 + Einmal-Anzeige + Widerruf in „Erweiterungen", Referenz-Plugin Watch-Folder (deckt J2.3-Alternative ab), MCP `plugins_anzeigen`; parallel Daten-Haertung: Volltext-Snapshot (C23) + Nachhol-Step (B24), Schema v50. Doku: [Plugins](Plugins) | J1.1–J1.6 (#504) ✅, C23 (#687) ✅, B24 (#688) ✅ |
-| **beta.2** | **Erste echte Integrationen**: Thunderbird-Add-on „An PBP senden" (Thread-Upload), iCalendar-Export `.ics` | J2 (#478), J4.1 (#481) |
+| **beta.3** ✅ 2026-07-14 | **Erste echte Integrationen**: Thunderbird-Add-on „An PBP senden" (`plugins/thunderbird-pbp/`, Thread via Mehrfachauswahl, byte-treu, Options+Ping); ics-Export RFC-5545-gehaertet (Escaping+Folding, `services/ics_service.py`) + MCP `termine_ics_exportieren` | J2 (#478) ✅, J4.1 (#481) ✅ |
 | **beta.3** | **Newsletter-Ingest** (Sender-/Subject-Lernen + Extraktion via Lokale KI ueber die Ingest-API) | J5 (#525) |
 | danach | **Kern-Wellen nach User-Prio** — Welle B: Playwright-Komponente + Claude-Handoff + Custom-Sources; Welle F: Elwosa-Live + Empfehlungs-Kanal + Pre-Flight-Schaetzung; Welle D: Referenzen + Interview-Arc; Welle J8 zuletzt. Opportunistisch: J3 Outlook, J4.2/4.3 CalDAV/Graph, J7 Community. Volltabelle: [Master-Plan → Naechste Schritte](Master-Plan) | #656 #735 #627 · #669 #714 #632 · #740 #452 · #718 #716 #717 · #480 #481 #513 |
 
@@ -105,9 +105,9 @@ Win11-24H2 verifiziert, Deinstaller-Symmetrie (#739-Anschluss), Migrations-Gener
 
 | Sub | Funktion | Issue | Status |
 |---|---|---|---|
-| J2.1 | Thunderbird-WebExtension "An PBP senden" | #478 | ⬜ |
-| J2.2 | Thread-Upload (komplette Konversation, nicht nur einzelne Mail) | #478 | ⬜ |
-| J2.3 | Alternativen evaluiert: Watch-Folder / IMAP-Polling / BCC | #478 | ⬜ |
+| J2.1 | Thunderbird-MailExtension "An PBP senden" (Kontextmenue in der Nachrichtenliste) | #478 | ✅ (beta.3) |
+| J2.2 | Thread-Upload: Mehrfachauswahl der Thread-Nachrichten -> jede geht einzeln an die Ingest-API, PBP matcht sie auf dieselbe Bewerbung | #478 | ✅ (beta.3) |
+| J2.3 | Alternativen: Watch-Folder geliefert (beta.2, Drag&Drop aus TB); IMAP-Polling/BCC bewusst nicht — Add-on + Ordner decken die Faelle | #478 | ✅ (beta.2/3) |
 
 ## J3 — Outlook-Office-Add-In
 
@@ -121,7 +121,7 @@ Win11-24H2 verifiziert, Deinstaller-Symmetrie (#739-Anschluss), Migrations-Gener
 
 | Sub | Funktion | Issue | Status |
 |---|---|---|---|
-| J4.1 | iCalendar-Export (`.ics`) — eigene PBP-Termine zu OS-Kalender | #481 | ⬜ |
+| J4.1 | iCalendar-Export (`.ics`) — Basis seit #310; beta.3: RFC-5545-Escaping+Folding (`ics_service.py`) + MCP-Tool `termine_ics_exportieren` | #481 | ✅ (beta.3) |
 | J4.2 | CalDAV-Client (Apple/Google/Nextcloud-Kalender) | #481 | ⬜ |
 | J4.3 | Microsoft-Graph-Sync (Outlook 365) | #481 | ⬜ |
 

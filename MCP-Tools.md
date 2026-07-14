@@ -1,10 +1,10 @@
-# MCP-Tools — Die 186 Werkzeuge von PBP (Stand v1.8.0-beta.2; Stable v1.7.7: 181)
+# MCP-Tools — Die 187 Werkzeuge von PBP (Stand v1.8.0-beta.3; Stable v1.7.7: 181)
 
 ## Was ist MCP?
 
 Das **Model Context Protocol (MCP)** ist ein offener Standard, der es
 KI-Assistenten wie Claude ermoeglicht, auf lokale Werkzeuge und
-Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **186
+Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **187
 spezialisierten Tools** auszustatten — von der Profilverwaltung ueber
 die Jobsuche bis hin zum Bewerbungs-Tracking.
 
@@ -25,12 +25,12 @@ PBP teilt seine Tools in 11 Domain-Module auf (Stand v1.7.5):
 | **profil** | 23 | Profil-Verwaltung, Skills mit Zeitraeumen, Cluster, Projekt-Volltext, Umlaut-Reparatur |
 | **kontakte** | 14 | Recruiter, Hiring Manager, Kategorien |
 | **suche** | 13 | Suchprofile, Suchkriterien (inkl. Minus-Keywords), Ablehnungsgruende, Blacklist |
-| **export_tools** | 7 | PDF/DOCX/ZIP/Bericht-Export |
+| **export_tools** | 8 | PDF/DOCX/ZIP/Bericht-Export, ics-Kalender |
 | **elwosa** | 6 | Live-Statusanzeige der lokalen AI |
 | **tasks** | 4 | TODOs pro Bewerbung |
 | **workflows** | 3 | Workflow-Starter und Erfassung |
 
-> Summe: **186** registrierte Tools (verifiziert via
+> Summe: **187** registrierte Tools (verifiziert via
 > `test_mcp_registry.py`). Die Diagnose-/System-Tools (`pbp_capabilities`,
 > `pbp_diagnose`, `pbp_mcp_diagnose`, `pbp_grenze_melden`) sind im
 > `analyse`-Modul mitgezaehlt.
@@ -309,6 +309,8 @@ Tool.
 
 ## Neu in v1.8.0-beta.2
 
+- `termine_ics_exportieren()` (#481 J4.1, beta.3) — alle geplanten
+  Termine als RFC-5545-feste .ics-Datei in den Export-Ordner.
 - `plugins_anzeigen()` (#504 J1) — gekoppelte Plugins mit Capabilities
   und letztem Ingest; Kopplung/Widerruf bewusst nur in der UI
   (Einstellungen → Erweiterungen). Details: [Plugins](Plugins).
