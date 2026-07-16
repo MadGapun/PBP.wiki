@@ -1,10 +1,10 @@
-# MCP-Tools — Die 187 Werkzeuge von PBP (Stand v1.8.0-beta.3; Stable v1.7.7: 181)
+# MCP-Tools — Die 189 Werkzeuge von PBP (Stand v1.8.0-beta.4; Stable v1.7.7: 181)
 
 ## Was ist MCP?
 
 Das **Model Context Protocol (MCP)** ist ein offener Standard, der es
 KI-Assistenten wie Claude ermoeglicht, auf lokale Werkzeuge und
-Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **187
+Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **189
 spezialisierten Tools** auszustatten — von der Profilverwaltung ueber
 die Jobsuche bis hin zum Bewerbungs-Tracking.
 
@@ -20,7 +20,7 @@ PBP teilt seine Tools in 11 Domain-Module auf (Stand v1.7.5):
 | **bewerbungen** | 31 | Lifecycle, Status, Notizen, Nachfass, TODOs, Firmen-Kontext |
 | **analyse** | 31 | Fit, Keyword, Gehalt, Stilarchiv, Patterns, Diagnose, Telemetrie |
 | **jobs** | 26 | Stellen-Verwaltung, Scoring, Refetch, Reaktivieren, Wiedergaenger |
-| **dokumente** | 24 | Upload, Auto-Klassifikation, Lifecycle, Routing, OCR-Nachtrag, Auto-OCR |
+| **dokumente** | 26 | Upload, Auto-Klassifikation, Lifecycle, Routing, OCR, Newsletter-Ingest |
 | **komponenten** | 4 | Erweiterungen: Komponenten-Status/Install (Zustimmungs-Pflicht)/Pfad + gekoppelte Plugins |
 | **profil** | 23 | Profil-Verwaltung, Skills mit Zeitraeumen, Cluster, Projekt-Volltext, Umlaut-Reparatur |
 | **kontakte** | 14 | Recruiter, Hiring Manager, Kategorien |
@@ -30,7 +30,7 @@ PBP teilt seine Tools in 11 Domain-Module auf (Stand v1.7.5):
 | **tasks** | 4 | TODOs pro Bewerbung |
 | **workflows** | 3 | Workflow-Starter und Erfassung |
 
-> Summe: **187** registrierte Tools (verifiziert via
+> Summe: **189** registrierte Tools (verifiziert via
 > `test_mcp_registry.py`). Die Diagnose-/System-Tools (`pbp_capabilities`,
 > `pbp_diagnose`, `pbp_mcp_diagnose`, `pbp_grenze_melden`) sind im
 > `analyse`-Modul mitgezaehlt.
@@ -309,6 +309,9 @@ Tool.
 
 ## Neu in v1.8.0-beta.2
 
+- `newsletter_quelle_markieren(dokument_id)` / `newsletter_verarbeiten(dokument_id)`
+  (#525 J5, beta.4) — Job-Newsletter als Quelle lernen bzw. Stellen
+  daraus in den Pool uebernehmen (KI-frei, Ollama nur Fallback).
 - `termine_ics_exportieren()` (#481 J4.1, beta.3) — alle geplanten
   Termine als RFC-5545-feste .ics-Datei in den Export-Ordner.
 - `plugins_anzeigen()` (#504 J1) — gekoppelte Plugins mit Capabilities

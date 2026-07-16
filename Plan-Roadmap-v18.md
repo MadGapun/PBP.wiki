@@ -9,7 +9,7 @@
 
 ## Status-Zusammenfassung
 
-**beta.0–beta.3 sind veroeffentlicht (2026-07-14):** I10 + E19 + A21 ✅ (beta.0/1), J1 + C23 + B24 ✅ (beta.2), **J2 + J4.1 ✅ (beta.3)** — Doku: [Plugins](Plugins). Naechste Feature-Beta laut Fahrplan: J5 Newsletter-Ingest. v1.7.7 ist Stable — v1.8 laeuft als Beta-Linie
+**beta.0–beta.4 sind veroeffentlicht (2026-07-14):** I10 + E19 + A21 ✅ (beta.0/1), J1 + C23 + B24 ✅ (beta.2), J2 + J4.1 ✅ (beta.3), **J5 ✅ (beta.4)** — alle J-Feature-Betas des Fahrplans geliefert; Doku: [Plugins](Plugins). Weiter geht es mit den Kern-Wellen (B/F/D/J8) nach User-Prio. v1.7.7 ist Stable — v1.8 laeuft als Beta-Linie
 (GitHub-**Prerelease**, `--latest` bleibt auf v1.7.7). Erster Schritt war die
 **Planungswelle 2026-07-14** (dieses Dokument + [Master-Plan-Optimierung](Master-Plan-Optimierung)
 Abschnitt v1.8): erst Architektur festziehen, dann beta.0 schneiden.
@@ -81,7 +81,7 @@ Code-Plugin. Die User-Vorgabe „als Plug-Ins, nicht Kern-Code" zielt auf die
 | **beta.0** ✅ 2026-07-14 | **Komponenten-Framework + Auto-OCR end-to-end**: Schema v49 (`components`-Status), Registry, REST+MCP-Tools (185), Settings-Tab „Erweiterungen", On-Demand-Angebot beim Scan-PDF-Import, Tesseract als erste Komponente (+deu-Sprachpaket automatisch), `dokument_ocr_ausfuehren`, Deinstaller entfernt Komponenten mit; Beipack: PII-Altbestand-Sweep | I10 (#751) ✅, E19 (#750-T2) ✅, A21 (#758) ✅ |
 | **beta.2** ✅ 2026-07-14 (Tag beta.2; „beta.1" war der PDFium-Hotfix) | **Ingest-API v1 + Pairing**: `/api/v1/ingest/ping|email|job`, Manifest-Format (^1-Semver), API-Key sha256 + Einmal-Anzeige + Widerruf in „Erweiterungen", Referenz-Plugin Watch-Folder (deckt J2.3-Alternative ab), MCP `plugins_anzeigen`; parallel Daten-Haertung: Volltext-Snapshot (C23) + Nachhol-Step (B24), Schema v50. Doku: [Plugins](Plugins) | J1.1–J1.6 (#504) ✅, C23 (#687) ✅, B24 (#688) ✅ |
 | **beta.3** ✅ 2026-07-14 | **Erste echte Integrationen**: Thunderbird-Add-on „An PBP senden" (`plugins/thunderbird-pbp/`, Thread via Mehrfachauswahl, byte-treu, Options+Ping); ics-Export RFC-5545-gehaertet (Escaping+Folding, `services/ics_service.py`) + MCP `termine_ics_exportieren` | J2 (#478) ✅, J4.1 (#481) ✅ |
-| **beta.3** | **Newsletter-Ingest** (Sender-/Subject-Lernen + Extraktion via Lokale KI ueber die Ingest-API) | J5 (#525) |
+| **beta.4** ✅ 2026-07-14 | **Newsletter-Ingest**: Erkennung (Portal-Sender/Betreff/gelernte Quellen, Schema v51), KI-freie Link-Extraktion (StepStone/LinkedIn/XING/Indeed/Arbeitsagentur/freelance.de/JobLeads, Tracking-Param-Dedup), Ollama nur als Fallback, Auto-Uebernahme beim Eingang + Archivierung der Mail, `newsletter_quelle_markieren`/`newsletter_verarbeiten` | J5 (#525) ✅ |
 | danach | **Kern-Wellen nach User-Prio** — Welle B: Playwright-Komponente + Claude-Handoff + Custom-Sources; Welle F: Elwosa-Live + Empfehlungs-Kanal + Pre-Flight-Schaetzung; Welle D: Referenzen + Interview-Arc; Welle J8 zuletzt. Opportunistisch: J3 Outlook, J4.2/4.3 CalDAV/Graph, J7 Community. Volltabelle: [Master-Plan → Naechste Schritte](Master-Plan) | #656 #735 #627 · #669 #714 #632 · #740 #452 · #718 #716 #717 · #480 #481 #513 |
 
 Beta-Exit-Kriterium v1.8: siehe [Master-Plan](Master-Plan) (eigene Sektion) —
@@ -129,10 +129,10 @@ Win11-24H2 verifiziert, Deinstaller-Symmetrie (#739-Anschluss), Migrations-Gener
 
 | Sub | Funktion | Issue | Status |
 |---|---|---|---|
-| J5.1 | User markiert Mail einmal als "Job-Newsletter von <Source>" | #525 | ⬜ |
-| J5.2 | System lernt Sender + Subject-Muster | #525 | ⬜ |
-| J5.3 | Newsletter-Stellen-Extraktion via Lokale AI | #525 | ⬜ |
-| J5.4 | Quellen: StepStone-Newsletter, JobLeads, freelance.de-Newsletter, LinkedIn-Job-Alerts, XING-Job-Alerts | #525 | ⬜ |
+| J5.1 | `newsletter_quelle_markieren`: Mail einmal markieren, Quelle wird gelernt + direkt verarbeitet | #525 | ✅ (beta.4) |
+| J5.2 | Lern-Mechanik: Sender-Domain + Betreff-Prefix in `newsletter_sources` (Schema v51), Erkennung beim Eingang | #525 | ✅ (beta.4) |
+| J5.3 | Extraktion: Ebene 0 KI-frei (Portal-Link-Muster + Titel/Firma aus Linktext); Ollama NUR als Fallback bei leerem Ebene-0-Ergebnis (TaskKind extract_newsletter_jobs) | #525 | ✅ (beta.4) |
+| J5.4 | Portale eingebaut: StepStone, LinkedIn-Alerts, XING, Indeed, Arbeitsagentur, freelance.de, JobLeads; Rest per Lern-Mechanik | #525 | ✅ (beta.4) |
 
 ## J6 — Interview-Training-Arc
 

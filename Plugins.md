@@ -42,6 +42,17 @@ Mails aus Thunderbird einfach per Drag&Drop in den Ordner ziehen.
 python watch_folder.py --ordner "C:/PBP-Eingang" --api-key pbp_DEIN_KEY
 ```
 
+### Newsletter-Ingest (seit beta.4)
+
+Job-Newsletter (StepStone, LinkedIn-Alerts, XING, Indeed, Arbeitsagentur,
+freelance.de, JobLeads) werden beim Eingang automatisch erkannt — egal ob
+per Upload, Thunderbird-Add-on oder Watch-Folder. Die enthaltenen Stellen
+landen im Pool (Quelle `newsletter:<Portal>`), die Mail wird archiviert.
+Unbekannte Quellen einmal markieren: in Claude
+`newsletter_quelle_markieren(dokument_id)` — ab dann automatisch.
+Die Stellen erscheinen zunaechst als „unbewertet"; die Beschreibungen
+laedt der Auto-Refetch nach.
+
 ## Fuer Entwickler: eigene Plugins
 
 **Manifest** (`pbp-plugin.json`):
