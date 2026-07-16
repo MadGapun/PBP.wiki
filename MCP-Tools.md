@@ -1,10 +1,10 @@
-# MCP-Tools — Die 189 Werkzeuge von PBP (Stand v1.8.0-beta.4; Stable v1.7.7: 181)
+# MCP-Tools — Die 194 Werkzeuge von PBP (Stand v1.8.0-beta.5; Stable v1.7.7: 181)
 
 ## Was ist MCP?
 
 Das **Model Context Protocol (MCP)** ist ein offener Standard, der es
 KI-Assistenten wie Claude ermoeglicht, auf lokale Werkzeuge und
-Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **189
+Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **194
 spezialisierten Tools** auszustatten — von der Profilverwaltung ueber
 die Jobsuche bis hin zum Bewerbungs-Tracking.
 
@@ -30,7 +30,7 @@ PBP teilt seine Tools in 11 Domain-Module auf (Stand v1.7.5):
 | **tasks** | 4 | TODOs pro Bewerbung |
 | **workflows** | 3 | Workflow-Starter und Erfassung |
 
-> Summe: **189** registrierte Tools (verifiziert via
+> Summe: **194** registrierte Tools (verifiziert via
 > `test_mcp_registry.py`). Die Diagnose-/System-Tools (`pbp_capabilities`,
 > `pbp_diagnose`, `pbp_mcp_diagnose`, `pbp_grenze_melden`) sind im
 > `analyse`-Modul mitgezaehlt.
@@ -309,6 +309,11 @@ Tool.
 
 ## Neu in v1.8.0-beta.2
 
+- `quelle_handoff(quelle, keyword, ort)` / `quellen_langzeit_auswertung(tage)`
+  (#735 B25, beta.5) — Browser-Recherche fuer blockierte Quellen +
+  Zeitachsen-Auswertung der Lauf-Historie.
+- `custom_quelle_hinzufuegen/anzeigen/loeschen` (#627 B16, beta.5) —
+  eigene Karriereseiten als Handoff-Quellen mit Health-Ping.
 - `newsletter_quelle_markieren(dokument_id)` / `newsletter_verarbeiten(dokument_id)`
   (#525 J5, beta.4) — Job-Newsletter als Quelle lernen bzw. Stellen
   daraus in den Pool uebernehmen (KI-frei, Ollama nur Fallback).
