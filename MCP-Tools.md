@@ -1,10 +1,10 @@
-# MCP-Tools — Die 194 Werkzeuge von PBP (Stand v1.8.0-beta.5; Stable v1.7.7: 181)
+# MCP-Tools — Die 196 Werkzeuge von PBP (Stand v1.8.0-beta.8; Stable v1.7.9: 183)
 
 ## Was ist MCP?
 
 Das **Model Context Protocol (MCP)** ist ein offener Standard, der es
 KI-Assistenten wie Claude ermoeglicht, auf lokale Werkzeuge und
-Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **194
+Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **196
 spezialisierten Tools** auszustatten — von der Profilverwaltung ueber
 die Jobsuche bis hin zum Bewerbungs-Tracking.
 
@@ -19,7 +19,7 @@ PBP teilt seine Tools in 11 Domain-Module auf (Stand v1.7.5):
 |---|---|---|
 | **bewerbungen** | 31 | Lifecycle, Status, Notizen, Nachfass, TODOs, Firmen-Kontext |
 | **analyse** | 31 | Fit, Keyword, Gehalt, Stilarchiv, Patterns, Diagnose, Telemetrie |
-| **jobs** | 26 | Stellen-Verwaltung, Scoring, Refetch, Reaktivieren, Wiedergaenger |
+| **jobs** | 28 | Stellen-Verwaltung, Scoring, Refetch, Reaktivieren, Wiedergaenger, Bestands-Heilung |
 | **dokumente** | 26 | Upload, Auto-Klassifikation, Lifecycle, Routing, OCR, Newsletter-Ingest |
 | **komponenten** | 4 | Erweiterungen: Komponenten-Status/Install (Zustimmungs-Pflicht)/Pfad + gekoppelte Plugins |
 | **profil** | 23 | Profil-Verwaltung, Skills mit Zeitraeumen, Cluster, Projekt-Volltext, Umlaut-Reparatur |
@@ -30,10 +30,20 @@ PBP teilt seine Tools in 11 Domain-Module auf (Stand v1.7.5):
 | **tasks** | 4 | TODOs pro Bewerbung |
 | **workflows** | 3 | Workflow-Starter und Erfassung |
 
-> Summe: **194** registrierte Tools (verifiziert via
+> Summe: **196** registrierte Tools (verifiziert via
 > `test_mcp_registry.py`). Die Diagnose-/System-Tools (`pbp_capabilities`,
 > `pbp_diagnose`, `pbp_mcp_diagnose`, `pbp_grenze_melden`) sind im
 > `analyse`-Modul mitgezaehlt.
+
+### Bestands-Heilung (v1.7.9 / v1.8.0-beta.8)
+
+Zwei idempotente Reparatur-Tools. Beide laufen per Default als **Vorschau**
+(`dry_run=True`) — erst ansehen, dann mit `dry_run=False` anwenden.
+
+| Tool | Was es tut |
+|---|---|
+| `stellen_urls_heilen(dry_run, nur_aktive)` | Setzt `is_search_url` anhand der tatsaechlichen URL neu — in **beiden** Richtungen, also auch zurueck auf „Detail", wenn eine echte Anzeigen-URL nachgetragen wurde (sonst bleibt `stellenbeschreibung_nachladen` dauerhaft blockiert). Bei leerer URL wird eine gezielte Such-URL nachgetragen und ehrlich als solche markiert. Quellen ohne Such-Muster kommen als `nicht_heilbar` zurueck. **Grenze:** echte Detail-URLs lassen sich nicht rekonstruieren — die Portal-IDs wurden nie gespeichert (#763) |
+| `bewerbungs_stellen_abgleichen(dry_run)` | Bringt `applications.job_hash` und die `application_jobs`-Verknuepfungstabelle wieder zusammen: fehlende Verknuepfung, leerer `job_hash`, Divergenz nach dem Umhaengen, nicht normalisierte Primaer-Markierung und verwaiste Zeilen (#764) |
 
 ## Tools nach Funktion (Auswahl der wichtigsten)
 

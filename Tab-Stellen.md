@@ -87,6 +87,69 @@ Claude:
 
 Mehr Details: [Stellen-Qualitaet](Stellen-Qualitaet).
 
+### Bestand auf einen Schlag heilen (v1.7.9, #763)
+
+Der Fix von damals wirkte nur auf **neue** Suchlaeufe — alte Stellen blieben
+falsch markiert. Seit v1.7.9 gibt es dafuer ein eigenes Tool:
+
+> *„Heile die URLs im Bestand."*
+
+Claude ruft `stellen_urls_heilen()` — erst als **Vorschau**. Das Tool
+
+- setzt `is_search_url` neu, in **beiden** Richtungen: eine nachtraeglich
+  eingetragene echte Anzeigen-URL wird wieder freigegeben, sonst bliebe das
+  Nachladen der Beschreibung dauerhaft blockiert
+- traegt bei komplett leerer URL eine gezielte Such-URL nach und markiert sie
+  ehrlich als Suchseite
+- meldet Stellen, deren Quelle kein Such-Muster hat, als `nicht_heilbar` —
+  statt sie still leer zu lassen
+
+Passt die Vorschau, sagst du „anwenden" und Claude ruft es mit
+`dry_run=False`. Ein zweiter Lauf findet nichts mehr.
+
+**Was das Tool NICHT kann:** die echte Detail-URL zurueckholen. Die Portal-IDs
+wurden beim Speichern nie mitgeschrieben — sie sind nicht rekonstruierbar. Was
+bleibt, ist eine gute Trefferliste plus der ehrliche Hinweis darauf.
+
+## Jede Stelle braucht einen Anker (v1.7.9, #766)
+
+Eine Stelle ohne Weg zur Original-Ausschreibung ist wertlos: du kannst dich
+nicht bewerben, den Text nicht nachladen und der Score bleibt unbelastbar.
+Deshalb prueft PBP auf **drei Anker** — mindestens einer muss da sein:
+
+| Anker | Woher |
+|---|---|
+| **Detail-URL** | Der Idealfall: direkter Link auf die Anzeige |
+| **Dokument** | Die Anzeige als PDF, Screenshot oder Recruiter-Mail an der Bewerbung |
+| **Ansprechpartner** | Name, E-Mail oder Telefon — bei Vermittlern mit unbekanntem Endkunden oft das Einzige, was es gibt |
+
+Zwei Dinge zaehlen bewusst **nicht** als Anker:
+
+- eine **Such-URL** — die fuehrt auf eine Trefferliste, nicht auf die Anzeige
+- eine **lange Beschreibung**, die in Wahrheit eine Zusammenfassung ist. Genau
+  das ist die Falle: eine Notiz liest sich wie eine Anzeige, aber Anschreiben
+  und Lebenslauf wuerden dann gegen die Zusammenfassung optimiert statt gegen
+  die echten Anforderungen.
+
+### Was Claude fuer dich macht
+
+Legt Claude eine Stelle ohne Anker an, kommt eine Warnung zurueck — die Stelle
+wird trotzdem angelegt (deine Eingaben gehen nie verloren), aber der Zustand
+wird benannt. In `stellen_anzeigen` sind solche Stellen markiert.
+
+**Recruiter-Kontakt gleich mitgeben:**
+
+> *„Leg die Stelle an — Ansprechpartner ist Frau Muster, m.muster@example.com."*
+
+Claude ruft `stelle_manuell_anlegen(..., kontakt_name=..., kontakt_email=...)`.
+Der Kontakt wird angelegt, mit der Stelle verknuepft und zaehlt als Anker.
+
+**Ankerlose Stellen finden:**
+
+> *„Welche Stellen kann ich gar nicht verfolgen?"*
+
+`stellen_anzeigen()` weist sie mit `ohne_anker` aus und nennt die Gesamtzahl.
+
 ## Pin / Unpin
 
 Besonders interessante Stellen kannst du **pinnen**. Gepinnte Stellen

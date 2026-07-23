@@ -122,6 +122,44 @@ wird mit Status `recruiter_anfrage` angelegt und kann via
 `bewerbung_zu_anfrage_konvertieren` umgewandelt werden, wenn du
 tatsaechlich antrittst.
 
+## Welcher Link fuehrt zur Anzeige? (v1.7.9, #765/#764)
+
+In der Bewerbungs-Timeline standen frueher **zwei Buttons mit derselben
+Beschriftung** „Stellenanzeige oeffnen" — einer im Bewerbungsblock, einer im
+Stellendetail-Block darunter — die auf **verschiedene** URLs zeigten. Welcher
+der richtige war, liess sich nicht erkennen; einer fuehrte teils auf eine tote
+Anzeige.
+
+Seit v1.7.9 gilt:
+
+- **Gleiche URL** → genau **ein** Link.
+- **Verschiedene URLs** → beide, aber eindeutig beschriftet:
+  „**Anzeige zum Bewerbungszeitpunkt**" (was beim Erfassen hinterlegt wurde)
+  und „**Aktuelle Ausschreibung**" (die aktuell verknuepfte Stelle, z. B. nach
+  einem Repost).
+- **Keine URL** → ein sichtbarer Hinweis statt eines leeren Felds.
+- **Nur eine Suchseite** → sie wird als solche benannt, nicht als Anzeige
+  ausgegeben.
+
+### Warum die beiden Links auseinanderliefen
+
+Dahinter steckte ein echter Datenfehler (#764): PBP fuehrt Bewerbung↔Stelle in
+einer Verknuepfungstabelle, hielt aber zusaetzlich eine alte Einzelspalte. Wer
+eine Bewerbung auf einen Repost **umhaengte**, aktualisierte nur die Tabelle —
+die Oberflaeche las die alte Spalte und zeigte weiter die veraltete Stelle mit
+altem Score. Seit v1.7.9 ist die Verknuepfungstabelle fuehrend und die alte
+Spalte wird automatisch mitgezogen.
+
+### Was Claude fuer dich macht
+
+> *„Gleich die Bewerbungs-Verknuepfungen ab."*
+
+Claude ruft `bewerbungs_stellen_abgleichen()` — erst als Vorschau. Das Tool
+findet fehlende Verknuepfungen, leere Verweise, Divergenzen nach dem Umhaengen
+und verwaiste Eintraege. Passt die Vorschau, mit `dry_run=False` anwenden.
+Danach zeigen Oberflaeche und `bewerbung_stellen_anzeigen()` garantiert
+dieselbe Stelle.
+
 ## Kontakte verknuepfen
 
 Pro Bewerbung kannst du Recruiter, Hiring Manager, Inhouse-Empfehler
