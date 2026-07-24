@@ -160,6 +160,22 @@ und verwaiste Eintraege. Passt die Vorschau, mit `dry_run=False` anwenden.
 Danach zeigen Oberflaeche und `bewerbung_stellen_anzeigen()` garantiert
 dieselbe Stelle.
 
+## Netzwerk-Bewerbungen und Arbeitgeber-Ausfall (v1.7.10, #779)
+
+Wer ueber einen persoenlichen Kontakt in einen Prozess kommt, ueberspringt
+oft den Status „beworben" — frueher fiel so eine Bewerbung komplett aus der
+Statistik (kein `applied_at`). Seit v1.7.10:
+
+- Statuswechsel, die eine Bewerbung voraussetzen (Interview, Angebot, …),
+  tragen das Datum automatisch aus dem aeltesten Timeline-Event nach.
+- Die Statistik weist Bewerbungen ohne Datum sichtbar aus
+  (`ausgeschlossen`-Block) statt sie still zu verschlucken;
+  `pbp_diagnose(auto_fix=True)` heilt den Bestand.
+- Neuer Status **„Arbeitgeber ausgefallen"** fuer Insolvenz,
+  Stellenstreichung oder Einstellungsstopp: zaehlt NICHT als Rueckzug,
+  und ein vorher vorliegendes Angebot bleibt in der Angebots-Quote.
+  Der Prozess endete ohne dein Zutun — die Statistik sagt das jetzt auch.
+
 ## Kontakte verknuepfen
 
 Pro Bewerbung kannst du Recruiter, Hiring Manager, Inhouse-Empfehler

@@ -1,10 +1,10 @@
-# MCP-Tools — Die 196 Werkzeuge von PBP (Stand v1.8.0-beta.8; Stable v1.7.9: 183)
+# MCP-Tools — Die 205 Werkzeuge von PBP (Stand v1.8.0-beta.9; Stable v1.7.10: 192)
 
 ## Was ist MCP?
 
 Das **Model Context Protocol (MCP)** ist ein offener Standard, der es
 KI-Assistenten wie Claude ermoeglicht, auf lokale Werkzeuge und
-Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **196
+Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **205
 spezialisierten Tools** auszustatten — von der Profilverwaltung ueber
 die Jobsuche bis hin zum Bewerbungs-Tracking.
 
@@ -30,7 +30,7 @@ PBP teilt seine Tools in 11 Domain-Module auf (Stand v1.7.5):
 | **tasks** | 4 | TODOs pro Bewerbung |
 | **workflows** | 3 | Workflow-Starter und Erfassung |
 
-> Summe: **196** registrierte Tools (verifiziert via
+> Summe: **205** registrierte Tools (verifiziert via
 > `test_mcp_registry.py`). Die Diagnose-/System-Tools (`pbp_capabilities`,
 > `pbp_diagnose`, `pbp_mcp_diagnose`, `pbp_grenze_melden`) sind im
 > `analyse`-Modul mitgezaehlt.
@@ -44,6 +44,19 @@ Zwei idempotente Reparatur-Tools. Beide laufen per Default als **Vorschau**
 |---|---|
 | `stellen_urls_heilen(dry_run, nur_aktive)` | Setzt `is_search_url` anhand der tatsaechlichen URL neu — in **beiden** Richtungen, also auch zurueck auf „Detail", wenn eine echte Anzeigen-URL nachgetragen wurde (sonst bleibt `stellenbeschreibung_nachladen` dauerhaft blockiert). Bei leerer URL wird eine gezielte Such-URL nachgetragen und ehrlich als solche markiert. Quellen ohne Such-Muster kommen als `nicht_heilbar` zurueck. **Grenze:** echte Detail-URLs lassen sich nicht rekonstruieren — die Portal-IDs wurden nie gespeichert (#763) |
 | `bewerbungs_stellen_abgleichen(dry_run)` | Bringt `applications.job_hash` und die `application_jobs`-Verknuepfungstabelle wieder zusammen: fehlende Verknuepfung, leerer `job_hash`, Divergenz nach dem Umhaengen, nicht normalisierte Primaer-Markierung und verwaiste Zeilen (#764) |
+
+### Stabilisierungswelle v1.7.10 / beta.9 (#774, #778-#784)
+
+| Tool | Was es tut |
+|---|---|
+| `kalibrierung_backtest(modus)` | Suchkriterien gegen die eigene Historie testen — reine Schattenrechnung, persistiert nie. Schwellen-Vorschlag = niedrigster Bewerbungs-Score × 0,8; `modus='beide'` vergleicht klassisches Scoring mit dem IDF-Opt-in (#778) |
+| `suchperformance_auswerten()` | Bewerbungsquote je Quelle statt Trefferzahl — welche Quelle fuehrt wirklich zu Bewerbungen (#783) |
+| `kontakt_historie(suchbegriff)` | „Hier ist Frau …" → alle Vorgaenge zu einer Person, auch aus den Freitextfeldern des Altbestands (#780) |
+| `vermittler_historie(firma)` | Aggregation je Vermittler: Anfragen, Ausgaenge, Endkunden, Ansprechpartner, Zeitraum (#780) |
+| `erkenntnisse_ableiten(dry_run)` | Regelbasierte Erkenntnis-Kandidaten mit Evidenz + Konfidenz; nichts wird ohne Bestaetigung wirksam (#784) |
+| `erkenntnisse_anzeigen(filter)` / `erkenntnis_bestaetigen(id, ja)` | Kuratierung; Widersprochenes wird nie erneut vorgeschlagen (#784) |
+| `elwosa_fragen(frage)` | Frage an die lokale KI mit PBP-Kontext — Antwort ist eine Position, kein Fakt; Ausfall wird ehrlich gemeldet (#774) |
+| `elwosa_prompt_kopieren(zweck)` | Zeigt den vollen Elwosa-Prompt ohne Ausfuehrung — Debugging/Prompt-Entwicklung (#774) |
 
 ## Tools nach Funktion (Auswahl der wichtigsten)
 
