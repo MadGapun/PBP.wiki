@@ -10,6 +10,42 @@ LinkedIn und XING (Cookie-basiert) sowie einige Workday-Tenants
 > (24h/48h/72h/168h). So weisst du wo der Chrome-Extension-Workaround
 > noch gebraucht wird.
 
+## Wenn eine Quelle plötzlich nichts mehr liefert (Stand v1.7.11)
+
+Der häufigste Grund ist kein Bot-Block, sondern eine **abgeschaltete
+API-Version**. Im August 2026 traf das die Bundesagentur für Arbeit: Die
+Suche lief auf `pc/v4/jobs`, dieser Endpunkt antwortet seither mit
+HTTP 404. Da ausgerechnet diese Quelle die meisten Treffer liefert, fiel
+der größte Teil der automatischen Suche wochenlang aus.
+
+Seit v1.7.11 läuft die Suche auf **v6**. Die Detail-Abfrage (der
+Volltext einer Anzeige) bleibt bewusst auf **v4** — v5 und v6 antworten
+dort mit 403.
+
+### Warum das so lange unbemerkt blieb
+
+Der Health-Check prüfte **denselben** toten Endpunkt wie die Suche. Er
+meldete also konsistent dasselbe — nur eben beide falsch. Ein Prüfer, der
+dieselbe Adresse abfragt wie das Geprüfte, kann einen Ausfall nicht
+sichtbar machen; er bestätigt ihn nur. Beide zeigen jetzt auf dieselbe
+Version, und ein Test hält sie zusammen.
+
+Zusätzlich in Arbeit (#808): Der Health-Check wertet HTTP 200 pauschal
+als „lebt". Das ist zu wenig — eine migrierte Seite kann mit 200 und
+einer leeren HTML-Seite antworten, eine Firmen-Schnittstelle mit 200 und
+null Stellen. Künftig soll er prüfen, ob **plausibel Stellen** ankommen.
+
+### Was du selbst tun kannst
+
+Wenn eine Quelle verdächtig still ist:
+
+> *„Wie geht es meinen Quellen?"*
+
+Claude ruft `quellen_health_check()` und `scraper_diagnose()`. Meldet eine
+Quelle über Wochen 0 neue Treffer bei grünem Status, lohnt ein Blick in
+die API-Dokumentation des Anbieters — genau dieser Fall lag hier vor.
+
+
 ## Health-Stand 2026-06 (aus laufendem System)
 
 Stand der Quellen aus `scraper_diagnose`:
