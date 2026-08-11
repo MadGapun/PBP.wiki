@@ -449,6 +449,29 @@ Explizit User-Vorgabe: das soll als Plug-Ins kommen, nicht als Kern-Code.
 
 ---
 
+## Teil L — Sichtbarkeit & Aussendarstellung (Initiative 2026-08-11)
+
+Repo-Schaufenster fuer zwei Ziele: Nutzer im DACH-Raum gewinnen und als
+Karriere-Nachweis in 90 Sekunden ueberzeugen. Arbeit laeuft ausschliesslich
+ueber Issues + PRs (kein Direkt-Commit auf main). Auswahl-Entscheidungen
+(Einstiegs-Variante, Repo-Beschreibung, Topic-Liste, Social-Preview-Upload)
+liegen beim User. Harte Regel: Dateinamen unter `docs/screenshots/` bleiben
+unveraendert — das Profil-README des Users bindet sie per raw-URL ein.
+
+| Nr | Funktion | Issue | Wiki | Status |
+|---|---|---|---|---|
+| L1 | README-Einstieg: vier Ton-Varianten auf dem Anker „Bewerbungs-Helfer" (nuechtern / erzaehlend / plakativ / Originalsprache LinkedIn), Auswahl beim User | #834 | — | 🟨 (PR #835 offen, Auswahl steht aus) |
+| L2 | Musterprofile Bob und Anna in voller Tiefe (Stationen, STAR-Projekte, Skills, Bewerbungsverlauf mit Ausgang, Brueche), reproduzierbar als Seed-Modul | #840 | — | ⬜ |
+| L3 | Screenshots v1.7.12+ nur mit Musterdaten, Aufgaben-Ansicht neu, unter 200 KB; Dateinamen stabil | #841 | — | ⬜ |
+| L4 | README-Umbau: Produkt vor Installation, Hero + Galerie 4 + Rest eingeklappt, max 5 Badges, Changelog gekuerzt | #842 | — | ⬜ |
+| L5 | Repo-Metadaten: Social Preview 1280x640, Homepage=Wiki (gesetzt), Beschreibung + Topics als Entscheidungsvorlage | #843 | — | 🟨 |
+| L6 | docs/ aufgeraeumt: 21 interne Arbeitsdokumente nach docs/internal/ | #836 | — | 🟨 (PR #837 offen) |
+| L7 | README.en.md — englischer Einstieg, ehrliche DACH-Abgrenzung, Fork-Einladung | #838 | — | 🟨 (PR #839 offen) |
+| L8 | Deutsche Suchphrasen natuerlich im README-Fliesstext; Wiki-Startseite in Bewerber-Sprache | #844 | — | ⬜ |
+| L9 | elwosa.de-Vorbereitung: docs/assets/web/ (webtaugliche Bilder) + zentrale Textquelle docs/assets/texte.md | — | — | ⬜ |
+
+---
+
 ## Reihenfolge-Logik
 
 **Warum Datenbasis (A) und MCP-Layer (H) zuerst, dann Domains (B-G)?**
