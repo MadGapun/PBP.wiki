@@ -461,14 +461,14 @@ unveraendert — das Profil-README des Users bindet sie per raw-URL ein.
 | Nr | Funktion | Issue | Wiki | Status |
 |---|---|---|---|---|
 | L1 | README-Einstieg: vier Ton-Varianten auf dem Anker „Bewerbungs-Helfer" (nuechtern / erzaehlend / plakativ / Originalsprache LinkedIn), Auswahl beim User | #834 | — | 🟨 (PR #835 offen, Auswahl steht aus) |
-| L2 | Musterprofile Bob und Anna in voller Tiefe (Stationen, STAR-Projekte, Skills, Bewerbungsverlauf mit Ausgang, Brueche), reproduzierbar als Seed-Modul | #840 | — | ⬜ |
-| L3 | Screenshots v1.7.12+ nur mit Musterdaten, Aufgaben-Ansicht neu, unter 200 KB; Dateinamen stabil | #841 | — | ⬜ |
-| L4 | README-Umbau: Produkt vor Installation, Hero + Galerie 4 + Rest eingeklappt, max 5 Badges, Changelog gekuerzt | #842 | — | ⬜ |
-| L5 | Repo-Metadaten: Social Preview 1280x640, Homepage=Wiki (gesetzt), Beschreibung + Topics als Entscheidungsvorlage | #843 | — | 🟨 |
+| L2 | Musterprofile Bob und Anna in voller Tiefe (Stationen, STAR-Projekte, Skills, Bewerbungsverlauf mit Ausgang, Brueche), reproduzierbar als Seed-Modul | #840 | — | 🟨 (PR #845 offen; 9 neue Tests gruen) |
+| L3 | Screenshots v1.7.12+ nur mit Musterdaten, Aufgaben-Ansicht neu, unter 200 KB; Dateinamen stabil | #841 | — | 🟨 (PR #847 offen, stacked auf #845; Frontend-Bug-Fund #846) |
+| L4 | README-Umbau: Produkt vor Installation, Hero + Galerie 4 + Rest eingeklappt, max 5 Badges, Changelog gekuerzt | #842 | — | 🟨 (PR #849 offen, stacked auf #847; Einstiegs-Block wartet auf #834-Auswahl) |
+| L5 | Repo-Metadaten: Social Preview 1280x640, Homepage=Wiki (gesetzt), Beschreibung + Topics als Entscheidungsvorlage | #843 | — | 🟨 (PR #848 offen; Beschreibung/Topics/Upload beim User) |
 | L6 | docs/ aufgeraeumt: 21 interne Arbeitsdokumente nach docs/internal/ | #836 | — | 🟨 (PR #837 offen) |
 | L7 | README.en.md — englischer Einstieg, ehrliche DACH-Abgrenzung, Fork-Einladung | #838 | — | 🟨 (PR #839 offen) |
-| L8 | Deutsche Suchphrasen natuerlich im README-Fliesstext; Wiki-Startseite in Bewerber-Sprache | #844 | — | ⬜ |
-| L9 | elwosa.de-Vorbereitung: docs/assets/web/ (webtaugliche Bilder) + zentrale Textquelle docs/assets/texte.md | — | — | ⬜ |
+| L8 | Deutsche Suchphrasen natuerlich im README-Fliesstext; Wiki-Startseite in Bewerber-Sprache | #844 | — | 🟨 (PR #850 offen, stacked auf #849; Wiki-Home-Vorschlag wartet auf Freigabe) |
+| L9 | elwosa.de-Vorbereitung: docs/assets/web/ (webtaugliche Bilder) + zentrale Textquelle docs/assets/texte.md | — | — | 🟨 (laeuft in PR #847 + #848 mit) |
 
 ---
 
