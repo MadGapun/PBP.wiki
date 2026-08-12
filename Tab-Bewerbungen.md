@@ -1,6 +1,6 @@
 # Bewerbungen
 
-![Bewerbungen](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/04_bewerbungen.png?v=171)
+![Bewerbungen](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/04_bewerbungen.png?v=172)
 
 Zentrale Verwaltung deiner Bewerbungen. Lifecycle, Follow-ups,
 Anhaenge — alles an einem Ort.

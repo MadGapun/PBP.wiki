@@ -372,6 +372,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | F35 | **Lernmodus liefert wieder etwas**: (1) Der `lernen`-Lauf lief SYNCHRON im Scheduler-Thread samt Ollama-Aufruf — bei geteilter SQLite-Connection blockierte das den gesamten MCP-Server. Jetzt eigener Thread + `background_jobs`-Eintrag (vorher hinterliess er nicht einmal eine Spur). (2) KORREKTUR des eigenen Fehlers aus F28/#784: `learned_insights` war eine Doppelanlage neben `learning_insights` (#594) — migriert und entfernt, die Alt-Tabelle gewinnt. (3) Fuenf regelbasierte Erkenntnis-Arten OHNE lokale KI, mit Evidenz + Konfidenz, Wall-Clock-Budget mit Teilergebnis, Trennung `strategie` gegen `bedienung` | #799 | [Lokale-KI](Lokale-KI) | ✅ (**v1.7.11 Stable**) |
 | F36 | **Elwosa-Frequenz repariert**: Kern-Bug = Klassen-Mapping — can_post_class prueft `world`, gefeuert wird mit holiday_summer/late_night/... → fiel durch ALLE Limits (deshalb stuendliche Wiederholung, wirkungsloses `sachlich`, verdraengte Ereignis-Trigger). Fix: Kind→Klasse-Zuordnung + harte Sperrfristen (Linie 24h/Kind 12h, kein Pool-Fallback = Ziehen ohne Zuruecklegen), Tageskontingent, Ereignis vor Ambiente (Ambiente max 1/Tag), Anwesenheitspflicht fuer anredende Trigger (user_activity_events #594), Ruhezeit unterdrueckt Ambiente ohne Praesenz, read_at-Aufruf im Frontend (Endpoint existierte ungenutzt) | #822 | [Elwosa](Elwosa) | ✅ (**v1.7.12 Stable** + beta.11) |
 | F37 | **Elwosa-Inhaltskanaele** (nach F36): Provider-Interface + link_url/link_label (Safety-Net), Kanal Changelog (Added/Fixed der neuesten Version, max 3 Linien verteilt), Kanal Feature-Tipps (existiert halb als _feature_tipp_linien F24/#713 — fehlt geteilter Dismiss in beide Richtungen), Kanal Betriebslage (ohne_anker #766, Quellen-Ausfall, Repost, Score-Sprung nach Refetch), Kanal Statistik (statistik_erweitert #781, nur die vier Anlaesse, Fallzahl-Regel), Rueckschlag-Sperre fuer Scherzlinien. Kanal Wiki (Variante A offline) + Lernprotokoll (#794) zurueckgestellt | #823 | [Elwosa](Elwosa) | 🟨 (Provider+Links+Kanaele 1/4/6 ✅ **v1.7.12** + beta.11; Rest: Kanaele 2/3/5/7) |
+| F38 | **F36-Nachfix: unbegrenzt-Vertrag hergestellt** — das Ambiente-Tageskontingent (ein KONTINGENT, keine Sperrfrist) stand VOR dem `frequency='unbegrenzt'`-Shortcut; Folge war zusaetzlich ein tageszeitabhaengig roter CI (Test datiert 13h zurueck, nach 13:00 UTC selber UTC-Tag → Kontingent blockt). Pruefung hinter den Shortcut verschoben; Kind-Sperre/Ruhezeit/Rueckschlag/Ungelesen-Daempfung unveraendert davor. MERKE: Tests, die relativ zurueckdatieren, muessen Tagesgrenzen-fest sein | #853 | [Elwosa](Elwosa) | ✅ (PR #854; 140 Elwosa-Tests gruen) |
 
 ## Teil G — Frontend & Dashboard
 
@@ -460,15 +461,15 @@ unveraendert — das Profil-README des Users bindet sie per raw-URL ein.
 
 | Nr | Funktion | Issue | Wiki | Status |
 |---|---|---|---|---|
-| L1 | README-Einstieg: vier Ton-Varianten auf dem Anker „Bewerbungs-Helfer" (nuechtern / erzaehlend / plakativ / Originalsprache LinkedIn), Auswahl beim User | #834 | — | 🟨 (User hat Variante D + A-Schlusszeile gewaehlt, umgesetzt in PR #849; PR #835 dokumentiert die Varianten) |
-| L2 | Musterprofile Bob und Anna in voller Tiefe (Stationen, STAR-Projekte, Skills, Bewerbungsverlauf mit Ausgang, Brueche), reproduzierbar als Seed-Modul | #840 | — | 🟨 (PR #845 offen; 9 neue Tests gruen) |
-| L3 | Screenshots v1.7.12+ nur mit Musterdaten, Aufgaben-Ansicht neu, unter 200 KB; Dateinamen stabil | #841 | — | 🟨 (PR #847 offen, stacked auf #845; Frontend-Bug-Fund #846) |
-| L4 | README-Umbau: Produkt vor Installation, Hero + Galerie 4 + Rest eingeklappt, max 5 Badges, Changelog gekuerzt | #842 | — | 🟨 (PR #849 offen, stacked auf #847; Einstiegs-Block wartet auf #834-Auswahl) |
-| L5 | Repo-Metadaten: Social Preview 1280x640, Homepage=Wiki, Beschreibung (Variante 2) + Topic-Liste gesetzt (User-Entscheid 12.08.) | #843 | — | 🟨 (PR #848 offen; nur der manuelle Bild-Upload steht noch aus) |
-| L6 | docs/ aufgeraeumt: 21 interne Arbeitsdokumente nach docs/internal/ | #836 | — | 🟨 (PR #837 offen) |
-| L7 | README.en.md — englischer Einstieg, ehrliche DACH-Abgrenzung, Fork-Einladung | #838 | — | 🟨 (PR #839 offen) |
-| L8 | Deutsche Suchphrasen natuerlich im README-Fliesstext; Wiki-Startseite in Bewerber-Sprache | #844 | — | 🟨 (PR #850 offen, stacked auf #849; Wiki-Home-Vorschlag wartet auf Freigabe) |
-| L9 | elwosa.de-Vorbereitung: docs/assets/web/ (webtaugliche Bilder) + zentrale Textquelle docs/assets/texte.md | — | — | 🟨 (laeuft in PR #847 + #848 mit) |
+| L1 | README-Einstieg: vier Ton-Varianten auf dem Anker „Bewerbungs-Helfer" (nuechtern / erzaehlend / plakativ / Originalsprache LinkedIn), Auswahl beim User | #834 | — | ✅ (Variante D + A-Schlusszeile, gemergt via #849; Varianten dokumentiert in docs/internal/einstieg-varianten.md via #835) |
+| L2 | Musterprofile Bob und Anna in voller Tiefe (Stationen, STAR-Projekte, Skills, Bewerbungsverlauf mit Ausgang, Brueche), reproduzierbar als Seed-Modul | #840 | — | ✅ (PR #845 gemergt; 9 neue Tests) |
+| L3 | Screenshots v1.7.12+ nur mit Musterdaten, Aufgaben-Ansicht neu, unter 200 KB; Dateinamen stabil | #841 | — | ✅ (PR #856 gemergt, ersetzt #847; Frontend-Bug-Fund #846 offen) |
+| L4 | README-Umbau: Produkt vor Installation, Hero + Galerie 4 + Rest eingeklappt, max 5 Badges, Changelog gekuerzt | #842 | — | ✅ (PR #849 gemergt, inkl. gewaehltem Einstieg Variante D) |
+| L5 | Repo-Metadaten: Social Preview 1280x640, Homepage=Wiki, Beschreibung (Variante 2) + Topic-Liste gesetzt (User-Entscheid 12.08.) | #843 | — | ✅ (PR #848 gemergt; Beschreibung V2 + Topics gesetzt, Social Preview hochgeladen 12.08.) |
+| L6 | docs/ aufgeraeumt: 21 interne Arbeitsdokumente nach docs/internal/ | #836 | — | ✅ (PR #837 gemergt) |
+| L7 | README.en.md — englischer Einstieg, ehrliche DACH-Abgrenzung, Fork-Einladung | #838 | — | ✅ (PR #839 gemergt) |
+| L8 | Deutsche Suchphrasen natuerlich im README-Fliesstext; Wiki-Startseite in Bewerber-Sprache | #844 | — | ✅ (PR #850 gemergt; Wiki-Startseite in Bewerber-Sprache aktualisiert) |
+| L9 | elwosa.de-Vorbereitung: docs/assets/web/ (webtaugliche Bilder) + zentrale Textquelle docs/assets/texte.md | — | — | ✅ (docs/assets/web/ + texte.md, gemergt via #856 + #848) |
 
 ---
 
@@ -529,7 +530,7 @@ Solange ein Punkt fehlt, bleibt die Position 🟨 oder ⬜. Diese Disziplin ist 
 - **Issue-Verlinkung:** Jede Position verweist auf das relevante GitHub-Issue (wenn vorhanden).
 - **Test-Anzahl:** wird im CI gemessen (aktuell **1679 passed, 1 skipped** — Stand Beta-Stabilisierung 2026-06-09, +7 Regressionstests; automatischer Gate via K5).
 - **MCP-Tool-Count:** aktuell **177 Tools, 24 Prompts**, `pbp_capabilities` ist die kuratierte Uebersicht.
-- **QA-Selbsttest (beta.90):** voller Test-Lauf + Migration v43→v45 auf einer Real-DB-Kopie + 10/10 REST-Endpoints (FastAPI-TestClient) gruen. Wiki-Drift (beta.74→beta.90) korrigiert, beta.78-90-Features user-seitig dokumentiert. Details: [`docs/QA-Audit-beta90.md`](https://github.com/MadGapun/PBP/blob/main/docs/QA-Audit-beta90.md).
+- **QA-Selbsttest (beta.90):** voller Test-Lauf + Migration v43→v45 auf einer Real-DB-Kopie + 10/10 REST-Endpoints (FastAPI-TestClient) gruen. Wiki-Drift (beta.74→beta.90) korrigiert, beta.78-90-Features user-seitig dokumentiert. Details: [`docs/QA-Audit-beta90.md`](https://github.com/MadGapun/PBP/blob/main/docs/internal/QA-Audit-beta90.md).
 - **Beta-Stabilisierung (2026-06-09):** FastMCP-3.x-Prompt-Bug (#692), `kontakt_verknuepfen` Meeting+CON-Praefix (#685/#684), Nachlade-Cap (#690), auto_aussortieren-Schema+Begruendung (#691) gefixt — je mit Regressionstest; Jobsuche-Timeout (#668) entschaerft; CI-Test-Gate eingefuehrt (K5); fastmcp gepinnt (K6); 14 im Code erledigte Issues geschlossen (Hygiene). Volle Suite gruen (1679 passed). Siehe Teil K.
 
 ---

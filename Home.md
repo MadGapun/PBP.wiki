@@ -1,8 +1,8 @@
 # PBP — Persoenliches Bewerbungs-Portal
 
-Willkommen im Wiki des **Persoenlichen Bewerbungs-Portals (PBP)** — einem KI-gestuetzten MCP-Server, der dich durch den gesamten Bewerbungsprozess begleitet: von der Stellensuche ueber die Dokumentenerstellung bis zur Nachverfolgung.
+**PBP ist ein Bewerbungs-Helfer für den deutschsprachigen Raum.** Er hilft dir, Bewerbungen zu verwalten, Stellenanzeigen automatisch zu durchsuchen, deinen Lebenslauf prüfen zu lassen und jedes Vorstellungsgespräch vorzubereiten — kostenlos, Open Source, alle Daten bleiben auf deinem Rechner. Dieses Wiki ist die Nutzerdokumentation: von der Installation über die ersten Schritte bis zu jedem einzelnen Dashboard-Bereich.
 
-![PBP Dashboard](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/00c_dashboard_vollstaendig.png?v=171)
+![PBP Dashboard](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/00c_dashboard_vollstaendig.png?v=172)
 
 ---
 
@@ -39,12 +39,12 @@ Willkommen im Wiki des **Persoenlichen Bewerbungs-Portals (PBP)** — einem KI-g
 
 | | |
 |---|---|
-| **Stable** | v1.7.1 (2026-06-18) — Hotfix auf v1.7.0 (#737) |
-| **Vorige Version** | v1.6.10 |
-| **MCP Tools** | 177 |
-| **Prompts** | 24 |
+| **Stable** | v1.7.12 (2026-08-11) — woechentliche Pflege-Releases seit Juni |
+| **Beta-Linie** | v1.8.0-beta.11 (Plugin-Plattform, Thunderbird, Newsletter-Ingest) |
+| **MCP Tools** | 202 |
+| **Prompts** | 25 |
 | **Quellen** | 35 (davon ~6 aktuell produktiv, siehe [Jobportale](Jobportale)) |
-| **Tests** | ueber 1800 |
+| **Tests** | 2199 |
 | **Schema** | v48 |
 | **Plattformen** | Windows (empfohlen), macOS, Linux |
 
