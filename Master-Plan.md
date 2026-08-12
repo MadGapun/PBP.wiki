@@ -395,6 +395,8 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | G18 | Erster-Start-Verbindungscheck: Claude-Desktop-Status prominent auf dem Welcome-Screen (gruen: loslegen; amber: 3-Schritte-Anleitung komplett-beenden→neu-starten→auto-gruen + jetzt-pruefen-Button). Datenquelle: bestehender Heartbeat mcp_connection | #749 | [FAQ](FAQ) | ✅ (v1.7.6) |
 | G13 | Outcome-Quoten (expired/rejection/withdrawal) + Segmentierung am PBP-Startdatum (gesamt/seit_pbp/vor_pbp) in `get_statistics`; Statistik-Kachel mit Umschalter. Aktiv-vs-Inbound-Schnitt bewusst offen (kein zuverlaessiger Marker) | #682 | [Tab-Statistiken](Tab-Statistiken) | ✅ (beta.99) |
 
+| G19 | **Tab-Registrierung mechanisch abgesichert** (#846-Nachfix): `aufgaben` fehlte in PAGE_IDS — exakt der `kontakte`-Fehler aus beta.21, beim Anlegen des Tabs (#814/#815) erneut passiert. Deep-Link/Reload fiel aufs Dashboard, erster Sidebar-Klick prallte ab. Fix in v1.7.13 (Stable-Hotfix vom Tag v1.7.12, inkl. Cherry-Pick des F38/#853-Elwosa-Fixes) UND Beta-Linie (PR #895). Guard-Test `test_frontend_page_ids_846.py` liest TAB_CONFIG + PAGE_IDS aus beiden Quelldateien — beim naechsten neuen Tab unmoeglich. Rest-Drift als #896 | #846 | — | ✅ (**v1.7.13 Stable** + Beta) |
+
 ## Teil H — MCP-Layer & Diagnose
 
 | Nr | Funktion | Issue | Wiki | Status |

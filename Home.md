@@ -39,12 +39,12 @@
 
 | | |
 |---|---|
-| **Stable** | v1.7.12 (2026-08-11) — woechentliche Pflege-Releases seit Juni |
+| **Stable** | v1.7.13 (2026-08-12) — Hotfix: Aufgaben-Tab-Navigation (#846) + Elwosa-unbegrenzt (#853) |
 | **Beta-Linie** | v1.8.0-beta.11 (Plugin-Plattform, Thunderbird, Newsletter-Ingest) |
 | **MCP Tools** | 202 |
 | **Prompts** | 25 |
 | **Quellen** | 35 (davon ~6 aktuell produktiv, siehe [Jobportale](Jobportale)) |
-| **Tests** | 2199 |
+| **Tests** | 2201 |
 | **Schema** | v48 |
 | **Plattformen** | Windows (empfohlen), macOS, Linux |
 
