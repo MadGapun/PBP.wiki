@@ -24,7 +24,7 @@
 | [Tab-Statistiken](Tab-Statistiken) | Charts, Bewerbungsbericht-Export |
 | [Tab-Einstellungen](Tab-Einstellungen) | Quellen, Lokale KI, Elwosa, Gefahrenzone |
 | [Workflows](Workflows) | Gefuehrte Workflows fuer Standard-Aufgaben |
-| [MCP-Tools](MCP-Tools) | Alle 177 Tools nach Modul gegliedert |
+| [MCP-Tools](MCP-Tools) | Alle 202 Tools nach Modul gegliedert |
 | [Jobportale](Jobportale) | 35 konfigurierte Quellen |
 | [Stellen-Qualitaet](Stellen-Qualitaet) | URL-Pflege, is_search_url, was Claude fuer dich tun kann (#645) |
 | [Elwosa](Elwosa) | Live-Statusanzeige der lokalen AI |
