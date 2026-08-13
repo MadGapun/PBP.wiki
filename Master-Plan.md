@@ -452,6 +452,7 @@ Explizit User-Vorgabe: das soll als Plug-Ins kommen, nicht als Kern-Code.
 | J6 | Interview-Training-Arc (eigener PBP-Bereich) | #452 | — | ⬜ |
 | J7 | Community-Tagesimpulse (User koennen Sprueche beisteuern) | #513 | — | ⬜ |
 | J8 | Branchen-Radar & Tools-News (gemeinsame Recherche-Engine, 2 Kanaele: Dossier-Abschnitt on-demand + erinnerungsbasierter Radar als Dauerwert) | #718 (Master), #716, #717 | <Plan-Roadmap-v18> | ⬜ |
+| J9 | **Umzug nach ELWOSA** (User-Ziel v1.8): Sammelstelle mit fuenf Klaerungspunkten (Issues-Bestand, Release-Kanal/Windows-ZIP, GitHub als read-only Schaufenster, Screenshot-Hotlinks, Doku-Kette). Entscheidungsgrundlage je Punkt liegt als Kommentar im Issue; Entscheidungen beim User. Wird erst zum Umzug geschlossen | #852 | — | ⬜ (Sammelstelle) |
 
 ---
 
@@ -476,6 +477,7 @@ unveraendert — das Profil-README des Users bindet sie per raw-URL ein.
 | L8 | Deutsche Suchphrasen natuerlich im README-Fliesstext; Wiki-Startseite in Bewerber-Sprache | #844 | — | ✅ (PR #850 gemergt; Wiki-Startseite in Bewerber-Sprache aktualisiert) |
 | L9 | elwosa.de-Vorbereitung: docs/assets/web/ (webtaugliche Bilder) + zentrale Textquelle docs/assets/texte.md | — | — | ✅ (docs/assets/web/ + texte.md, gemergt via #856 + #848) |
 | L10 | PII-Altbestand-Triage (12.08.2026): 47 Issues gesichtet — 36 nach DoD-9 geloescht und anonymisiert neu angelegt (Mapping #858–#893, jedes neue Issue traegt den Ersetzt-Hinweis), 11 bleiben als dokumentierte Quellen-Ausnahme; 4 Release-Notes bereinigt (keine oeffentliche Edit-Historie), 15 Releases als Ausnahme. Sweep meldet seither nur Abweichungen von festgeschriebenen Treffer-Sets (AUSNAHMEN in gh_pii_sweep.py); bot.xing.com als Roboter-Domain in scrub_pii. Lokales Voll-Backup beim User | PR #894 | — | ✅ (Voll-Sweep: 965 Artefakte, 0 Funde) |
+| L11 | ELWOSA-Verweis sichtbar: beide "An ELWOSA Project"-Kleintexte verlinken auf elwosa.de, Abschnitt "PBP und ELWOSA" am README-Ende (nach Schnellstart, keine "liegt bereits dort"-Behauptung) | #851 | — | ✅ |
 
 ---
 
