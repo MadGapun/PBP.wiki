@@ -39,12 +39,12 @@
 
 | | |
 |---|---|
-| **Stable** | v1.7.15 (2026-08-13) — Hotfix: SQLite-Connection je Thread, Transaktions-Isolation (#900) |
+| **Stable** | v1.7.16 (2026-08-14) — Aufgeraeumtes Paket: neues README, englische Kurzfassung, Musterprofil-Screenshots |
 | **Beta-Linie** | v1.8.0-beta.11 (Plugin-Plattform, Thunderbird, Newsletter-Ingest) |
 | **MCP Tools** | 202 |
 | **Prompts** | 25 |
 | **Quellen** | 35 (davon ~6 aktuell produktiv, siehe [Jobportale](Jobportale)) |
-| **Tests** | 2207 |
+| **Tests** | 2223 |
 | **Schema** | v48 |
 | **Plattformen** | Windows (empfohlen), macOS, Linux |
 
