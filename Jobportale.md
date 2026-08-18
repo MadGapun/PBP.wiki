@@ -58,12 +58,26 @@ Stand der Quellen aus `scraper_diagnose`:
 | `hays` | ✅ aktiv | 2026-05-30 | 100% |
 | `jobspy_indeed` | ✅ aktiv | 2026-05-30 | 80% |
 | `stellenanzeigen_de` | ✅ aktiv | 2026-05-30 | 85% |
-| `ferchau` | ❌ defekt | 2026-04-23 | URL 404 seit 25.04. |
+| `ferchau` | ✅ aktiv | 2026-08-18 | 25 Stellen/Abruf, alle mit Detail-URL und echter Gehaltsspanne (#925) |
 | `gulp` | ❌ defekt | 2026-04-23 | URL 404 (SPA-Migration) |
 | `heise_jobs` | ❌ defekt | 2026-04-23 | SSR-HTML nur Kategorien |
 | `ingenieur_de` | ❌ defekt | 2026-04-23 | URL 404 seit 25.04. |
 | `kimeta` | ❌ defekt | 2026-04-23 | SSR-HTML nur Kategorien |
 | `monster` | ❌ defekt | nie | Connect-Timeout |
+
+> **Lehre aus #925 (18.08.2026):** `ferchau` stand monatelang als defekt,
+> obwohl die Seite durchgehend 25 Stellen pro Abruf auslieferte. Der
+> Adapter suchte JSON-LD im DOM — dort steht nur ein
+> `Organization`-Block. Die Stellendaten liegen **escaped im
+> SSR-Hydration-Payload** der Seite. Moderne SPA-Karriereseiten liefern
+> so aus; der Helfer `job_scraper/hydration.py` deckt das jetzt ab und
+> ist auf weitere stumme Quellen anwendbar.
+>
+> Zweiter Stolperstein derselben Quelle: die Titel enthalten
+> **Soft-Hyphens mitten im Wort** (`Syste­m­admi…`). Ohne
+> Bereinigung matcht kein einziges Keyword — der Titel sieht dabei fuer
+> das Auge voellig normal aus. Von 25 Stellen kamen so nur 7 durch den
+> Filter.
 | `solcom` | ❌ defekt | 2026-04-23 | Anti-Bot HTTP 403 |
 | `stepstone` | ⚠️ Timeout | 2026-04-23 | Bot-Block, manuell via Chrome-Extension |
 | `jobspy_linkedin` | ⚠️ silent | nie | 9 Fehler-Serie |
