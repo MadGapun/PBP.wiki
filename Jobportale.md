@@ -59,12 +59,19 @@ Stand der Quellen aus `scraper_diagnose`:
 | `jobspy_indeed` | ✅ aktiv | 2026-05-30 | 80% |
 | `stellenanzeigen_de` | ✅ aktiv | 2026-05-30 | 85% |
 | `ferchau` | ✅ aktiv | 2026-08-18 | 25 Stellen/Abruf, alle mit Detail-URL und echter Gehaltsspanne (#925) |
+| `freelancermap` | ✅ aktiv | 2026-08-18 | 45–87 Projekte, alle mit Link und Volltext — Adapter war intakt, nur der URL-Fallback kaputt (#926) |
 | `gulp` | ❌ defekt | 2026-04-23 | URL 404 (SPA-Migration) |
 | `heise_jobs` | ❌ defekt | 2026-04-23 | SSR-HTML nur Kategorien |
 | `ingenieur_de` | ❌ defekt | 2026-04-23 | URL 404 seit 25.04. |
 | `kimeta` | ❌ defekt | 2026-04-23 | SSR-HTML nur Kategorien |
 | `monster` | ❌ defekt | nie | Connect-Timeout |
 
+> **Lehre aus #926 (18.08.2026):** Bevor ein Adapter als kaputt gilt,
+> muss er mit KORREKTEN Parametern gelaufen sein. Vier Freelance-Quellen
+> galten als tot — eine davon war voellig intakt und scheiterte nur an
+> einer Fallback-Liste mit Slug-Fragmenten statt URLs. Der Fallback
+> greift ausgerechnet bei frischen Profilen ohne Suchkriterien.
+>
 > **Lehre aus #925 (18.08.2026):** `ferchau` stand monatelang als defekt,
 > obwohl die Seite durchgehend 25 Stellen pro Abruf auslieferte. Der
 > Adapter suchte JSON-LD im DOM — dort steht nur ein
