@@ -131,6 +131,31 @@ oder kurz den Tab wechseln.
 
 ---
 
+### Alles ist leer — habe ich etwas falsch gemacht? (v1.7.21, #927)
+
+Nein. Ein frisch installiertes PBP **ist** leer: keine Stellen, keine
+Bewerbungen, keine Kontakte. Es kennt dich noch nicht.
+
+Der eine Schritt, der alles andere in Gang setzt, ist die
+**Ersterfassung**. Sag Claude einfach:
+
+> Starte die Ersterfassung
+
+Claude fuehrt dich dann durch Profil, Lebenslauf und Suchbegriffe und
+startet am Ende die erste Jobsuche. Wenn du einen Lebenslauf als PDF
+hast, lade ihn vorher ins Dashboard — dann fuellt sich das Meiste von
+allein.
+
+Seit v1.7.21 sagt dir PBP bei jeder leeren Ansicht selbst, was der
+naechste Schritt waere. Wenn du also irgendwo landest, wo nichts steht:
+lies den Hinweis darunter, dort steht der Weg weiter.
+
+**Der haeufigste Stolperstein** ist eine Jobsuche ohne Suchbegriffe.
+Ohne sie weiss PBP nicht, wonach es suchen soll, und findet
+folgerichtig nichts. Vorschlaege aus deinem Profil bekommst du mit:
+
+> Welche Suchbegriffe schlaegst du mir vor?
+
 ### Wie sage ich Claude, welche Bewerbung/Stelle/Dokument ich meine?
 
 Jedes Objekt in PBP — Stelle, Bewerbung, Dokument — hat eine
