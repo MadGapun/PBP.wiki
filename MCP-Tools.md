@@ -1,14 +1,14 @@
-# MCP-Tools — Die 205 Werkzeuge von PBP (Stand v1.8.0-beta.9; Stable v1.7.10: 192)
+# MCP-Tools — Die 216 Werkzeuge von PBP (Stand v1.8.0-beta.13; Stable v1.7.18: 203)
 
 ## Was ist MCP?
 
 Das **Model Context Protocol (MCP)** ist ein offener Standard, der es
 KI-Assistenten wie Claude ermoeglicht, auf lokale Werkzeuge und
-Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **205
+Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **216
 spezialisierten Tools** auszustatten — von der Profilverwaltung ueber
 die Jobsuche bis hin zum Bewerbungs-Tracking.
 
-Ergaenzt um **24 Prompts** (vorgefertigte Workflow-Starter wie
+Ergaenzt um **25 Prompts** (vorgefertigte Workflow-Starter wie
 `ersterfassung_starten`, `kennlerngespraech_abschliessen`).
 
 ## Tool-Module
@@ -214,6 +214,14 @@ REST-Pendant: `GET/POST /api/applications/{id}/tasks`,
 - `meetings_anzeigen`, `meeting_hinzufuegen`, `meeting_bearbeiten`,
   `meeting_loeschen`
 - `meeting_aufwand_setzen`, `aufwand_uebersicht`
+- `termin_dubletten_bereinigen` — doppelte Termine derselben Bewerbung
+  im selben Zeitfenster finden und zusammenfuehren (seit v1.7.11;
+  seit v1.7.17 bleiben dabei abweichende Titel als "Alternative
+  Bezeichnung" in den Notizen erhalten)
+- `phantom_termine_bereinigen` — Termine, die aus zitierten
+  Mail-Zeitstempeln entstanden sind (Titel = Mail-Betreff, kein Link,
+  keine Notizen). Meldet Gruppen mit Begruendung; geloescht wird nur
+  auf ausdrueckliche Anweisung (seit v1.7.18)
 - `kosten_erfassen`, `kosten_anzeigen`, `kosten_loeschen`
 
 ### Statistik & Vorschau
