@@ -1,0 +1,86 @@
+# Tab „Aufgaben"
+
+Der Aufgaben-Tab ist die Gesamtsicht über alles, was ansteht — aus drei
+getrennten Töpfen zusammengeführt:
+
+| Herkunft | Woher | Kennung im Chat |
+|---|---|---|
+| **Aufgabe** | frei angelegte Todos (`todo_anlegen`) | `Aufgabe cf8dffcf` |
+| **Nachfass** | entstehen automatisch beim Statuswechsel einer Bewerbung | `Nachfass 0053b363` |
+| **Termin** | Gespräche und Kennenlerntermine | `Termin …` |
+
+Warum drei Töpfe und eine Liste: bis v1.7.12 hatte PBP zwar Aufgaben,
+aber keinen Ort, an dem sie leben — kein Menü, keine Gesamtsicht, kein
+Anlegen ohne Bewerbung. Fünf Aufgaben auf 94 Bewerbungen war kein
+Nutzungsmuster, sondern ein Zugangsproblem: die beiden am längsten
+festhängenden Bewerbungen waren genau die mit den ältesten
+**unsichtbaren** Nachfassungen (#814/#815).
+
+## Gruppierung
+
+Die Liste ist nach Fälligkeit gruppiert: **Überfällig**, **Heute**,
+**Diese Woche**, **Später**, **Ohne Fälligkeit**. Innerhalb der Gruppen
+wird nach Dringlichkeit sortiert, nicht nur nach Datum — eine Nachfrage
+nach einem abgeschlossenen Gespräch ist dringender als eine
+Routinenachfrage nach zwanzig Tagen Stille (#945).
+
+## Was du in der Zeile tun kannst
+
+- **Erledigen** — Haken setzen.
+- **Verschieben** — Fälligkeitsdatum direkt in der Zeile ändern.
+- **Kopieren** — legt die qualifizierte Kennung in die Zwischenablage,
+  bei Nachfassungen zusätzlich einen fertigen Claude-Auftrag für die
+  Mail.
+- **Löschen** — nur bei frei angelegten Aufgaben.
+
+Die Kennung ist bewusst **qualifiziert** („Aufgabe cf8dffcf" statt
+„cf8dffcf"): Aufgaben- und Nachfass-IDs sind beide achtstellig
+hexadezimal und damit nicht unterscheidbar. Ohne die Herkunft ließe sich
+nicht ableiten, ob `todo_bearbeiten` oder `follow_up_bearbeiten`
+zuständig ist (#964).
+
+## Detail-Ansicht
+
+Ein Klick auf die Zeile öffnet die Details: Beschreibung, Stand,
+Ansprechpartner, Verknüpfung zur Bewerbung. Titel und Beschreibung sind
+dort **änderbar**; bei Nachfassungen ist der Titel aus Bewerbung und
+Firma abgeleitet, änderbar ist der Text.
+
+Termine werden im [Kalender-Tab](Tab-Kalender) bearbeitet.
+
+## Nachfassungen mit Inhalt
+
+Bis v1.7.23 hatten automatisch erzeugte Nachfassungen ein leeres
+Beschreibungsfeld — wer sie öffnete, sah einen Firmennamen und ein Datum
+und musste sich den Rest zusammensuchen. Seither enthält jede
+Nachfassung, was zum Handeln nötig ist: an wen, über welchen Kanal,
+worauf Bezug nehmend, in welchem Ton (#945).
+
+**Überholte Nachfassungen** werden automatisch auf `hinfällig` gesetzt:
+läuft bereits ein Gespräch oder steht ein Termin, ist eine
+Routine-Nachfrage gegenstandslos. Sie wird nicht gelöscht — die Historie
+bleibt.
+
+## Über den Chat
+
+| Was | Aufruf |
+|---|---|
+| Gesamtsicht | `aufgaben_uebersicht()` |
+| Aufgabe anlegen | `todo_anlegen(titel=…, bewerbung_id=…)` |
+| Aufgabe ändern | `todo_bearbeiten(todo_id, titel=…, bewerbung_id=…)` |
+| Bezug lösen | `todo_bearbeiten(todo_id, bewerbung_id='-')` |
+| Nachfassung ändern | `follow_up_bearbeiten(…)` |
+| Erledigt | `todo_erledigen(…)` / `follow_up_erledigen(…)` |
+| Gegenstandslos | `todo_hinfaellig(…)` / `follow_up_hinfaellig(…)` |
+
+Der Bewerbungsbezug lässt sich seit v1.7.24 **nachträglich** setzen
+(#960). Eine Aufgabe ohne Bezug taucht in `bewerbung_details` nicht auf
+und ist damit genau dort unsichtbar, wo man sie sucht; vorher war die
+einzige Reparatur Neuanlage plus `hinfällig` — zwei Datensätze für eine
+Aufgabe.
+
+## Siehe auch
+
+- [Tab-Bewerbungen](Tab-Bewerbungen) — dort erscheinen verknüpfte Aufgaben
+- [Tab-Kalender](Tab-Kalender) — Termine
+- [MCP-Tools](MCP-Tools) — vollständige Tool-Liste

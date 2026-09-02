@@ -27,6 +27,7 @@
 - [Kontakte](Tab-Kontakte)
 - [Dokumente](Tab-Dokumente)
 - [Kalender](Tab-Kalender)
+- [Aufgaben](Tab-Aufgaben)
 - [Statistiken](Tab-Statistiken)
 - [Einstellungen](Tab-Einstellungen)
 
