@@ -479,12 +479,13 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | I2 | `INSTALLIEREN.command` (macOS) | — | [Installation](Installation) | ✅ |
 | I3 | `installer/install.sh` (Linux) | — | [Installation](Installation) | ✅ |
 | I4 | `DEINSTALLIEREN.bat` mit klarer Abgrenzung (Claude Desktop bleibt) | — | [Installation](Installation) | ✅ |
-| I5 | Komplett-Deinstallation aus der Gefahrenzone (UI-getrieben) | — | [Tab-Einstellungen](Tab-Einstellungen) | ✅ |
+| I5 | Komplett-Deinstallation aus der Gefahrenzone (UI-getrieben) — **nur Windows**; macOS/Linux ueber I11 | — | [Tab-Einstellungen](Tab-Einstellungen) | ✅ (Windows) |
 | I6 | Installer-Autostart (PBP nach Installation automatisch starten) | #639 | — | ✅ |
 | I7 | Cross-Platform-Build-Pipeline (GitHub Actions) | — | — | ✅ |
 | I8 | Code-Signing (Win + macOS) | — | — | ⬜ |
 | I9 | Auto-Updater | — | — | ⬜ |
 | I10 | Optionale-Komponenten-Framework: nachinstallierbare Module (OCR/Tesseract wie Ollama) mit Registry, Settings-Tab „Erweiterungen", On-Demand-Angebot, Status je Komponente, manueller Pfad, Deinstaller-Symmetrie — nie Auto-Install ohne Zustimmung; Abgrenzung zu Plugins: D2 in [Plan-Roadmap-v18](Plan-Roadmap-v18) | #751 | [Plan-Roadmap-v18](Plan-Roadmap-v18) | ✅ (v1.8.0-beta.0; Real-Install-Verifikation = Beta-Exit Punkt 3) |
+| I11 | **Deinstallations-Wege auf allen Plattformen erreichbar** — die Gefahrenzone antwortete auf allem ausser Windows mit HTTP 400 und einem Repo-Pfad, den nur kennt, wer das Repo hat; der UI-Text versprach auf jeder Plattform dasselbe. Genau das Muster aus G23/#927: technisch korrekte Antwort, keine Antwort auf die Frage. Dazu fehlte `DEINSTALLIEREN.command` im Root (Windows: Doppelklick, Mac: Terminalbefehl mit Unterordner-Pfad), der Unix-Deinstaller verschwieg `.venv` und den Playwright-Cache (mehrere hundert MB, die nach dem Loeschen des Projektordners bleiben), und das README kannte das Wort Deinstallation nicht | #975 | [Installation](Installation) | ⬜ |
 
 ## Teil J — Roadmap v1.8 (Plugin-Plattform & Integrationen)
 

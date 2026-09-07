@@ -25,6 +25,37 @@
 | **#?** | **Code-Signing (Windows + macOS)** | ⬜ |
 | **#?** | **Auto-Updater** | ⬜ |
 
+## Offen: I11 — Deinstallations-Wege auf allen Plattformen (#975) — aufgenommen 2026-09-07
+
+Externes Feedback eines fruehen Testers (05.09.2026): *"Ich konnte das
+nicht mal von PC und Laptop deinstallieren."* Sehr wahrscheinlich
+dasselbe Erlebnis wie der Report in #739.
+
+Vier Befunde, alle am Stand cf83263 geprueft:
+
+1. **Die Gefahrenzone ist ausserhalb von Windows eine Sackgasse.**
+   `/api/danger/launch-uninstaller` antwortet mit HTTP 400 und einem
+   Repo-Pfad; der UI-Text darueber verspricht auf jeder Plattform
+   dasselbe. G23/#927 in Reinform.
+2. **Doppelklick-Asymmetrie:** `DEINSTALLIEREN.command` fehlt neben
+   `INSTALLIEREN.command`.
+3. **Der Unix-Deinstaller laesst mehr liegen, als er sagt** — `.venv`
+   und der Playwright-Chromium-Cache (`~/Library/Caches/ms-playwright`
+   bzw. `~/.cache/ms-playwright`), den der Installer seit #697
+   mitbringt.
+4. **Das README kennt das Wort Deinstallation nicht.**
+
+MERKE zur Erstfassung des Issues: sie behauptete, es gebe gar keinen
+macOS-Deinstaller und keine Doku. Beides war falsch —
+`installer/deinstallieren.sh` existiert seit I4/I5, das Wiki hat den
+Abschnitt. Der Befund wurde vor der Umsetzung korrigiert und dabei
+kleiner. **Ein Issue ist eine Meldung, keine Diagnose.**
+
+Abgrenzung: #739 (Windows-Deinstaller, Abbruch nach Schritt 1/7) bleibt
+offen — dort geht es um den LAUF, hier um die WEGE dorthin. Die
+Gegenprobe zu #739 kann nur der Nutzer auf einer echten Installation
+liefern.
+
 ## Naechste Iteration
 
 **I8 Code-Signing:** ohne Cert (~99 EUR/Jahr) warnt Windows bei jedem Install. Ist das Aufwand wert? der User klaert (siehe [Master-Plan-Optimierung — Annahmen](Master-Plan-Optimierung#annahmen-die-noch-zu-pruefen-sind)).
