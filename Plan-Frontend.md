@@ -39,6 +39,25 @@ folgt):
 | #630 | Live-Updates ohne Refresh (Server-Sent-Events?) | ⬜ |
 | #638 | Ollama-Leistung-Card in Settings | ✅ |
 | #652 | Onboarding-Hints fuer ungenutzte Features (G11) — Backend ✅, Frontend folgt | 🟨 |
+| #974 | G26 Onboarding-KPI nur im Onboarding (Readiness-Karte wertet `stage` aus, Regel in AGENTS.md) | ⬜ |
+| #976 | G27 Dashboard ohne Wiederholung (ein Block "Offen", eine Aussage je Karte, Nummerierung ab 1) | ⬜ |
+| #977 | G28 Tagesimpuls kennt Ueberfaelligkeit (Wochenende schlaegt sie nicht mehr, Ruhe-Saetze nicht mehr `default`) | ⬜ |
+| #979 | G29 Prompt-Katalog als einzige Quelle, Schnellzugriff konfigurierbar, Hilfe verlinkt | ⬜ |
+| #982 | G30 Vorbereitungszeile aus dem Termin statt Status-Zaehlung | ⬜ |
+| #983 | G31 Termine im Block "Offen" (Nutzerentscheidung) | ⬜ |
+| #984 | G32 Zeilenregel, Guard gegen Doppeltexte, leerer Zustand "Nichts offen" | ⬜ |
+
+## Epic #978 — Dashboard-Klarheit (externer Design-Review 05./06.09.2026)
+
+Sieben Befunde an EINEM Bildschirm. Der rote Faden ist nicht Optik,
+sondern Zustaendigkeit: dieselbe Lage wird an drei Stellen in drei
+Zaehlweisen genannt, eine Empfehlung nennt eine Zahl statt einer
+Handlung, und Onboarding-Information steht ausserhalb des Onboardings.
+Leitsatz des Epics: **eine Information hat einen Ort.**
+
+Reihenfolge (aus #978): G28 → G26 → G32 → G31 → G30 → G27 → G29.
+Die Regeln (G32) kommen bewusst vor dem Umbau (G27), damit der Umbau
+sie einhaelt statt sie nachtraeglich zu verletzen.
 
 ## Tests
 
