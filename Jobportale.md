@@ -144,6 +144,25 @@ Zeichen Anzeigentext hat — es zaehlt den Fall und nennt ihn.
 
 „0 angelegt" heisst damit nicht mehr dasselbe wie „0 gefunden".
 
+### Nachgemessen am 07.09.2026
+
+Der Weg wurde direkt nach der Freigabe im eingeloggten Browser
+durchgespielt:
+
+| Probe | Ergebnis |
+|---|---|
+| Trefferzahl API gegen Oberflaeche (ein Begriff, DE, letzte Woche) | 8 zu 8, Schnittmenge 8, keine Abweichung |
+| Zwei Begriffe, eine Seite | 30 deduplizierte Treffer, alle mit Titel/Firma/Ort |
+| Drei Volltexte | 4.682 / 1.461 / 4.118 Zeichen |
+| Decoration-IDs vom 17.08. | weiterhin gueltig (HTTP 200) |
+
+Dabei fiel ein Fehler auf, den kein Test gegen gespeicherte Antworten
+findet: **LinkedIn entfernt eingefuegtes HTML.** Der Ausgabe-Schritt
+schrieb `<main><article>` in die Seite; der Text stand danach da, aber
+ohne jede Struktur — auch ohne die Trenner zwischen den Stellen. Seit
+v1.7.43 schreibt PBP reinen Text mit Trennmarken, die keine Filterung
+entfernen kann.
+
 ### Wenn etwas nicht geht
 
 - **Kein Login:** Status `wartet_auf_login`. Das ist keine Aussage ueber
