@@ -91,7 +91,8 @@ Stand der Quellen aus `scraper_diagnose`:
 | `indeed` | ⚠️ silent | nie | Timeout |
 | `freelancermap` | ⚠️ 33% | 2026-05-05 | 5 Fehler-Serie |
 | `jobspy_glassdoor`, `jobspy_google`, `jobware` | ⛔ auto-deaktiviert | — | nach 5+ silent-Laeufen |
-| `freelance_de`, `linkedin`, `xing` | ⛔ deprecated | — | Bot-Block-Walls, Chrome-Extension nutzen |
+| `freelance_de`, `xing` | ⛔ deprecated | — | Bot-Block-Walls, Chrome-Extension nutzen |
+| `linkedin` | 🔑 wartet auf Login | — | seit v1.7.42 wieder nutzbar — siehe unten |
 
 → **Effektiv 6 produktive Quellen** aus 35 konfigurierten. **Workaround:** Chrome-
 Extension fuer LinkedIn/XING/Stepstone, manuelle `stelle_manuell_anlegen`
@@ -101,6 +102,57 @@ fuer alles andere.
 > der 35 Quellen ab und nutzt teilweise veraltete Endpoints (gibt z.B.
 > Bundesagentur als „unreachable" obwohl der Production-Scraper laeuft).
 > Verlasse dich primaer auf `scraper_diagnose` fuer den realen Stand.
+
+## LinkedIn: der Weg ueber den eingeloggten Browser (v1.7.42, #919)
+
+LinkedIn blockt Abrufe von aussen zuverlaessig — deshalb lieferte die
+Quelle von April bis September 2026 nichts. Aus dem **eingeloggten
+Chrome** heraus laeuft dieselbe Abfrage durch. Der Weg wurde am
+17.08.2026 einmal vollstaendig durchgespielt (22 Suchbegriffe, 511
+Rohtreffer, 59 gelesene Anzeigen, 3 uebernommene Stellen) und steht
+seit v1.7.42 als Werkzeug bereit.
+
+### Ablauf
+
+1. **`linkedin_lauf_plan()`** — liefert Suchbegriffe, Zeitfenster und
+   die fertigen Browser-Skripte. Die Begriffe kommen aus dem
+   LinkedIn-Suchprofil (#564); die MUSS-Liste fuellt nur auf, weil
+   LinkedIn Phrasen-Suche nicht annimmt und kurze Abkuerzungen ohne
+   Branchenfilter massenhaft Unbeteiligtes treffen.
+2. Claude fuehrt die Skripte in EINEM Tab auf linkedin.com aus.
+3. Titel sichten, Job-IDs fuer den Volltext auswaehlen.
+4. **`linkedin_treffer_uebernehmen(treffer=[...])`** — schreibt die
+   Ernte nach PBP, ueber denselben Weg wie `stelle_manuell_anlegen`.
+
+### Ohne Anzeigentext keine Anlage
+
+Von 59 Stellen, die nach dem Titel vielversprechend aussahen, blieben
+nach dem Lesen der vollstaendigen Anzeige **drei** uebrig. Der nach
+Titel beste Treffer des Laufs verlangte im Fliesstext ein System von der
+harten Ausschlussliste. Deshalb legt PBP nichts an, was unter 500
+Zeichen Anzeigentext hat — es zaehlt den Fall und nennt ihn.
+
+### Was der Lauf ausweist
+
+| Stufe | Bedeutung |
+|---|---|
+| `rohtreffer` | was die Suche insgesamt geliefert hat |
+| `nach_vorfilter` | was nach der Titel-Sichtung uebrig blieb |
+| `volltexte` | wie viele Anzeigen gelesen wurden |
+| `angelegt` | was in PBP gelandet ist |
+| `gruende` | warum der Rest uebersprungen wurde |
+
+„0 angelegt" heisst damit nicht mehr dasselbe wie „0 gefunden".
+
+### Wenn etwas nicht geht
+
+- **Kein Login:** Status `wartet_auf_login`. Das ist keine Aussage ueber
+  den Stellenmarkt — die Quelle bleibt aktiv und wird nicht automatisch
+  abgeschaltet.
+- **HTTP 400/426:** LinkedIn hat die internen Versionsnummern der
+  Schnittstelle hochgezogen. PBP meldet das als `decoration_veraltet`;
+  die aktuellen IDs stehen im Netzwerk-Tab einer echten LinkedIn-Jobsuche
+  und gehoeren dann in `job_scraper/linkedin_voyager.py`.
 
 ## Schnelle Quellen (HTTP/API, parallel, < 10s)
 
@@ -123,7 +175,7 @@ fuer alles andere.
 | `monster` | Monster — international |
 | `indeed` | Indeed — Aggregator, viele Branchen |
 | `xing` | XING — DACH, Tech + Mittelstand |
-| `linkedin` | LinkedIn — international, Login noetig |
+| `linkedin` | LinkedIn — ueber die Voyager-API im eingeloggten Chrome (v1.7.42, siehe unten) |
 | `stellenanzeigen_de` | Stellenanzeigen.de — DACH-Allrounder |
 | `kimeta` | Kimeta — DACH-Aggregator |
 | `jobware` | Jobware — DACH |

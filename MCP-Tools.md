@@ -1,10 +1,10 @@
-# MCP-Tools — Die 223 Werkzeuge von PBP (Stand v1.8.0-beta.15; Stable v1.7.41: 210)
+# MCP-Tools — Die 225 Werkzeuge von PBP (Stand v1.8.0-beta.15; Stable v1.7.42: 212)
 
 ## Was ist MCP?
 
 Das **Model Context Protocol (MCP)** ist ein offener Standard, der es
 KI-Assistenten wie Claude ermoeglicht, auf lokale Werkzeuge und
-Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **223
+Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **225
 spezialisierten Tools** auszustatten — von der Profilverwaltung ueber
 die Jobsuche bis hin zum Bewerbungs-Tracking.
 
@@ -182,6 +182,10 @@ REST-Pendant: `GET/POST /api/applications/{id}/tasks`,
   `ablehnungsgrund_umbenennen`, `ablehnungsgrund_aktivieren_setzen`
   (Editor, #663) — plus `ablehnungsgrund_loeschen` mit
   Pflicht-Neuzuordnung (beta.92)
+- `linkedin_lauf_plan()` / `linkedin_treffer_uebernehmen(...)` (v1.7.42, #919)
+  — LinkedIn ueber die Voyager-API im eingeloggten Chrome: Plan mit
+  Suchbegriffen und Browser-Skripten, dann die Ernte nach PBP. Ohne
+  Volltext keine Anlage; der Lauf weist seinen Trichter aus
 - `blacklist_anwenden`, `blacklist_verwalten`
 - `blacklist_wirkung(limit=30, nur_auffaellige=False)` (v1.7.41, #992)
   — was der Filter tatsaechlich wegwirft: protokollierte Blockaden
