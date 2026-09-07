@@ -1,10 +1,10 @@
-# MCP-Tools — Die 216 Werkzeuge von PBP (Stand v1.8.0-beta.13; Stable v1.7.18: 203)
+# MCP-Tools — Die 222 Werkzeuge von PBP (Stand v1.8.0-beta.15; Stable v1.7.40: 209)
 
 ## Was ist MCP?
 
 Das **Model Context Protocol (MCP)** ist ein offener Standard, der es
 KI-Assistenten wie Claude ermoeglicht, auf lokale Werkzeuge und
-Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **216
+Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **222
 spezialisierten Tools** auszustatten — von der Profilverwaltung ueber
 die Jobsuche bis hin zum Bewerbungs-Tracking.
 
