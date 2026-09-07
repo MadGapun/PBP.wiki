@@ -308,21 +308,43 @@ Nach der Deinstallation: Claude Desktop einmal komplett neu starten.
 
 ### macOS / Linux
 
+**Doppelklicke `DEINSTALLIEREN.command`** im PBP-Ordner — genau wie
+`INSTALLIEREN.command`. (Bis v1.7.33 gab es das nicht; Deinstallieren
+war ein Terminalbefehl mit Unterordner-Pfad, waehrend Windows einen
+Doppelklick hatte.)
+
+Wer lieber tippt:
+
 ```bash
 cd PBP
 bash installer/deinstallieren.sh
 ```
 
-Der Deinstaller:
+Der Deinstaller fragt vor **jedem** Schritt:
 
 | Schritt | Beschreibung |
 |---------|-------------|
-| 1/2 | MCP-Eintrag `bewerbungs-assistent` aus Claude Desktop Config entfernen |
-| 2/2 | **Optional:** Datenverzeichnis `~/.bewerbungs-assistent` loeschen (du wirst gefragt) |
+| 1/3 | MCP-Eintrag `bewerbungs-assistent` aus der Claude-Desktop-Config entfernen |
+| 2/3 | **Optional:** Datenverzeichnis `~/.bewerbungs-assistent` loeschen |
+| 3/3 | **Optional:** Chromium fuer Browser-Quellen (`~/Library/Caches/ms-playwright` bzw. `~/.cache/ms-playwright`) — Vorgabe ist **behalten**, weil andere Programme ihn nutzen koennen |
 
-> **Hinweis:** Der Quellcode (das geklonte Repository) wird **nicht** automatisch entfernt. Den PBP-Ordner kannst du manuell loeschen.
+> **Was bleibt:** der PBP-Ordner samt Quellcode und `.venv`. Den
+> loeschst du selbst, wenn du ihn nicht mehr brauchst — der Deinstaller
+> sagt am Ende, wo er liegt. Claude Desktop und Ollama bleiben
+> ebenfalls installiert.
 
 Nach der Deinstallation: Claude Desktop einmal komplett neu starten.
+
+### Aus PBP heraus
+
+**Einstellungen → Gefahrenzone → PBP komplett deinstallieren.**
+`DEINSTALLIEREN` eintippen, Knopf druecken — es oeffnet sich ein
+Konsolen- bzw. Terminalfenster mit den Fragen von oben.
+
+Die Karte nennt dabei, was auf **deinem** System entfernt wird: unter
+Windows Programmdateien, Registry-Eintrag und Desktop-Verknuepfung,
+unter macOS und Linux MCP-Eintrag, Datenverzeichnis und Chromium-Cache.
+Findet PBP kein Terminal, erscheint der fertige Befehl zum Kopieren.
 
 ### Manuelle Deinstallation
 

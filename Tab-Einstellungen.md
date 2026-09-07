@@ -209,3 +209,24 @@ Registry-Eintrag, Desktop-Verknuepfung, MCP-Eintrag in Claude).
 > *„Welche Auto-Engine-Steps sind heute gelaufen?"*
 > *„Leg einen Ablehnungsgrund 'kein_homeoffice' an"*
 > *„Welche Ablehnungsgruende habe ich aktiv?"*
+
+
+## Gefahrenzone: Deinstallation (v1.7.35, #975)
+
+Der Abschnitt *PBP komplett deinstallieren* nennt seit v1.7.35, was auf
+**deinem** System passiert — vorher versprach er auf jeder Plattform
+Registry-Eintrag und Desktop-Verknuepfung, die es nur unter Windows
+gibt, und ausserhalb von Windows endete der Knopf in einer
+Fehlermeldung mit einem Repo-Pfad.
+
+- **Windows:** Programmdateien, Registry-Eintrag, Desktop-Verknuepfung,
+  MCP-Eintrag, nachinstallierte Komponenten.
+- **macOS/Linux:** MCP-Eintrag, Datenverzeichnis (auf Nachfrage),
+  Chromium-Cache (auf Nachfrage).
+
+Findet PBP kein Terminal zum Oeffnen, zeigt es den fertigen Befehl zum
+Kopieren statt einer Absage. Alternativ liegt im PBP-Ordner
+`DEINSTALLIEREN.bat` bzw. `DEINSTALLIEREN.command` zum Doppelklicken.
+
+Siehe [Installation](Installation#deinstallation).
+
