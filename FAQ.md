@@ -200,6 +200,45 @@ So geht keine Beobachtung verloren — und du bekommst haeufig sofort eine
 Loesung statt auf einen Fix zu warten.
 
 
+### Das Installer-Fenster schliesst sich ohne Meldung (behoben in v1.7.37)
+
+**Symptom:** Die Installation zeigt keine Erfolgsmeldung — das Fenster
+schliesst sich einfach. Das Dashboard startet, aber in Claude Desktop
+fehlen die PBP-Tools. Die letzte Zeile im Installations-Log lautet
+`[OK] Claude Desktop gefunden`.
+
+**Ursache:** ein Zeichenfehler im Installer selbst. Eine Klammer in einer
+Bildschirmausgabe hat den umgebenden Block vorzeitig beendet, wodurch
+`cmd` das Skript mit einer Syntaxmeldung abbrach — genau vor dem Schritt,
+der PBP in Claude eintraegt. Das Fenster war da schon zu, also sah man
+die Meldung nie.
+
+**Loesung:** auf **v1.7.37 oder neuer** aktualisieren und einmal
+drueberinstallieren. Deine Daten bleiben erhalten.
+
+**Wenn du nicht aktualisieren willst**, laesst sich der fehlende Schritt
+von Hand nachholen — die Installation ist ansonsten vollstaendig:
+
+```
+C:\PBP\PBP-<version>\python\python.exe C:\PBP\PBP-<version>\_setup_claude.py
+```
+
+Danach Claude Desktop komplett beenden und neu starten.
+
+### Claude Desktop aus dem Microsoft Store wird nicht gefunden (behoben in v1.7.37)
+
+**Symptom:** Im Installations-Log steht
+`[INFO] Claude-Konfig vorhanden trotz fehlender exe`, und der Installer
+kann Claude am Ende nicht starten.
+
+**Ursache:** Wird Claude Desktop als Store-App installiert, liegt es
+unter `C:\Program Files\WindowsApps\...` — einem geschuetzten
+Verzeichnis, in das der Installer nicht hineinsehen kann. Es steht auch
+nicht im Suchpfad, weil Store-Apps anders gestartet werden.
+
+**Loesung:** ab v1.7.37 fragt der Installer das Windows-Paketsystem statt
+Verzeichnisse abzusuchen und findet die Store-Version damit zuverlaessig.
+
 ### Claude zeigt keine PBP-Tools
 
 **Symptom:** Claude Desktop ist geoeffnet, aber die PBP-Tools (wie `profil_status`, `stellen_suchen` etc.) erscheinen nicht.

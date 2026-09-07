@@ -9,6 +9,7 @@ PBP laesst sich auf **Windows**, **macOS** und **Linux** installieren. Auf Windo
 - [Windows (Empfohlen)](#windows-empfohlen)
 - [macOS](#macos)
 - [Linux / Manuell](#linux--manuell)
+- [Claude Desktop aus dem Microsoft Store](#claude-desktop-aus-dem-microsoft-store-v1737)
 - [Claude Desktop konfigurieren](#claude-desktop-konfigurieren)
 - [Datenverzeichnis](#datenverzeichnis)
 - [Nach der Installation](#nach-der-installation)
@@ -169,6 +170,35 @@ playwright install chromium
 ```
 
 ---
+
+## Claude Desktop aus dem Microsoft Store (v1.7.37)
+
+Claude Desktop laesst sich auf zwei Wegen installieren: als direkter
+Download von claude.ai oder als **Store-App (MSIX)**. Beide funktionieren
+mit PBP — bis v1.7.36 fand der Installer die Store-Variante allerdings
+nicht.
+
+Der Grund ist kein Fehler von Claude: Store-Apps liegen unter
+`C:\Program Files\WindowsApps\<Paketname>`, einem Verzeichnis mit
+eigenen Zugriffsrechten. Ein normales "gibt es diese Datei?" scheitert
+dort auch dann, wenn die Datei da ist. Im Suchpfad stehen sie ebenfalls
+nicht, weil Windows sie ueber einen Alias startet.
+
+Seit v1.7.37 fragt der Installer stattdessen das Paketsystem selbst und
+startet Claude ueber den App-Ordner. Erkannt wird das im
+Installations-Log an der Zeile:
+
+```
+[INFO] Claude als Store-/MSIX-Paket erkannt: Claude_<Kennung>
+```
+
+Wer pruefen will, wie Claude bei ihm installiert ist:
+
+```powershell
+Get-AppxPackage -Name "*Claude*" | Select-Object Name, PackageFamilyName, InstallLocation
+```
+
+Kommt dort nichts zurueck, ist es die Direktdownload-Variante — auch gut.
 
 ## Claude Desktop konfigurieren
 
