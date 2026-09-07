@@ -177,6 +177,26 @@ Stellen / Dokumente hast (z.B. drei "Senior Python Developer"-Treffer
 bei verschiedenen Firmen, oder mehrere Anschreiben-Versionen) —
 die ID ist eindeutig, Titel oder Firmenname oft nicht.
 
+### Wie aendere ich meine Berufserfahrung im Nachhinein? (v1.7.40, #994)
+
+Sag es Claude — genau so, wie du es sagen wuerdest:
+
+> *"Zeig mir meine Stationen."*
+> *"Bei der zweiten fehlen die Aufgaben, die traege ich nach."*
+
+Claude ruft dafuer `positionen_anzeigen()` auf. Das liefert
+Berufserfahrung und Ausbildung im Volltext, jeweils mit ihrer Kennung,
+und sagt dazu, bei welcher Station Felder leer sind — nach einem
+Lebenslauf-Import sind Aufgaben, Erfolge und Technologien fast immer
+leer, weil ein CV sie selten vollstaendig nennt. Geaendert wird dann mit
+`profil_bearbeiten`.
+
+**Wenn Claude sagt, das Bearbeiten stehe nicht zur Verfuegung:** das war
+bis v1.7.39 tatsaechlich so — nicht, weil das Werkzeug fehlte, sondern
+weil kein Lesewerkzeug die noetige Kennung herausgab. Ab v1.7.40 stehen
+die Kennungen sowohl in `positionen_anzeigen()` als auch in eckigen
+Klammern vor jedem Eintrag der Profil-Zusammenfassung. Also: aktualisieren.
+
 ## Troubleshooting
 
 ### Fehler gefunden oder eine Idee? Sag es einfach Claude (v1.7.4, #746)
