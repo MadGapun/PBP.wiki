@@ -96,6 +96,53 @@ seit beta.x getrennte Werte fuer:
 
 Wirkt zusammen mit dem Fern-Malus-Slider.
 
+## Blacklist — und was sie wegwirft (v1.7.41, #992)
+
+Firmen und Begriffe auf der Blacklist verschwinden aus jedem Suchlauf,
+aus der Trefferliste und beim Anlegen von Hand. Das ist die haerteste
+Regel in PBP, und genau deshalb braucht sie zwei Dinge, die lange
+gefehlt haben.
+
+### Die Ausnahme: Firma sperren, Fachrolle durchlassen
+
+Personaldienstleister und Beratungen schreiben quer durch alle
+Fachgebiete aus. Ein pauschaler Block wirft dort zwangslaeufig auch die
+passenden Rollen weg. Deshalb:
+
+```
+blacklist_verwalten('aendern', entry_id=42,
+                    ausser_wenn_titel_enthaelt=['PLM', 'PDM'])
+```
+
+Die Firma bleibt gesperrt; Stellen, deren **Titel** einen dieser
+Begriffe enthaelt, kommen trotzdem durch. Seit v1.7.41 gilt das an
+**allen** Stellen — vorher kannten der Suchlauf und die Trefferliste die
+Ausnahme nicht, und eine so gerettete Stelle verschwand beim naechsten
+Lauf wieder.
+
+### Die Auskunft: `blacklist_wirkung()`
+
+Ein Filter, dessen Wirkung niemand sieht, laesst sich nicht ueberpruefen.
+`blacklist_wirkung()` beantwortet drei Fragen:
+
+| Frage | Woran man sie erkennt |
+|---|---|
+| Welche Stellen hat die Blacklist verworfen? | `letzte_blockaden` — Titel, Firma, Ausloeser, Datum (protokolliert seit v1.7.41) |
+| Widerspricht ein Eintrag den eigenen Kriterien? | `muss_kollisionen` — der Eintrag wirft Titel weg, die deine MUSS-Begriffe enthalten |
+| Ist die Begruendung noch tragfaehig? | `gattungswoerter` + `alter_tage` — „Zeitarbeit" beschreibt keine Firma, sondern eine Annahme |
+
+`blacklist_wirkung(nur_auffaellige=True)` zeigt nur die Eintraege mit
+Befund. Die Zahl der verworfenen Stellen steht ausserdem in
+`pbp_diagnose`.
+
+### Eine Begruendung, die eine Firma beschreibt
+
+Blacklist-Gruende werden bei spaeteren Bewertungen mitgelesen. „Beratungs-
+haus" oder „Zeitarbeit" faerbt dabei auf unbeteiligte Firmen derselben
+Art ab; „nie Rueckmeldung auf drei Bewerbungen" nicht. PBP weist beim
+Anlegen darauf hin — und nennt gleich die bekannten Stellen, die der
+neue Eintrag ab jetzt still verwerfen wuerde.
+
 ## Profile-Cluster-Empfehlungen (#590)
 
 Wenn dein Profile-Cluster (siehe [Profile-Cluster](Profile-Cluster))
