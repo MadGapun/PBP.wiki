@@ -63,6 +63,12 @@ Zwei idempotente Reparatur-Tools. Beide laufen per Default als **Vorschau**
 ### Profil
 
 - `profil_status`, `profil_zusammenfassung`, `profil_bearbeiten`
+- `positionen_anzeigen(nur_id='')` (v1.7.40, #994) — Berufserfahrung und
+  Ausbildung im VOLLTEXT, jeweils mit ihrer `element_id`. Das ist der Weg
+  zum Aendern: ohne die ID laesst sich `profil_bearbeiten` nicht aufrufen,
+  und kein anderes Lesewerkzeug gab sie heraus. Benennt ausserdem die
+  leeren Felder je Position — nach einem Lebenslauf-Import fehlen
+  Aufgaben, Erfolge und Technologien fast immer
 - `projekte_anzeigen` (v1.7.3, #741) — alle Projekte mit UNGEKUERZTEN
   STAR-Feldern (Volltext) + Projekt-IDs; die Basis fuer konkrete
   Anschreiben/Lebenslaeufe (profil_zusammenfassung kuerzt bewusst)

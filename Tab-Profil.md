@@ -13,6 +13,28 @@ dich unterstuetzen.
 - Geburtsdatum (optional, fuer DSGVO-konformen CV-Export)
 - Foto (optional, mehrere Varianten moeglich)
 
+## Berufserfahrung und Ausbildung aendern (v1.7.40, #994)
+
+Nach dem Lebenslauf-Import stehen die Positionen da — aber selten
+vollstaendig. Ein CV nennt Aufgaben, Erfolge und eingesetzte Technologien
+fast nie so ausfuehrlich, wie das Scoring sie braucht. Genau dafuer ist
+der Weg ueber Claude gedacht:
+
+1. **`positionen_anzeigen()`** — zeigt Berufserfahrung und Ausbildung im
+   Volltext, jeweils mit ihrer Kennung, und benennt die leeren Felder.
+2. **Darueber sprechen** — Claude fragt nach dem, was fehlt.
+3. **`profil_bearbeiten(bereich='position', aktion='aendern',
+   element_id=..., daten={...})`** — schreibt es zurueck. Fuer die
+   Ausbildung dasselbe mit `bereich='ausbildung'`.
+
+Die Kennungen stehen auch in `profil_zusammenfassung` in eckigen Klammern
+vor jedem Eintrag.
+
+> **Warum das ein eigener Punkt ist:** bis v1.7.39 gab es das
+> Schreib-Werkzeug bereits, aber keinen Weg an die Kennung — Claude
+> meldete deshalb, das Bearbeiten stehe nicht zur Verfuegung. Gemeldet
+> von einem Anwender als #994.
+
 ## Skills mit Zeitraeumen (Schema v28+)
 
 Skills sind nicht nur Stichworte sondern haben **Zeitraeume**:
