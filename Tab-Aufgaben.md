@@ -84,3 +84,33 @@ Aufgabe.
 - [Tab-Bewerbungen](Tab-Bewerbungen) — dort erscheinen verknüpfte Aufgaben
 - [Tab-Kalender](Tab-Kalender) — Termine
 - [MCP-Tools](MCP-Tools) — vollständige Tool-Liste
+
+
+## Verschieben und Hinfaellig (Korrektur v1.7.31, #980)
+
+Bis v1.7.30 waren zwei Zeilen-Aktionen fuer **Nachfassungen** kaputt:
+
+- **Verschieben** endete in „HTTP 404". Die Oberflaeche rief eine Route
+  auf, die es nie gab; das Datum blieb, wie es war. Bei Aufgaben (Todos)
+  hat das Verschieben immer funktioniert.
+- **Hinfaellig** wurde still als **erledigt** gespeichert. Keine
+  Fehlermeldung, falscher Datensatz — und die Nachfassung zaehlte
+  danach in den [Statistiken](Statistiken) als durchgefuehrt.
+
+Beides ist ab v1.7.31 behoben.
+
+**Wenn du den Aufgaben-Tab zwischen v1.7.12 und v1.7.30 benutzt hast:**
+Nachfassungen, die du damals als hinfaellig markiert hast, stehen in der
+Datenbank als „erledigt". Das laesst sich nicht automatisch
+zurueckdrehen — die Datensaetze halten nicht fest, ueber welchen Weg sie
+gesetzt wurden. `pbp_diagnose` listet erledigte Nachfassungen ohne
+Erledigt-Notiz als Anhaltspunkt zum Durchsehen; wo es nicht stimmt,
+korrigiert `follow_up_hinfaellig(id)`. Die Liste ist ein Anhaltspunkt,
+kein Befund — sie enthaelt auch echte Erledigungen.
+
+## Dieselbe Liste auf dem Dashboard
+
+Seit v1.7.31 zeigt das [Dashboard](Tab-Dashboard) den Block „Offen" aus
+derselben Quelle wie dieser Tab (`aufgaben_uebersicht`) — dort allerdings
+nur bis sieben Tage voraus. Alles Weitere steht hier.
+

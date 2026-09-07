@@ -1,57 +1,123 @@
 # Dashboard
 
-![Dashboard](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/01_dashboard.png?v=172)
+![Dashboard](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/01_dashboard.png?v=173)
 
-Erste Anlaufstelle nach dem Start. Drei Bereiche: **Workspace-Card** mit dem
-naechsten sinnvollen Schritt, **AdaptiveHintBanner** mit gelernten Mustern,
-darunter **Pipeline-Statistiken**.
+Erste Anlaufstelle nach dem Start. Von oben nach unten: **Offen** (was
+zu tun ist), **Naechster sinnvoller Schritt**, **Kennzahlen**,
+**Tagesimpuls**, **Mit Claude**.
 
-## Warnung bei ueberfaelligen Aufgaben (beta.100, #683)
+## Was das Dashboard zeigt — und was nicht
 
-Ganz oben im Dashboard erscheint eine rote Karte, sobald offene
-Aufgaben ihr Faelligkeitsdatum ueberschritten haben. Die Karte zeigt
-die Anzahl, die Titel (inkl. Bewerbung/Firma) und das jeweilige
-Faelligkeitsdatum — mit Sprung direkt zur betroffenen Bewerbung.
-Aufgaben mit „Erledigt bis"-Datum legst du im Bewerbungs-Detail an;
-ueberfaellige werden dort ebenfalls rot markiert — siehe
-[Tab-Bewerbungen](Tab-Bewerbungen).
+Seit v1.7.31 gilt eine Regel, die vorher nur Gewohnheit war (#984):
 
-## Workspace-Card („Naechster sinnvoller Schritt")
+> **Eine Information hat einen Ort.** Eine Dashboard-Zeile besteht aus
+> Titel, Datum oder Zahl und Herkunft. Ein erklaerender Satz steht nur
+> dort, wo er etwas sagt, das im Titel nicht steht.
 
-Oben auf dem Dashboard: ein Banner mit Status-Badge plus klar formuliertem
-Vorschlag was als naechstes ansteht. Beispiele:
+Der Anlass: ein externer Design-Review fand dieselbe Lage dreimal auf
+einem Bildschirm, in drei Zaehlweisen — eine rote Karte "2 Aufgaben
+ueberfaellig", darunter "Es gibt ueberfaellige Nachfassaktionen",
+darunter "Bei 2 Bewerbung(en) solltest du nachhaken". Fachlich sind
+das zwei verschiedene Toepfe. Fuer dich ist es eine Frage.
 
-- **Interview vorbereiten** — wenn eine Bewerbung im Status `interview` haengt
-- **Beschreibung nachladen** — wenn Stellen ohne Beschreibung gefunden werden
-  (Score waere unzuverlaessig — siehe [#622](https://github.com/MadGapun/PBP/issues/622))
+**Einen Schalter zum Ausblenden von Hilfetexten gibt es nicht**, und es
+wird auch keiner gebaut. Zeilen, die einen braeuchten, gehoeren
+stattdessen weg. Was bleiben darf, hat sein eigenes Wegklicken: die
+Onboarding-Hints ([#652](https://github.com/MadGapun/PBP/issues/652))
+und der Tagesimpuls.
+
+## Offen (v1.7.31, #976/#982/#983)
+
+Der erste Block. Alles, was du tun oder wahrnehmen musst, in EINER
+Liste — gruppiert nach **ueberfaellig**, **heute**, **diese Woche**:
+
+- **Aufgaben** aus dem Bewerbungs-Detail (Todos mit Faelligkeit)
+- **Nachfassungen**, die anstehen
+- **Termine** der naechsten sieben Tage, mit Uhrzeit
+- **Vorbereitungszeilen** zu Gespraechsterminen
+
+An jeder Zeile steht die **Herkunft**. Das ist der Punkt: es ersetzt
+die frueheren getrennten Bloecke „Anstehende Termine" und „Offene
+Erinnerungen", ohne sie zu vermischen. Eine Nachfassung traegt nie eine
+Uhrzeit — sie ist eine Erinnerung, kein Termin
+([#700](https://github.com/MadGapun/PBP/issues/700)).
+
+Aufgaben und Nachfassungen hakst du direkt in der Zeile ab. Ein Klick
+auf den Titel springt zur Aufgabe, zum Kalender oder in die
+Interview-Anleitung.
+
+**Dieselbe Quelle wie der Aufgaben-Tab.** Der Block liest
+`aufgaben_uebersicht` — was du hier siehst, siehst du dort auch, und
+Claude sieht es ebenfalls. Was weiter als sieben Tage weg ist, steht
+im [Aufgaben-Tab](Tab-Aufgaben) und im Kalender; der Knopf oben rechts
+sagt, wie viel das ist.
+
+**Ist nichts offen**, steht dort eine Zeile: *Nichts offen*. Kein
+leerer Rahmen, keine Erklaerung.
+
+## Naechster sinnvoller Schritt (Workspace-Card)
+
+Ein Status-Badge, eine Aussage, ein Knopf. Beispiele:
+
 - **Profil vervollstaendigen** — wenn Pflichtfelder fehlen
-- **Bewerbung erfassen** — wenn neue Top-Stellen reingekommen sind
-- **Alles bereit** — Default wenn keine konkreten Aktionen anstehen
+- **Quellen aktivieren** — wenn die Jobsuche noch nicht startbereit ist
+- **Jobsuche erneuern** — wenn die letzte Suche zu lange her ist
+- **Jetzt bewerben** — wenn passende Stellen da sind, aber keine Bewerbung
+- **Nachfassen** — wenn Nachfassungen ueberfaellig sind
+- **Alles bereit** — wenn nichts Konkretes ansteht
 
-Pro Vorschlag gibt es eine **Prioritaet** (1-3) und einen Aktion-Button.
+Die Karte **zaehlt nicht**, was im Block „Offen" schon steht. Sie sagt,
+worauf es als Naechstes ankommt, und bietet den Weg dorthin an.
+
+**Profil-Fortschritt erscheint hier nur, solange er etwas zu tun gibt**
+(#974): in den Onboarding-Stufen, oder wenn das Profil unvollstaendig
+ist. Bei 100 Prozent und Status „Nachfassen" hat die Zahl mit der
+Aufgabe nichts zu tun und steht deshalb nicht da. Ihr Ort ist der
+[Profil-Tab](Tab-Profil).
+
+## Empfehlungen
+
+Unter der Karte stehen bis zu drei Vorschlaege mit Aktion-Knopf. Sie
+sind **nicht nummeriert**. Bis v1.7.30 trug jeder Vorschlag ein festes
+Etikett „Prioritaet 1-3" je Aufgabentyp — fehlte der Typ, begann die
+Liste sichtbar bei 2 und du hast nach einer 1 gesucht, die es nicht
+gab. Die Reihenfolge sagt bereits, was zuerst kommt.
 
 ## AdaptiveHintBanner (#594)
 
-Kontextueller Banner direkt unter der Workspace-Card. Lern-System merkt
-sich Pattern aus deinem Verhalten — wenn du dreimal hintereinander
-manuell aussortiert hast, wird `stellen_auto_aussortieren` empfohlen.
-Mehr im [Lern-System](Lern-System).
+Kontextueller Banner. Das Lern-System merkt sich Muster aus deinem
+Verhalten — wenn du dreimal hintereinander manuell aussortiert hast,
+wird `stellen_auto_aussortieren` empfohlen. Mehr im
+[Lern-System](Lern-System).
 
-## Pipeline-Statistiken
+## Kennzahlen
 
-Kachel-Reihe mit den wichtigsten Zahlen:
+Kachel-Reihe mit den wichtigsten Zahlen. Jede Kachel nennt einen Wert
+einmal und mischt keine Entitaeten: Bewerbungen stehen in der
+Bewerbungs-Kachel, Stellen in der Stellen-Kachel.
 
-- **Stellen aktiv** vs. dismissed
-- **Bewerbungen offen** vs. abgeschlossen
-- **Follow-ups faellig** in den naechsten 7 Tagen
-- **Top-Score** der letzten 24h
-- **Letzte Aktivitaet** (Datum + relativer Zeit-Stempel)
+## Tagesimpuls
+
+Ein Satz pro Tag, deterministisch aus deiner Lage gewaehlt und ueber
+den Tag stabil. Abschaltbar.
+
+**Der Impuls kennt die Lage** (v1.7.31, #977). Die Reihenfolge, in der
+er entscheidet:
+
+1. Ist etwas ueberfaellig oder faellig? Dann kein Ruhe-Satz — auch
+   nicht am Wochenende.
+2. Ist Wochenende und nichts offen? Dann darf es stiller sein.
+3. Sonst nach Lage: erste Schritte, Profil, Quellen, frische Suche,
+   Stellen ohne Bewerbung.
+
+Vorher gewann das Wochenende immer. Am Samstag stand oben „2 Aufgaben
+ueberfaellig" und unten „Heute darf es stiller sein" — auf demselben
+Bildschirm.
 
 ## Recap-Card
 
-Wochen-Rueckblick: wie viele Stellen wurden geprueft, wie viele Bewerbungen
-geschrieben, welche Antworten kamen rein. Zusammenfassende Statistik
-ueber 7 Tage rollend.
+Wochen-Rueckblick: wie viele Stellen geprueft, wie viele Bewerbungen
+geschrieben, welche Antworten kamen. Rollend ueber sieben Tage.
 
 ## Mit Claude
 
@@ -59,4 +125,5 @@ ueber 7 Tage rollend.
 > *„Wochenrueckblick"*
 > *„Was steht heute an?"*
 
-Claude liest die Workspace-Card und macht konkrete Vorschlaege.
+Claude liest denselben Stand wie das Dashboard und macht konkrete
+Vorschlaege.

@@ -39,13 +39,13 @@ folgt):
 | #630 | Live-Updates ohne Refresh (Server-Sent-Events?) | ⬜ |
 | #638 | Ollama-Leistung-Card in Settings | ✅ |
 | #652 | Onboarding-Hints fuer ungenutzte Features (G11) — Backend ✅, Frontend folgt | 🟨 |
-| #974 | G26 Onboarding-KPI nur im Onboarding (Readiness-Karte wertet `stage` aus, Regel in AGENTS.md) | ⬜ |
-| #976 | G27 Dashboard ohne Wiederholung (ein Block "Offen", eine Aussage je Karte, Nummerierung ab 1) | ⬜ |
-| #977 | G28 Tagesimpuls kennt Ueberfaelligkeit (Wochenende schlaegt sie nicht mehr, Ruhe-Saetze nicht mehr `default`) | ⬜ |
+| #974 | G26 Onboarding-KPI nur im Onboarding (Readiness-Karte wertet `stage` aus, Regel in AGENTS.md) |✅ |
+| #976 | G27 Dashboard ohne Wiederholung (ein Block "Offen", eine Aussage je Karte, Nummerierung ab 1) |✅ |
+| #977 | G28 Tagesimpuls kennt Ueberfaelligkeit (Wochenende schlaegt sie nicht mehr, Ruhe-Saetze nicht mehr `default`) |✅ |
 | #979 | G29 Prompt-Katalog als einzige Quelle, Schnellzugriff konfigurierbar, Hilfe verlinkt | ⬜ |
-| #982 | G30 Vorbereitungszeile aus dem Termin statt Status-Zaehlung | ⬜ |
-| #983 | G31 Termine im Block "Offen" (Nutzerentscheidung) | ⬜ |
-| #984 | G32 Zeilenregel, Guard gegen Doppeltexte, leerer Zustand "Nichts offen" | ⬜ |
+| #982 | G30 Vorbereitungszeile aus dem Termin statt Status-Zaehlung |✅ |
+| #983 | G31 Termine im Block "Offen" (Nutzerentscheidung) |✅ |
+| #984 | G32 Zeilenregel, Guard gegen Doppeltexte, leerer Zustand "Nichts offen" |✅ |
 
 ## Epic #978 — Dashboard-Klarheit (externer Design-Review 05./06.09.2026)
 
