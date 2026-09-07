@@ -99,3 +99,40 @@ In Claude Desktop:
 > *„Mach eine Fit-Analyse fuer S-0042"*
 > *„Hilf mir bei der Bewerbung fuer Stelle XY"*
 > *„Bewerbungsbericht exportieren als PDF"*
+
+
+## Bewerbungsunterlagen (v1.7.32, #981)
+
+Der Workflow `bewerbung_schreiben` erstellt **Lebenslauf und/oder
+Anschreiben** zu einer konkreten Stelle. Bis v1.7.31 hiess der Eintrag
+„Bewerbung schreiben / Anschreiben erstellen lassen", obwohl er beides
+macht — der neue Name ist **Bewerbungsunterlagen**.
+
+Er nimmt jetzt Parameter, damit ihn ein Knopf vorbefuellen kann:
+
+| Parameter | Wirkung |
+|---|---|
+| `stelle`, `firma` | Kontext, keine Rueckfrage mehr danach |
+| `job_hash` | die Anzeige wird aus dem Bestand im Volltext gelesen |
+| `bewerbung_id` | die **bestehende** Bewerbung wird ergaenzt, keine zweite angelegt |
+| `nur` | `lebenslauf`, `anschreiben` oder leer (dann wird gefragt) |
+
+**Ablauf.** Zuerst klaert der Workflow, um welche Stelle es geht und
+welchen Umfang du brauchst — und zwar nur, wenn das nicht schon
+mitkommt. **Ohne konkrete Stelle entsteht nichts:** ein Lebenslauf ohne
+Ziel ist kein angepasster Lebenslauf. Danach Profil und STAR-Projekte,
+die Anzeige, das Stilarchiv (fruehere Fassungen als Vorgabe, damit gut
+angekommene Formulierungen wiederverwendet werden), dann die Unterlagen
+als DOCX, und zuletzt das Tracking.
+
+Aufgerufen wird er ueber die Knoepfe an der Bewerbung
+([Tab-Bewerbungen](Tab-Bewerbungen)), das Angebot nach dem Erfassen
+einer Stelle ([Tab-Stellen](Tab-Stellen)), den Schnellzugriff auf dem
+[Dashboard](Tab-Dashboard) oder direkt mit
+`workflow_starten(name='bewerbung_schreiben')`.
+
+Ebenfalls umbenannt: `auto_bewerbung` heisst jetzt **„Bewerbung aus
+Anzeige"** statt „Inbound erfassen". Er baut eine Bewerbung aus einer
+URL oder einem Anzeigentext — wer damit eine Recruiter-Anfrage erfassen
+wollte, landete in einem anderen Anwendungsfall.
+

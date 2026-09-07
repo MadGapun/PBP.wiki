@@ -204,3 +204,22 @@ Komplett-Export pro Bewerbung als ZIP-Archiv:
 > *„Leg mir eine Aufgabe an: Arbeitsprobe fuer A-0042 bis Freitag"*
 > *„Welche offenen TODOs habe ich noch?"*
 > *„Bewerbungsbericht exportieren fuer A-0042 als PDF"*
+
+
+## Unterlagen erstellen (v1.7.32, #981)
+
+Bewerbungen im Status **In Vorbereitung** tragen zwei Knoepfe:
+**Lebenslauf** und **Anschreiben**. Ein Klick legt die vorbefuellte
+Anleitung in die Zwischenablage — Stelle, Firma und die Bewerbung
+selbst stehen darin. In Claude Desktop einfuegen, fertig.
+
+Die Anleitung ergaenzt die **bestehende** Bewerbung um die
+Dokumentpfade, statt eine zweite anzulegen. Und sie liest das
+Stilarchiv: was in frueheren Unterlagen gut ankam, wird
+wiederverwendet statt neu erfunden.
+
+Der jeweilige Knopf verschwindet, sobald das Dokument haengt oder der
+Status auf „Beworben" steht — danach waere er eine Einladung zur
+Dublette. Neben ihm steht bei Interview-Status weiterhin der Knopf fuer
+die **Interview-Vorbereitung** (v1.7.6).
+

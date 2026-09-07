@@ -234,3 +234,29 @@ wuerde).
 > *„stellenbeschreibung_nachladen fuer S-0042"*
 > *„Ist S-0042 ein Wiedergaenger von etwas, das ich schon abgelehnt hab?"*
 > *„Reaktiviere S-0042, ich war zu voreilig."*
+
+
+## Bewerbung erfassen (v1.7.32, #981)
+
+Der Knopf an der Stellenkarte legt eine Bewerbung an und fragt dabei
+genau eine Sache: **wo stehst du?**
+
+- **Ich will mich bewerben** (Vorgabe) — die Bewerbung steht auf
+  „In Vorbereitung". Direkt danach bietet PBP an, die Anleitung fuer
+  Lebenslauf und Anschreiben zu kopieren; Stelle, Firma und Bewerbung
+  kommen darin schon vor, du musst sie Claude nicht noch einmal nennen.
+- **Ich habe mich bereits beworben** — dann wird nach dem Datum gefragt.
+  Erst ab hier entsteht eine automatische Nachfass-Erinnerung; bei
+  „In Vorbereitung" waere sie zu frueh.
+
+Bis v1.7.31 stand hier stattdessen eine Status-Auswahl mit dem Wert
+**„Entwurf"**. Den kennt PBP nicht: die so angelegte Bewerbung tauchte
+weder in der Statusverteilung noch in der Status-Journey auf und liess
+sich ueber `bewerbung_status_aendern` nicht bewegen. Sie sah nicht
+kaputt aus — sie war nur nirgends dabei.
+
+**Falls du den Dialog schon benutzt hast:** `pbp_diagnose` listet
+Bewerbungen mit unbekanntem Status auf, samt Firma und Stelle.
+Automatisch korrigieren kann PBP sie nicht — welcher Status gemeint
+war, weisst nur du.
+
