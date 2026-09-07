@@ -96,6 +96,42 @@ Rueckbau. Stattdessen ein Report in `pbp_diagnose` (erledigte
 Nachfassungen ohne Erledigt-Notiz seit v1.7.12) als Anhaltspunkt zum
 Durchsehen, ausdruecklich ohne `auto_fix`.
 
+## Offen: D43 — Bewerben aus der Stelle (#981) — aufgenommen 2026-09-07
+
+Drei Teile, aus demselben Durchgang wie D42.
+
+**A — gueltige Status mit Einstiegsfrage.** Der Dialog im Stellen-Tab
+bietet `entwurf` an; `VALID_STATUSES` kennt den Wert nicht, und
+`POST /api/applications` prueft den Status gar nicht. Ein Datenfehler,
+kein Schoenheitsfehler: die so erzeugte Bewerbung ist fuer
+`bewerbung_status_aendern`, die Statistik und die Status-Journey
+unsichtbar. MERKE zu G20/#896: der dortige Paritaets-Guard liest
+`utils.js` — Inline-`<option>`-Listen in den Seiten sieht er nicht.
+Derselbe Fehler steht ausserdem ein zweites Mal in `ApplicationsPage`.
+
+Statt `entwurf`: die zwei Einstiegswerte aus #170 ("Ich will mich
+bewerben" = `in_vorbereitung`, "Ich habe mich bereits beworben" =
+`beworben`, dann Datum). Damit entsteht der Auto-Nachfass (#522) am
+richtigen Punkt.
+
+**B — `bewerbung_schreiben` vorbefuellbar.** Der Builder hat keine
+Parameter, deshalb gibt es keinen Knopf, der ihn mit Stelle und Firma
+kopiert (das G16/#706-Muster). Neue Signatur mit `stelle`, `firma`,
+`job_hash`, `bewerbung_id`, `nur`; der Prompt bekommt einen Schritt 0,
+der Stelle und Umfang klaert, wenn sie nicht mitkommen — **ohne
+konkrete Stelle werden keine Unterlagen erzeugt.** Neu im Ablauf
+ausserdem das Stilarchiv (#577), das der Prompt bisher nicht nutzt, und
+ein Tracking-Schritt, der eine bestehende Bewerbung ergaenzt statt eine
+zweite anzulegen.
+
+**C — Einstiege.** Toast nach dem Erfassen mit `in_vorbereitung`; zwei
+Knoepfe "Lebenslauf" und "Anschreiben" an Bewerbungen im Status
+`in_vorbereitung`. Bewusst KEIN Prompt-Knopf an der Stellenkarte vor dem
+Erfassen — sonst entstehen Unterlagen ohne Bewerbung.
+
+Reihenfolge: B liefert Parameter und Benennung, die der Prompt-Katalog
+in #979 (G29) braucht. Deshalb dieses Issue zuerst.
+
 ## Naechste Iteration
 
 Issue-Level-Detail pro Status-Uebergang ist Roadmap. Aktuell ist der Cluster stabil und produktiv im Einsatz.
