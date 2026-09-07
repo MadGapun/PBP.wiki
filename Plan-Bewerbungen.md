@@ -64,6 +64,38 @@ Manueller Workaround bereits angewendet (eine Bewerbung): Recherche-Text aus `fi
 
 Kontakte als Referenzgeber markieren (Art aus Whitelist + Zeitraum + Bemerkung, optional Bewerbungs-/Projektbezug), filtern und als Referenzliste (DOCX/PDF) exportieren. Datenmodell-Entscheid aus der Vorab-Analyse: eigene Tabelle `contact_references` (Migration v49) — `contact_links` scheidet aus (harte `target_kind`-Whitelist in `db.link_contact`, NOT-NULL-Ziel verhindert globale Referenzen, keine Felder fuer Art/Zeitraum). Stolpersteine: Fresh-Install-Parity (`_migrate` UND `SCHEMA_SQL`, siehe A19/#738), FastAPI-Route-Ordering unter `/api/contacts/...` (#578), Verhaeltnis zur bestehenden System-Kategorie `referenz` (Tabelle = Quelle der Wahrheit, Kategorie = Auto-Tag), DSGVO-Maskierungs-Option im Export („Kontaktdaten auf Anfrage"). Geplant fuer v1.8. Aufwand L (Migration + 5 Tools + Frontend-Untermenue + Export).
 
+## Offen: D42 — Aufgaben-Tab ruft zwei Routen, die es nicht gibt (#980) — aufgenommen 2026-09-07
+
+Praxisfund vom 06.09.2026. `TasksPage.jsx` rief `POST .../reschedule`
+(existiert nicht: Verschieben einer Nachfassung endete seit v1.7.12 in
+HTTP 404) und `POST .../obsolete` (existiert nicht) mit einem
+`catch`-Fallback auf `.../complete`. Damit wurde "hinfaellig" still als
+"erledigt" gespeichert.
+
+Der zweite Punkt ist der teure: keine Fehlermeldung, falscher Datensatz,
+und die Zeile zaehlt seitdem in den Reaktionszeiten (D29/#781) und in
+der Stil-Auswertung als durchgefuehrte Nachfassung. Derselbe Fehlertyp
+wie die v1.7.24-Welle — Fehler, die wie Erfolg aussehen.
+
+Richtig sind `PUT /api/follow-ups/{id}` (Handler `api_follow_up_reschedule`,
+#453) und `POST .../dismiss`; der Kalender-Tab ruft letztere seit jeher
+korrekt auf.
+
+**Wurzel und eigentliche Lieferung:** das Frontend nennt API-Pfade als
+Zeichenketten, und nichts vergleicht sie mit dem, was der Server
+registriert. G19/#846 (Tab-IDs) und G20/#896 (Status, Subnav) haben
+genau dieses Muster geschlossen — fuer Routen fehlte der Guard.
+`tests/test_frontend_api_paritaet_980.py` extrahiert jetzt alle
+`/api/...`-Literale aus `frontend/src` und prueft sie gegen
+`app.routes`. Er haette beide Funde am Tag ihrer Entstehung gemeldet.
+
+**Ehrliche Grenze beim Bestand:** die Datensaetze tragen kein
+Herkunftsfeld; ob eine erledigte Nachfassung ueber den Aufgaben-Tab oder
+den Kalender kam, ist NICHT rekonstruierbar. Kein automatischer
+Rueckbau. Stattdessen ein Report in `pbp_diagnose` (erledigte
+Nachfassungen ohne Erledigt-Notiz seit v1.7.12) als Anhaltspunkt zum
+Durchsehen, ausdruecklich ohne `auto_fix`.
+
 ## Naechste Iteration
 
 Issue-Level-Detail pro Status-Uebergang ist Roadmap. Aktuell ist der Cluster stabil und produktiv im Einsatz.
