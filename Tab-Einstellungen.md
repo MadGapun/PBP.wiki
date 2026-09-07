@@ -1,6 +1,6 @@
 # Einstellungen
 
-![Einstellungen](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/08_einstellungen.png?v=172)
+![Einstellungen](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/08_einstellungen.png?v=174)
 
 Zentrale Konfiguration. Sub-Navigation in 9 Bereiche:
 **Quellen**, **Lokale KI**, **Automatik**, **Bewertung**, **System**,
@@ -149,7 +149,7 @@ erlaubt — du kannst z.B. "Modern Blau" waehlen und dann nur den
 
 ## 7. Datenschutz
 
-![Datenschutz](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/08b_datenschutz.png?v=172)
+![Datenschutz](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/08b_datenschutz.png?v=174)
 
 Volle Transparenz ueber den Umgang mit deinen Daten:
 

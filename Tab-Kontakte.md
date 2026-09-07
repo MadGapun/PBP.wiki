@@ -1,6 +1,6 @@
 # Kontakte
 
-![Kontakte](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/04c_kontakte.png?v=172)
+![Kontakte](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/04c_kontakte.png?v=174)
 
 Zentrale Verwaltung aller Personen rund um deine Bewerbungen — Recruiter,
 Hiring Manager, Inhouse-Empfehler, HR. Mit Rollen, farbigen Kategorien und

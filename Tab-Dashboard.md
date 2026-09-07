@@ -1,6 +1,6 @@
 # Dashboard
 
-![Dashboard](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/01_dashboard.png?v=173)
+![Dashboard](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/01_dashboard.png?v=174)
 
 Erste Anlaufstelle nach dem Start. Von oben nach unten: **Offen** (was
 zu tun ist), **Naechster sinnvoller Schritt**, **Kennzahlen**,

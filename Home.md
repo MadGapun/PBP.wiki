@@ -2,7 +2,7 @@
 
 **PBP ist ein Bewerbungs-Helfer für den deutschsprachigen Raum.** Er hilft dir, Bewerbungen zu verwalten, Stellenanzeigen automatisch zu durchsuchen, deinen Lebenslauf prüfen zu lassen und jedes Vorstellungsgespräch vorzubereiten — kostenlos, Open Source, alle Daten bleiben auf deinem Rechner. Dieses Wiki ist die Nutzerdokumentation: von der Installation über die ersten Schritte bis zu jedem einzelnen Dashboard-Bereich.
 
-![PBP Dashboard](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/00c_dashboard_vollstaendig.png?v=172)
+![PBP Dashboard](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/00c_dashboard_vollstaendig.png?v=174)
 
 ---
 

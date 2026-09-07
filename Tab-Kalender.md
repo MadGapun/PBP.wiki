@@ -1,6 +1,6 @@
 # Kalender
 
-![Kalender](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/06_kalender.png?v=172)
+![Kalender](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/06_kalender.png?v=174)
 
 Termin-Uebersicht fuer alle Bewerbungs-Aktivitaeten. Interviews,
 Nachfass-Erinnerungen, Follow-ups — alles auf einer Achse.
