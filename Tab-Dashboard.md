@@ -2,9 +2,57 @@
 
 ![Dashboard](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/01_dashboard.png?v=174)
 
-Erste Anlaufstelle nach dem Start. Von oben nach unten: **Offen** (was
-zu tun ist), **Naechster sinnvoller Schritt**, **Kennzahlen**,
-**Tagesimpuls**, **Mit Claude**.
+Erste Anlaufstelle nach dem Start. **Seit v1.7.35 bestimmst du selbst,
+was hier steht** — welche Bereiche erscheinen, in welcher Reihenfolge
+und ob offen oder eingeklappt. Voreinstellung sind **Offen** (was zu
+tun ist) und **Schnellzugriff**.
+
+## Dein Dashboard zusammenstellen (v1.7.35, #985)
+
+Rechts oben das Zahnrad **"Dashboard anpassen"**:
+
+* **An und aus** — jeder Bereich hat einen Haken. Was du abwaehlst,
+  verschwindet vom Bildschirm; die Funktion bleibt und ist ueber ihren
+  eigenen Tab weiter erreichbar.
+* **Reihenfolge** — Pfeile nach oben und unten. Bewusst keine
+  Maus-Ziehen-Geste: mit acht Eintraegen ist ein Pfeil schneller und
+  auf dem Handy ueberhaupt bedienbar.
+* **Einklappen** — jeder Bereich hat einen Pfeil in seiner
+  Ueberschrift. Manche wollen die Top-Stellen dauerhaft sehen, manche
+  nur bei Bedarf.
+
+Alle drei Einstellungen haengen **am Profil, nicht am Browser**
+(`profile_settings`). Sie ueberleben den Rechnerwechsel und stehen nach
+einem Profil-Import wieder so, wie du sie gesetzt hast.
+
+**Offen laesst sich nicht abschalten.** Es ist der eine Block, der
+sagt, was zu tun ist — ohne ihn ist das Dashboard eine Sammlung von
+Zahlen. Ist nichts offen, ist es eine einzige Zeile ("Nichts offen"),
+also ohnehin kein Platzverbrauch.
+
+Dahinter steht dasselbe Muster wie beim Prompt-Katalog (#979):
+**der Katalog gibt die Voreinstellung, der Mensch weicht ab.** Neue
+Bereiche aus kuenftigen Versionen erscheinen automatisch am Ende deiner
+Liste; entfernte fallen still heraus. Deine Reihenfolge bleibt.
+
+Zuruecksetzen geht im selben Dialog — danach steht wieder die
+Voreinstellung.
+
+### Was v1.7.35 umgeraeumt hat
+
+Aus der Nutzerdurchsicht vom 07.09.2026, drei Umzuege:
+
+* **"Was hat sich getan"** ist kein eigener Block mehr. Was seit deinem
+  letzten Besuch dazugekommen ist, steht als Marke **an der Zeile** in
+  "Offen". Ein eigener Block nahm viel Platz fuer wenig Inhalt — und
+  wer wissen will, was neu ist, will es dort sehen, wo die Aufgabe
+  steht. Als "letzter Besuch" zaehlt erst eine Pause von vier Stunden,
+  sonst waere nach jedem Seitenwechsel nichts mehr neu.
+* **E-Mails** stehen jetzt bei den [Dokumenten](Tab-Dokumente),
+  **"Was PBP gelernt hat"** bei den Statistiken. Beides ist zum
+  Nachschlagen da, nicht zum Handeln — auf dem Dashboard war es eine
+  Karte ohne Funktion.
+* **Top-Stellen** ruecken nach unten und stehen dafuer zweispaltig.
 
 ## Was das Dashboard zeigt — und was nicht
 
@@ -54,6 +102,12 @@ sagt, wie viel das ist.
 
 **Ist nichts offen**, steht dort eine Zeile: *Nichts offen*. Kein
 leerer Rahmen, keine Erklaerung.
+
+**Neu seit deinem letzten Besuch** (v1.7.35, #985): Zeilen, die seit
+deinem letzten Besuch dazugekommen sind, tragen eine Marke. Damit ist
+der frueher eigenstaendige Block "Was hat sich getan" ueberfluessig
+geworden. Als Besuch zaehlt erst eine Pause von vier Stunden — sonst
+waere nach jedem Seitenwechsel nichts mehr neu.
 
 ## Naechster sinnvoller Schritt (Workspace-Card)
 
@@ -118,6 +172,9 @@ Bildschirm.
 
 Wochen-Rueckblick: wie viele Stellen geprueft, wie viele Bewerbungen
 geschrieben, welche Antworten kamen. Rollend ueber sieben Tage.
+
+Seit v1.7.35 **standardmaessig aus** — ueber das Zahnrad
+"Dashboard anpassen" einzuschalten.
 
 ## Mit Claude (Schnellzugriff)
 

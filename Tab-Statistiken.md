@@ -53,6 +53,17 @@ dafuer gibt es kein zuverlaessiges Unterscheidungs-Merkmal in den
 Daten — gemaess Bericht-Designprinzip bleibt so eine Kennzahl weg,
 statt eine irrefuehrende zu drucken.
 
+## Was PBP gelernt hat (seit v1.7.35 hier)
+
+Die Karte mit den abgeleiteten Erkenntnissen stand bis v1.7.34 auf dem
+Dashboard. Dort war sie eine Anzeige ohne Handlung — genau das, was auf
+einem Bildschirm, der sagen soll was zu tun ist, nichts verloren hat.
+Sie gehoert zu den Zahlen, also hierher.
+
+Nichts davon wirkt ungefragt: eine Erkenntnis aendert erst dann etwas,
+wenn du sie bestaetigst. Widersprochene Erkenntnisse kommen nicht
+wieder ([Lern-System](Lern-System)).
+
 ## Branchen-Trends
 
 Pro Branche siehst du wie viele Bewerbungen + Antworten du dort hast.

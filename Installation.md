@@ -309,7 +309,7 @@ Nach der Deinstallation: Claude Desktop einmal komplett neu starten.
 ### macOS / Linux
 
 **Doppelklicke `DEINSTALLIEREN.command`** im PBP-Ordner — genau wie
-`INSTALLIEREN.command`. (Bis v1.7.33 gab es das nicht; Deinstallieren
+`INSTALLIEREN.command`. (Bis v1.7.34 gab es das nicht; Deinstallieren
 war ein Terminalbefehl mit Unterordner-Pfad, waehrend Windows einen
 Doppelklick hatte.)
 

@@ -5,6 +5,41 @@
 Verwaltung aller bewerbungsrelevanten Dokumente. Mit lokaler AI laeuft
 viel Arbeit von alleine.
 
+## Welche Formate gelesen werden (v1.7.35, #833)
+
+PBP liest den Text aus:
+
+| Format | Was ankommt |
+|---|---|
+| PDF | Textebene; gescannte Seiten brauchen OCR (v1.8) |
+| DOCX | Absaetze |
+| PPTX / ODP | Folien in ihrer Reihenfolge, Sprechernotizen markiert |
+| XLSX / XLSM / ODS | Zellinhalte je Blatt |
+| ODT | Absaetze |
+| EML / MSG | Kopf, Text und Anhangsnamen |
+| TXT, MD, CSV, JSON, XML, RTF | wie sie sind |
+
+Bis v1.7.34 kannte der Importer nur PDF, DOCX, Mail und Klartext.
+Alles andere fiel still durch: leerer Text, Status `ok`. Ein Dokument,
+das nichts liefert, war damit von einem Dokument, das nichts enthaelt,
+nicht zu unterscheiden.
+
+Jetzt sagt PBP, was los ist:
+
+* **`.ppt` und `.xls`** (die alten Binaerformate) bekommen eine
+  ehrliche Absage mit dem Hinweis, im Office-Programm einmal als
+  `.pptx`/`.xlsx` zu speichern.
+* **Eine Praesentation ohne Textrahmen** — alles als Bild gesetzt —
+  sagt genau das, statt als leer zu gelten.
+
+## E-Mails
+
+Seit v1.7.35 stehen die eingegangenen E-Mails hier statt auf dem
+Dashboard: Liste, Detailansicht und der Upload einzelner Mails. Sie
+sind zum Nachschlagen und Zuordnen da, und das ist Dokumentenarbeit.
+Wer sie doch auf dem Dashboard haben will, kann den Bereich dort
+wieder einschalten — siehe [Dashboard](Tab-Dashboard).
+
 ## Auto-Klassifikation (lokale AI, v1.7.0-beta.25)
 
 Wenn die lokale AI laeuft, erkennt PBP beim Upload automatisch:
