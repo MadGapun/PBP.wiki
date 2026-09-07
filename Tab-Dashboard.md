@@ -119,11 +119,34 @@ Bildschirm.
 Wochen-Rueckblick: wie viele Stellen geprueft, wie viele Bewerbungen
 geschrieben, welche Antworten kamen. Rollend ueber sieben Tage.
 
-## Mit Claude
+## Mit Claude (Schnellzugriff)
+
+Karten mit vorbereiteten Prompts. Ein Klick kopiert den Prompt in die
+Zwischenablage — danach in Claude Desktop einfuegen und absenden.
+
+**Du bestimmst, welche Karten hier stehen** (seit v1.7.33). „Auswaehlen"
+oben rechts oeffnet den ganzen Katalog mit Haken je Eintrag, nach
+Kategorie gruppiert. Was du abwaehlst, verschwindet nur vom Dashboard —
+in der Prompt-Liste unter Hilfe & Support bleibt es. „Voreinstellung"
+stellt den Auslieferungszustand wieder her, und die Auswahl ueberlebt
+Neustart und Update.
+
+Ueber Claude geht es auch: `schnellzugriff_setzen()` zeigt den Katalog
+mit der aktuellen Auswahl, `schnellzugriff_setzen(prompts='faq,willkommen')`
+setzt sie, `prompts='standard'` stellt die Voreinstellung wieder her.
+
+Zwei Eintraege koennen auf denselben Workflow zeigen: „Lebenslauf" und
+„Anschreiben" fuehren beide auf **Bewerbungsunterlagen**, nur mit
+festgelegtem Umfang. Im Standard steht der eine Eintrag, der nachfragt.
+
+Der Link im Hilfetext oeffnet die vollstaendige Liste direkt. Bis
+v1.7.32 stand dort nur ein Satz, der sie erwaehnte — und die Liste
+zeigte 16 von 25 Prompts, obwohl sie sich „vollstaendig" nannte.
+
+Unabhaengig davon kannst du jederzeit frei mit Claude reden:
 
 > *„Top 5 neue Stellen"*
 > *„Wochenrueckblick"*
 > *„Was steht heute an?"*
 
-Claude liest denselben Stand wie das Dashboard und macht konkrete
-Vorschlaege.
+Claude liest denselben Stand wie das Dashboard.

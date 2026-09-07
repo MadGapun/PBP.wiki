@@ -353,3 +353,30 @@ Tool.
 - `plugins_anzeigen()` (#504 J1) — gekoppelte Plugins mit Capabilities
   und letztem Ingest; Kopplung/Widerruf bewusst nur in der UI
   (Einstellungen → Erweiterungen). Details: [Plugins](Plugins).
+
+
+### `schnellzugriff_setzen` (v1.7.33, #979)
+
+Welche Prompt-Karten auf dem Dashboard unter „Mit Claude" stehen.
+
+```
+schnellzugriff_setzen()                             # Katalog + aktuelle Auswahl anzeigen
+schnellzugriff_setzen(prompts='faq,willkommen')     # Auswahl setzen
+schnellzugriff_setzen(prompts='standard')           # Voreinstellung wiederherstellen
+```
+
+Ohne Argument liefert das Tool den ganzen Katalog mit Kennung, Titel,
+Kategorie und einem Haken, was gerade angezeigt wird — damit die
+Auswahl nicht geraten werden muss.
+
+Kennungen, die es im Katalog nicht gibt, werden **gemeldet** und nicht
+uebernommen. Eine erfundene Kennung waere sonst eine Karte, die auf dem
+Dashboard einfach fehlt, ohne dass irgendwo steht warum.
+
+Eine leere Auswahl faellt auf die Voreinstellung zurueck — ein leerer
+Schnellzugriff waere eine Sackgasse.
+
+Die Auswahl liegt in `profile_settings` und ueberlebt Neustart und
+Update. Dasselbe laesst sich im Dashboard ueber „Auswaehlen" erledigen;
+beide Wege schreiben denselben Schluessel.
+
