@@ -37,6 +37,7 @@
 - [Lokale KI & KI-Steuerung](Lokale-KI)
 - [Profile-Cluster](Profile-Cluster)
 - [Suchkriterien & Gewichtungen](Suchkriterien)
+- [Scoring — wie die Punktzahl entsteht](Scoring)
 - [Profil aus Dokumenten](Profil-aus-Dokumenten)
 - [Workflows](Workflows)
 - [Jobportale](Jobportale)

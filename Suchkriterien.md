@@ -74,6 +74,9 @@ nach unten zu schieben. 0 = Minus-Keywords werden ignoriert. Anders als
 der Fern-Malus haengt dieser Abzug an deinen frei gewaehlten Begriffen,
 nicht an der Distanz.
 
+> Wie aus diesen Listen eine Punktzahl wird, steht auf
+> **[Scoring](Scoring)**.
+
 ## Mindest-Score-Schwelle
 
 Neben den Slidern gibt es einen separaten Regler **Mindest-Score**
