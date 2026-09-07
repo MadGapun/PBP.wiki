@@ -96,6 +96,86 @@ Jetzt gilt:
 Die Vorschau nennt jetzt beides — deinen Wunschwert und die getroffene
 Reglerstufe.
 
+## Was PBP weiss — und was es nur annimmt (v1.7.39)
+
+Ein Score ist eine Rechnung, und eine Rechnung braucht Zahlen. Fehlt
+eine, hat ein Punktesystem nur eine Moeglichkeit: es setzt einen
+neutralen Wert ein und rechnet weiter. **Neutral heisst dabei aber nicht
+"unbekannt", sondern "kostet nichts" — und was nichts kostet, steigt in
+der Sortierung.**
+
+Gemessen am 07.09.2026: eine Stelle mit vollstaendiger, fachlich
+passender Beschreibung bekam 32 Punkte. Ein inhaltsleerer Titel, zu dem
+PBP praktisch nichts wusste, bekam 101 und stand ganz oben.
+
+### Drei Zustaende statt zwei
+
+Jede Dimension traegt jetzt einen von drei Zustaenden:
+
+| Zustand | Bedeutung |
+|---|---|
+| **geprueft** | Es gibt Daten, und dein Kriterium ist erfuellt |
+| **verletzt** | Es gibt Daten, und dein Kriterium ist NICHT erfuellt |
+| **ungeprueft** | Es gibt keine Daten |
+
+Im Score sehen `verletzt` und `ungeprueft` gleich aus — beide bringen
+keine Punkte. Sie bedeuten das Gegenteil voneinander, und genau diese
+Verwechslung stand hinter dem Befund.
+
+Geprueft werden: **Anzeigentext**, **Entfernung**, **Gehalt**,
+**Remote-Anteil** und **Stellenart**. Was fehlt, steht als Marke an der
+Zeile — in der Liste, nicht nur in einer Tool-Antwort.
+
+### Der Score bleibt, die Reihenfolge aendert sich
+
+Der Score misst, was in der Anzeige steht. Das ist eine Messung und
+bleibt eine — er wird durch diese Aenderung nicht angefasst. Die
+**Reihenfolge** dagegen ist eine Darstellung, und dort gehoert die
+Unterscheidung hin: eine Stelle ohne Anzeigentext steht nicht mehr ueber
+einer, die einen hat.
+
+Warum nur der Anzeigentext die Gruppe entscheidet und nicht die Zahl der
+ungeprueften Dimensionen: der Text traegt fast den ganzen Score, die
+uebrigen sind einzelne Zu- und Abschlaege. Eine Stelle ohne bekannte
+Entfernung ist ungenau bewertet; eine ohne Text ist **gar nicht**
+bewertet. Wuerde jede Luecke die Gruppe entscheiden, landete fast alles
+in Gruppe zwei und die Trennung sagte nichts mehr aus.
+
+### Du entscheidest, wie streng
+
+```
+umgang_mit_unbekannt_setzen('streng')
+```
+
+| Modus | Wirkung |
+|---|---|
+| `nachrangig` | **Vorgabe.** Score unveraendert, aber Stellen ohne Bewertungsgrundlage stehen hinter den bewerteten |
+| `mitmischen` | Wie bis v1.7.38 — alles in einer Reihenfolge |
+| `streng` | Zusaetzlich zaehlt eine **unbekannte Entfernung wie eine zu grosse** |
+
+`streng` ist fuer alle gedacht, deren Kriterium "nur remote oder im
+Nahbereich" lautet: dort ist eine Stelle mit unbekanntem Ort im Zweifel
+keine Nahstelle. Weil dieser Modus den Score veraendert, gehoert danach
+einmal `scores_neu_berechnen()` gelaufen.
+
+Die Vorgabe ist bewusst NICHT `streng`: unbekannt ist nicht dasselbe wie
+weit weg, und ein erfundener Malus waere derselbe Fehler wie der
+erfundene Bonus, nur mit anderem Vorzeichen.
+
+### Aussortierungen aus Anzeigen-Rumpfen zaehlen nicht mehr
+
+Der [Wiedergaenger-Befund](Stellen-Qualitaet) meldet, wenn dieselbe
+Firma mehrfach aus demselben Grund aussortiert wurde. Urteile, die an
+einer Anzeige von unter 50 Zeichen getroffen wurden, zaehlen dabei jetzt
+**gar nicht** mehr — vorher zaehlten sie halb.
+
+Der Grund ist ein Kreis, der sich sonst schliesst: Stellen ohne Text
+werden aussortiert, und diese Aussortierungen begruenden spaeter neue.
+Ein Urteil ueber das Fachgebiet, das an 23 Zeichen getroffen wurde, ist
+keine Aussage ueber die Stelle, sondern eine ueber die Datenlage. Eine
+geschaetzte Gehaltszahl bleibt dagegen ein schwacher Beleg und zaehlt
+weiter halb — sie zeigt immerhin in eine Richtung.
+
 ## Die zwei Schwellenwerte
 
 Sie heissen aehnlich und meinen Verschiedenes:
