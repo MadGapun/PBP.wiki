@@ -34,7 +34,18 @@ Jede Stelle erhaelt einen **Fit-Score** basierend auf 6 Kriterien:
 | **Gehalt** | Gehaltsrange vs. dein Gehaltswunsch |
 | **Arbeitsmodell** | Remote/Hybrid/Vor-Ort vs. deine Praeferenz |
 
-Der Gesamtscore wird als Prozentwert angezeigt.
+**Der Gesamtscore ist KEIN Prozentwert** (korrigiert in v1.7.49,
+#999). Er ist eine Punktsumme, und ihre Obergrenze folgt aus deinen
+eigenen Suchkriterien — vor allem aus der Laenge der MUSS-Liste. Zwei
+Menschen mit unterschiedlich langen Listen bekommen fuer gleich gut
+passende Stellen ganz verschiedene Zahlen.
+
+Deshalb nennt die Fit-Analyse immer **beides**: den erreichten Wert und
+den mit deinen Kriterien erreichbaren Hoechstwert ("Score 15 von
+erreichbaren 15"). Die Einordnung in *Empfohlen / Bedingt / Nicht
+empfohlen* richtet sich nach dem **Anteil**, nicht nach einer festen
+Zahl. Steht dort *Nicht beurteilbar*, laesst sich der Hoechstwert nicht
+bestimmen — dann fehlen Suchkriterien.
 
 ## Entfernung und Remote einstellen (v1.7.48, #1000)
 
