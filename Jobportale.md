@@ -103,6 +103,42 @@ fuer alles andere.
 > Bundesagentur als „unreachable" obwohl der Production-Scraper laeuft).
 > Verlasse dich primaer auf `scraper_diagnose` fuer den realen Stand.
 
+## Wenn eine Quelle „nichts liefert" (v1.7.44, #813)
+
+Bei der Quellenpflege am 08.09.2026 standen sieben Quellen automatisch
+abgeschaltet, jeweils mit "5 stille Laeufe in Serie". **Eine davon
+lieferte in Wahrheit 20 Stellen.**
+
+Der Abruf klappte, das Auslesen nicht: die Quelle hatte ein Feld
+umgebaut, PBP stolperte ueber den ERSTEN Datensatz und gab daraufhin
+eine leere Liste zurueck — fuer alle zwanzig. Von aussen sah das aus wie
+ein leerer Markt.
+
+**Warum das so lange unentdeckt blieb:** der Fehler erzeugt Leere, die
+Leere erzeugt die Abschaltung, und die Abschaltung sorgt dafuer, dass
+der Fehler nie wieder auffaellt.
+
+### Was sich geaendert hat
+
+| Vorher | Seit v1.7.44 |
+|---|---|
+| Ein unlesbarer Datensatz nullte die ganze Quelle | Er kostet einen Datensatz; kippen mehr als die Haelfte, meldet PBP einen Feldumbau |
+| Abgeschaltete Quellen liefen nie wieder | Zum faelligen Termin laufen sie als Probe mit (24 h, dann 48/72/168) |
+| Der letzte Fehler blieb fuer immer stehen | Ein erfolgreicher Lauf loescht ihn |
+| "Nicht pruefbar" zaehlte als "nicht erreichbar" | Eigene Kategorie — ueber diese Quellen sagt der Check nichts |
+
+### Was das fuer dich heisst
+
+Steht eine Quelle auf "abgeschaltet", ist das ab jetzt eine Aussage mit
+Verfallsdatum: PBP versucht es von selbst wieder. Und wenn eine Quelle
+antwortet, aber nichts Lesbares liefert, steht das im Log als das, was
+es ist — ein Feldumbau an der Quelle, keine Marktlage.
+
+**Bekannte Grenze:** bei einigen Quellen ist die als "Rohtreffer"
+ausgewiesene Zahl schon nach Suchbegriffen gefiltert. Dadurch sehen
+"liefert nichts" und "liefert nichts Passendes" gleich aus. Erfasst
+als #995.
+
 ## LinkedIn: der Weg ueber den eingeloggten Browser (v1.7.42, #919)
 
 LinkedIn blockt Abrufe von aussen zuverlaessig — deshalb lieferte die
