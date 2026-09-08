@@ -139,6 +139,51 @@ ausgewiesene Zahl schon nach Suchbegriffen gefiltert. Dadurch sehen
 "liefert nichts" und "liefert nichts Passendes" gleich aus. Erfasst
 als #995.
 
+## Stellen aus dem Ausland (v1.7.45, #996)
+
+Frage des Nutzers am 08.09.2026: *"Was habe ich mit US zu tun? Denke das
+ist ein Fehler, zumal wir nur deutsche bzw. Quellen fuer den
+deutschsprachigen Raum durchsuchen."*
+
+Er hatte recht. Die Ursache war eine einzige Regel: sobald eine Stelle
+als **remote** galt, war die Entfernung "ohne Belang" — also **kein
+Abzug**, egal wo sie liegt. Fuer eine deutsche Remote-Stelle stimmt das,
+fuer eine an die USA gebundene nicht.
+
+> **"Remote" heisst nicht "von ueberall", sondern "ohne festen Buerositz
+> INNERHALB eines Rechtsraums".** Eine US-gebundene Rolle ist von
+> Hamburg aus nicht *weit weg*, sondern **nicht bewerbbar** —
+> Arbeitserlaubnis, Arbeitsrecht, Kernzeit.
+
+### Was jetzt passiert
+
+| Ortsangabe | Bewertung |
+|---|---|
+| `Remote (United States)`, `Remote (Romania)` | **k.o.**, Score 0, mit Begruendung |
+| `Remote (Germany)`, `Berlin, Deutschland`, `Wien` | unveraendert |
+| `Europe`, `Worldwide`, `LATAM, Europe, USA, ...` | unveraendert — umfasst DACH |
+| `Remote`, `Bedford`, `Nassau` | unveraendert — **kein Ausschluss auf Verdacht** |
+
+Aussortiert wird nur, wo ein Land **ausdruecklich dasteht**. Es gibt
+deutsche Orte mit fremd klingenden Namen, und eine zu Unrecht
+aussortierte Stelle ist teurer als eine zu hoch bewertete.
+
+### Der geografische Fokus steht an der Quelle
+
+Gemessen am 08.09.2026 (alle drei Remote-Boersen live, ohne
+Keyword-Filter):
+
+| Quelle | Treffer | davon im DACH-Raum |
+|---|---|---|
+| eine Remote-Boerse | 20 | **0** |
+| zweite | 100 | 10 |
+| dritte | 17 | 14 |
+
+`scraper_diagnose` zeigt diesen Fokus jetzt an. **Eine global
+ausgerichtete Quelle ist nicht kaputt, wenn sie fuer eine DACH-Suche
+nichts bringt — sie ist die falsche Quelle.** Ohne diese Angabe sah
+beides gleich aus. Ob sie eingeschaltet bleibt, entscheidest du.
+
 ## LinkedIn: der Weg ueber den eingeloggten Browser (v1.7.42, #919)
 
 LinkedIn blockt Abrufe von aussen zuverlaessig — deshalb lieferte die
