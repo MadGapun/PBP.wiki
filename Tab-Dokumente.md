@@ -12,7 +12,7 @@ PBP liest den Text aus:
 | Format | Was ankommt |
 |---|---|
 | PDF | Textebene; gescannte Seiten brauchen OCR (v1.8) |
-| DOCX | Absaetze |
+| DOCX | Absaetze, **Tabellen**, Kopf-/Fusszeilen und Textfelder (v1.7.47) |
 | PPTX / ODP | Folien in ihrer Reihenfolge, Sprechernotizen markiert |
 | XLSX / XLSM / ODS | Zellinhalte je Blatt |
 | ODT | Absaetze |
@@ -31,6 +31,25 @@ Jetzt sagt PBP, was los ist:
   `.pptx`/`.xlsx` zu speichern.
 * **Eine Praesentation ohne Textrahmen** — alles als Bild gesetzt —
   sagt genau das, statt als leer zu gelten.
+
+### Word im Tabellenlayout (v1.7.47, #998)
+
+Bis v1.7.46 las PBP aus einer `.docx` nur die Absätze im Hauptteil.
+Damit fehlte alles, was in einer **Tabelle** stand — und
+zweispaltiges Tabellenlayout (Zeitraum links, Tätigkeit rechts) ist
+bei Lebenslauf-Vorlagen die Regel, nicht die Ausnahme. Ein gemeldeter
+Lebenslauf kam mit **26 Zeichen** an.
+
+Jetzt kommen Tabellenzellen, Kopf- und Fußzeilen (dort stehen oft die
+Kontaktdaten) und Textfelder mit, in der Reihenfolge des Dokuments.
+Verbundene Zellen zählen einmal.
+
+**Wenn ein Dokument schon länger im Bestand liegt**, hat es noch den
+Text von damals. Sag Claude einfach: *"Zieh den Text meiner Dokumente
+nach."* PBP zeigt zuerst, was sich ändern würde, und schreibt nur dort,
+wo dabei **mehr** herauskommt — von Hand nachgetragener Text bleibt
+unberührt. Das gilt auch für Präsentationen und Tabellen, die vor
+v1.7.35 hochgeladen wurden.
 
 ## E-Mails
 
