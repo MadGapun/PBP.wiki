@@ -36,6 +36,33 @@ Jede Stelle erhaelt einen **Fit-Score** basierend auf 6 Kriterien:
 
 Der Gesamtscore wird als Prozentwert angezeigt.
 
+## Entfernung und Remote einstellen (v1.7.48, #1000)
+
+**Entfernung** ist in PBP ein **Preis, kein Ausschluss**: eine weit
+entfernte Stelle rutscht in der Liste nach unten, statt zu verschwinden.
+So bleibt eine fachlich perfekte Stelle sichtbar, auch wenn sie 200 km
+weg ist — die Entscheidung triffst du.
+
+Gesetzt wird sie dauerhaft in den Suchkriterien, mit **einer Zahl**:
+
+> *"Setz meine maximale Entfernung auf 30 Kilometer."*
+
+Wer unterschiedliche Werte je Stellenart braucht (Festanstellung nah,
+Freelance weit, weil ohnehin remote), sagt das — dann gilt die
+genauere Angabe.
+
+**Remote** ist kein eigener Schalter. "Remote" gehoert als Eintrag in
+die **Regionen**-Liste, und wie stark es zaehlt, steht in der
+Gewichtung. Einen harten "nur Remote"-Filter gibt es bewusst nicht:
+sehr viele Anzeigen sagen zum Arbeitsmodell gar nichts, und ein solcher
+Filter wuerde vor allem **Unbekanntes** wegwerfen statt Unpassendes.
+
+> **Bis v1.7.47** nahm die Jobsuche zusaetzlich einen Entfernungswert
+> und einen "nur Remote"-Schalter entgegen — **und las beides nie.**
+> Beide sind entfallen. Falls in deinen Kriterien noch ein
+> Entfernungswert steht, gegen den nicht gerechnet wird, sagt PBP das
+> jetzt beim Anzeigen der Suchkriterien.
+
 ## Filter „Nur ohne Beschreibung" + Refetch (v1.7.0-beta.44)
 
 Wenn der Score unzuverlaessig ist weil eine Beschreibung fehlt oder zu
@@ -207,7 +234,7 @@ Titel. Der **Wiedergaenger-Erkenner** findet das **KI-frei** (reiner
 DB-Abgleich, kein Ollama noetig):
 
 - **Ebene 0 (deterministisch):** gleiche Firma (nach Normalisierung,
-  „Tchibo GmbH" = „tchibo") **und** Ueberschneidung der
+  „Konsumgueter Nord GmbH" = „konsumgueter nord") **und** Ueberschneidung der
   Titel-Domain-Tokens mit einer schon aussortierten Stelle.
 - **Ebene 2 (Kontext):** `fit_analyse` weist auf einen Wiedergaenger
   hin, damit du nicht zweimal Arbeit reinsteckst.

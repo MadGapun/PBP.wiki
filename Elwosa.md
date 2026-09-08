@@ -53,7 +53,7 @@ Elwosa reagiert auf verschiedene Ereignisse:
 
 | Trigger | Beispiel |
 |---|---|
-| `mail_received` | „Eingangsbestaetigung von Phoenix Contact." |
+| `mail_received` | „Eingangsbestaetigung von Halbleiterwerk Nord." |
 | `auto_dismiss_ran` | „35 Stellen vom Tisch. Saubere Quote." |
 | `status_change` | „Absage von ACME. Deren Verlust." |
 | `interview_einladung` | „ACME will dich sehen. Hemd buegeln." |

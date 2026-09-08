@@ -94,7 +94,7 @@ Status per Quelle (Stand 2026-06 aus `scraper_diagnose`):
 | Sub | Funktion | Issue | Code | Status |
 |---|---|---|---|---|
 | B6.1 | `workday_dax.py` mit Multi-Tenant-Iteration | #590 | dito | ✅ |
-| B6.2 | DAX-40-Tenant-Liste (SAP, BMW, Siemens, Bayer, ...) | #590 | dito | ✅ |
+| B6.2 | DAX-40-Tenant-Liste (die 40 Unternehmen des Leitindex) | #590 | dito | ✅ |
 
 ## B7 — Suchprofile
 
