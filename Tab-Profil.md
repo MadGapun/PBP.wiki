@@ -35,6 +35,29 @@ vor jedem Eintrag.
 > meldete deshalb, das Bearbeiten stehe nicht zur Verfuegung. Gemeldet
 > von einem Anwender als #994.
 
+### Was passiert, wenn die Kennung nicht stimmt (v1.7.46, #997)
+
+Bis v1.7.45 meldete `profil_bearbeiten` in diesem Fall trotzdem
+**"aktualisiert"** — samt Liste der angeblich geaenderten Felder. Wer
+sich vertippt hatte oder eine Kennung aus einem alten Gespraech
+wiederverwendete, bekam eine Bestaetigung fuer eine Aenderung, die es
+nicht gab.
+
+Seit v1.7.46 antwortet PBP ehrlich, und zwar unterschieden nach Ursache:
+
+| Antwort | Was los ist |
+|---|---|
+| `aktualisiert` / `geloescht` | Es wurde wirklich geschrieben. |
+| `nicht_gefunden` | Diese Kennung gibt es im Bereich nicht — die Antwort nennt gleich das Werkzeug, das die richtigen Kennungen liefert. |
+| `nichts_geaendert` | Die Kennung stimmt, aber es war kein aenderbares Feld dabei — `moegliche_felder` zeigt, was geht. |
+
+Sind **beide** falsch, nennt PBP zuerst die Kennung: den Feldnamen zu
+korrigieren wuerde beim naechsten Versuch wieder ins Leere schreiben.
+
+Deutsche Feldnamen funktionieren jetzt auch bei **Kompetenzen**
+(`niveau`, `kategorie`, `berufsjahre`) — fuer Berufserfahrung,
+Ausbildung und Projekte war das schon seit v1.7.40 so.
+
 ## Skills mit Zeitraeumen (Schema v28+)
 
 Skills sind nicht nur Stichworte sondern haben **Zeitraeume**:
