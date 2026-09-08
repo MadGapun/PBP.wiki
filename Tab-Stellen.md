@@ -62,6 +62,29 @@ Wer unterschiedliche Werte je Stellenart braucht (Festanstellung nah,
 Freelance weit, weil ohnehin remote), sagt das — dann gilt die
 genauere Angabe.
 
+### Barrieren: wenn Kilometer nicht gleich Kilometer sind (v1.7.52, #965)
+
+Wohnst du an einem Fluss ohne dichte Querungen, hinter einem
+Gebirgskamm, auf einer Insel oder nahe einer Grenze, dann sind zwei
+Stellen mit derselben Kilometerzahl **nicht gleich weit**. Eine Stelle
+in 92 km jenseits der Barriere ist im Alltag unzuverlaessiger
+erreichbar als eine in 92 km diesseits — und zwar nicht um einen
+festen Aufschlag, sondern mit einer Streuung, die den Arbeitsweg
+unplanbar macht.
+
+Sag Claude einfach, was dich das kostet:
+
+> *"Alles suedlich der Elbe kostet mich 60 Kilometer extra."*
+
+PBP rechnet fuer Ziele in dieser Richtung dann mit dem Aufschlag. Du
+kannst mehrere Barrieren festlegen; liegt ein Ziel suedwestlich,
+greifen die Regeln fuer Sueden und Westen zusammen.
+
+**Der Aufschlag veraendert die angezeigte Entfernung nicht.** Er wirkt
+nur darauf, wie teuer diese Kilometer in der Bewertung sind. In der
+Scoring-Vorschau steht die Regel als eigene Zeile — du siehst die
+Annahme, statt sie zu erraten.
+
 **Remote** ist kein eigener Schalter. "Remote" gehoert als Eintrag in
 die **Regionen**-Liste, und wie stark es zaehlt, steht in der
 Gewichtung. Einen harten "nur Remote"-Filter gibt es bewusst nicht:
