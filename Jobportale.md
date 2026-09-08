@@ -10,6 +10,27 @@ LinkedIn und XING (Cookie-basiert) sowie einige Workday-Tenants
 > (24h/48h/72h/168h). So weisst du wo der Chrome-Extension-Workaround
 > noch gebraucht wird.
 
+## Wenn eine Quelle nichts liefert (v1.7.51, #995)
+
+PBP unterscheidet jetzt zwei Faelle, die vorher gleich aussahen:
+
+| In der Diagnose | Was los ist |
+|---|---|
+| **liefert nichts** | Die Boerse antwortet nicht, blockt oder ist leer. Nach fuenf solchen Laeufen schaltet PBP sie ab. |
+| **liefert, aber nichts Passendes** | Die Boerse arbeitet einwandfrei — sie hat nur nichts, was zu deinen Suchbegriffen passt. **Kein Defekt, keine Abschaltung.** |
+
+Der zweite Fall trifft vor allem Boersen mit globalem Zuschnitt: sie
+liefern hunderte Stellen, aber keine im deutschsprachigen Raum und keine
+in deinem Fachgebiet. Ob eine solche Quelle eingeschaltet bleibt,
+entscheidest du — vorher wurde sie dir stillschweigend abgeschaltet.
+
+> Bis v1.7.50 stand in der Diagnose bei zwoelf Quellen eine Zahl, die
+> bereits durch deren eigenen Stichwort-Filter gelaufen war. Deshalb
+> sahen beide Faelle wie **0 Treffer** aus. Die Zahlen fuellen sich beim
+> naechsten Suchlauf; bis dahin steht dort nichts — und das heisst
+> "noch nicht gemeldet", nicht "null".
+
+
 ## Wenn eine Quelle plötzlich nichts mehr liefert (Stand v1.7.11)
 
 Der häufigste Grund ist kein Bot-Block, sondern eine **abgeschaltete
