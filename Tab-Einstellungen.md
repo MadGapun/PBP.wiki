@@ -21,6 +21,61 @@ Pro Quelle:
 Tote Scraper werden NICHT heimlich entfernt sondern ausgegraut mit
 klarer Erklaerung warum sie nicht laufen.
 
+## 1a. Ordner fuer Dokumente und Vorlagen (System-Tab)
+
+Seit v1.7.59 ([#973](https://github.com/MadGapun/PBP/issues/973)) legst du
+selbst fest, **wohin** PBP schreibt und **woher** es dein Layout nimmt.
+Beide Felder stehen im Tab **System**, beide sind optional.
+
+### Ausgabe-Ordner
+
+Leer bedeutet: alles wie bisher, PBP schreibt in seinen eigenen
+Datenordner. Ist ein Ordner gesetzt, landen **Lebenslauf, Anschreiben,
+Fachprofil, Bewerbungsbericht, Profil-Report und Profil-Sicherung**
+direkt dort — kein Umkopieren mehr, und die Antwort nennt immer den
+tatsaechlichen Pfad.
+
+Drei Dinge, die PBP dabei bewusst **nicht** tut:
+
+* **Den Ordner anlegen.** Ein Pfad, den es nicht gibt, wird abgewiesen
+  und nicht gespeichert. Sonst wuerde ein Tippfehler still zu einem
+  neuen Ordner, und deine Unterlagen laegen ab dann dort.
+* **Stillschweigend umleiten.** Ist dein Ordner gerade weg (externe
+  Platte, Netzlaufwerk), schreibt PBP in den Datenordner und **sagt
+  das**. Die Einstellung bleibt bestehen.
+* **Ihn beim Datenumzug mitnehmen.** Der eigene Ordner und das
+  PBP-Datenverzeichnis ([#791](https://github.com/MadGapun/PBP/issues/791))
+  sind zwei verschiedene Orte und werden getrennt gefuehrt.
+
+### Vorlagen-Ordner
+
+Legst du dort eine dieser Dateien ab, baut PBP das jeweilige Dokument
+**auf ihrer Grundlage**:
+
+| Datei | gilt fuer |
+|---|---|
+| `lebenslauf.docx` | Lebenslauf und angepasster Lebenslauf |
+| `anschreiben.docx` | Anschreiben |
+| `fachprofil.docx` | Fachprofil & Referenzprojekte |
+
+Uebernommen werden **Schriften, Formatvorlagen, Seitenraender sowie Kopf-
+und Fusszeilen**. Der *Text* der Vorlage kommt nicht mit — sonst begaenne
+dein Lebenslauf mit fremden Saetzen. Auch die Namen `vorlage_lebenslauf.docx`
+und `lebenslauf_vorlage.docx` werden erkannt; Gross- und Kleinschreibung
+ist egal.
+
+Fehlt eine Datei, gilt fuer dieses Dokument das eingebaute Layout — du
+kannst also mit einer Vorlage anfangen. Eine Datei, die `.docx` heisst
+und keine ist, kostet die Vorlage und **nicht** den Export: PBP baut das
+Dokument mit dem eingebauten Layout und schreibt in die Antwort, warum.
+
+Der Download-Knopf im Dashboard nimmt dieselbe Vorlage wie der Weg ueber
+Claude — dasselbe Dokument sieht nicht verschieden aus, je nachdem wo du
+geklickt hast.
+
+Ueber Claude: `ablage_ordner` (ohne Argument anzeigen, sonst `"ausgabe"`
+oder `"vorlagen"` plus Pfad; `-` setzt zurueck).
+
 ## 2. Lokale KI
 
 Verwaltung der lokalen AI (Ollama).

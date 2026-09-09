@@ -270,6 +270,14 @@ Mehr Details: [Elwosa](Elwosa).
 Beispiel: *„Schalt Coaching ab"* -> `ki_features_setzen(coaching=False)`.
 Mehr unter [Lokale KI & KI-Steuerung](Lokale-KI).
 
+- `ablage_ordner(art="", pfad="")` (seit v1.7.59, #973) — wohin PBP
+  erzeugte Dokumente legt (`art="ausgabe"`) und woher es das Layout
+  nimmt (`art="vorlagen"`). Ohne Argumente zeigt es beide Ordner und
+  was daraus folgt; `pfad="-"` setzt zurueck. Ein Pfad, den es nicht
+  gibt, wird **abgewiesen und nicht gespeichert** — PBP legt den
+  Ordner auch nicht selbst an, damit ein Tippfehler nicht still zum
+  neuen Ablageort wird. Details: [Tab-Einstellungen](Tab-Einstellungen).
+
 - `ollama_autostart(aktion="anzeigen"|"an"|"aus")` (seit v1.7.58, #1001) —
   soll Ollama beim Start von PBP mit hochfahren? **Vorgabe AUS.** Die
   Antwort nennt nicht nur den gespeicherten Wert, sondern die WIRKUNG:
