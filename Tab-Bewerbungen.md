@@ -115,6 +115,28 @@ Speichern geht direkt im Tool-Aufruf: `firmen_recherche`,
 richtigen Stelle ab — kein separater `recherche_speichern`-Schritt
 mehr noetig.
 
+### Reihenfolge im Dialog (v1.7.57, #958)
+
+Die **gespeicherten Recherchen stehen oben**, das Eingabefeld darunter und
+zugeklappt ("Eigene Notiz hinzufuegen"). Vorher war es umgekehrt: ein leeres,
+sechszeiliges Feld ganz oben, die Recherchen erst nach dem Scrollen. Wer
+nachsehen wollte, sah zuerst eine leere Flaeche — und legte die Recherche im
+Zweifel erneut an. Der Normalfall ist Nachlesen, nicht Tippen.
+
+Der Knopf daneben heisst **"Prompt kopieren"** und legt
+
+```
+/firmen_recherche firma="…" bewerbung_id="…"
+```
+
+in die Zwischenablage. Die `bewerbung_id` ist der Grund, warum der Knopf
+ueberhaupt etwas bewirkt: ohne sie ist `firmen_recherche` ein reiner
+Lesevorgang, das Ergebnis bleibt im Chat und kommt in PBP nie an. Bis
+v1.7.56 fehlte sie, und der Knopf hiess trotzdem "Mit Claude aktualisieren".
+
+Der Knopf fuehrt den Prompt **nicht aus** — er kopiert ihn. Einfuegen und
+abschicken machst du selbst.
+
 ## Recruiter-Anfragen
 
 Inbound-Recruiting wird separat behandelt. Eine eingehende Anfrage
