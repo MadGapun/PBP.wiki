@@ -7,6 +7,40 @@ Entscheidung.** Die trifft weiterhin ein Mensch.
 Diese Seite erklaert, woraus die Zahl besteht — damit nachvollziehbar
 ist, warum eine Stelle oben steht und eine andere nicht.
 
+## Eine Anforderung zaehlt einmal (v1.7.66, #1012)
+
+Der Fachscore ist eine Summe ueber getroffene MUSS-Begriffe — und in
+einer gepflegten Liste sind regelmaessig mehrere Eintraege
+**Schreibweisen desselben Sachverhalts**. Gemessen: drei Schreibweisen
+ergaben *21,0 statt 7,0* Punkte. Faktor 3 fuer eine blosse
+Umformulierung, und das verschiebt die Sortierung.
+
+PBP fasst solche Begriffe deshalb zu **einer Anforderung** zusammen.
+Zusammengefasst wird nur, was sich belegen laesst:
+
+1. ein Begriff steckt im anderen (`PLM` in `PLM-System`),
+2. Abkuerzung und Ausschreibung (`PLM` ↔ *Product Lifecycle Management*),
+3. PBPs eigene Synonym-Karte (`PLM` → `Teamcenter`, `Windchill`, …) —
+   der Matcher zaehlt eine PLM-Anzeige ohnehin als Teamcenter-Treffer.
+
+Zwei Begriffe, die dasselbe MEINEN, aber in keiner dieser Beziehungen
+stehen, werden **nicht** zusammengefasst. Eine Aehnlichkeitsrechnung
+waere geraten, und ein falsch zusammengefasster Begriff kostet Punkte,
+die du gemeint hast.
+
+> **Fuer die SUCHE zaehlen weiterhin alle Begriffe einzeln** — jede
+> Schreibweise ist ein eigener Portal-Suchbegriff. Zusammengefasst wird
+> nur beim BEWERTEN.
+
+`suchkriterien_anzeigen()` zeigt, welche deiner Begriffe als eine
+Anforderung zaehlen; `fit_analyse` weist es je Stelle aus.
+
+> **Deine Speicher-Schwelle gilt auf einer verschobenen Skala.**
+> `min_score_schwelle` ist eine absolute Zahl — der Score faellt seit
+> dieser Aenderung fuer dieselbe Anzeige niedriger aus, die Schwelle
+> filtert also schaerfer, ohne dass du sie angefasst hast. PBP weist
+> darauf hin.
+
 ## Zwei Ebenen
 
 | Ebene | Was sie macht | Wo du sie einstellst |
