@@ -32,6 +32,44 @@ siehst du an der Bewerbung sofort die Ansprechpartner und am Kontakt die
 zugehoerigen Prozesse. Per MCP: `kontakt_verknuepfen`, `kontakt_entknuepfen`,
 `kontakte_zu_bewerbung`.
 
+## Wann ein Kontakt entsteht (v1.7.67, #1011)
+
+**Sobald mit einer Stelle mehr geschieht als eine Analyse, entsteht der
+zugehoerige Kontakt von selbst.** Ab diesem Moment gibt es eine
+Historie, und eine Historie braucht jemanden, an dem sie haengt.
+
+Das gilt fuer die Stellen-Anlage, die Bewerbung, die Sammeluebernahme
+aus einem Suchlauf und die Uebernahme aus Korrespondenz. Der
+Ansprechpartner einer Bewerbung war bis dahin blosser Freitext — ein
+Name, den keine Auswertung kennt und den kein Kontakt-Werkzeug findet.
+
+**Die Abgrenzung ist die eigentliche Regel:** Sichten, analysieren,
+vergleichen und aussortieren erzeugen weiterhin **nichts**. Ein
+Ansprechpartner aus einer Anzeige, mit dem nie gesprochen wurde, ist
+eine Karteikarte; einer, mit dem ein Austausch lief, ist eine Historie.
+
+### Wiedererkennung
+
+Ohne sie waere die Liste in wenigen Tagen unbrauchbar. Erkannt wird
+
+1. ueber die **E-Mail-Adresse** — eine Adresse gehoert einem Menschen,
+2. sonst ueber **Name plus Firma**.
+
+**Nur der Name reicht bewusst nicht.** Derselbe Name bei einer anderen
+Firma ist ein anderer Mensch, und zwei Historien in einer Karteikarte
+waeren schlimmer als eine Dublette.
+
+Ist nur eine Mailadresse oder eine Nummer bekannt, traegt die
+Karteikarte die Firma — sie ist damit auffindbar, und der Name laesst
+sich nachtragen. **Geraten wird er nicht.**
+
+### Ohne Stellenbezug
+
+Eine eingehende Anfrage ohne konkrete Stelle laesst sich mit
+`kontakt_anlegen` erfassen, **ohne dass dafuer eine Firma oder eine
+Stelle erfunden werden muss**. Ein Platzhalter mit unbekannter Firma
+wuerde jede spaetere Auswertung verfaelschen.
+
 ## Import — du musst nicht von Hand pflegen
 
 - **Aus Bewerbungen extrahieren** (`kontakte_aus_bewerbungen_extrahieren`) —

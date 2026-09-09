@@ -9,7 +9,8 @@ tun ist) und **Schnellzugriff**.
 
 ## Dein Dashboard zusammenstellen (v1.7.35, #985)
 
-Rechts oben das Zahnrad **"Dashboard anpassen"**:
+Rechts oben das Zahnrad **"Dashboard anpassen"** (seit v1.7.67 ein
+Symbol ohne Text, siehe unten):
 
 * **An und aus** — jeder Bereich hat einen Haken. Was du abwaehlst,
   verschwindet vom Bildschirm; die Funktion bleibt und ist ueber ihren
@@ -17,7 +18,7 @@ Rechts oben das Zahnrad **"Dashboard anpassen"**:
 * **Reihenfolge** — Pfeile nach oben und unten. Bewusst keine
   Maus-Ziehen-Geste: mit acht Eintraegen ist ein Pfeil schneller und
   auf dem Handy ueberhaupt bedienbar.
-* **Einklappen** — jeder Bereich hat einen Pfeil in seiner
+* **Einklappen** — jeder Bereich hat einen Pfeil rechts in seiner
   Ueberschrift. Manche wollen die Top-Stellen dauerhaft sehen, manche
   nur bei Bedarf.
 
@@ -37,6 +38,29 @@ Liste; entfernte fallen still heraus. Deine Reihenfolge bleibt.
 
 Zuruecksetzen geht im selben Dialog — danach steht wieder die
 Voreinstellung.
+
+### Symbole statt Textzeilen (v1.7.67, #1013)
+
+Rueckmeldung eines Testers nach Ansicht der Screenshots: die
+Bedienelemente **einer** Karte standen an zwei Orten und in zwei
+Formen — die Erklaerung als volle Zeile ueber dem Inhalt, die Auswahl
+als Knopf mit Text in der Ecke. Zwei gleichartige Funktionen lasen sich
+dadurch wie zwei verschiedene Dinge.
+
+Alle Meta-Bedienelemente einer Karte — **Erklaerung, Auswaehlen,
+anpassen, einklappen** — stehen jetzt als gleich grosse Symbole
+nebeneinander in der Kopfzeile. Der Inhalt beginnt wieder oben.
+
+Dabei gilt:
+
+* **Jedes Symbol traegt seinen Namen mit** (`aria-label` und Tooltip) —
+  ohne Text waere der Knopf fuer Tastatur- und Screenreader-Bedienung
+  namenlos.
+* **Die Trefferflaeche bleibt fingergross.** Zwei Knoepfe nebeneinander
+  in einer engen Kopfzeile sind genau der Fall, in dem Ziele auf dem
+  Handy zu klein geraten.
+* **Die Erklaerung wandert, sie verschwindet nicht.** Ein Klick auf das
+  ⓘ klappt sie auf, und der einmal gewaehlte Zustand bleibt erhalten.
 
 ### Was v1.7.35 umgeraeumt hat
 
@@ -181,8 +205,8 @@ Seit v1.7.35 **standardmaessig aus** — ueber das Zahnrad
 Karten mit vorbereiteten Prompts. Ein Klick kopiert den Prompt in die
 Zwischenablage — danach in Claude Desktop einfuegen und absenden.
 
-**Du bestimmst, welche Karten hier stehen** (seit v1.7.33). „Auswaehlen"
-oben rechts oeffnet den ganzen Katalog mit Haken je Eintrag, nach
+**Du bestimmst, welche Karten hier stehen** (seit v1.7.33). Das
+Zahnrad-Symbol oben rechts oeffnet den ganzen Katalog mit Haken je Eintrag, nach
 Kategorie gruppiert. Was du abwaehlst, verschwindet nur vom Dashboard —
 in der Prompt-Liste unter Hilfe & Support bleibt es. „Voreinstellung"
 stellt den Auslieferungszustand wieder her, und die Auswahl ueberlebt
