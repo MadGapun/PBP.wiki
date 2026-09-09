@@ -270,6 +270,13 @@ Mehr Details: [Elwosa](Elwosa).
 Beispiel: *„Schalt Coaching ab"* -> `ki_features_setzen(coaching=False)`.
 Mehr unter [Lokale KI & KI-Steuerung](Lokale-KI).
 
+- `ollama_autostart(aktion="anzeigen"|"an"|"aus")` (seit v1.7.58, #1001) —
+  soll Ollama beim Start von PBP mit hochfahren? **Vorgabe AUS.** Die
+  Antwort nennt nicht nur den gespeicherten Wert, sondern die WIRKUNG:
+  steht die lokale KI auf `off` oder `paused`, greift der Autostart nicht,
+  und genau das sagt das Werkzeug — eine Einstellung, die stillschweigend
+  nichts tut, waere schlimmer als gar keine. PBP installiert Ollama nicht.
+
 ### Diagnose & Telemetrie (seit beta.60 / #636)
 
 - `pbp_diagnose` — Gesundheitscheck Profil/Suchkriterien/Stellen

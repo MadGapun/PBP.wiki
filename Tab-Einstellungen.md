@@ -31,6 +31,23 @@ Verwaltung der lokalen AI (Ollama).
 - **Aktiviert / Pausiert / Off** als drei klare Zustaende
 - **Routing-Tabelle** — pro LLM-Task einstellbar (lokal / Claude / manuell)
   — siehe [#425](https://github.com/MadGapun/PBP/issues/425) fuer Details
+- **Ollama mit PBP starten** ([#1001](https://github.com/MadGapun/PBP/issues/1001),
+  seit v1.7.58) — **Vorgabe AUS.** Ist der Schalter an, faehrt PBP beim
+  eigenen Start auch Ollama hoch; die lokale KI steht damit nach einem
+  Neustart des Rechners bereit, ohne dass jemand das Dashboard oeffnen und
+  "Ollama starten" druecken muss. Drei Dinge dazu:
+
+  * Die Einstellung liegt am **Profil**, nicht im Browser — sie gilt auch,
+    wenn PBP ueber Claude Desktop startet und niemand das Dashboard sieht.
+  * Der Autostart greift nur, wenn die lokale KI auf **aktiv** steht. Bei
+    "aus" oder "pausiert" startet PBP nichts und sagt das auch — ein Dienst,
+    den du gerade abbestellt hast, soll keinen Arbeitsspeicher belegen.
+  * Ollama laeuft **weiter**, wenn du PBP beendest. Andersherum verschwaende
+    ein Modell mitten in einem Lauf.
+
+  Ueber Claude: `ollama_autostart` (ohne Argument anzeigen, sonst `"an"` /
+  `"aus"`). PBP **installiert** Ollama nicht — dafuer gibt es weiterhin
+  ollama.com/download.
 
 ### Elwosa-Section (#599)
 
