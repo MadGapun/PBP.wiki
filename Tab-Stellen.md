@@ -128,6 +128,40 @@ unter der Anzeige-Schwelle, meldet das Werkzeug das samt Zahl — statt
 "Keine Stellen gefunden. Starte eine Jobsuche", was die falsche Ursache
 und den falschen naechsten Schritt nannte.
 
+## Aussortier-Protokoll (v1.7.64, #1010)
+
+Die Ansicht **„Ausgeblendet"** ist der Rueckholweg fuer einen
+Verklicker. Zurueckholen ging schon immer; was fehlte, war das
+**Wiederfinden**:
+
+* **Zeitfenster** — heute, 7 Tage, 30 Tage, alle. Ueber 2.000 Eintraege
+  ohne Einstieg sind ein Archiv.
+* **Herkunft je Zeile** — *von mir* oder *Automatik*. Ein eigenes Urteil
+  sieht man anders an als eines der Automatik.
+* **Zeitpunkt der Aussortierung**, und danach wird sortiert. Vorher lief
+  die Sortierung ueber `updated_at` — die Spalte fasst jede
+  Score-Neuberechnung an, und nach einem Suchlauf stand die eben
+  weggeklickte Stelle nicht mehr oben.
+* **„Rueckgaengig" im Toast**, solange er steht.
+
+Ueber MCP: `aussortier_protokoll(zeitfenster, limit, herkunft)`.
+Zurueckgeholt wird mit `stelle_reaktivieren(job_hash)`.
+
+> **Aussortierungen von vor v1.7.64 tragen weder Zeitpunkt noch
+> Herkunft.** Sie erscheinen nur unter „alle" und sagen dort, warum sie
+> sich nicht einordnen lassen. `updated_at` als Zeitpunkt einzusetzen
+> waere eine erfundene Angabe, und ohne Beleg heisst die Herkunft
+> „unbekannt" — nicht „warst du".
+
+## Handlung direkt in der Fit-Analyse (v1.7.64, #1009)
+
+Der Fit-Dialog endete mit den Risiken und der Claude-Analyse, ohne
+Handlungsmoeglichkeit — wer die Analyse gelesen hatte, musste den Dialog
+schliessen und die Karte wiederfinden. Am Fuss stehen jetzt **„Passt
+nicht"** (mit Grund-Auswahl), **„Bewerbung erfassen"** und
+**„Anpinnen"**. Es sind dieselben Aktionen wie auf der Karte, nicht
+nachgebaute.
+
 ## Filter „Nur beurteilte" (v1.7.63, #1007)
 
 Zeigt nur Stellen, die tatsaechlich gegen dein Profil gelesen wurden —
