@@ -97,6 +97,47 @@ Filter wuerde vor allem **Unbekanntes** wegwerfen statt Unpassendes.
 > Entfernungswert steht, gegen den nicht gerechnet wird, sagt PBP das
 > jetzt beim Anzeigen der Suchkriterien.
 
+## Was die Liste verbirgt, sagt sie (v1.7.62, #1008)
+
+Bis v1.7.61 konnte die Stellenliste weniger Eintraege zeigen als der
+Sidebar-Zaehler nannte, ohne dass ein Grund dastand. Ein Nutzer sah
+**8 im Zaehler und eine in der Liste**, lud mehrfach neu und hielt die
+Anwendung fuer defekt. Sie war es nicht — sie hat gefiltert.
+
+Zwei Dinge sind daraus geworden:
+
+* **Ueber der Liste steht, wie viele Eintraege verborgen sind**, welche
+  Filter das bewirken ("Score ab 15 · beworbene ausgeblendet") und ein
+  Knopf **„Filter aufheben"** daneben.
+* **Die Kennzahl-Karte benennt, was sie zeigt.** Steht dort die Zahl der
+  angezeigten Stellen, heisst die Ueberschrift „Angezeigte Stellen" —
+  nicht mehr „Aktive Stellen".
+
+> **Zwei Schwellen, die oft verwechselt werden.**
+> `min_score_schwelle` wirkt **waehrend der Suche**: ab welchem Score
+> eine gefundene Stelle ueberhaupt gespeichert wird
+> (`suchkriterien_setzen`). Der **Anzeige**-Filter heisst
+> `schwellenwert/auto_ignore` und blendet gespeicherte Stellen in der
+> Liste aus (`scoring_konfigurieren('setzen', 'schwellenwert',
+> 'auto_ignore', N)`, 0 = aus). Bis v1.7.61 speiste versehentlich die
+> erste den Anzeige-Filter — deshalb verschwanden Stellen, ohne dass
+> jemand einen Filter gesetzt hatte.
+
+Dasselbe gilt jetzt fuer `stellen_anzeigen`: liegen alle aktiven Stellen
+unter der Anzeige-Schwelle, meldet das Werkzeug das samt Zahl — statt
+"Keine Stellen gefunden. Starte eine Jobsuche", was die falsche Ursache
+und den falschen naechsten Schritt nannte.
+
+## Filter „Nur beurteilte" (v1.7.63, #1007)
+
+Zeigt nur Stellen, die tatsaechlich gegen dein Profil gelesen wurden —
+also einen gespeicherten Befund einer Detailanalyse tragen. "Noch nicht
+beurteilt" ist **kein** Urteil, sondern eine offene Aufgabe.
+
+Ueber MCP: `stellen_anzeigen(nur_beurteilt=True)`. Wie jeder Filter, der
+etwas unterdrueckt, nennt er die Zahl der ausgeblendeten Stellen und den
+Weg zurueck.
+
 ## Filter „Nur ohne Beschreibung" + Refetch (v1.7.0-beta.44)
 
 Wenn der Score unzuverlaessig ist weil eine Beschreibung fehlt oder zu
