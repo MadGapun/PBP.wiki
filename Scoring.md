@@ -65,6 +65,51 @@ Zwei Ausnahmen halten das Tor davon ab, zu viel abzuschneiden:
   bleibt sichtbar, damit der Text nachgeladen werden kann.
 * **Alternativbezeichnungen** zaehlen mit (siehe unten).
 
+### Verwerfen oder weit unten zeigen? (v1.7.68, #968)
+
+Das Tor entscheidet nicht nur ueber den Score, sondern ueber die
+Existenz: eine Stelle mit Score 0 faellt unter die Speicher-Schwelle
+und wird gar nicht erst abgelegt. Im dokumentierten Lauf aus #813
+starben so **312 von 389 Rohtreffern**, bevor ein Mensch sie gesehen
+hat.
+
+Ob das richtig ist, haengt daran, **was deine Pflichtbegriffe nennen**:
+
+* **Techniken** ("PLM", "SAP", "Python") — ihr Fehlen ist ein echter
+  Beleg. Kommt der Begriff in der Anzeige nicht vor, gehoert sie in
+  ein anderes Fachgebiet. Dafuer ist `hart` richtig.
+* **einen Beruf** ("Pflegefachkraft", "Erzieherin") — ihr Fehlen sagt
+  wenig, weil derselbe Beruf in vielen Anzeigen anders heisst. Dafuer
+  ist `gewichtet` richtig.
+
+Umstellen mit `muss_tor_setzen('gewichtet')`; der aktuelle Stand steht
+in `suchkriterien_anzeigen`.
+
+In der Betriebsart **`gewichtet`** gilt:
+
+* Die Stelle wird gespeichert und angezeigt, aber sie **kann nie ueber
+  einer Stelle mit Pflichttreffer stehen** — das steht in der
+  Sortierung, nicht im Score, damit eine passende Stelle weiterhin
+  abstuerzen darf, wenn ein Malus sie herunterzieht.
+* Sie traegt **hoechstens die Haelfte dessen, was ein einzelner
+  Pflichttreffer wert ist**. Der erste Entwurf hatte hier eine feste
+  Zahl — mit nur einem MUSS-Begriff waere eine voellig fachfremde
+  Anzeige damit ueber die passende gestiegen.
+* In der Liste steht **"Kein Pflichttreffer"** an der Zeile. Eine
+  Stelle, die ohne erkennbaren Grund unten liegt, sieht aus wie ein
+  Fehler.
+* Je Suchlauf werden **hoechstens 50** solcher Stellen behalten, die
+  uebrigen nennt der Filtertrichter. Eine stille Flut waere schlimmer
+  als eine benannte Grenze.
+
+**Die Vorgabe bleibt `hart`, und das ist gemessen.** Gegen den eigenen
+Bestand am 09.09.2026 (2.491 Anzeigen): 1.900 oeffnen das Tor nicht —
+und **1.402 davon waren bereits vom Menschen selbst als fachfremd
+aussortiert worden**. Die Umstellung ist deshalb eine bewusste
+Entscheidung und keine Voreinstellung. Wer sie nicht trifft, merkt von
+dieser Version nichts: in `hart` aendert sich kein einziger Score
+(nachgerechnet ueber alle 2.491).
+
 ## Alternativbezeichnungen — und ihre Grenze (v1.7.28, korrigiert v1.7.36)
 
 Wer "Pflegefachkraft" als MUSS-Begriff eintraegt, meint auch
