@@ -162,6 +162,47 @@ nicht"** (mit Grund-Auswahl), **„Bewerbung erfassen"** und
 **„Anpinnen"**. Es sind dieselben Aktionen wie auf der Karte, nicht
 nachgebaute.
 
+## Eine Stelle, mehrere Fundstellen (v1.7.72, #951)
+
+Dieselbe Anzeige laeuft oft ueber mehrere Portale. Bisher entstand
+dabei jedes Mal ein neuer Eintrag — im guenstigen Fall automatisch als
+`duplikat` aussortiert, sonst als vermeintlicher Neufund, den man von
+Hand wegklickte.
+
+Jetzt haengt der wiederholte Fund am **Original**. Die Stellenkarte
+sagt dann *"Auf 3 Portalen ausgeschrieben"* und nennt sie.
+
+### Woran PBP dieselbe Stelle erkennt
+
+Zwei Stufen, und der Unterschied ist wichtig:
+
+| Stufe | Merkmal | Was passiert |
+|---|---|---|
+| **sicher** | identische Anzeigen-URL (ohne Tracking-Parameter) ODER gleiche Firma und gleicher Titel nach Normalisierung | Fundstelle wird am Original vermerkt |
+| **Verdacht** | gleiche Firma, aehnlicher Titel | wird nur **markiert**, nichts wird zusammengefuehrt |
+
+Die Titel-Normalisierung faengt die Varianten ab, die in der Praxis
+vorkommen: `(m/w/d)`, `(all genders)`, `(gn)`, `Sr.` gegen `Senior`,
+`und` gegen `and`, Gedankenstrich gegen Bindestrich.
+
+**Warum der Verdacht nichts zusammenfuehrt:** zwei getrennte Eintraege
+sind aergerlich, eine faelschlich verschmolzene Stelle ist schlimmer —
+dabei verschwindet Information. Fuer den bestaetigten Fall gibt es
+`stelle_mergen`.
+
+### Kein Score-Bonus
+
+Ein Mehrfachfund erhoeht den Score **nicht**. Eine breit gestreute
+Stelle ist oft eine schwer besetzbare, nicht eine bessere: Streuung ist
+nicht Passung. Die Zahl ist ein Hinweis, keine Bewertung.
+
+### Altbestand ansehen
+
+`stellen_dubletten_pruefen()` gruppiert den vorhandenen Bestand
+nachtraeglich und **schreibt nichts**. Am echten Bestand gemessen:
+89 Gruppen, 117 Zweitfunde, davon 32 Gruppen ueber mehrere Portale
+hinweg.
+
 ## Pruefstand: was ist schon angesehen? (v1.7.71, #948)
 
 Jede Stelle steht in genau einem von drei Zustaenden. Das Abzeichen an
