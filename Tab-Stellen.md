@@ -549,3 +549,46 @@ Bewerbungen mit unbekanntem Status auf, samt Firma und Stelle.
 Automatisch korrigieren kann PBP sie nicht — welcher Status gemeint
 war, weisst nur du.
 
+## Ein Grund, eine Schreibweise (v1.7.77, #663)
+
+Ablehnungsgruende koennen im Bestand ueber die Schreibweise gespalten
+sein — und dann ist die Statistik es auch. Gemessen:
+
+| Gruppe | Grund-Eintraege | in den Stellen gespeichert |
+|---|---|---|
+| Branche | `Falsche Branche` (50), `falsche_branche` (1) | `falsche branche` (49), `falsche_branche` (1) |
+| System | `Falsches System` (50), `falsches_system` (5) | `falsches system` (50), `falsches_system` (5) |
+
+**Label und gespeicherter Wert sind zwei verschiedene Zeichenketten.**
+In den Stellen steht `falsches system` mit Leerzeichen — also weder wie
+das eine noch wie das andere Label. Deshalb reicht
+`ablehnungsgrund_umbenennen` hier nicht: es vergleicht gegen das alte
+Label und liesse die fuenfzig Zeilen mit Leerzeichen stehen.
+
+`ablehnungsgruende_vereinheitlichen()` gruppiert ueber einen
+normalisierten Schluessel (Kleinschreibung; Leerzeichen, Unterstrich
+und Bindestrich gelten gleich) und schreibt **beide Orte** um.
+
+### Welche Schreibweise gewinnt
+
+1. Die **Whitelist-Form**, wenn die Gruppe eine enthaelt. Jede andere
+   Schreibweise wird von `stelle_bewerten` still auf `sonstiges`
+   normalisiert und verfaelscht Statistik und Lerneffekt.
+2. Sonst die **haeufigste** unter den gespeicherten Werten.
+
+Die Wahl steht in der Vorschau, bevor etwas passiert, und laesst sich je
+Gruppe ueberschreiben (`ziele={"falschessystem": "falsches_system"}`).
+
+### Was NICHT zusammengefasst wird
+
+* **Verschiedene Sachverhalte.** `falsches_fachgebiet` und
+  `falsches_system` bleiben getrennt. Gruppiert wird ausschliesslich,
+  was nach der Normalisierung identisch ist — Aehnlichkeit entscheidet
+  nichts.
+* **Tippfehler.** `Dublikat` gegen `duplikat` ist ein vertauschter
+  Buchstabe, keine Schreibweise. Dafuer ist
+  `ablehnungsgrund_umbenennen` da, wo ein Mensch das Ziel nennt.
+* **Grossschreibung im Label.** Dass ein Grund `Veraltet` heisst und als
+  `veraltet` gespeichert wird, ist die normale Ablage. Waere das ein
+  Fall, wuerde der Lauf saemtliche Label kleinschreiben — also die
+  Anzeige umbauen statt Daten aufraeumen.
