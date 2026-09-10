@@ -131,7 +131,7 @@ Pflege: `prompts.py`.
 | H11.2 | `stellen_bulk_bewerten` 90s-Budget | #646 | dito | dito | ✅ |
 | H11.3 | `status='teilweise'` / `status='timeout'` mit Teil-Ergebnis statt stillem Haengen | #646 | dito | dito | ✅ |
 | H11.4 | Idempotent fortsetzbar (erneut aufrufen = Reste bearbeiten) | #646 | dito | dito | ✅ |
-| H11.5 | **Generelles Pattern**: bei jedem zukuenftigen Bulk/LLM-Tool einbauen | — | — | ⬜ |
+| H11.5 | **Generelles Pattern**: bei jedem zukuenftigen Bulk/LLM-Tool einbauen | — | — | — | ⬜ |
 
 ## H12 — `pbp_capabilities` Tool-Count-Sync (beta.75)
 

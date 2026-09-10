@@ -139,7 +139,7 @@
 |---|---|---|---|---|
 | F13.1 | Welt-Trigger-Pools auf 4-8 Linien ausgebaut (vorher 1-3) | #614 | `services/elwosa_lines.py` | ✅ |
 | F13.2 | Same-Day-Anti-Repeat (2 Filter-Schichten: not-7-days, dann not-today) | #614 | `services/elwosa.py` | ✅ |
-| F13.3 | Markup-Support `**bold**` und `[link:pause:N|label]` | #614 | dito | ✅ |
+| F13.3 | Markup-Support `**bold**` und `[link:pause:N\|label]` | #614 | dito | ✅ |
 | F13.4 | Repeat erst wenn Pool fuer den Tag durch | #614 | dito | ✅ |
 
 ## F14 — Elwosa Wiki-Snippets
