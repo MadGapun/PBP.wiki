@@ -382,3 +382,29 @@ Stellen-Seite manuell, ein Klick zieht die Stelle in PBP.
 > *„Welche Quellen sind aktiv?"*
 > *„scraper_diagnose fuer linkedin"*
 > *„Empfohlene Quellen fuer mein Profile-Cluster"*
+
+## Beschreibung nachladen — was PBP dir sagt (v1.7.70, #1014)
+
+Fehlt einer Stelle der Anzeigentext, ist ihr Score unzuverlaessig, und
+PBP bietet "Beschreibung jetzt nachladen" an. Bis v1.7.69 meldete das
+im Fehlerfall immer dasselbe: *"evtl. Login-Wall oder Bot-Block"* —
+auch dann, wenn der Server ausdruecklich geantwortet hatte, dass es die
+Anzeige nicht mehr gibt.
+
+Jetzt unterscheidet PBP vier Faelle:
+
+| Was der Server sagt | Was PBP meldet | Was passiert |
+|---|---|---|
+| Text da | geladen | wird gespeichert |
+| 404 / 410 | "Die Anzeige existiert nicht mehr" | Stelle wird aussortiert |
+| 401 / 403 / 429 | "Der Server verweigert den Zugriff" | im Browser oeffnen |
+| 200, aber ohne Text | "lebt, gibt aber nichts her" | **hier** ist Login-Wall oder Bot-Block eine zulaessige Vermutung |
+
+**Stellen der Bundesagentur gehen ueber deren Detail-API** statt ueber
+die HTML-Seite. Den Weg gibt es seit #489 — der Nachlade-Pfad hat ihn
+nur nie gerufen. An sechs echten Stellen nachgemessen liefert er in
+jedem lebenden Fall mehr Text als die HTML-Seite, und er erkennt die
+entfernten Anzeigen maschinenlesbar.
+
+Damit ist der Dashboard-Hinweis "N Stellen ohne Beschreibung"
+abarbeitbar: was lebt, wird geheilt; was weg ist, wird aussortiert.

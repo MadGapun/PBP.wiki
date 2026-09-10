@@ -245,3 +245,54 @@ Status auf „Beworben" steht — danach waere er eine Einladung zur
 Dublette. Neben ihm steht bei Interview-Status weiterhin der Knopf fuer
 die **Interview-Vorbereitung** (v1.7.6).
 
+## Firmen-Recherche liegt an EINEM Ort (v1.7.70, #956)
+
+PBP hielt Recherche in **zwei** Speichern: einem Freitextfeld an der
+STELLE (seit #463) und der Tabelle `research_notes` an der BEWERBUNG
+(seit #673). Sichtbar wurde das daran, dass ueber gespeicherten
+Recherchen ein LEERES Eingabefeld stand — wer das sah, schloss daraus,
+es sei nichts gespeichert.
+
+Seit v1.7.70 gibt es nur noch einen Ort. Was das im Alltag aendert:
+
+* **Du kannst jetzt auch ohne verknuepfte Stelle recherchieren.** Vorher
+  wies der Server das mit einem Fehler ab — und **44 von 99
+  Bewerbungen** haben gar keine Stelle. Fuer fast die Haelfte war der
+  Eingabeweg damit gesperrt, nicht bloss versteckt.
+* **Jede Notiz ist ein eigener Eintrag**, kein ueberschriebenes Feld.
+  Was du schreibst, steht danach in derselben Liste wie die Recherchen,
+  die Claude anlegt.
+
+### Den Altbestand umziehen
+
+`recherche_notizen_zusammenfuehren()` zeigt zuerst nur, was es gaebe —
+geschrieben wird erst mit `dry_run=False`. Ein zweiter Lauf findet
+danach nichts mehr.
+
+Der Lauf trennt dabei **zwei Sorten**, die in derselben Spalte lagen:
+
+| Sorte | Beispiel | Neuer Ort |
+|---|---|---|
+| Recherche | "Firma baut seit zwei Jahren ein Team auf" | Recherche-Liste |
+| Aussortier-Protokoll | "[Auto-Aussortierung] falsches Fachgebiet" | Aussortier-Notiz |
+
+Gemessen am eigenen Bestand: 143 Eintraege, davon **107 Recherche und
+36 Protokoll**. Beides in die Recherche-Liste zu schieben waere kein
+Aufraeumen gewesen, sondern eine zweite Verwechslung.
+
+## Steht deine Notiz doppelt? (v1.7.70, #957)
+
+Beim Anlegen einer Bewerbung landet die Notiz an **zwei** Orten: im
+Notizfeld und als erster Eintrag in der Zeitleiste (seit #224). Beim
+Anlegen sind beide gleich — spaetere Korrekturen aendern aber nur das
+FELD, und der Zeitleisten-Eintrag bleibt unmarkiert stehen.
+
+`bewerbung_notiz_drift()` sagt dir, wie verbreitet das in deinem
+Bestand ist. Es **schreibt nichts** und gibt **keine Notiztexte**
+heraus — nur die Kennung und die Groessenordnung.
+
+Am eigenen Bestand gemessen: von 97 Bewerbungen mit Notiz tragen **23
+zwei verschiedene Fassungen**. Welche davon gilt, kann kein Programm
+entscheiden — und die Drift geht in beide Richtungen, mal ist die
+Zeitleiste laenger, mal das Feld. Deshalb bleibt der zweite Schritt
+(welcher Ort fuehrt) ausdruecklich eine Entscheidung des Menschen.
