@@ -296,3 +296,49 @@ zwei verschiedene Fassungen**. Welche davon gilt, kann kein Programm
 entscheiden — und die Drift geht in beide Richtungen, mal ist die
 Zeitleiste laenger, mal das Feld. Deshalb bleibt der zweite Schritt
 (welcher Ort fuehrt) ausdruecklich eine Entscheidung des Menschen.
+
+## Notizen zusammenfuehren (v1.7.76, #957 Stufe 2)
+
+Beim Anlegen einer Bewerbung landet die Notiz an **zwei Orten**: im Feld
+und als Timeline-Eintrag. Spaetere Aenderungen betreffen nur das Feld —
+danach gibt es zwei Fassungen derselben Notiz.
+
+Gemessen im Bestand: **23 von 97 Bewerbungen** trugen zwei verschiedene
+Fassungen, und die Abweichung ging in **beide Richtungen**. Mal war das
+Feld laenger, mal der Timeline-Eintrag. Eine Regel „die neuere gilt"
+gibt es also nicht — das Feld hat gar keinen verlaesslichen Zeitstempel.
+
+### Was `bewerbung_notizen_zusammenfuehren()` tut
+
+**Es wirft nichts weg.** Bei einer Abweichung stehen danach beide
+Fassungen im Notizfeld:
+
+```
+Die zuletzt gepflegte Fassung.
+
+--- frueherer Stand (aus dem Anlage-Eintrag) ---
+Die aeltere Fassung.
+```
+
+Der Timeline-Eintrag bleibt unangetastet — er belegt, woher der untere
+Teil stammt.
+
+Vorgabe ist **Vorschau** (`dry_run=True`): erst zaehlen, dann
+entscheiden. Der Lauf ist idempotent; ein zweiter findet nichts mehr,
+weil eine verkettete Notiz den Anlage-Eintrag ja bereits enthaelt.
+
+### Was bewusst liegen bleibt
+
+Notizen, die **nur** im Anlage-Eintrag stehen (das Feld ist leer). Da
+gibt es keine zwei Fassungen, sondern eine an einem anderen Ort. Sie
+ins Feld zu schieben waere ein Umzug und damit eine eigene
+Entscheidung — der Lauf zaehlt sie und benennt sie, mehr nicht.
+
+### Der Drift-Report kennt fuenf Zustaende
+
+`bewerbung_notiz_drift()` unterscheidet: *identisch*, *abweichend*,
+**zusammengefuehrt**, *nur_feld*, *nur_timeline*. Der dritte kam mit
+Stufe 2 dazu — ohne ihn haette der Report nach dem Zusammenfuehren
+weiter „abweichend" gemeldet. Technisch richtig, in der Sache falsch:
+beide Fassungen liegen dann ja an einem Ort. Ein Hinweis, der bei
+korrektem Zustand erscheint, wird nach dem zweiten Mal ignoriert.
