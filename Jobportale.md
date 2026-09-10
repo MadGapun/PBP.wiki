@@ -408,3 +408,43 @@ entfernten Anzeigen maschinenlesbar.
 
 Damit ist der Dashboard-Hinweis "N Stellen ohne Beschreibung"
 abarbeitbar: was lebt, wird geheilt; was weg ist, wird aussortiert.
+
+## Eine defekte Quelle melden (v1.7.75, #937)
+
+In **Einstellungen → Job-Quellen → Quellen-Health** trägt jede defekte
+Quelle einen Knopf **„Quelle melden"**.
+
+**Der Defekt allein ist meistens schon bekannt.** PBP merkt selbst, wenn
+eine Quelle nichts mehr liefert. Was PBP nicht weiss: **welche der toten
+Quellen du tatsaechlich brauchst.** Von 32 konfigurierten Quellen laufen
+regelmaessig etwa 10; alle zu reparieren ist unrealistisch. Zu wissen,
+dass drei davon nachgefragt werden, macht die Reihenfolge klar.
+
+Deshalb ist im Formular **„Wozu brauchst du diese Quelle"** ein
+Pflichtfeld.
+
+### Was uebermittelt wird
+
+Ausschliesslich technische Angaben ueber die Quelle: Name, Fehlerklasse,
+letzte Fehlermeldung, Zaehler, Zeitpunkte — dazu die PBP-Version.
+**Keine Suchbegriffe, keine Profil-, Stellen- oder Kontaktdaten.** Der
+Text entsteht aus einer abschliessenden Liste erlaubter Felder, nicht
+aus einem Abzug der Datenbankzeile; ein neues Feld landet also nicht von
+allein in einer oeffentlichen Meldung.
+
+Du siehst den fertigen Text **im Dialog, bevor** etwas geoeffnet wird.
+
+### PBP schickt nichts ab
+
+Der Knopf oeffnet das GitHub-Formular mit den Angaben. Abgeschickt wird
+dort von dir. PBP braucht kein Token, keine Anmeldung — und kann
+nichts versehentlich veroeffentlichen.
+
+Gibt es zu derselben Quelle schon eine offene Meldung, zeigt der Dialog
+sie an. Ein Kommentar dort hilft mehr als ein zweites Issue: er zeigt,
+dass mehrere Leute die Quelle brauchen.
+
+### Abgeschaltete Quellen bekommen keinen Knopf
+
+Eine als `deprecated` gefuehrte Quelle ist eine **Entscheidung**, kein
+Defekt (siehe #906). Eine Meldung darueber haette keinen Adressaten.
