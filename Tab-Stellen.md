@@ -162,6 +162,43 @@ nicht"** (mit Grund-Auswahl), **„Bewerbung erfassen"** und
 **„Anpinnen"**. Es sind dieselben Aktionen wie auf der Karte, nicht
 nachgebaute.
 
+## Der Mindest-Score-Regler kennt deinen Bestand (v1.7.74, #892)
+
+Der Regler liess sich frueher nur bis **20** setzen. Gemessen am
+echten Bestand liegt der hoechste Score bei **110** — er erreichte
+also nicht einmal das oberste Zehntel und war praktisch wirkungslos.
+
+Jetzt kommen Spanne, Mittelmarkierung und die drei Farbbereiche aus
+der tatsaechlichen Verteilung:
+
+| Farbe | Bereich | Bedeutung |
+|---|---|---|
+| gruen | bis zum Median | Hier geht nichts Relevantes verloren |
+| gelb | Median bis oberstes Zehntel | Einzelne Stellen fallen weg, die nach dem Nachladen der Beschreibung hoeher laegen |
+| rot | darueber | Hier werden systematisch gute Stellen aussortiert |
+
+Unter dem Regler steht in Klartext, was die Einstellung bewirkt —
+etwa *„Bei 35 bleiben 95 von 2.491 Stellen sichtbar."*
+
+**Bei weniger als 20 Stellen** faellt der Regler auf den festen Bereich
+0 bis 20 zurueck und sagt warum. Eine aus vier Werten errechnete
+Empfehlung waere Scheingenauigkeit.
+
+### Warum der Erst-Score gebraucht wird
+
+Die Schwelle filtert beim **Speichern**, nicht in der Liste. Die Zahl,
+gegen die sie wirkt, ist also der Score bei der Anlage — und viele
+Scores wachsen erst, wenn die Beschreibung nachgeladen wird. Ein
+belegter Fall: eine Stelle ging 0 -> 72 -> 75. Bei Schwelle 70 waere
+sie im Zustand 0 unsichtbar gewesen und haette die Detailanalyse nie
+erreicht.
+
+`jobs.initial_score` haelt diesen Wert seit v1.7.74 fest. Fuer Stellen
+aus der Zeit davor steht der aktuelle Wert drin, **gekennzeichnet als
+rekonstruiert** — die Empfehlung sagt dazu, worauf sie beruht.
+
+Ausserhalb der Oberflaeche: `score_verteilung_anzeigen()`.
+
 ## Minimum und Nennwert sind zwei verschiedene Zahlen (v1.7.73, #931)
 
 Unter jedem Minimum-Satz steht jetzt ein zweites Feld: der **Nennwert**
