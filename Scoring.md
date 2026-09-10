@@ -101,6 +101,27 @@ an sich (18-39 %), eine Technik streut ueber viele Berufe (10-13 %).
 oeffnet, sobald irgendein Pflichtbegriff trifft — gefaehrdet ist also
 der Begriff, der anders heissen kann.
 
+**Nachgemessen, nicht behauptet.** Die Trennung ist an echten
+Registerdaten belegt und liegt als Aufzeichnung im Repo
+(`tests/fixtures/berufe_facetten.json`, erneuerbar mit
+`scripts/berufe_facetten_aufzeichnen.py`):
+
+| | Spitzenanteil in der Berufs-Facette |
+|---|---|
+| Berufe (Elektroniker … Physiotherapeut) | 18,5 % – 68,7 % |
+| Techniken (Materialstammdaten … Kubernetes) | 9,6 % – 14,1 % |
+
+Dazwischen liegt eine Luecke von rund vier Prozentpunkten, und die
+Schwelle liegt darin. Ein Test prueft genau das — **waeren die Gruppen
+ueberlappend, waere die Ableitung nicht haltbar**, und die Vorgabe
+muesste zurueck zu einer Nutzerentscheidung. Am oberen Ende der
+Techniken ist die Reserve duenn; auch das haelt ein Test fest, statt
+eine komfortable Trennung zu behaupten.
+
+Ob die Umstellung den eigenen Bestand veraendert, rechnet
+`scripts/muss_tor_nulleffekt_pruefen.py` an einer KOPIE der eigenen
+Datenbank nach — die Zahlen unten stammen aus genau diesem Lauf.
+
 `suchkriterien_anzeigen` nennt die geltende Betriebsart samt
 Begruendung. Ueberstimmen geht jederzeit:
 `muss_tor_setzen('hart')` oder `('gewichtet')`, zurueck zur Ableitung
