@@ -162,15 +162,64 @@ nicht"** (mit Grund-Auswahl), **„Bewerbung erfassen"** und
 **„Anpinnen"**. Es sind dieselben Aktionen wie auf der Karte, nicht
 nachgebaute.
 
-## Filter „Nur beurteilte" (v1.7.63, #1007)
+## Pruefstand: was ist schon angesehen? (v1.7.71, #948)
 
-Zeigt nur Stellen, die tatsaechlich gegen dein Profil gelesen wurden —
-also einen gespeicherten Befund einer Detailanalyse tragen. "Noch nicht
-beurteilt" ist **kein** Urteil, sondern eine offene Aufgabe.
+Jede Stelle steht in genau einem von drei Zustaenden. Das Abzeichen an
+der Karte sagt welchem — und ein Klick darauf fuehrt direkt zum
+Ergebnis, ohne Umweg ueber die Detailansicht.
+
+| Zustand | Was es heisst | Abzeichen |
+|---|---|---|
+| **Ungeprueft** | Noch nie vertieft angesehen | keins |
+| **Angesehen** | Die Fit-Analyse lief, aber niemand hat ein Urteil hinterlegt | „Angesehen" |
+| **Beurteilt** | Ein gelesenes Urteil haengt an der Stelle | „Empfohlen" / „Bedingt" / „Nicht empfohlen" |
+
+**„Angesehen" ist bewusst nicht „beurteilt".** Dass ein Werkzeug
+gelaufen ist, sagt nichts darueber, ob jemand das Ergebnis gelesen und
+entschieden hat. Beides gleich zu zaehlen waere dieselbe Verwechslung,
+die #989 abgeschafft hat.
+
+### „⚠ ueberholt" — der eigentlich wertvolle Zustand
+
+Steht neben dem Abzeichen ein `⚠ überholt`, hat sich seit der Pruefung
+die Grundlage geaendert. Der Tooltip nennt den Beleg, zum Beispiel
+*„Score seither 52 → 34"*.
+
+Geprueft wird am **Score**, und das ist Absicht: eine nachgeladene
+Beschreibung, geaenderte Suchkriterien und verstellte Scoring-Regler
+wirken alle drei ueber ihn. Ein Vergleich statt drei — zwei davon waeren
+ungenauer gewesen.
+
+Es gibt **keine Toleranzschwelle**. Gemessen ueber 600 Stellen mit
+Anzeigentext: 381 unveraendert, 219 abweichend, und die kleinste
+beobachtete Abweichung betraegt bereits 0,5 Punkte (Median 10,5). Ein
+Rauschband, das eine Schwelle wegfiltern muesste, gibt es nicht — sie
+wuerde nur echte Aenderungen verschweigen.
+
+Aendert sich das **Profil** (Kompetenzen oder Stationen), gilt die
+Analyse ebenfalls als ueberholt. Der Fingerabdruck ist bewusst grob:
+ein Hinweis, der bei jeder Kleinigkeit anschlaegt, wird ignoriert.
+
+### Filter „Pruefstand"
+
+Ein Auswahlfeld mit vier Werten: *alle*, *nur ungeprüfte*, *nur
+angesehene ohne Urteil*, *nur beurteilte*. Vorgabe ist **alle** — ein
+Filter, den niemand gesetzt hat, war der ganze Befund von #1008.
+
+*Nur ungeprüfte* ist der Wert fuers Sichten: da weitermachen, wo man
+aufgehoert hat. Bis v1.7.70 gab es nur die Gegenrichtung.
 
 Ueber MCP: `stellen_anzeigen(nur_beurteilt=True)`. Wie jeder Filter, der
 etwas unterdrueckt, nennt er die Zahl der ausgeblendeten Stellen und den
 Weg zurueck.
+
+### Der Einstieg zur vertieften Analyse
+
+„Detailbewertung durch Claude anfordern" sitzt in der **Fusszeile** des
+Fit-Dialogs. Damit ist er ohne Scrollen da, bleibt beim Scrollen stehen
+und verdeckt nichts. Vorher stand er am Ende eines langen Dialogs —
+man musste an Score, Faktoren, Treffern, Risiken und Recherche
+vorbeiscrollen, um den teuersten Schritt zu finden.
 
 ## Filter „Nur ohne Beschreibung" + Refetch (v1.7.0-beta.44)
 
