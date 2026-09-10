@@ -82,8 +82,29 @@ Ob das richtig ist, haengt daran, **was deine Pflichtbegriffe nennen**:
   wenig, weil derselbe Beruf in vielen Anzeigen anders heisst. Dafuer
   ist `gewichtet` richtig.
 
-Umstellen mit `muss_tor_setzen('gewichtet')`; der aktuelle Stand steht
-in `suchkriterien_anzeigen`.
+**Du musst das nicht einstellen — PBP entscheidet es selbst
+(v1.7.69).** Beim Suchlauf wird zu jedem Pflichtbegriff einmal gefragt,
+ob er einen Beruf oder eine Technik nennt; die Antwort wird abgelegt
+und ab da gelesen (ein Score darf nicht am Netz haengen). Entschieden
+wird an derselben gemessenen Schwelle, die seit v1.7.28 die
+Alternativbezeichnungen absichert: ein Beruf zieht die Berufs-Facette
+an sich (18-39 %), eine Technik streut ueber viele Berufe (10-13 %).
+
+| Deine Pflichtbegriffe | Betriebsart |
+|---|---|
+| Pflegefachkraft, Erzieherin, Elektroniker, Finanzbuchhalter | `gewichtet` |
+| PLM, PDM, Python, Kubernetes | `hart` |
+| gemischt, mindestens ein Beruf dabei | `gewichtet` |
+| noch nicht bestimmt (z. B. erster Start ohne Netz) | `hart` |
+
+**Ein einziger Berufsbegriff genuegt fuer `gewichtet`.** Das Tor
+oeffnet, sobald irgendein Pflichtbegriff trifft — gefaehrdet ist also
+der Begriff, der anders heissen kann.
+
+`suchkriterien_anzeigen` nennt die geltende Betriebsart samt
+Begruendung. Ueberstimmen geht jederzeit:
+`muss_tor_setzen('hart')` oder `('gewichtet')`, zurueck zur Ableitung
+mit `('automatisch')`.
 
 In der Betriebsart **`gewichtet`** gilt:
 
@@ -102,13 +123,18 @@ In der Betriebsart **`gewichtet`** gilt:
   uebrigen nennt der Filtertrichter. Eine stille Flut waere schlimmer
   als eine benannte Grenze.
 
-**Die Vorgabe bleibt `hart`, und das ist gemessen.** Gegen den eigenen
-Bestand am 09.09.2026 (2.491 Anzeigen): 1.900 oeffnen das Tor nicht —
-und **1.402 davon waren bereits vom Menschen selbst als fachfremd
-aussortiert worden**. Die Umstellung ist deshalb eine bewusste
-Entscheidung und keine Voreinstellung. Wer sie nicht trifft, merkt von
-dieser Version nichts: in `hart` aendert sich kein einziger Score
-(nachgerechnet ueber alle 2.491).
+**Warum es keine feste Vorgabe gibt.** Die erste Fassung hatte `hart`
+fest eingestellt, begruendet mit einer Messung an EINEM Bestand: dort
+oeffnen 1.900 von 2.491 Anzeigen das Tor nicht, und 1.402 davon hatte
+der Mensch selbst als fachfremd aussortiert. Fuer ein Technik-Profil
+stimmt das — fuer eine Pflegekraft ist es falsch. **Eine Voreinstellung,
+die an einem fremden Lebenslauf kalibriert wurde, ist fuer alle anderen
+geraten**, deshalb leitet PBP sie seit v1.7.69 aus den eigenen
+Pflichtbegriffen ab.
+
+Wer ein Technik-Profil hat, merkt davon nichts: dort aendert sich kein
+einziger Score (nachgerechnet ueber alle 2.491 Anzeigen des gemessenen
+Bestands).
 
 ## Alternativbezeichnungen — und ihre Grenze (v1.7.28, korrigiert v1.7.36)
 
