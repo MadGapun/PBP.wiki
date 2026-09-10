@@ -162,6 +162,32 @@ nicht"** (mit Grund-Auswahl), **„Bewerbung erfassen"** und
 **„Anpinnen"**. Es sind dieselben Aktionen wie auf der Karte, nicht
 nachgebaute.
 
+## Minimum und Nennwert sind zwei verschiedene Zahlen (v1.7.73, #931)
+
+Unter jedem Minimum-Satz steht jetzt ein zweites Feld: der **Nennwert**
+fuers Gespraech.
+
+| Feld | Zweck | wirkt im Scoring? |
+|---|---|---|
+| Min. Gehalt / Tagessatz / Stundensatz | Filterschwelle — ab hier ist eine Stelle interessant | **ja** |
+| Wunsch-Gehalt / -Tagessatz / -Stundensatz | Was du sagst, wenn nach der Vorstellung gefragt wird | **nein** |
+
+**Warum zwei Felder noetig sind:** in ein Feld gezwungen widersprechen
+sich die beiden Zwecke. Traegst du das Minimum ein, hast du den Nennwert
+nirgends stehen und bildest ihn im Gespraech neu — und von der genannten
+Zahl wird nach unten verhandelt, nie nach oben. Traegst du den
+Wunschwert ein, filtert die Suche zu scharf und wirft brauchbare Stellen
+weg.
+
+Der Nennwert ist eine **Vorbelegung, keine Festlegung**: beim Erfassen
+einer Bewerbung schlaegt PBP den passenden vor (Jahresgehalt bei
+Festanstellung, Tagessatz bei Freelance, Stundensatz bei Teilzeit und
+Werkstudent) — und schreibt ihn NICHT ins Feld. Was du tatsaechlich
+nennst, entscheidest du je Stelle.
+
+Liegt der Nennwert unter deinem Minimum, sagt PBP das. Kein Block — es
+kann Absicht sein, ist aber fast immer ein Vertipper.
+
 ## Eine Stelle, mehrere Fundstellen (v1.7.72, #951)
 
 Dieselbe Anzeige laeuft oft ueber mehrere Portale. Bisher entstand
