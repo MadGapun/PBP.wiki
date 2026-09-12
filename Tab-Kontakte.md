@@ -70,6 +70,69 @@ Eine eingehende Anfrage ohne konkrete Stelle laesst sich mit
 Stelle erfunden werden muss**. Ein Platzhalter mit unbekannter Firma
 wuerde jede spaetere Auswertung verfaelschen.
 
+## Referenzen (v1.7.88, #884)
+
+Unter **Kontakte** gibt es zwei Ansichten: **Kontakte** und
+**Referenzen** — oben als Umschalter und links in der Seitenleiste als
+Untermenue.
+
+### Einen Kontakt als Referenz markieren
+
+Kontakt oeffnen, unten im Block **„Als Referenz"** drei Angaben:
+
+| Angabe | Was hinein gehoert |
+|---|---|
+| **Art** | Ehemalige:r Vorgesetzte:r · Kunde / Auftraggeber · Projektpartner / Kolleg:in · Auftraggeber (Freelance) · Geschaeftspartner · Akademisch / Ausbilder:in · Sonstiges |
+| **Zeitraum** | Freitext, z.B. `2020-2024` |
+| **Bemerkung** | Wozu die Person Auskunft geben kann |
+
+Dann **„Als Referenz markieren"**. Es entsteht **kein neuer Kontakt** —
+die Referenz haengt am vorhandenen. Eine Person kann mehrfach Referenz
+sein, etwa als Vorgesetzte in einer Station und als Kundin in einer
+spaeteren.
+
+Der Kontakt bekommt dabei das Etikett **Referenz** aus den Kategorien.
+Nimmst du die Markierung wieder weg, **bleibt das Etikett stehen** — es
+kann auch von Hand gesetzt worden sein, und PBP loescht keine Eingabe
+still.
+
+### Die Referenz-Ansicht
+
+Zeigt alle markierten Kontakte mit Art, Zeitraum und Bemerkung, filterbar
+nach Art. Ist eine Referenz an eine Bewerbung oder ein Projekt gebunden,
+steht das darunter — noetig ist das nicht, die meisten Referenzen gelten
+fuer alle Bewerbungen.
+
+### Die Referenzliste
+
+Zwei Knoepfe: **als DOCX** und **als PDF**. Die Liste enthaelt genau die
+gerade gefilterte Auswahl.
+
+> **Mail und Telefon stehen nur darin, wenn du es ankreuzt.** Die Liste
+> geht an Dritte, und die Kontaktdaten einer Person weiterzugeben ist
+> eine Entscheidung je Liste. Ohne Haken steht dort
+> „Kontaktdaten auf Anfrage".
+
+Die DOCX-Datei nimmt, wenn eingestellt, die Vorlage aus dem
+Vorlagen-Ordner (siehe [Tab-Einstellungen](Tab-Einstellungen)).
+
+### Ueber Claude
+
+> *„Markier Erika als Referenz — ehemalige Vorgesetzte, 2020 bis 2024."*
+> *„Welche Referenzen habe ich als Kunden?"*
+> *„Erstell mir eine Referenzliste als DOCX, ohne Kontaktdaten."*
+
+| Werkzeug | Zweck |
+|---|---|
+| `referenz_markieren(kontakt_id, art, zeitraum, bemerkung, bewerbung_id, projekt_id)` | markieren; Bezuege optional |
+| `referenz_bearbeiten(referenz_id, ...)` | nicht angegebene Felder bleiben, ein leerer Text loescht eine Angabe |
+| `referenz_entfernen(referenz_id)` | Markierung weg, Kontakt bleibt |
+| `referenzen_anzeigen(art, bewerbung_id, projekt_id)` | Liste mit Filter |
+| `referenzliste_exportieren(format, art, ..., mit_kontaktdaten)` | DOCX oder PDF in den Ausgabe-Ordner |
+
+Eine unbekannte Art wird **abgewiesen**, nicht still als „Sonstiges"
+gespeichert — die Antwort nennt die erlaubten.
+
 ## Import — du musst nicht von Hand pflegen
 
 - **Aus Bewerbungen extrahieren** (`kontakte_aus_bewerbungen_extrahieren`) —
