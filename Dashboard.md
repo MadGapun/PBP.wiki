@@ -20,6 +20,14 @@ Du kannst mehrere Profile anlegen und jederzeit wechseln. Jedes Profil hat eigen
 
 ---
 
+## Bedienung mit Tastatur und Screenreader
+
+Auswahlfelder (z.B. „Welches Profil?" in der Gefahrenzone oder die Filter im Stellen-Tab) sind keine nativen Browser-Auswahllisten, sondern Knoepfe mit einem aufklappenden Panel. Seit **v1.7.89** (#1027) nennt ein Screenreader bei jedem dieser Felder **die Frage und den gewaehlten Wert** — also „Welches Profil? Alle Profile" — und sagt dazu, ob die Auswahl gerade offen ist. Vorher wurde nur die Feldbeschriftung angesagt, der aktuell gewaehlte Wert blieb unhoerbar.
+
+Symbolknoepfe ohne Text (z.B. Einklappen und Erklaerung auf den Dashboard-Karten, #1013) tragen eine Beschriftung fuer Screenreader.
+
+---
+
 ## Die 9 Tabs
 
 | Tab | Beschreibung |
