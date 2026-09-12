@@ -130,6 +130,58 @@ Aktion vor:
 Benachrichtigungs-Mails gesammelt weg. Eine Rauschen-Heuristik
 (`is_pure_notification`) erkennt Mails ohne Handlungsbedarf.
 
+### Termin-Angaben kommen aus dem Nachrichtentext (v1.7.86, #1019)
+
+Fuer eine Interview-Einladung schlaegt der Plan `termin_anlegen` vor
+und liefert dazu `moegliches_datum`, `moegliche_uhrzeit` und
+`platform`. Bis v1.7.85 kam die **Uhrzeit aus dem Mail-Kopf**: aus
+`Datum: 2026-09-10T14:43:25` wurde `43:25`.
+
+Am Bestand nachgemessen betraf das **drei von drei** Einladungen, und
+keiner der drei Werte war ueberhaupt eine gueltige Tageszeit. Die
+richtige Uhrzeit stand jedes Mal im Text.
+
+> **Ein Gespraechstermin mit falscher Uhrzeit ist teurer als ein
+> fehlender**, weil ihn niemand nachprueft.
+
+Zwei Regeln gelten jetzt, und beide werden gebraucht:
+
+1. **Gelesen wird nur der eigene Fliesstext.** Der Kopfblock
+   (Betreff, Von, An, Datum, Gesendet …) und zitierte Vorgaengermails
+   fallen weg. Das Zitat schneidet dieselbe Funktion ab wie bei den
+   Phantom-Terminen aus #922 — es ist dieselbe Wurzel.
+2. **Die Uhrzeit wird geprueft**: Stunde 0-23, Minute 0-59. Was daran
+   scheitert, wird **verworfen und nicht korrigiert** — bei `43:25`
+   weiss niemand, was gemeint war.
+
+Die zweite Regel allein genuegt nicht: aus einem Kopf mit
+`…T09:15:30` liest dieselbe Mechanik `09:15`, und das ist eine
+einwandfreie Tageszeit — nur eben der Sendezeitpunkt. Ohne die erste
+Regel waere der Fehler still.
+
+**Steht ein Datum, aber keine gueltige Uhrzeit**, bleibt das Feld leer
+und der Plan sagt es — je Dokument und als Zahl je Gruppe:
+
+```
+naechster_aufruf_hinweis: "... **1 davon ohne Uhrzeit im Text** —
+  dort `uhrzeit` selbst setzen, sonst entsteht ein Termin ohne
+  Zeitangabe."
+```
+
+Eine Luecke gehoert benannt, nicht gefuellt.
+
+Die Uhrzeit kommt ausserdem als `HH:MM` heraus statt als rohe
+Fundstelle — sie wandert als Argument in `termin_anlegen`, und am
+Bestand gemessen trug sie einmal einen Zeilenumbruch und zweimal ein
+angehaengtes „Uhr".
+
+**Auch das Datum gilt.** Beim gemeldeten Dokument war es nur um ein
+Zeichen richtig: hinter der `10` in `2026-09-10T14:43:25` steht ein
+`T`, und daran scheitert das Datums-Muster. Mit einem Leerzeichen
+statt dem `T` — die uebliche Form vieler Mailprogramme — haette
+dasselbe Dokument das **Sendedatum** als Termindatum geliefert.
+
+
 ## Bulk-Operationen
 
 - **`dokumente_batch_analysieren`** — alle Docs in einem Rutsch
