@@ -97,6 +97,37 @@ PBP wirkt dem mit drei Layern entgegen:
 Manuell triggerbar via `POST /api/llm/warmup` oder im Dashboard ueber
 den "Status neu pruefen"-Workflow.
 
+## Kontextfenster — nichts wird still abgeschnitten (seit v1.7.90 / #787)
+
+Das **Kontextfenster** (`num_ctx`, in Tokens) bestimmt, wie viel Text Ollama auf einmal sieht. Bis v1.7.89 setzte PBP keinen Wert — Ollama nahm dann sein eigenes, kleines Vorgabefenster und **schnitt längere Prompts still ab**. Das Modell bewertete einen Torso, und die Antwort sah aus wie jede andere.
+
+Seitdem gilt:
+
+- **Vorgabe 8.192 Tokens.** Gemessen passt der größte Prompt, den PBP an die lokale KI schickt (rund 5.000 Zeichen), samt Antwort sicher hinein.
+- **Ein fester Wert pro Profil**, kein mitwachsender: ändert sich das Fenster, lädt Ollama das Modell neu — genau der Kaltstart, den der Warmup vermeiden soll. Warmup und echter Aufruf schicken deshalb denselben Wert.
+- **Passt ein Prompt nicht, sagt PBP das.** Ein sicher zu langer Prompt wird gar nicht erst abgeschickt; meldet Ollama nach dem Aufruf einen vollen Kontext, wird die Antwort verworfen. Die Aufgabe geht dann an Claude, und der Grund steht dabei. Elwosa meldet den Grund als Fehler.
+
+Einstellen über Claude:
+
+```
+ollama_kontext()                              → aktueller Wert
+ollama_kontext(aktion="setzen", wert=16384)   → größeres Fenster
+ollama_kontext(aktion="zuruecksetzen")        → zurück auf 8.192
+```
+
+Erlaubt sind ganze Zahlen von 2.048 bis 131.072; ein ungültiger Wert wird abgewiesen, nicht still korrigiert.
+
+**Speicherbedarf:** Ein größeres Fenster braucht mehr Arbeitsspeicher (KV-Cache). Ollama halbiert ihn mit zwei Umgebungsvariablen, die du vor dem Start von Ollama setzt:
+
+```
+OLLAMA_KV_CACHE_TYPE=q8_0
+OLLAMA_FLASH_ATTENTION=1
+```
+
+Damit sind 16.384 Tokens auch auf Grafikkarten mit 8 GB realistisch.
+
+---
+
 ## Ollama als Hintergrund-KI (seit beta.63 / #638 Stufe 1+3)
 
 PBP nutzt Ollama nicht nur als Tool wenn du es ansprichst — es laeuft

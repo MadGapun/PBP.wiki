@@ -1,4 +1,4 @@
-# MCP-Tools — Die 245 Werkzeuge von PBP (Stand v1.8.0-beta.15; Stable v1.7.84: 232)
+# MCP-Tools — Die 251 Werkzeuge von PBP (Stand main nach v1.7.90; Stable v1.7.90: 238)
 
 ## Was ist MCP?
 
@@ -290,6 +290,14 @@ Mehr unter [Lokale KI & KI-Steuerung](Lokale-KI).
   steht die lokale KI auf `off` oder `paused`, greift der Autostart nicht,
   und genau das sagt das Werkzeug — eine Einstellung, die stillschweigend
   nichts tut, waere schlimmer als gar keine. PBP installiert Ollama nicht.
+
+- `ollama_kontext(aktion="anzeigen"|"setzen"|"zuruecksetzen", wert)` (seit
+  v1.7.90, #787) — das **Kontextfenster** der lokalen KI in Tokens,
+  Vorgabe 8.192, erlaubt 2.048 bis 131.072. Ohne festen Wert schnitt
+  Ollama laengere Prompts still ab. Passt ein Prompt nicht, schickt PBP
+  ihn nicht ab bzw. verwirft die Antwort und nennt den Grund. Ein
+  ungueltiger Wert wird abgewiesen; die Antwort nennt, wie ein groesseres
+  Fenster weniger Speicher braucht. Details: [Lokale-KI](Lokale-KI).
 
 ### Diagnose & Telemetrie (seit beta.60 / #636)
 
