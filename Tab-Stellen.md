@@ -424,6 +424,63 @@ Im Hintergrund laeuft ausserdem ein **Auto-Engine-Step**, der bis zu 8
 Stellen pro Lauf nachzieht (mit Backoff bei 3 Fehlversuchen pro URL).
 Siehe [#622](https://github.com/MadGapun/PBP/issues/622).
 
+### Der Mengenweg: `beschreibungen_nachladen_bestand` (v1.7.87, #1016)
+
+Fuer einen ganzen Bestand ist der Einzelweg zu klein — 370 Stellen
+waeren 370 Aufrufe. Dafuer gibt es:
+
+```
+beschreibungen_nachladen_bestand(umfang="fehlend",
+                                 nur_zaehlen=True,
+                                 max_stellen=25)
+```
+
+**`umfang` kennt drei Werte:**
+
+| Wert | Was gemeint ist |
+|---|---|
+| `fehlend` (Vorgabe) | Die Stelle hat gar keinen brauchbaren Text (unter 50 Zeichen). Haeufigster Fall. |
+| `gekappt` | Der Altbestand aus #952: exakt 2.000 Zeichen, bis v1.7.22 vom Adapter abgeschnitten. |
+| `beide` | Beides in einem Lauf. |
+
+Bis v1.7.86 gab es **nur** den zweiten Fall, und zwar als einzige
+Auswahlregel. Eine Stelle ganz ohne Text hat `len 0` und fiel damit
+durch das Raster — das Werkzeug meldete „nichts zu tun" fuer genau
+den Bestand, wegen dem man es aufruft.
+
+**Die Vorschau ist die Vorgabe.** `nur_zaehlen=True` meldet nur, wie
+viele betroffen sind, und nennt beide Kategorien getrennt. Findet der
+gewaehlte Umfang nichts, sagt die Antwort, was der **andere** faende —
+eine Entwarnung, die nur fuer einen Teil gilt, muss sagen fuer
+welchen.
+
+**Der Lauf nennt vier Befunde** (aus #1014), nicht nur eine Zahl:
+
+| Befund | Bedeutung | Folge |
+|---|---|---|
+| `gelesen` | Text da. | wird gespeichert |
+| `weg` | 404/410 — die Anzeige existiert nicht mehr. | Stelle wird **aussortiert** (`veraltet_url`) |
+| `geblockt` | 401/403/429 — Zugriff verweigert. | Stelle **bleibt stehen** |
+| `lebt_unlesbar` | HTTP 200, aber kein Text. | Stelle bleibt stehen |
+
+Der Unterschied zwischen `weg` und `geblockt` ist der Kern: eine
+entfernte Anzeige beim naechsten Lauf erneut zu versuchen kostet einen
+HTTP-Aufruf und aendert nichts. Ein 403 dagegen sagt etwas ueber
+**diesen Moment**, nicht ueber die Anzeige — daraus eine Aussortierung
+abzuleiten waere geraten.
+
+`max_stellen` bleibt die Bremse: jede Stelle ist ein HTTP-Aufruf.
+
+> **Nach einem Lauf `scores_neu_berechnen()`** — der Anforderungsteil
+> steht meist am Ende der Anzeige und war bisher nicht Teil des
+> Scores.
+
+### Ueber Claude
+
+> *„Wie viele Stellen haben gar keine Beschreibung?"*
+> *„Lad die fehlenden Beschreibungen nach, hoechstens 30"*
+
+
 ## URL-Pflege bei Stellen mit fehlender oder veralteter URL (beta.71+, #645)
 
 Manchmal speichert ein Scraper nur eine **Such-URL** statt einer
