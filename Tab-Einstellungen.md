@@ -245,33 +245,99 @@ Einsicht in die Runtime-Logs. Hilfreich zur Fehlersuche.
 
 ## 9. Gefahrenzone
 
-Vier Cards mit Bestaetigungs-Pflicht:
+Seit **v1.7.85** zwei Karten statt vier: **Daten loeschen** und
+**PBP komplett deinstallieren**.
 
-### Alle Daten loeschen (DSGVO)
+### Daten loeschen (v1.7.85, #1025/#1024)
 
-Tippe `ALLES_LOESCHEN` zur Bestaetigung. Loescht Datenbank +
-Dokumente unwiderruflich.
+Vorher standen hier drei Karten, von denen zwei sich fast gleich
+beschrieben und sehr Verschiedenes taten: „Alle Daten loeschen (DSGVO)"
+loescht die **Datei**, der Factory Reset loescht **Zeilen**. Als Nutzer
+war das aus den Beschreibungen nicht abzuleiten.
 
-### Profil loeschen
+Jetzt steht die Frage vorn, die man sich tatsaechlich stellt: **was
+soll weg?**
 
-Tippe den exakten Profilnamen. Loescht das aktive Profil mit allen
-Positionen, Skills, Bewerbungen.
+**Erstens der Modus** — zwei Faelle, die einander ausschliessen:
 
-### Factory Reset
+| Modus | Was passiert |
+|---|---|
+| **Ausgewaehlte Bereiche leeren** | Entfernt Zeilen. Die Datenbankdatei bleibt bestehen. |
+| **Alles unwiderruflich loeschen (DSGVO)** | Loescht die Datenbankdatei und die Ordner `dokumente` und `export` — auch verwaiste Dateien, die in keiner Tabelle stehen. |
 
-Tippe `RESET`. Setzt PBP in einen sauberen Zustand zurueck.
+Es ist bewusst ein **Umschalter und keine Checkbox**. Eine
+DSGVO-Checkbox, die beim Anhaken alle anderen zwangsweise mitsetzt,
+ueberschriebe die Auswahl — und die vollen Haekchen behaupteten dann
+etwas Falsches, denn geloescht werden in dem Fall nicht die Bereiche,
+sondern die Datei. Im DSGVO-Modus ist die Bereichsliste deshalb
+**gesperrte Anzeige der Folge**, keine Auswahl.
+
+**Zweitens das Profil.** Alle vorhandenen Profile stehen zur Auswahl,
+nicht nur das aktive — oder „Alle Profile".
+
+**Drittens die Bereiche.** Sechs Stueck, einzeln waehlbar und in einem
+Vorgang kombinierbar:
+
+| Bereich | Was drinsteht |
+|---|---|
+| **Profil** | Lebenslauf: Stationen, Projekte, Ausbildung, Kompetenzen |
+| **Bewerbungen** | Bewerbungen samt Verlauf, Terminen, Aufgaben und Kontakten — enthaelt Namen und Mailadressen Dritter |
+| **Stellen** | Der Stellen-Bestand samt Fundstellen |
+| **Dokumente** | Hochgeladene Dokumente samt Versionen und Extraktionsverlauf, inklusive der Dateien auf der Platte |
+| **Einstellungen** | Suchkriterien, Scoring-Regler, Blacklist, eigene Ablehnungsgruende, Quellen |
+| **Gelerntes und Protokolle** | Aktivitaetsprotokoll, abgeleitete Erkenntnisse, Quellen-Gesundheit, Elwosa-Verlauf |
+
+Welche Tabelle in welchen Bereich gehoert, ist nicht aufgezaehlt,
+sondern aus dem Schema **abgeleitet** (seit v1.7.81, #1025 Stufe 1).
+Ein Guard haelt jede Tabelle der Datenbank dagegen — eine neue Tabelle
+kann also nicht mehr still liegen bleiben.
+
+**Jeder Bereich nennt seine Zahl, bevor etwas passiert**, dazu die
+Dateien auf der Platte und die Verweise, die dabei hängend werden.
+
+> **Geteilte Bereiche sind gekennzeichnet.** Dreizehn Tabellen gelten
+> fuer **alle** Profile (Quellen, Einstellungen, Protokolle). Beim
+> Leeren eines EINZELNEN Profils bleiben sie unangetastet, und die
+> Karte sagt, welche das sind.
+
+**Bestaetigungswort: `LOESCHEN`** — in beiden Modi. Es wird am Server
+geprueft, nicht nur am Knopf.
+
+### Nur den Stellen-Bestand leeren (#1024)
+
+Das ist jetzt der Bereich **Stellen**, allein angehakt. Profil,
+Positionen, Kompetenzen, Ausbildung, Dokumente, Bewerbungen, Kontakte,
+Suchkriterien und Scoring-Regler bleiben unveraendert.
+
+Die Vorschau trennt dabei **aktiv** und **aussortiert**, und das hat
+einen Grund: mit den aussortierten Stellen verschwinden auch die
+**Lernsignale** — Ablehnungsgruende, Wiedergaenger-Muster,
+Kalibrierung. Einer Gesamtzahl sieht man das nicht an.
+
+Bewerbungen, die auf eine entfernte Stelle verweisen, bleiben nutzbar;
+der Verweis wird haengend und laesst sich mit
+`verwaiste_stellenrefs_bereinigen` aufraeumen.
+
+### Ueber Claude
+
+> *„Was wuerde passieren, wenn ich meine Stellen loesche?"*
+> *„Leere den Stellen-Bestand von Profil X"*
+
+`daten_bereiche_anzeigen` liefert dieselbe Vorschau, und
+`daten_bereiche_leeren` braucht dasselbe Bestaetigungswort.
 
 ### PBP komplett deinstallieren (v1.7.0-beta.43)
 
-Tippe `DEINSTALLIEREN`. Startet `DEINSTALLIEREN.bat` als detached
-cmd-Prozess in eigenem Konsolen-Fenster — der kann den Dashboard-
-Python gleich gefahrlos killen und alles aufraeumen (Programmdateien,
+Tippe `DEINSTALLIEREN`. Startet den Deinstaller als eigenen Prozess in
+einem eigenen Konsolen-Fenster — der kann den Dashboard-Python gleich
+gefahrlos beenden und alles aufraeumen (Programmdateien,
 Registry-Eintrag, Desktop-Verknuepfung, MCP-Eintrag in Claude).
 
 **NICHT mit-deinstalliert** — sichtbarer Hinweis in der Card:
 - **Claude Desktop** (eigenstaendige App)
 - **Ollama** (eigenstaendige App)
 - **System-Python** (eigene Installation neben PBP)
+
 
 ## Mit Claude
 
