@@ -325,6 +325,87 @@ und verdeckt nichts. Vorher stand er am Ende eines langen Dialogs —
 man musste an Score, Faktoren, Treffern, Risiken und Recherche
 vorbeiscrollen, um den teuersten Schritt zu finden.
 
+## Anstellungsform und Umfang (v1.7.84, #1023)
+
+Eine Stelle hat **zwei** Merkmale, nicht eines. Die Anstellungsform sagt,
+was fuer ein Vertrag es ist; der Umfang sagt, wie viel gearbeitet wird.
+„Festanstellung in Teilzeit" ist der Normalfall — bis v1.7.83 gab es
+dafuer nur ein Feld, der Adapter musste sich entscheiden, waehlte die
+Vertragsart, und der Umfang fiel weg. Von 103 aktiven Stellen mit
+„Teilzeit" im Titel waren **102 als `festanstellung` gespeichert und 0
+als `teilzeit`**.
+
+### Anstellungsform
+
+`festanstellung` · `zeitarbeit` · `freelance` · `praktikum` ·
+`werkstudent` · `ausbildung`
+
+Das ist die Liste, die in den Suchkriterien unter `stellentypen` waehlbar
+ist — und die **einzige** der beiden Dimensionen, die ueber aktiv oder
+ausgeblendet entscheidet. Wer eine Form nicht gewaehlt hat, bekommt
+passende Stellen unter *Ausgeblendet* mit dem Grund
+`unpassendes_arbeitsmodell`.
+
+`ausbildung` und `zeitarbeit` sind neu. `ausbildung` kam ueber die
+Pflichtbegriffe herein und hatte keinen Weg hinaus — kein Stellentyp,
+kein Kennzeichen, kein Regler. `zeitarbeit` wurde aus Stichwoertern im
+Text **geraten**, obwohl die Bundesagentur-API mit
+`istArbeitnehmerUeberlassung` ausdruecklich sagt, dass es eine ist.
+
+### Umfang
+
+`vollzeit` · `teilzeit` · `beides` · `unbekannt`
+
+**„Vollzeit / Teilzeit" ist `beides`**, nicht eines von beiden. Das ist
+keine Mehrdeutigkeit, sondern eine Zusage der Anzeige — ein Etikett mit
+zwei Werten macht daraus eine Falschangabe, egal welches es waehlt. Im
+Filter zaehlt `beides` deshalb fuer beide Richtungen: wer Teilzeit sucht,
+sieht eine Anzeige, die auch Teilzeit anbietet.
+
+> **Der Umfang sortiert nichts aus — mit Absicht.**
+> Er steht bei 993 von 1.110 Stellen gar nicht da, ist oft verhandelbar,
+> und ein Ausschluss darauf traefe vor allem die Stellen, bei denen die
+> Angabe nur **fehlt**. Das ist dieselbe Linie wie bei Remote (#989) und
+> bei der Entfernung (#910/#988): eine fehlende Information ist keine
+> negative. Der Umfang ist ein Kennzeichen und ein Filter der Ansicht,
+> kein Kriterium der Suche.
+
+### Woher die Erkennung kommt
+
+Nach Rangfolge:
+
+1. **Strukturiertes Feld der Quelle.** jobspy liefert `job_type` (daraus
+   kommen jetzt *beide* Dimensionen), die Bundesagentur-Detail-API
+   `arbeitszeitVollzeit`, `arbeitszeitTeilzeit*`,
+   `istArbeitnehmerUeberlassung` und `befristung`. Keines dieser Felder
+   wurde vorher gelesen.
+2. **Titel.** Starkes Signal: „Ausbildung zum…", „in Teilzeit",
+   „(m/w/d) Vollzeit/Teilzeit".
+3. **Beschreibung.** Nur eine Markierung. Sie aendert die Form **nie**
+   und ergibt beim Umfang hoechstens `beides` — „Erfahrung durch
+   Praktikum wuenschenswert" ist eine Anforderung, keine
+   Praktikumsstelle.
+
+### Befristet
+
+Ein Kennzeichen am Vertrag, **keine** Anstellungsform und deshalb keine
+Auswahloption. Es steht als Abzeichen an der Karte, damit man es sieht,
+ohne die Anzeige zu oeffnen.
+
+### Auf der Karte und in den Filtern
+
+Beide Merkmale stehen als Abzeichen an der Stelle, und es gibt je einen
+Filter, kombinierbar. `unbekannt` bekommt bewusst **kein** Abzeichen —
+es stuende an fast jeder Stelle und waere damit Rauschen.
+
+### Altbestand nachziehen
+
+`stellen_merkmale_nachziehen()` traegt beide Merkmale an bestehenden
+Stellen nach. **Vorschau ist die Vorgabe**; erst
+`dry_run=False` schreibt. Der Lauf entscheidet dabei **nichts** ueber
+aktiv oder ausgeblendet — er schafft nur die Grundlage, auf die die
+eigene Auswahl danach angewandt werden kann.
+
 ## Filter „Nur ohne Beschreibung" + Refetch (v1.7.0-beta.44)
 
 Wenn der Score unzuverlaessig ist weil eine Beschreibung fehlt oder zu

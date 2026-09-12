@@ -1,4 +1,4 @@
-# MCP-Tools — Die 235 Werkzeuge von PBP (Stand v1.8.0-beta.15; Stable v1.7.70: 222)
+# MCP-Tools — Die 245 Werkzeuge von PBP (Stand v1.8.0-beta.15; Stable v1.7.84: 232)
 
 ## Was ist MCP?
 
@@ -30,7 +30,7 @@ PBP teilt seine Tools in 12 Domain-Module auf (Stand v1.7.70 / v1.8.0-beta.15):
 | **tasks** | 8 | TODOs pro Bewerbung |
 | **workflows** | 4 | Workflow-Starter und Erfassung |
 
-> Summe: **235** registrierte Tools auf der Beta-Linie, **222** auf
+> Summe: **245** registrierte Tools auf der Beta-Linie, **232** auf
 > Stable (verifiziert via `test_mcp_registry.py`; die Zahlen je Modul
 > gelten fuer die Beta-Linie). Die Diagnose-/System-Tools (`pbp_capabilities`,
 > `pbp_diagnose`, `pbp_mcp_diagnose`, `pbp_grenze_melden`) sind im
@@ -102,6 +102,11 @@ Zwei idempotente Reparatur-Tools. Beide laufen per Default als **Vorschau**
   - **beta.71 (#645):** Sauberer Fehler-Pfad wenn URL fehlt oder
     Such-URL ist — verweist auf `stelle_bearbeiten(..., url=...)`.
   - Laedt seit beta.101 bis 20000 Zeichen (#690).
+- `stellen_merkmale_nachziehen(dry_run, max_stellen)` (#1023, v1.7.84)
+  - Traegt **Anstellungsform und Umfang** an bestehenden Stellen nach.
+    Vorschau ist die Vorgabe; erst `dry_run=False` schreibt.
+  - Entscheidet **nichts** ueber aktiv oder ausgeblendet — er schafft
+    nur die Grundlage, auf die die eigene Auswahl danach wirkt.
 - `stelle_vergleichen`, `stelle_mergen`, `aehnliche_stellen_finden`
 - `fit_analyse`, `scoring_konfigurieren`, `scores_neu_berechnen`
 - `jobsuche_starten`, `jobsuche_status`, `jobsuche_workflow_starten`
