@@ -843,6 +843,28 @@ fünftes, echtes Fachwort gestanden haben.
 > Spur und lassen sich nicht zurückholen. Sie kommen beim nächsten
 > Suchlauf wieder, sofern die Anzeige noch online ist.
 
+### „Zu weit entfernt" gilt nur für denselben Ort (v1.7.99, #1036)
+
+„Zu weit entfernt" ist eine Eigenschaft des **Ortes** einer Anzeige,
+nicht der Firma und nicht des Titels. Bis v1.7.98 übertrug die Automatik
+das Urteil trotzdem über Firma und Titelwörter: wurde die Stelle einer
+Filialkette an entfernten Standorten aussortiert, verschwand dieselbe
+Stelle auch am nahen Standort — beim Suchlauf sogar ohne jede Spur.
+
+Jetzt gilt ein reines Entfernungs-Urteil nicht für eine Anzeige an einem
+**anderen, bekannten** Ort. Verglichen wird über denselben Normalisierer
+wie beim Geocoding, „Karlsruhe (Hybrid)" und „Karlsruhe" sind also
+derselbe Ort.
+
+- **Fehlt eine Ortsangabe**, bleibt es beim bisherigen Verhalten. Ein
+  fehlender Ort ist nicht „anderswo" — dieselbe Regel wie bei einer
+  fehlenden Entfernung (#1020).
+- **Fachliche Gründe** („falsches Fachgebiet" und Co.) wandern weiter
+  ortsunabhängig: sie sagen etwas über die Art der Stelle.
+- Entfernungs-Urteile anderer Orte zählen auch nicht mit, wenn die
+  Automatik den häufigsten Grund bestimmt. Sonst könnten sie ein echtes
+  fachliches Urteil verdrängen.
+
 ## Stelle reaktivieren (#664, beta.82)
 
 Versehentlich aussortiert? `stelle_reaktivieren('<hash>', grund='...')`

@@ -87,14 +87,25 @@ schwacher Fit) hoeher setzen (3-5).
 ## Pro Stellenart konfigurierbare Maximalentfernung
 
 Statt einer einzigen `max_entfernung_km` fuer alle Stellen, hat PBP
-seit beta.x getrennte Werte fuer:
+getrennte Werte je Anstellungsform. Ist fuer eine Form nichts
+eingetragen, gilt ihre Vorgabe:
 
-- **Festanstellung** (Default 50 km)
-- **Freelance** (Default 200 km — meist projektbasiert mit Reise)
-- **Teilzeit** (Default 30 km)
-- **Werkstudent / Praktikum** (Default 30 km)
+- **Freelance** — 200 km (meist projektbasiert mit Reise)
+- **Teilzeit** — 30 km
+- **Festanstellung, Zeitarbeit, Ausbildung, Praktikum, Werkstudent** und
+  jede andere Form — 50 km
 
-Wirkt zusammen mit dem Fern-Malus-Slider.
+Wirkt zusammen mit dem Fern-Malus-Slider. Wer
+`suchkriterien_setzen(max_entfernung_km=30)` nutzt, bekommt die Zahl fuer
+alle Formen eingetragen (#1000).
+
+**Eine Grenze fuer alle Rechenwege (v1.7.99, #1036).** Score,
+Fit-Analyse und Auto-Aussortierung fragen dieselbe Stelle
+(`entfernung.grenze_km`). Vorher nahm die Auto-Aussortierung fuer eine
+Form ohne eigenen Wert den **groessten** Wert im Profil — eine
+Ausbildungsstelle bekam dort die 200 km von Freelance, im Score aber 50.
+Ein alter `max_entfernung_km` neben den Werten je Form wird weiter nur
+benannt, nicht still als Grenze gelesen.
 
 ## Blacklist — und was sie wegwirft (v1.7.41, #992)
 
