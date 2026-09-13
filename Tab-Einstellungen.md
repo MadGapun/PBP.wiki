@@ -21,6 +21,21 @@ Pro Quelle:
 Tote Scraper werden NICHT heimlich entfernt sondern ausgegraut mit
 klarer Erklaerung warum sie nicht laufen.
 
+### Fahrstrecke und Fahrzeit (v1.7.94, #950)
+
+Die Karte nimmt einen kostenlosen Schluessel von OpenRouteService
+entgegen. Damit rechnet PBP echte Fahrstrecken und Fahrzeiten statt der
+Luftlinie — Details unter [Stellen → Entfernung](Tab-Stellen).
+
+- **Speichern & testen** — der Schluessel wird nur gespeichert, wenn eine
+  Probeanfrage gelingt. Ein abgelehnter Schluessel, ein erschoepftes
+  Kontingent und ein nicht erreichbarer Dienst werden unterschieden.
+- **Anzeige** — ob ein Schluessel eingerichtet ist, wie viele Anfragen
+  heute verbraucht sind und wie viele Routen zwischengespeichert sind.
+  Den Schluessel selbst zeigt PBP nie wieder an.
+- **Entfernen** — PBP rechnet danach wieder mit der Luftlinie; bereits
+  berechnete Fahrstrecken bleiben an den Stellen stehen.
+
 ## 1a. Ordner fuer Dokumente und Vorlagen (System-Tab)
 
 Seit v1.7.59 ([#973](https://github.com/MadGapun/PBP/issues/973)) legst du

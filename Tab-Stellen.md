@@ -85,6 +85,43 @@ nur darauf, wie teuer diese Kilometer in der Bewertung sind. In der
 Scoring-Vorschau steht die Regel als eigene Zeile — du siehst die
 Annahme, statt sie zu erraten.
 
+### Fahrstrecke und Fahrzeit statt Luftlinie (v1.7.94, #950)
+
+Ohne weitere Einrichtung rechnet PBP mit der **Luftlinie** und sagt das
+auch: *"271,5 km Luftlinie (~380 km Fahrstrecke, geschaetzt)"*. Die
+Schaetzung ist eine Faustregel — je nach Streckenfuehrung liegt der
+wirkliche Weg deutlich darueber.
+
+Genauer geht es mit einem **kostenlosen Schluessel von
+OpenRouteService**. Dann steht an jeder Stelle die echte Route:
+
+> *"390 km Fahrstrecke, 3 Std 55 Min (271,5 km Luftlinie)"*
+
+Und nicht nur in der Anzeige: **Score, Scoring-Regler, Fit-Analyse und
+Auto-Aussortierung rechnen dann mit der Fahrstrecke.** Die Luftlinie
+bleibt daneben gespeichert.
+
+**Einrichten:**
+
+1. Registrieren auf [openrouteservice.org](https://openrouteservice.org/dev/#/signup)
+   und dort einen Schluessel ("Token") erzeugen.
+2. Im Dashboard unter [Einstellungen → Quellen](Tab-Einstellungen)
+   bei **Fahrstrecke und Fahrzeit** einfuegen und "Speichern & testen"
+   klicken. PBP speichert ihn nur, wenn die Probeanfrage gelingt, und
+   zeigt ihn danach nie wieder an.
+3. Neue Stellen bekommen die Fahrstrecke beim naechsten Suchlauf. Fuer
+   vorhandene sag Claude: *"Zieh die Fahrstrecken fuer meine Stellen
+   nach"* (`fahrstrecken_verwalten`), danach *"Berechne die Scores
+   neu"*.
+
+**Was an den Dienst geht:** nur Koordinaten — dein Wohnort und die Orte
+der Stellen. Keine Namen, keine Firmen, keine Anzeigentexte.
+
+**Kontingent:** Routen werden je Ortspaar zwischengespeichert, die
+meisten Suchlaeufe brauchen deshalb keine einzige Anfrage. Ein
+Tageszaehler hoert vor dem Freikontingent auf; was an dem Tag nicht
+mehr passt, behaelt die Luftlinie und kommt beim naechsten Lauf dran.
+
 **Remote** ist kein eigener Schalter. "Remote" gehoert als Eintrag in
 die **Regionen**-Liste, und wie stark es zaehlt, steht in der
 Gewichtung. Einen harten "nur Remote"-Filter gibt es bewusst nicht:

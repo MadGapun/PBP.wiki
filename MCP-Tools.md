@@ -1,4 +1,4 @@
-# MCP-Tools — Die 251 Werkzeuge von PBP (Stand main nach v1.7.90; Stable v1.7.90: 238)
+# MCP-Tools — Die 252 Werkzeuge von PBP (Stand main nach v1.7.94; Stable v1.7.94: 239)
 
 ## Was ist MCP?
 
@@ -102,6 +102,15 @@ Zwei idempotente Reparatur-Tools. Beide laufen per Default als **Vorschau**
   - **beta.71 (#645):** Sauberer Fehler-Pfad wenn URL fehlt oder
     Such-URL ist — verweist auf `stelle_bearbeiten(..., url=...)`.
   - Laedt seit beta.101 bis 20000 Zeichen (#690).
+- `fahrstrecken_verwalten(aktion, dry_run, max_stellen)` (#950, v1.7.94)
+  - `aktion="status"`: ob ein Routing-Schluessel eingerichtet ist,
+    Tageskontingent, wie viele Stellen schon eine Fahrstrecke tragen.
+  - `aktion="nachziehen"`: Fahrstrecke und Fahrzeit fuer vorhandene
+    Stellen (fehlende Koordinaten werden vorher aufgeloest). Vorschau ist
+    die Vorgabe; danach `scores_neu_berechnen()`.
+  - **Nimmt keinen Schluessel entgegen** — der wird im Dashboard
+    eingetragen, damit er nicht im Gespraechsverlauf steht. Siehe
+    [Tab-Stellen](Tab-Stellen).
 - `stellen_merkmale_nachziehen(dry_run, max_stellen)` (#1023, v1.7.84)
   - Traegt **Anstellungsform und Umfang** an bestehenden Stellen nach.
     Vorschau ist die Vorgabe; erst `dry_run=False` schreibt.
