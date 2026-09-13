@@ -40,6 +40,14 @@ eigenen Suchkriterien — vor allem aus der Laenge der MUSS-Liste. Zwei
 Menschen mit unterschiedlich langen Listen bekommen fuer gleich gut
 passende Stellen ganz verschiedene Zahlen.
 
+**Ein Score hat eine Nachkommastelle** (v1.7.95, #1035). Die Aufteilung
+"fachlich X, Rahmen Y" ergibt den Score. Zwei Ausnahmen stehen in der
+Scoring-Vorschau dabei: liegt die Summe unter null, steht der Score auf
+der **Untergrenze 0**; und ein **von Hand gesetzter** Score hat keine
+Aufteilung. Bis v1.7.94 schnitt die Neuberechnung die Nachkommastelle
+ab (aus 18,7 wurde 18) — wer seine Scores damals neu berechnet hat,
+bekommt die Zehntel mit `scores_neu_berechnen()` zurueck.
+
 Deshalb nennt die Fit-Analyse immer **beides**: den erreichten Wert und
 den mit deinen Kriterien erreichbaren Hoechstwert ("Score 15 von
 erreichbaren 15"). Die Einordnung in *Empfohlen / Bedingt / Nicht
