@@ -1,4 +1,4 @@
-# MCP-Tools — Die 252 Werkzeuge von PBP (Stand main nach v1.7.94; Stable v1.7.94: 239)
+# MCP-Tools — Die 253 Werkzeuge von PBP (Stand main nach v1.7.96; Stable v1.7.96: 240)
 
 ## Was ist MCP?
 
@@ -102,6 +102,12 @@ Zwei idempotente Reparatur-Tools. Beide laufen per Default als **Vorschau**
   - **beta.71 (#645):** Sauberer Fehler-Pfad wenn URL fehlt oder
     Such-URL ist — verweist auf `stelle_bearbeiten(..., url=...)`.
   - Laedt seit beta.101 bis 20000 Zeichen (#690).
+- `ats_firmen_verwalten(aktion, firmen, dry_run, max_firmen)` (#811, v1.7.96)
+  - Welche Firmen Personio und Greenhouse abfragen. `status` zeigt die
+    eigenen gueltigen Firmen je System neben der Beispielliste,
+    `ermitteln` prueft Bewerbungen, Kontakte und Stellen (Vorschau ist
+    die Vorgabe), `hinzufuegen` nimmt Wunscharbeitgeber per Name oder
+    Karriere-URL auf, `entfernen` loescht einen Slug.
 - `fahrstrecken_verwalten(aktion, dry_run, max_stellen)` (#950, v1.7.94)
   - `aktion="status"`: ob ein Routing-Schluessel eingerichtet ist,
     Tageskontingent, wie viele Stellen schon eine Fahrstrecke tragen.

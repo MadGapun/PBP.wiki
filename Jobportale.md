@@ -288,6 +288,37 @@ entfernen kann.
 | `workable` | Workable Public Postings |
 | `personio` | Personio (DACH-Mittelstand) |
 
+### Welche Firmen Personio und Greenhouse abfragen (v1.7.96, #811)
+
+Personio und Greenhouse sind **Bewerbermanagement-Systeme**, keine
+Suchmaschinen. Sie liefern die Stellenliste **einer einzelnen Firma** —
+PBP muss also wissen, welche Firmen es fragen soll.
+
+Bis v1.7.95 stand dafuer eine feste Liste im Programm: Arbeitgeber ohne
+Bezug zu deinem Beruf, deiner Region oder deinen Bewerbungen. Jetzt
+kommen die Firmen aus **deinem Bestand**:
+
+> *"Pruef, welche Firmen aus meinen Bewerbungen und Kontakten ueber
+> Personio oder Greenhouse ausschreiben."*
+
+Claude ruft dafuer `ats_firmen_verwalten(aktion="ermitteln")` auf —
+erst als Vorschau, dann auf Wunsch wirklich. Jede Firma wird
+**geprueft, bevor sie zaehlt**: ein Name, den es bei Personio nicht
+gibt, leitet auf die Seite des Anbieters um und saehe sonst wie ein
+Treffer aus. Gefundene Firmen fragt der naechste Suchlauf direkt ab, vor
+der mitgelieferten Beispielliste.
+
+**Wunscharbeitgeber** lassen sich gezielt aufnehmen:
+
+> *"Nimm Musterbetrieb Nord als Wunscharbeitgeber auf."*
+
+Mit der Adresse der Karriereseite geht es am genauesten.
+`scraper_diagnose` zeigt je System, wie viele eigene Firmen abgefragt
+werden — **0 eigene Firmen** heisst: dort laeuft nur die Beispielliste.
+
+**Workable** ist davon ausgenommen: die Schnittstelle antwortet nicht
+mehr, die Quelle ist als defekt markiert.
+
 ## Etablierte Portale (Scraper-basiert)
 
 | Quelle | Schwerpunkt |
