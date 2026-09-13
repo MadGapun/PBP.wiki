@@ -33,8 +33,12 @@ Luftlinie — Details unter [Stellen → Entfernung](Tab-Stellen).
 - **Anzeige** — ob ein Schluessel eingerichtet ist, wie viele Anfragen
   heute verbraucht sind und wie viele Routen zwischengespeichert sind.
   Den Schluessel selbst zeigt PBP nie wieder an.
-- **Entfernen** — PBP rechnet danach wieder mit der Luftlinie; bereits
-  berechnete Fahrstrecken bleiben an den Stellen stehen.
+- **Entfernen** — PBP rechnet danach wieder mit der Luftlinie, und zwar
+  auch fuer Stellen, an denen schon eine Fahrstrecke steht: Score,
+  Scoring-Regler und Auto-Aussortierung nehmen sie ohne Schluessel nicht
+  mehr (seit v1.7.100, #1037 — vorher rechneten sie still weiter mit
+  ihr). Angezeigt bleibt die gespeicherte Fahrstrecke. Die schon
+  gespeicherten Scores zieht `scores_neu_berechnen()` nach.
 
 ## 1a. Ordner fuer Dokumente und Vorlagen (System-Tab)
 
