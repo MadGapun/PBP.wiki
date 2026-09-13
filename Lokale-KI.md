@@ -77,6 +77,31 @@ Direkt darunter folgt die klassische Verwaltung der lokalen AI:
   und pollt 30s ob es greift. Bei nicht installiertem Ollama-Binary
   kommt eine klare Fehlermeldung mit Download-Link.
 
+## Welches Modell? Der Katalog hat einen Stand (seit v1.7.97 / #785)
+
+PBP empfiehlt drei Groessen. Bis v1.7.96 stand dort unveraendert die
+Auswahl von Ende 2024; jetzt die aktuelle Generation — nachgemessen am
+13.09.2026 auf ollama.com:
+
+| Klasse | Modell | Download | Arbeitsspeicher |
+|---|---|---|---|
+| Klein | `qwen3:4b` | 2,5 GB | 8 GB |
+| **Standard (empfohlen)** | `qwen3:8b` | 5,2 GB | 16 GB |
+| Gross | `qwen3:14b` | 9,3 GB | 32 GB, besser mit GPU |
+
+Die Liste traegt ihren **Stand** (in den Einstellungen zu sehen). Vor
+jedem Release prueft PBP, ob er aelter als sechs Monate ist — sonst
+waere dieselbe Liste in einem Jahr wieder veraltet.
+
+**Du hast schon ein aelteres Modell?** Dann steht im Lokale-KI-Tab ein
+Hinweis wie *"qwen2.5:7b hat einen Nachfolger: qwen3:8b"* mit einem
+Knopf zum Laden. PBP laedt nichts von selbst und stellt nichts um — das
+bisherige Modell laeuft weiter, bis du wechselst.
+
+**Denkmodus:** Die Qwen3-Modelle schreiben in der Vorgabe erst ihre
+Ueberlegungen und dann die Antwort. PBP schaltet das ab und entfernt
+einen trotzdem gelieferten Denkblock, bevor es die Antwort auswertet.
+
 ## Ollama bleibt warm — Cold-Start vermeiden (seit beta.62 / #638)
 
 Ollama entlaedt das Modell standardmaessig nach 5 Min Inaktivitaet aus
