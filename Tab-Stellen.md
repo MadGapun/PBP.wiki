@@ -128,6 +128,65 @@ unter der Anzeige-Schwelle, meldet das Werkzeug das samt Zahl — statt
 "Keine Stellen gefunden. Starte eine Jobsuche", was die falsche Ursache
 und den falschen naechsten Schritt nannte.
 
+## Filter und Sortierung gelten für den ganzen Bestand (v1.7.93, #1030, #1032)
+
+Die Liste lädt ihre Stellen seitenweise (20, 50, 100 oder alle). Bis
+v1.7.92 wirkten Filter und Sortierung nur auf die **geladenen** Stellen:
+wer 1.174 aktive Stellen hatte und den Umfang „Vollzeit" wählte, sah eine
+leere Liste — die 59 passenden Stellen standen erst ab Platz 24.
+
+Seit v1.7.93 gilt:
+
+- **Jeder Filter und jede Sortierung wirkt auf alle Stellen der Ansicht**,
+  in „Aktive" wie in „Ausgeblendet". Die Seiten blättern im gefilterten
+  und sortierten Ergebnis.
+- **Die Zahl neben dem Suchfeld** nennt „Treffer / Stellen in der
+  Ansicht" — über den ganzen Bestand, nicht über die geladene Seite.
+- **Die Auswahllisten** (Quelle, Remote, Anstellungsform, Umfang) bieten
+  alle Werte an, die in der Ansicht vorkommen.
+- **„Nur mit Gehalt"** zeigt nur Stellen mit einer Gehaltsangabe aus der
+  Anzeige. Geschätzte Gehälter zählen nicht mit.
+- **Der Hinweis „Die Filterkombination ist strenger als nötig"** erscheint
+  nur, wenn im ganzen Bestand nichts passt.
+- **Die Liste lädt beim Scrollen von selbst nach.** Der Knopf „Mehr laden"
+  bleibt, etwa für die Bedienung mit der Tastatur.
+
+### Nach dem Datum sortieren
+
+Die Sortierung bietet **„Neueste zuerst"** und **„Älteste zuerst"**.
+Maßgeblich ist, wann PBP die Stelle **zum ersten Mal gefunden** hat —
+nicht das Veröffentlichungsdatum. Das liefert nur die Bundesagentur, und
+eine Mischung aus beidem würde eine heute gefundene Stelle hinter eine
+von gestern stellen, nur weil die andere Quelle kein
+Veröffentlichungsdatum kennt. Stellen ohne Datum stehen in beiden
+Richtungen hinten.
+
+Auf der Stellenkarte und im Detail-Dialog steht das Datum dabei:
+
+```
+Gefunden: 08.09.2026, 15:29 · Veröffentlicht: 01.09.2026
+```
+
+Ohne Veröffentlichungsdatum entfällt der zweite Teil — es gibt kein
+Ersatzdatum.
+
+### Die Rangfolge bleibt
+
+Innerhalb jeder Sortierung gilt weiter, in dieser Reihenfolge:
+
+1. angepinnte Stellen zuerst
+2. Stellen mit Pflichttreffer vor Stellen ohne (#968)
+3. Stellen mit Anzeigentext vor Stellen ohne, je nach Einstellung
+   „Umgang mit Unbekanntem" (#989)
+4. das gewählte Kriterium
+
+### Ausgeblendet: zuletzt aussortiert zuerst
+
+Wechselst du zu „Ausgeblendet", stellt sich die Sortierung auf **„Zuletzt
+aussortiert"**. Bis v1.7.92 war das Protokoll zwar danach vorsortiert,
+wurde anschließend aber noch einmal nach dem Score sortiert — die
+Reihenfolge hielt nur bei gleichem Score.
+
 ## Aussortier-Protokoll (v1.7.64, #1010)
 
 Die Ansicht **„Ausgeblendet"** ist der Rueckholweg fuer einen
