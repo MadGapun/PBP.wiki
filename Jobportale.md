@@ -78,7 +78,7 @@ Stand der Quellen aus `scraper_diagnose`:
 | `greenhouse` | ✅ aktiv | 2026-05-30 | 89% |
 | `hays` | ✅ aktiv | 2026-05-30 | 100% |
 | `jobspy_indeed` | ✅ aktiv | 2026-05-30 | 80% |
-| `stellenanzeigen_de` | ✅ aktiv | 2026-05-30 | 85% |
+| `stellenanzeigen_de` | ✅ aktiv | 2026-09-13 | 25 Karten je Suchbegriff, jede mit Firma und Ort — seit v1.7.101 aus der Reihenfolge der Karte statt aus Klassennamen, und fuer JEDEN Begriff statt nur den ersten (#1040). Die Region laesst sich nicht einschraenken (gemessen); gleichnamige Anzeigen teilen sich noch eine Kennung (B50) |
 | `ferchau` | ✅ aktiv | 2026-08-18 | 25 Stellen/Abruf, alle mit Detail-URL und echter Gehaltsspanne (#925) |
 | `freelancermap` | ✅ aktiv | 2026-08-18 | 45–87 Projekte, alle mit Link und Volltext — Adapter war intakt, nur der URL-Fallback kaputt (#926) |
 | `gulp` | ❌ defekt | 2026-04-23 | URL 404 (SPA-Migration) |
