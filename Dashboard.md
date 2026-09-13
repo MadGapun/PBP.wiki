@@ -14,6 +14,23 @@ Die Sidebar ist auf allen Tabs sichtbar und bietet:
 
 ---
 
+## Jobsuche-Hinweis in der Navigation
+
+Während eine Jobsuche läuft, zeigt die Navigation links den Fortschritt. Ist der Lauf vorbei, bleibt ein Hinweis stehen, bis du zu den Stellen wechselst. Seit **v1.7.91** (#1033) sagt er, was wirklich passiert ist — vorher stand dort nach jedem Lauf „Fertig — 0 neue Stellen", auch nach über hundert Funden.
+
+| Lage | Hinweis |
+|---|---|
+| Stellen gefunden | „Fertig — 105 neue Stellen" |
+| nichts gefunden | „Fertig — keine neuen Stellen" |
+| Lauf abgebrochen | „Jobsuche fehlgeschlagen" |
+| keine Suchbegriffe gesetzt | „Jobsuche nicht gestartet" |
+
+Fährst du mit der Maus darüber, steht im Tooltip, wie viele der neuen Stellen in der Liste gelandet sind und wie viele PBP beim Speichern gleich ausgeblendet hat (Duplikate, Wiedergänger), dazu die Bilanz der Quellen.
+
+Läuft eine einzelne Quelle in den Timeout, färbt sich der Hinweis **nicht** als Warnung: laufen 14 von 15 Quellen durch, ist der Lauf gelungen.
+
+---
+
 ## Multi-Profil
 
 Du kannst mehrere Profile anlegen und jederzeit wechseln. Jedes Profil hat eigene Skills, Praeferenzen und Jobtitel. Scoring, Fit-Analysen und Empfehlungen beziehen sich immer auf das aktuell aktive Profil. So kannst du verschiedene Karrierewege parallel verfolgen, ohne Daten zu vermischen.

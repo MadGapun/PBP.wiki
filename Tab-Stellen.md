@@ -225,6 +225,53 @@ nennst, entscheidest du je Stelle.
 Liegt der Nennwert unter deinem Minimum, sagt PBP das. Kein Block — es
 kann Absicht sein, ist aber fast immer ein Vertipper.
 
+## Gehalt aus der Anzeige
+
+Nennt eine Anzeige ein Gehalt, liest PBP es aus dem Text und speichert es
+als **belegt**. Belegte Gehaelter zaehlen im Score; geschaetzte nicht
+(#1017).
+
+**Was erkannt wird** — nur mit Waehrung oder Gehaltswort am Betrag, sonst
+ist eine Zahl fast immer etwas anderes (Arbeitszeit, Telefonnummer):
+
+| Schreibweise in der Anzeige | Ergebnis |
+|---|---|
+| „60.000 - 80.000 EUR brutto" | 60.000 bis 80.000 im Jahr |
+| „Gehalt: 45.000 € bis 55.000 €" | 45.000 bis 55.000 im Jahr |
+| „zwischen 45.000 und 55.000 EUR brutto" | 45.000 bis 55.000 im Jahr |
+| „Monatsgehalt: 3.000 € bis 3.500 €" | 36.000 bis 42.000 im Jahr (mal zwoelf) |
+| „Stundensatz 60 EUR/h" | 60 pro Stunde |
+
+Eine **genannte Spanne** wird nie durch eine gerechnete ersetzt. Nur ein
+einzelner Betrag bekommt eine Spanne von plus 10 Prozent.
+
+**Ein Jahresbetrag ist nie ein Monatsgehalt** (v1.7.91, #1029). Steht
+eine Jahresangabe am Betrag („Jahresgehalt", „im Jahr", „jaehrlich",
+„p. a."), wird er nicht mal zwoelf gerechnet. Nennt die Anzeige den
+Jahresbetrag ausdruecklich, gilt eine Untergrenze von 6.000 statt 20.000
+— Teilzeit-Jahresgehaelter liegen oft darunter. Vorher wurde aus
+„Jahresgehalt: 14.000 bis 15.600 EUR im Jahr" ein Gehalt von 168.000.
+
+### Bestand nachziehen
+
+Nach einem Update mit verbesserter Erkennung:
+
+```
+gehaelter_neu_auswerten()                # Vorschau: was sich aendern wuerde
+gehaelter_neu_auswerten(dry_run=False)   # anwenden
+```
+
+Die Vorschau zeigt je Stelle eine eigene Kennung, damit du die Werte gegen
+die Anzeige halten kannst, bevor etwas gespeichert wird.
+
+### Ein falsches Gehalt korrigieren
+
+Liest PBP ein Gehalt falsch, korrigierst du es von Hand mit
+`gehalt_setzen` (v1.7.82, #1026). Ein von Hand gesetzter Wert bleibt bei
+jedem weiteren Suchlauf und bei `gehaelter_neu_auswerten` stehen.
+
+---
+
 ## Eine Stelle, mehrere Fundstellen (v1.7.72, #951)
 
 Dieselbe Anzeige laeuft oft ueber mehrere Portale. Bisher entstand
@@ -362,6 +409,11 @@ zwei Werten macht daraus eine Falschangabe, egal welches es waehlt. Im
 Filter zaehlt `beides` deshalb fuer beide Richtungen: wer Teilzeit sucht,
 sieht eine Anzeige, die auch Teilzeit anbietet.
 
+Seit **v1.7.91** (#1031) gilt das auch mit einem Bindewort dazwischen:
+„in Voll- oder Teilzeit", „Voll- und Teilzeit", „Voll- bzw. Teilzeit"
+und „full- or part-time" sind `beides`. Vorher galten solche Stellen als
+reine Teilzeitstellen und fielen aus dem Filter „Vollzeit" heraus.
+
 > **Der Umfang sortiert nichts aus — mit Absicht.**
 > Er steht bei 993 von 1.110 Stellen gar nicht da, ist oft verhandelbar,
 > und ein Ausschluss darauf traefe vor allem die Stellen, bei denen die
@@ -405,6 +457,12 @@ Stellen nach. **Vorschau ist die Vorgabe**; erst
 `dry_run=False` schreibt. Der Lauf entscheidet dabei **nichts** ueber
 aktiv oder ausgeblendet — er schafft nur die Grundlage, auf die die
 eigene Auswahl danach angewandt werden kann.
+
+Ein **erneuter Lauf korrigiert** auch Stellen, die schon einmal falsch
+gespeichert wurden (v1.7.91, #1031). Bietet der Titel ausdruecklich
+beides an, gewinnt `beides` gegen einen einzelnen gespeicherten Wert —
+vorher las der Lauf seinen eigenen frueheren Wert als Angabe der Quelle
+und bestaetigte ihn nur.
 
 ## Filter „Nur ohne Beschreibung" + Refetch (v1.7.0-beta.44)
 
