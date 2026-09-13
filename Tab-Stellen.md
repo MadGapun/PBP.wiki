@@ -702,6 +702,43 @@ schwellwert=2, auto_aussortieren=False)`. Mit `auto_aussortieren=True`
 wird ein klarer Wiedergaenger gleich wieder aussortiert. (Ebene 1 mit
 Ollama-Bewertung ist bewusst noch nicht aktiv — siehe Master-Plan.)
 
+### Was nicht als Fachgebiet und nicht als Firma zählt (v1.7.92, #1028)
+
+Die Automatik vergleicht Stellentitel über ihre **fachlichen Wörter**.
+Wörter, die nichts über das Fach sagen, zählen dabei nicht:
+
+- Präpositionen und Artikel: „für", „als", „zum", „zur", „den", „dem",
+  „auf", „oder", „nach", „über" …
+- reine Zahlen, etwa ein Datum wie „zum 01.10." („S4HANA" mit einer
+  Ziffer im Wort bleibt ein Fachwort)
+- Umfang und Einstieg: „Vollzeit", „Teilzeit", „Quereinsteiger"
+- Rollenformen, auch geschlechtsneutral: „Sachbearbeitung",
+  „Mitarbeitende", „Assistenz"
+
+Bis v1.7.91 stand „für" nur in der Umschrift „fuer" in der Liste, echte
+Titel tragen aber „für". So wurde „Sachbearbeitung für die Buchhaltung"
+als Wiedergänger von „Elektroniker für Betriebstechnik" aussortiert —
+gemeinsam war nur die Präposition.
+
+**Firmen-Platzhalter sind keine Firma.** Fehlt der Firmenname, setzen
+manche Quellen „Nicht angegeben" oder „Unbekannt" ein. Das behandelt
+PBP jetzt wie einen fehlenden Namen. Vorher galten alle Stellen ohne
+Firmenangabe quer über alle Quellen als **ein** Arbeitgeber — mit zwei
+Folgen: sie wurden als „dieselbe Firma" aussortiert, oder sie wurden
+beim Suchlauf gar nicht erst gespeichert. Auch `issue_text_pruefen`
+meldet solche Platzhalter nicht mehr als Firmennamen.
+
+**Bestand korrigieren:** `automatik_uebertragungen_pruefen()` zeigt
+betroffene Stellen mit ihrem Befund — `nur_fuellwoerter`,
+`firmen_platzhalter` oder `grund_nicht_uebertragbar` (#1020). Mit
+`dry_run=False` holt der Lauf sie zurück. Zeigt die Notiz vier
+gemeinsame Wörter, bleibt die Stelle aussortiert: dahinter kann ein
+fünftes, echtes Fachwort gestanden haben.
+
+> Stellen, die beim Suchlauf still verworfen wurden, hinterlassen keine
+> Spur und lassen sich nicht zurückholen. Sie kommen beim nächsten
+> Suchlauf wieder, sofern die Anzeige noch online ist.
+
 ## Stelle reaktivieren (#664, beta.82)
 
 Versehentlich aussortiert? `stelle_reaktivieren('<hash>', grund='...')`
