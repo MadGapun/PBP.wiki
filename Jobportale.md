@@ -112,7 +112,7 @@ Stand der Quellen aus `scraper_diagnose`:
 | `freelance_de` | ✅ aktiv | 2026-09-14 | 120 Projekte bei zwei Suchbegriffen, alle mit Firma und Datum — ueber die Stichwort-Seiten statt Kategorieseiten mit zwei Karten (v1.7.107, B53) |
 | `praktikum_de` | ✅ aktiv | 2026-09-14 | Alle 24 Angebote der Boerse, die ersten zehn mit Firma und Anzeigentext — ueber das Suchformular, der RSS-Feed ist entfernt (v1.7.107, B53) |
 | `heise_jobs` | ❌ defekt | 2026-04-23 | Nachgemessen 14.09.2026: Treffer nur im Browser, ohne Browser antwortet die Datenroute mit 500 — Chrome-Extension (B53; der Befund "Karten im HTML" aus v1.7.106 ist berichtigt) |
-| `ingenieur_de` | ✅ aktiv | 2026-09-14 | 15 Karten je Suchbegriff, jede einmal mit Firma und Ort — seit v1.7.104 ueber den gemeinsamen Kartenleser mit Jobware (#1042); vorher stand jede Stelle 2-4-mal ohne Firma in der Liste. Pfad `/jobs` seit v1.7.19. Suche noch bundesweit |
+| `ingenieur_de` | ✅ aktiv | 2026-09-14 | 15 Karten je Suchbegriff, jede einmal mit Firma und Ort — seit v1.7.104 ueber den gemeinsamen Kartenleser mit Jobware (#1042); vorher stand jede Stelle 2-4-mal ohne Firma in der Liste. Pfad `/jobs` seit v1.7.19. Seit v1.7.108 ohne HTML-Kommentare in Titel, Firma und Ort; verfaelschte Stellen aus v1.7.104-107 heilt der naechste Suchlauf (#1041). Suche noch bundesweit |
 | `kimeta` | ❌ defekt | 2026-04-23 | SSR-HTML nur Kategorien |
 | `monster` | ❌ defekt | nie | Connect-Timeout |
 
@@ -141,7 +141,7 @@ Stand der Quellen aus `scraper_diagnose`:
 | `indeed` | ⚠️ silent | nie | Timeout |
 | `freelancermap` | ⚠️ 33% | 2026-05-05 | 5 Fehler-Serie |
 | `jobspy_glassdoor`, `jobspy_google` | ⛔ auto-deaktiviert | — | nach 5+ silent-Laeufen |
-| `jobware` | ✅ repariert | 2026-09-14 | 20 Karten je Suchbegriff statt 1-2, Titel, Firma und Ort korrekt (v1.7.104, #1041). War nach stillen Laeufen auto-deaktiviert — die Ursache war der Adapter, nicht die Quelle. Suche noch bundesweit |
+| `jobware` | ✅ repariert | 2026-09-14 | 20 Karten je Suchbegriff statt 1-2, Titel, Firma und Ort korrekt (v1.7.104, #1041). War nach stillen Laeufen auto-deaktiviert — die Ursache war der Adapter, nicht die Quelle. Seit v1.7.108 ohne HTML-Kommentare in Titel, Firma und Ort (v1.7.104-107 lasen sie mit, die Kennung passte danach zu keiner gespeicherten Stelle); der naechste Suchlauf heilt den Bestand (#1041). Suche noch bundesweit |
 | `xing` | ⛔ deprecated | — | Bot-Block-Wall, Chrome-Extension nutzen |
 | `linkedin` | 🔑 wartet auf Login | — | seit v1.7.42 wieder nutzbar — siehe unten |
 
