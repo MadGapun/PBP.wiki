@@ -11,15 +11,29 @@ Zentrale Konfiguration. Sub-Navigation in 9 Bereiche:
 Verwaltung der **35 Jobportale** (siehe [Jobportale](Jobportale)).
 Pro Quelle:
 
-- **Aktiv / Inaktiv** Toggle
+- **Aktiv / Inaktiv** Toggle — das erste Etikett folgt immer dem Haken
+  (seit v1.7.105, #1039). "Wartet auf dich" (Quelle laeuft ueber die
+  Chrome-Extension) und "Manuell" (veraltete Quelle) stehen als eigene
+  Hinweise daneben.
+- **Filter "Alle · Aktiv · Inaktiv"** mit Anzahl je Eintrag, dazu der Knopf
+  **"Defekte Quellen (N)"**. Die Standardansicht zeigt nur nutzbare Quellen;
+  pausierte, automatisch abgeschaltete und veraltete zaehlen dazu. Sortiert
+  nach Namen.
 - **Speed-Badge** — typische Geschwindigkeit der Stellenverarbeitung
 - **Health-Status** — Auto-Reactivate-Backoff (24h/48h/72h/168h) nach
   silent failures (#590)
 - **Empfehlung pro Cluster** — passende Quellen fuer dein
-  [Profile-Cluster](Profile-Cluster) sind hervorgehoben
+  [Profile-Cluster](Profile-Cluster) sind hervorgehoben. Eine defekte
+  Quelle wird nicht empfohlen, sondern unter der Empfehlung benannt, und
+  der Aktivieren-Knopf aktiviert alle fehlenden in einem Schritt (v1.7.105).
 
 Tote Scraper werden NICHT heimlich entfernt sondern ausgegraut mit
-klarer Erklaerung warum sie nicht laufen.
+klarer Erklaerung warum sie nicht laufen. **Eine als defekt markierte
+Quelle ist nie ausgewaehlt** — auch nicht in der gespeicherten Auswahl.
+War sie angehakt, bevor sie als defekt markiert wurde, nimmt PBP sie beim
+naechsten Oeffnen der Liste oder beim naechsten Suchlauf heraus (v1.7.105,
+#1039; vorher blieb sie gespeichert, ihr Haken erschien leer und gesperrt,
+und jeder Suchlauf uebersprang sie erneut).
 
 ### Fahrstrecke und Fahrzeit (v1.7.94, #950)
 
