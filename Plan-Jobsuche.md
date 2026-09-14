@@ -39,10 +39,11 @@ Status per Quelle (Stand 2026-06 aus `scraper_diagnose`):
 | workable | `workable.py` | — | — | ✅ |
 | personio | `personio.py` | — | — | ✅ |
 | workday_dax | `workday_dax.py` | — | — | ✅ |
-| berufsstart / studentjob / praktikum_de | dito | — | — | ✅ |
+| berufsstart / studentjob | dito | — | — | ✅ |
+| praktikum_de | `praktikum_de.py` | 2026-09-14 | — | ✅ Suchformular statt RSS (v1.7.107, B53) |
 | ferchau | `ferchau.py` | 2026-04-23 | 17% | ⚠️ defekt (URL 404 seit 04-25) |
 | gulp | `gulp.py` | 2026-04-23 | 17% | ⚠️ defekt (SPA-Migration) |
-| heise_jobs | `heise_jobs.py` | 2026-04-23 | 18% | ⚠️ defekt (SSR nur Kategorien) |
+| heise_jobs | `heise_jobs.py` | 2026-04-23 | 18% | ⚠️ defekt (Treffer nur im Browser, B53) |
 | ingenieur_de | `ingenieur_de.py` | 2026-04-23 | 18% | ⚠️ defekt (URL 404 seit 04-25) |
 | kimeta | `kimeta.py` | 2026-04-23 | 17% | ⚠️ defekt (SSR nur Kategorien) |
 | monster | `monster.py` | nie | 0% | ⚠️ defekt (Timeout) |
@@ -55,7 +56,7 @@ Status per Quelle (Stand 2026-06 aus `scraper_diagnose`):
 | jobspy_glassdoor | — | nie | 0% | ⛔ auto-deaktiviert (5+ silent) |
 | jobspy_google | — | nie | 0% | ⛔ auto-deaktiviert (5+ silent) |
 | jobware | `jobware.py` | 2026-04-23 | 15% | ⛔ auto-deaktiviert |
-| freelance_de | `freelance_de.py` | — | 0% | ⛔ deprecated |
+| freelance_de | `freelance_de.py` | 2026-09-14 | — | ✅ Stichwort-Seiten (v1.7.107, B53) |
 | linkedin | `linkedin.py` | 2026-04-23 | 0% | ⛔ deprecated (Bot-Wall, #159) |
 | xing | `xing.py` | 2026-04-23 | 0% | ⛔ deprecated (Bot-Wall) |
 | meinestadt | `meinestadt.py` | — | — | ✅ |

@@ -78,9 +78,9 @@ Browser). Was liefert, kommt zurueck; was nicht liefert, bleibt ausgegraut
 |---|---|---|---|
 | `gulp` | Die Projektsuche holt ihre Treffer ueber eine offene Such-Schnittstelle (POST `projects/search`), ohne Anmeldung. 100 Projekte bei zwei Begriffen, 97 mit Ort | ✅ seit v1.7.106 | automatisch |
 | `workable` | Oeffentliche Stellensuche mit JSON-Schnittstelle, voller Anzeigentext. Die alte Firmen-Schnittstelle antwortet leer oder 404 — sie war der tote Weg. 61 Stellen bei zwei Begriffen | ✅ seit v1.7.106 | automatisch |
-| `heise_jobs` | Die Suchseite liefert rund 60 Stellenkarten im HTML; der Adapter fragt eine alte Adresse ab | ❌ ausgegraut | Kartenleser geplant; bis dahin Browser |
-| `freelance_de` | Die Suche ist eine App-Huelle; die Kategorieseiten liefern Projektkarten mit Firma, Ort und Datum | ❌ ausgegraut | Kartenleser geplant; bis dahin Browser |
-| `praktikum_de` | RSS entfernt (404); die Suche liefert Angebote als HTML | ❌ ausgegraut | Leser geplant; bis dahin Browser |
+| `heise_jobs` | Die Suchtreffer laedt die Seite erst im Browser nach: ohne Browser eine leere Huelle, und die Datenroute antwortet mit HTTP 500. Die 60 Links, die v1.7.106 hier als Stellenkarten nannte, sind Linklisten der Startseite (berichtigt v1.7.107) | ❌ ausgegraut | Chrome-Extension (`jobs.heise.de/search?q=<Begriff>`) |
+| `freelance_de` | Die Suche ist eine App-Huelle; die Stichwort-Seiten (`/<Begriff>-Projekte`) tragen 20 Projektkarten je Seite mit Firma, Ort und Datum. 120 Projekte bei zwei Begriffen in rund 20 s | ✅ seit v1.7.107 | automatisch |
+| `praktikum_de` | RSS entfernt (404). Gesucht wird ueber das Formular, das Ergebnis liegt in der Sitzung. Die Boerse traegt 24 Angebote, das Stichwort filtert nur darin — also eine Suche ueber alles statt einer je Begriff (sonst HTTP 429). Firma und Datum von der Detailseite (Microdata) | ✅ seit v1.7.107 | automatisch |
 | `meinestadt` | Automatische Abrufe bekommen HTTP 403; im echten Browser laedt die Suche normal | ❌ ausgegraut | Chrome-Extension |
 | `workday_dax` | Die Adressen loesen wieder auf, die Schnittstelle antwortet mit 422, die Karriereseite leitet auf eine Workday-Fehlerseite | ❌ ausgegraut | Karriereseite der Firma direkt; aktuelle Adressen noetig |
 
@@ -88,6 +88,11 @@ Browser). Was liefert, kommt zurueck; was nicht liefert, bleibt ausgegraut
 > im JavaScript der Seite — gefunden hat sie erst der Netzwerk-Mitschnitt
 > eines echten Browsers. Und bei Workable war nicht die Quelle tot,
 > sondern der Weg, den der Adapter nahm.
+>
+> **Nachtrag v1.7.107:** Der erste Heise-Befund war falsch. Gezaehlt
+> waren Links, die wie Stellenadressen aussahen — es waren Linklisten.
+> Eine Zahl passender Links ist keine Zahl von Karten; eine Karte gehoert
+> geoeffnet, bevor sie gezaehlt wird.
 
 ## Health-Stand 2026-06 (aus laufendem System)
 
@@ -104,7 +109,9 @@ Stand der Quellen aus `scraper_diagnose`:
 | `ferchau` | ✅ aktiv | 2026-08-18 | 25 Stellen/Abruf, alle mit Detail-URL und echter Gehaltsspanne (#925) |
 | `freelancermap` | ✅ aktiv | 2026-08-18 | 45–87 Projekte, alle mit Link und Volltext — Adapter war intakt, nur der URL-Fallback kaputt (#926) |
 | `gulp` | ✅ aktiv | 2026-09-14 | 100 Projekte bei zwei Suchbegriffen, 97 mit Ort — ueber die offene Projektsuche statt drei geratener Adressen (v1.7.106, B53) |
-| `heise_jobs` | ❌ defekt | 2026-04-23 | Nachgemessen 14.09.2026: rund 60 Stellenkarten im HTML lesbar, Leser geplant (B53) |
+| `freelance_de` | ✅ aktiv | 2026-09-14 | 120 Projekte bei zwei Suchbegriffen, alle mit Firma und Datum — ueber die Stichwort-Seiten statt Kategorieseiten mit zwei Karten (v1.7.107, B53) |
+| `praktikum_de` | ✅ aktiv | 2026-09-14 | Alle 24 Angebote der Boerse, die ersten zehn mit Firma und Anzeigentext — ueber das Suchformular, der RSS-Feed ist entfernt (v1.7.107, B53) |
+| `heise_jobs` | ❌ defekt | 2026-04-23 | Nachgemessen 14.09.2026: Treffer nur im Browser, ohne Browser antwortet die Datenroute mit 500 — Chrome-Extension (B53; der Befund "Karten im HTML" aus v1.7.106 ist berichtigt) |
 | `ingenieur_de` | ✅ aktiv | 2026-09-14 | 15 Karten je Suchbegriff, jede einmal mit Firma und Ort — seit v1.7.104 ueber den gemeinsamen Kartenleser mit Jobware (#1042); vorher stand jede Stelle 2-4-mal ohne Firma in der Liste. Pfad `/jobs` seit v1.7.19. Suche noch bundesweit |
 | `kimeta` | ❌ defekt | 2026-04-23 | SSR-HTML nur Kategorien |
 | `monster` | ❌ defekt | nie | Connect-Timeout |
@@ -135,7 +142,7 @@ Stand der Quellen aus `scraper_diagnose`:
 | `freelancermap` | ⚠️ 33% | 2026-05-05 | 5 Fehler-Serie |
 | `jobspy_glassdoor`, `jobspy_google` | ⛔ auto-deaktiviert | — | nach 5+ silent-Laeufen |
 | `jobware` | ✅ repariert | 2026-09-14 | 20 Karten je Suchbegriff statt 1-2, Titel, Firma und Ort korrekt (v1.7.104, #1041). War nach stillen Laeufen auto-deaktiviert — die Ursache war der Adapter, nicht die Quelle. Suche noch bundesweit |
-| `freelance_de`, `xing` | ⛔ deprecated | — | Bot-Block-Walls, Chrome-Extension nutzen |
+| `xing` | ⛔ deprecated | — | Bot-Block-Wall, Chrome-Extension nutzen |
 | `linkedin` | 🔑 wartet auf Login | — | seit v1.7.42 wieder nutzbar — siehe unten |
 
 → **Effektiv 6 produktive Quellen** aus 35 konfigurierten. **Workaround:** Chrome-
