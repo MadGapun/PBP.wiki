@@ -83,7 +83,7 @@ Stand der Quellen aus `scraper_diagnose`:
 | `freelancermap` | ✅ aktiv | 2026-08-18 | 45–87 Projekte, alle mit Link und Volltext — Adapter war intakt, nur der URL-Fallback kaputt (#926) |
 | `gulp` | ❌ defekt | 2026-04-23 | URL 404 (SPA-Migration) |
 | `heise_jobs` | ❌ defekt | 2026-04-23 | SSR-HTML nur Kategorien |
-| `ingenieur_de` | ❌ defekt | 2026-04-23 | URL 404 seit 25.04. |
+| `ingenieur_de` | ✅ aktiv | 2026-09-14 | 15 Karten je Suchbegriff, jede einmal mit Firma und Ort — seit v1.7.104 ueber den gemeinsamen Kartenleser mit Jobware (#1042); vorher stand jede Stelle 2-4-mal ohne Firma in der Liste. Pfad `/jobs` seit v1.7.19. Suche noch bundesweit |
 | `kimeta` | ❌ defekt | 2026-04-23 | SSR-HTML nur Kategorien |
 | `monster` | ❌ defekt | nie | Connect-Timeout |
 
@@ -111,7 +111,8 @@ Stand der Quellen aus `scraper_diagnose`:
 | `jobspy_linkedin` | ⚠️ silent | nie | 9 Fehler-Serie |
 | `indeed` | ⚠️ silent | nie | Timeout |
 | `freelancermap` | ⚠️ 33% | 2026-05-05 | 5 Fehler-Serie |
-| `jobspy_glassdoor`, `jobspy_google`, `jobware` | ⛔ auto-deaktiviert | — | nach 5+ silent-Laeufen |
+| `jobspy_glassdoor`, `jobspy_google` | ⛔ auto-deaktiviert | — | nach 5+ silent-Laeufen |
+| `jobware` | ✅ repariert | 2026-09-14 | 20 Karten je Suchbegriff statt 1-2, Titel, Firma und Ort korrekt (v1.7.104, #1041). War nach stillen Laeufen auto-deaktiviert — die Ursache war der Adapter, nicht die Quelle. Suche noch bundesweit |
 | `freelance_de`, `xing` | ⛔ deprecated | — | Bot-Block-Walls, Chrome-Extension nutzen |
 | `linkedin` | 🔑 wartet auf Login | — | seit v1.7.42 wieder nutzbar — siehe unten |
 
