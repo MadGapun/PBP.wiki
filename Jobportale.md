@@ -67,6 +67,28 @@ Quelle über Wochen 0 neue Treffer bei grünem Status, lohnt ein Blick in
 die API-Dokumentation des Anbieters — genau dieser Fall lag hier vor.
 
 
+## Defekte Quellen — Nachmessung 14.09.2026 (B53)
+
+Sieben Quellen standen seit August als defekt. Neu gemessen ueber alle
+Zugaenge (JSON-Schnittstelle, RSS, eingebettete Seitendaten, echter
+Browser). Was liefert, kommt zurueck; was nicht liefert, bleibt ausgegraut
+— mit Datum und Befund, damit die Frage spaeter wieder pruefbar ist.
+
+| Quelle | Befund 14.09.2026 | Status | Weg heute |
+|---|---|---|---|
+| `gulp` | Die Projektsuche holt ihre Treffer ueber eine offene Such-Schnittstelle (POST `projects/search`), ohne Anmeldung. 100 Projekte bei zwei Begriffen, 97 mit Ort | ✅ seit v1.7.106 | automatisch |
+| `workable` | Oeffentliche Stellensuche mit JSON-Schnittstelle, voller Anzeigentext. Die alte Firmen-Schnittstelle antwortet leer oder 404 — sie war der tote Weg. 61 Stellen bei zwei Begriffen | ✅ seit v1.7.106 | automatisch |
+| `heise_jobs` | Die Suchseite liefert rund 60 Stellenkarten im HTML; der Adapter fragt eine alte Adresse ab | ❌ ausgegraut | Kartenleser geplant; bis dahin Browser |
+| `freelance_de` | Die Suche ist eine App-Huelle; die Kategorieseiten liefern Projektkarten mit Firma, Ort und Datum | ❌ ausgegraut | Kartenleser geplant; bis dahin Browser |
+| `praktikum_de` | RSS entfernt (404); die Suche liefert Angebote als HTML | ❌ ausgegraut | Leser geplant; bis dahin Browser |
+| `meinestadt` | Automatische Abrufe bekommen HTTP 403; im echten Browser laedt die Suche normal | ❌ ausgegraut | Chrome-Extension |
+| `workday_dax` | Die Adressen loesen wieder auf, die Schnittstelle antwortet mit 422, die Karriereseite leitet auf eine Workday-Fehlerseite | ❌ ausgegraut | Karriereseite der Firma direkt; aktuelle Adressen noetig |
+
+> **Lehre aus B53:** Die GULP-Schnittstelle stand nicht als Zeichenkette
+> im JavaScript der Seite — gefunden hat sie erst der Netzwerk-Mitschnitt
+> eines echten Browsers. Und bei Workable war nicht die Quelle tot,
+> sondern der Weg, den der Adapter nahm.
+
 ## Health-Stand 2026-06 (aus laufendem System)
 
 Stand der Quellen aus `scraper_diagnose`:
@@ -81,8 +103,8 @@ Stand der Quellen aus `scraper_diagnose`:
 | `stellenanzeigen_de` | ✅ aktiv | 2026-09-13 | 25 Karten je Suchbegriff, jede mit Firma und Ort — seit v1.7.101 aus der Reihenfolge der Karte statt aus Klassennamen, und fuer JEDEN Begriff statt nur den ersten (#1040). Die Region laesst sich nicht einschraenken (gemessen); gleichnamige Anzeigen teilen sich noch eine Kennung (B50) |
 | `ferchau` | ✅ aktiv | 2026-08-18 | 25 Stellen/Abruf, alle mit Detail-URL und echter Gehaltsspanne (#925) |
 | `freelancermap` | ✅ aktiv | 2026-08-18 | 45–87 Projekte, alle mit Link und Volltext — Adapter war intakt, nur der URL-Fallback kaputt (#926) |
-| `gulp` | ❌ defekt | 2026-04-23 | URL 404 (SPA-Migration) |
-| `heise_jobs` | ❌ defekt | 2026-04-23 | SSR-HTML nur Kategorien |
+| `gulp` | ✅ aktiv | 2026-09-14 | 100 Projekte bei zwei Suchbegriffen, 97 mit Ort — ueber die offene Projektsuche statt drei geratener Adressen (v1.7.106, B53) |
+| `heise_jobs` | ❌ defekt | 2026-04-23 | Nachgemessen 14.09.2026: rund 60 Stellenkarten im HTML lesbar, Leser geplant (B53) |
 | `ingenieur_de` | ✅ aktiv | 2026-09-14 | 15 Karten je Suchbegriff, jede einmal mit Firma und Ort — seit v1.7.104 ueber den gemeinsamen Kartenleser mit Jobware (#1042); vorher stand jede Stelle 2-4-mal ohne Firma in der Liste. Pfad `/jobs` seit v1.7.19. Suche noch bundesweit |
 | `kimeta` | ❌ defekt | 2026-04-23 | SSR-HTML nur Kategorien |
 | `monster` | ❌ defekt | nie | Connect-Timeout |
