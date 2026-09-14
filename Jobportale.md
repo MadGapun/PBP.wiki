@@ -103,7 +103,7 @@ Stand der Quellen aus `scraper_diagnose`:
 | `arbeitnow` | ✅ aktiv | 2026-05-30 | 100% Erfolgsrate |
 | `bundesagentur` | ✅ aktiv | 2026-05-30 | 83% — gelegentlich Timeout |
 | `greenhouse` | ✅ aktiv | 2026-05-30 | 89% |
-| `hays` | ✅ aktiv | 2026-05-30 | 100% |
+| `hays` | ✅ aktiv — seit v1.7.109 mit vollstaendigem Anzeigentext (bis v1.7.108 bei 500 Zeichen gekappt, #1048) | 2026-05-30 | 100% |
 | `jobspy_indeed` | ✅ aktiv | 2026-05-30 | 80% |
 | `stellenanzeigen_de` | ✅ aktiv | 2026-09-13 | 25 Karten je Suchbegriff, jede mit Firma und Ort — seit v1.7.101 aus der Reihenfolge der Karte statt aus Klassennamen, und fuer JEDEN Begriff statt nur den ersten (#1040). Die Region laesst sich nicht einschraenken (gemessen); gleichnamige Anzeigen teilen sich noch eine Kennung (B50) |
 | `ferchau` | ✅ aktiv | 2026-08-18 | 25 Stellen/Abruf, alle mit Detail-URL und echter Gehaltsspanne (#925) |
