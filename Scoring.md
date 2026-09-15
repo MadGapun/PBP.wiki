@@ -35,11 +35,47 @@ die du gemeint hast.
 `suchkriterien_anzeigen()` zeigt, welche deiner Begriffe als eine
 Anforderung zaehlen; `fit_analyse` weist es je Stelle aus.
 
+Seit v1.7.116 (#1052) gilt dasselbe fuer **PLUS und MINUS**.
+„Zeitarbeit" und „Zeitarbeit Vermittlung" in einer Anzeige sind ein
+Abzug, nicht zwei. Nach denselben drei Regeln, nicht nach Aehnlichkeit.
+
 > **Deine Speicher-Schwelle gilt auf einer verschobenen Skala.**
 > `min_score_schwelle` ist eine absolute Zahl — der Score faellt seit
 > dieser Aenderung fuer dieselbe Anzeige niedriger aus, die Schwelle
 > filtert also schaerfer, ohne dass du sie angefasst hast. PBP weist
 > darauf hin.
+
+## Zwei Deckel (v1.7.22 und v1.7.116)
+
+Der Fachscore ist die Basis. Was dazukommt oder abgeht, ist relativ zu
+ihm begrenzt:
+
+| Deckel | Vorgabe | Bedeutet |
+|---|---|---|
+| **Rahmen** | 0,5 | Positive Rahmenpunkte (PLUS, Remote, Naehe, Gehalt) zaehlen hoechstens bis zur Haelfte des Fachscores |
+| **MINUS** | 0,5 | MINUS-Begriffe nehmen hoechstens die Haelfte des Fachscores |
+
+Bis v1.7.115 war nur der Rahmen gedeckelt. Das wirkte umgekehrt als
+gedacht: je schwaecher der Fachtreffer, desto kleiner der positive
+Deckel — die Abzuege blieben voll stehen. Eine Stelle mit fuenf
+Pflicht- und fuenfzehn PLUS-Treffern landete bei 0, unter einer mit einem
+einzigen Pflichttreffer (#1045). MINUS bleibt eine Abwertung, kein
+Ausschluss — dafuer gibt es die Ausschluss-Begriffe.
+
+**Entfernungs-Abzuege sind noch nicht gedeckelt.** Sie verlassen die Zahl
+mit dem Rahmen-Tor aus #1052. Vorher zu deckeln hiesse, eine Stelle in
+400 km mit der Haelfte ihres Fachwerts nach oben zu holen.
+
+Einstellen:
+
+```
+suchkriterien_bearbeiten(kategorie='scoring', aktion='deckel',
+                         werte=['minus'], gewicht=0.5)
+```
+
+`werte=['rahmen']` fuer die positive Seite. 0 schaltet eine Seite ab,
+ein hoher Wert hebt die Grenze auf. `scoring_konfigurieren('anzeigen')`
+nennt beide unter `deckel_erklaert`.
 
 ## Zwei Ebenen
 
@@ -312,6 +348,20 @@ Sie heissen aehnlich und meinen Verschiedenes:
 | `schwellenwert/auto_ignore` | in der Liste | Stellen unter diesem Score werden ausgeblendet. 0 = aus |
 
 `scoring_konfigurieren('anzeigen')` zeigt beide nebeneinander.
+
+### Der Vorschlag aus dem Backtest
+
+`kalibrierung_backtest()` rechnet deine Kriterien gegen die eigene
+Historie: Stellen, auf die du dich beworben hast, gegen eine Stichprobe
+aussortierter. Der **Schwellenvorschlag** ist seit v1.7.116 das untere
+Viertel der Bewerbungs-Scores mal 0,8. Bis dahin war es der niedrigste
+Bewerbungs-Score mal 0,8 — ein einziger Ausreisser mit 0 setzte den
+Vorschlag auf 0. `bewerbungen_unter_vorschlag` sagt, wie viele deiner
+Bewerbungen darunter laegen.
+
+Der Backtest rechnet seit v1.7.116 mit denselben Kriterien wie die
+Trefferliste. Vorher las er sie roh, und seine Zahlen passten nicht zu
+den gespeicherten Scores.
 
 **Regler, die nichts tun, werden abgewiesen.** Bis v1.7.35 nahm das
 Werkzeug jeden Schluessel an — so entstand ein zweiter
