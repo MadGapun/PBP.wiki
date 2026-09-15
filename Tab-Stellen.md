@@ -437,23 +437,26 @@ die #989 abgeschafft hat.
 ### „⚠ ueberholt" — der eigentlich wertvolle Zustand
 
 Steht neben dem Abzeichen ein `⚠ überholt`, hat sich seit der Pruefung
-die Grundlage geaendert. Der Tooltip nennt den Beleg, zum Beispiel
-*„Score seither 52 → 34"*.
+ihre Grundlage geaendert. Der Tooltip nennt den Grund, zum Beispiel
+*„Anzeigentext hat sich seither geändert"*.
 
-Geprueft wird am **Score**, und das ist Absicht: eine nachgeladene
-Beschreibung, geaenderte Suchkriterien und verstellte Scoring-Regler
-wirken alle drei ueber ihn. Ein Vergleich statt drei — zwei davon waeren
-ungenauer gewesen.
+Geprueft werden seit v1.7.112 **die drei Eingaben einer Pruefung**:
 
-Es gibt **keine Toleranzschwelle**. Gemessen ueber 600 Stellen mit
-Anzeigentext: 381 unveraendert, 219 abweichend, und die kleinste
-beobachtete Abweichung betraegt bereits 0,5 Punkte (Median 10,5). Ein
-Rauschband, das eine Schwelle wegfiltern muesste, gibt es nicht — sie
-wuerde nur echte Aenderungen verschweigen.
+| Grundlage | Wann gilt sie als geaendert |
+|---|---|
+| **Profil** | Kompetenzen oder Stationen kamen dazu, oder das Profil wurde bearbeitet. Der Fingerabdruck ist bewusst grob — ein Hinweis, der bei jeder Kleinigkeit anschlaegt, wird ignoriert. |
+| **Anzeigentext** | Der Text hat sich inhaltlich geaendert, etwa weil die volle Anzeige nachgeladen wurde. Reine Formatierung zaehlt nicht, ein weggebrochener Text ebenfalls nicht — das Urteil hat gelesen, was damals dastand. |
+| **Suchkriterien** | Suchbegriffe oder Rahmen wurden geaendert. Nicht mitgezaehlt werden Werte, die PBP selbst anreichert (etwa die Titel beworbener Stellen), und die Nennwerte fuers Gespraech. |
 
-Aendert sich das **Profil** (Kompetenzen oder Stationen), gilt die
-Analyse ebenfalls als ueberholt. Der Fingerabdruck ist bewusst grob:
-ein Hinweis, der bei jeder Kleinigkeit anschlaegt, wird ignoriert.
+**Der Score gehoert nicht dazu.** Bis v1.7.111 wurde am Score geprueft —
+und dabei der gespeicherte Wert ohne Scoring-Regler mit dem Wert der
+Liste verglichen, in dem die Regler schon stecken. Bei jeder Stelle, an
+der ein Regler greift, war ein Urteil damit im Moment seiner Entstehung
+„ueberholt" (#1051). Der Score ist nur ein Anhaltspunkt, und eine
+Detailanalyse liest ihn nicht.
+
+Urteile von vor v1.7.112 kennen nur ihren Profil-Stand und werden nur
+daran gemessen.
 
 ### Filter „Pruefstand"
 
