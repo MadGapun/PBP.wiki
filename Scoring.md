@@ -313,12 +313,39 @@ Sie heissen aehnlich und meinen Verschiedenes:
 
 `scoring_konfigurieren('anzeigen')` zeigt beide nebeneinander.
 
-**Regler, die nichts tun, werden benannt.** Bis v1.7.35 nahm das
+**Regler, die nichts tun, werden abgewiesen.** Bis v1.7.35 nahm das
 Werkzeug jeden Schluessel an — so entstand ein zweiter
 "Schwellenwert"-Regler, den niemand liest. Er sah aus wie eine
-Einstellung und war keine. Unbekannte Regler werden jetzt abgewiesen,
-und bestehende Zeilen ohne Wirkung stehen in der Anzeige mit
-Begruendung.
+Einstellung und war keine. Seit v1.7.113 prueft die Datenbank selbst,
+also jeder Schreibweg, und der Eintrag ist entfernt. Bestehende Zeilen
+ohne Wirkung stehen in der Anzeige mit Begruendung.
+
+Regler auf einen **Begriff** (`keyword/<Begriff>`,
+`muss_kriterium/<Begriff>`) sind gueltig und wirken im Score. Von v1.7.36
+bis v1.7.112 wurden sie faelschlich abgewiesen und als "wirkt nicht"
+angezeigt.
+
+### Verlauf der Regler
+
+Jeder Regler traegt, wann er angelegt und zuletzt geaendert wurde, den
+Wert davor und optional eine Begruendung:
+
+```
+scoring_konfigurieren('setzen', 'remote', 'hybrid', 3,
+                      begruendung='zwei Tage vor Ort sind machbar')
+```
+
+Jede Aenderung steht ausserdem im Verlauf, mit ihrer **Herkunft**:
+
+| Herkunft | Bedeutung |
+|---|---|
+| `ich` | von Hand gesetzt, geloescht oder zurueckgesetzt |
+| `automatik` | der Lerneffekt aus Ablehnungsgruenden hat einen Malus vertieft |
+| `bereinigung` | PBP hat einen wirkungslosen Eintrag entfernt |
+
+Abrufbar mit `scoring_konfigurieren('verlauf')`, fuer eine Dimension mit
+`dimension=...`. Denselben Wert erneut zu setzen erzeugt keinen Eintrag
+und laesst den Vorgaengerwert stehen.
 
 ## Warum der Score reproduzierbar sein muss
 
