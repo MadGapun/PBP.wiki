@@ -437,9 +437,37 @@ Fuer Quellen die durch Cookie-Walls / Bot-Detection nicht gut scrapbar
 sind, gibt es eine Chrome-Browser-Erweiterung. Du oeffnest die
 Stellen-Seite manuell, ein Klick zieht die Stelle in PBP.
 
+### Browser-Quellen an Claude uebergeben (v1.7.114, #1049)
+
+Der Knopf **„Interne Jobsuche starten"** laeuft nur ueber die Quellen,
+die PBP selbst abfragen kann. Quellen, die ein eingeloggtes Konto im
+Browser brauchen (LinkedIn, XING, StepStone, Indeed, Monster, Google
+Jobs), ueberspringt er bewusst — sonst liefen sie in stumme Timeouts.
+
+Stehen solche Quellen in deiner Auswahl, zeigt die **Stellen-Seite** eine
+Karte *„Diese Quellen laufen nur über den Browser"* mit dem Knopf
+**„Prompt für Claude kopieren"**. Der Prompt ist aus deinen Daten gebaut:
+
+- die uebersprungenen Quellen,
+- je Portal die erprobten Suchbegriffe aus dem Suchprofil
+  (`suchprofil_lesen`), ohne die gesperrten — fehlt ein Suchprofil, steht
+  dort ein Hinweis statt erfundener Begriffe,
+- fuer LinkedIn `linkedin_lauf_plan()`, fuer StepStone und Google Jobs
+  `google_jobs_url()`,
+- die Pflicht, jede Anzeige im **Volltext** zu lesen, bevor sie
+  uebernommen wird,
+- die Rueckmeldung je Quelle: Rohtreffer, uebernommen, verworfen mit Grund.
+
+Als defekt gefuehrte Quellen, die im Browser liefern (Heise Jobs,
+meinestadt.de, Workday-DAX-Cluster), stehen als optionale Ergaenzung
+dabei. Die Lauf-Bilanz nach der internen Suche nennt die uebersprungenen
+Quellen getrennt, etwa *„14 Quellen ok, 6 übersprungen, nur über den
+Browser erreichbar"*.
+
 ## Mit Claude
 
-> *„Jobsuche starten"*
+> *„Jobsuche mit Claude"* (Karte im Schnellzugriff — sucht auch in den
+> Browser-Quellen)
 > *„Welche Quellen sind aktiv?"*
 > *„scraper_diagnose fuer linkedin"*
 > *„Empfohlene Quellen fuer mein Profile-Cluster"*
