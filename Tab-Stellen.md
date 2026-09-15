@@ -266,6 +266,23 @@ nicht"** (mit Grund-Auswahl), **„Bewerbung erfassen"** und
 **„Anpinnen"**. Es sind dieselben Aktionen wie auf der Karte, nicht
 nachgebaute.
 
+## Sperren gehoert zum Aussortieren (v1.7.115, #1050)
+
+„Zur Blacklist" steht nicht mehr auf der Stellenkarte. Eine Firma landet
+fast immer **aus** einem „Passt nicht" heraus auf der Blacklist — und eine
+Sperre betrifft die ganze Firma, stand aber gleichrangig neben dem
+Aussortieren einer einzelnen Stelle.
+
+Im Dialog *„Stelle aussortieren"* steht deshalb **„Firma zusätzlich
+sperren"**. Der Klick oeffnet den Blacklist-Dialog; die gewaehlten
+Ablehnungsgruende stehen dort als Vorschlag im Feld **„Begründung"** — ein
+Eintrag ohne Begruendung laesst sich spaeter nicht mehr pruefen.
+Gespeichert wird erst mit **„Blockieren"**, und erst dann wird die Stelle
+auch mit den gewaehlten Gruenden aussortiert. Abbrechen aendert nichts.
+
+Im Dialog *„Stellendetails"* bleibt der Blacklist-Knopf: dort steht kein
+Aussortieren daneben.
+
 ## Der Mindest-Score-Regler kennt deinen Bestand (v1.7.74, #892)
 
 Der Regler liess sich frueher nur bis **20** setzen. Gemessen am
@@ -473,11 +490,22 @@ Weg zurueck.
 
 ### Der Einstieg zur vertieften Analyse
 
-„Detailbewertung durch Claude anfordern" sitzt in der **Fusszeile** des
-Fit-Dialogs. Damit ist er ohne Scrollen da, bleibt beim Scrollen stehen
-und verdeckt nichts. Vorher stand er am Ende eines langen Dialogs —
-man musste an Score, Faktoren, Treffern, Risiken und Recherche
+Seit v1.7.115 (#1050) steht **„Detailbewertung" direkt auf jeder
+Stellenkarte**, zwischen „Fit-Analyse" und „Bewerbung erfassen". Liegt
+schon ein Befund vor, heisst der Knopf **„Neu bewerten"** und nennt ihn
+im Tooltip.
+
+Im Fit-Dialog sitzt derselbe Einstieg in der **Fusszeile** („Detailbewertung
+durch Claude anfordern"). Damit ist er ohne Scrollen da, bleibt beim
+Scrollen stehen und verdeckt nichts. Vorher stand er am Ende eines langen
+Dialogs — man musste an Score, Faktoren, Treffern, Risiken und Recherche
 vorbeiscrollen, um den teuersten Schritt zu finden.
+
+Beide Knoepfe kopieren **denselben Prompt**: Titel, Firma und Kennung der
+Stelle, und die ausdrueckliche Anweisung, das Urteil mit
+`stelle_analyse_speichern` abzulegen. Bis v1.7.114 verlangte der Prompt im
+Fit-Dialog das Speichern nicht — das Urteil blieb dann im Chat, und die
+Stelle stand weiter als *nicht beurteilt* in der Liste.
 
 ## Anstellungsform und Umfang (v1.7.84, #1023)
 
