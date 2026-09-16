@@ -7,6 +7,91 @@ Entscheidung.** Die trifft weiterhin ein Mensch.
 Diese Seite erklaert, woraus die Zahl besteht — damit nachvollziehbar
 ist, warum eine Stelle oben steht und eine andere nicht.
 
+## Zwei Zahlen, zwei Fragen (v1.7.117, #1052)
+
+Seit v1.7.117 gibt es **keine** Gesamtzahl mehr. Was frueher "Score"
+hiess, war die Summe aus zwei verschiedenen Fragen:
+
+| | Frage | Woraus |
+|---|---|---|
+| **Fachwert** | Passt die Anzeige zu dem, was du suchst? | MUSS-, PLUS- und MINUS-Begriffe |
+| **Rahmenwert** | Passen die Umstaende zu deinem Leben? | Entfernung, Gehalt, Vertragsform |
+
+`score` ist ab jetzt der **Fachwert**. Der Rahmenwert steht daneben und
+wird **nirgends** dazugerechnet — weder in der Anzeige noch in der
+Datenbank.
+
+**Warum.** Eine Stelle, die fachlich perfekt passt und 400 km entfernt
+liegt, landete in der alten Summe bei 0 — und war dort von einer
+fachfremden Anzeige nicht mehr zu unterscheiden. Zwei Gruende, eine
+Zahl, und die Zahl verschweigt beide.
+
+Der Fachwert wird deshalb auch **nicht mehr bei 0 gekappt**. Wer viele
+MINUS-Begriffe pflegt, sieht negative Werte; das ist eine Aussage und
+keine Fehlfunktion.
+
+### Die beiden Daumen
+
+An jeder Stelle stehen zwei Daumen — auf der Karte, im Detail-Dialog und
+in der Liste im Chat. Jeder traegt **zwei** Angaben:
+
+* **Richtung** (hoch / mittel / runter) — was die Daten sagen.
+* **Farbe** (farbig / grau) — wie gut sie belegt sind.
+
+Ein **grauer Daumen nach unten** heisst also: *sieht schlecht aus, aber
+ungeprueft.* Das ist etwas anderes als "passt nicht", und deshalb sind es
+zwei Kanaele und nicht einer.
+
+**Der Fachdaumen misst an deinem eigenen Bestand.** Die Schwellen kommen
+aus der Verteilung der Stellen, auf die du dich tatsaechlich beworben
+hast:
+
+* unter dem unteren Viertel mal 0,8 → **runter**
+* ab dem oberen Viertel → **hoch**
+* dazwischen → **mittel**
+
+Unter zwanzig bewertbaren Bewerbungen bleibt er **grau** — mit weniger
+traegt die Verteilung keine Schwelle, und eine Ersatzschwelle waere
+geraten.
+
+**Der Rahmendaumen ist regelbasiert.** Er zeigt nach unten, sobald ein
+Ausschlusskriterium verletzt ist (zu weit weg, unter dem Minimum,
+unerwuenschte Vertragsform), auf mittel zwischen Minimum und Wunsch, und
+nach oben, wenn alles im Wunschbereich liegt. Fehlt eine Angabe oder ist
+sie geschaetzt, wird er grau.
+
+> **Was das in der Praxis heisst:** in einem gewachsenen Bestand ist der
+> Rahmendaumen zunaechst meistens grau — Entfernungen sind nicht
+> geocodet, Gehaelter nur geschaetzt. Er wird genau in dem Mass
+> aussagekraeftiger, in dem diese Angaben belegt sind.
+
+### Der Filter "Rahmen passt nicht ausblenden"
+
+Im Stellen-Tab, **Vorgabe eingeschaltet**. Er blendet nur aus, was
+**belegt** nicht passt; ungeprueft bleibt sichtbar. Er nennt die Zahl der
+ausgeblendeten Stellen und ist mit einem Klick aus.
+
+Der Rahmen ist damit ein **Indikator und ein Filter in deiner Hand** —
+kein Tor, das still aussortiert. Nichts wird automatisch weggeklickt,
+nichts ans Listenende sortiert.
+
+### Das fachlich Erreichbare
+
+Im Detail-Dialog steht, wie viele Punkte deine Kriterien ueberhaupt
+hergeben. Bewusst als **Zahl, nicht als Prozentwert**: es gibt weder
+eine Ober- noch eine Untergrenze, und je nach gepflegten MINUS-Begriffen
+kann die beste Stelle im Minus liegen.
+
+### Deine alte Schwelle meint jetzt etwas anderes
+
+Eine Score-Schwelle, die vor v1.7.117 gesetzt wurde, galt fuer die
+Summe. Sie filtert jetzt gegen den Fachwert allein, also schaerfer —
+ohne dass jemand sie angefasst hat. PBP sagt das im Stellen-Tab und in
+`scoring_konfigurieren('anzeigen')`, und `kalibrierung_backtest()`
+schlaegt einen neuen Wert vor: aus deiner eigenen Bewerbungshistorie,
+nicht aus einer Umrechnungsformel. Sobald du die Schwelle setzt — oder
+sie bewusst laesst — schweigt der Hinweis.
+
 ## Eine Anforderung zaehlt einmal (v1.7.66, #1012)
 
 Der Fachscore ist eine Summe ueber getroffene MUSS-Begriffe — und in
@@ -52,8 +137,15 @@ ihm begrenzt:
 
 | Deckel | Vorgabe | Bedeutet |
 |---|---|---|
-| **Rahmen** | 0,5 | Positive Rahmenpunkte (PLUS, Remote, Naehe, Gehalt) zaehlen hoechstens bis zur Haelfte des Fachscores |
-| **MINUS** | 0,5 | MINUS-Begriffe nehmen hoechstens die Haelfte des Fachscores |
+| **Rahmen** | 0,5 | PLUS-Begriffe zaehlen hoechstens bis zur Haelfte der MUSS-Punkte |
+| **MINUS** | 0,5 | MINUS-Begriffe nehmen hoechstens die Haelfte der MUSS-Punkte |
+
+> **Seit v1.7.117 (#1052)** wirkt der Deckel **Rahmen** auf die
+> PLUS-Begriffe *innerhalb des Fachwerts*. Remote-Anteil, Naehe und
+> Gehalt sind in den Rahmenwert gewandert und werden gar nicht mehr
+> gedeckelt — sie gehen in die Zahl ja nicht mehr ein. Der Schluessel
+> heisst weiter `rahmen_deckel_faktor`, damit gesetzte Werte weiter
+> gelten; `scoring_konfigurieren('anzeigen')` sagt, was er heute tut.
 
 Bis v1.7.115 war nur der Rahmen gedeckelt. Das wirkte umgekehrt als
 gedacht: je schwaecher der Fachtreffer, desto kleiner der positive

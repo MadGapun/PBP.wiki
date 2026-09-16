@@ -40,20 +40,38 @@ eigenen Suchkriterien — vor allem aus der Laenge der MUSS-Liste. Zwei
 Menschen mit unterschiedlich langen Listen bekommen fuer gleich gut
 passende Stellen ganz verschiedene Zahlen.
 
-**Ein Score hat eine Nachkommastelle** (v1.7.95, #1035). Die Aufteilung
-"fachlich X, Rahmen Y" ergibt den Score. Zwei Ausnahmen stehen in der
-Scoring-Vorschau dabei: liegt die Summe unter null, steht der Score auf
-der **Untergrenze 0**; und ein **von Hand gesetzter** Score hat keine
-Aufteilung. Bis v1.7.94 schnitt die Neuberechnung die Nachkommastelle
-ab (aus 18,7 wurde 18) — wer seine Scores damals neu berechnet hat,
-bekommt die Zehntel mit `scores_neu_berechnen()` zurueck.
+**Seit v1.7.117 (#1052) heisst die Zahl Fachwert** — sie misst die
+Anzeige, nicht die Rahmenbedingungen. Entfernung, Remote-Anteil und
+Gehalt stehen als eigener **Rahmenwert** daneben und werden nirgends
+dazugerechnet. Auf der Karte stehen deshalb **zwei Daumen**: einer
+fuers Fachliche, einer fuer den Rahmen, jeder mit einer Richtung und
+einer Farbe (grau = die Angaben dahinter sind nicht belegt). Die ganze
+Mechanik steht auf der Seite [Scoring](Scoring).
 
-Deshalb nennt die Fit-Analyse immer **beides**: den erreichten Wert und
-den mit deinen Kriterien erreichbaren Hoechstwert ("Score 15 von
-erreichbaren 15"). Die Einordnung in *Empfohlen / Bedingt / Nicht
-empfohlen* richtet sich nach dem **Anteil**, nicht nach einer festen
-Zahl. Steht dort *Nicht beurteilbar*, laesst sich der Hoechstwert nicht
-bestimmen — dann fehlen Suchkriterien.
+**Ein Fachwert hat eine Nachkommastelle** (v1.7.95, #1035) — und seit
+v1.7.117 **keine Untergrenze 0** mehr: wer viele MINUS-Begriffe pflegt,
+sieht negative Werte, und eine Stelle bei -8 soll nicht aussehen wie
+eine bei 0. Ein **von Hand gesetzter** Wert hat keine Aufteilung; das
+steht in der Scoring-Vorschau dabei. Bis v1.7.94 schnitt die
+Neuberechnung die Nachkommastelle ab (aus 18,7 wurde 18) — wer seine
+Scores damals neu berechnet hat, bekommt die Zehntel mit
+`scores_neu_berechnen()` zurueck.
+
+Die Fit-Analyse nennt deshalb **beides**: den erreichten Fachwert und
+den mit deinen Kriterien fachlich erreichbaren Hoechstwert. Ein
+Prozentwert wird daraus **nicht** gebildet (zurueckgezogen am
+16.09.2026): es gibt weder Ober- noch Untergrenze. Die Einordnung in
+*Empfohlen / Bedingt / Nicht empfohlen* kommt seit v1.7.61 ohnehin
+nicht mehr aus der Zahl, sondern aus einer gelesenen Detailanalyse —
+steht dort *Nicht beurteilbar*, hat niemand die Anzeige gegen dein
+Profil gelesen.
+
+**Der Filter "Rahmen passt nicht ausblenden"** steht in der Filterzeile
+und ist **vorgegeben eingeschaltet**. Er blendet nur Stellen aus, deren
+Rahmenbedingungen BELEGT nicht passen — zu weit entfernt, unter dem
+Gehaltsminimum, unerwuenschte Vertragsform. Ungeprueftes bleibt
+stehen. Er nennt die Zahl der ausgeblendeten Stellen und ist mit einem
+Klick aus.
 
 ## Entfernung und Remote einstellen (v1.7.48, #1000)
 
