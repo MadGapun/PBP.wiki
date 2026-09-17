@@ -77,6 +77,53 @@ nicht an der Distanz.
 > Wie aus diesen Listen eine Punktzahl wird, steht auf
 > **[Scoring](Scoring)**.
 
+## Gehalt und Saetze stehen hier — und nur hier (v1.7.118, #1055)
+
+Mindestgehalt, Mindest-Tagessatz und Mindest-Stundensatz, die Nennwerte
+fuers Gespraech (#931) und die Entfernungsgrenze gehoeren in die
+Suchkriterien. Das ist die Einstellungsseite, und es ist zugleich die
+Quelle, aus der das Scoring liest.
+
+```
+suchkriterien_setzen(
+    min_gehalt=..., wunsch_gehalt=...,
+    min_tagessatz=..., wunsch_tagessatz=...,
+    min_stundensatz=..., wunsch_stundensatz=...,
+    max_entfernung_km=...)
+```
+
+**Warum das ausdruecklich dasteht.** Bis v1.7.117 gab es dieselben
+Angaben ein zweites Mal in den Job-Praeferenzen am Profil, angelegt
+waehrend der Ersterfassung im Gespraech. Dieses zweite Feld hatte in
+keiner Oberflaeche ein Eingabefeld, wurde also nie nachgezogen — und
+driftete damit nicht zufaellig, sondern zwangslaeufig. In einem Bestand
+gemessen: 75.000 hier gegen 80.000 dort, Tagessatz 800 gegen 900,
+Ziel-Tagessatz 1.350 gegen 1.200.
+
+Am teuersten war das in der **Fit-Analyse**: sie holte die Kriterien
+korrekt und ueberschrieb das Mindestgehalt danach aus den Praeferenzen.
+Dieselbe Stelle bekam in der Liste einen anderen Rahmenwert als in der
+Detailansicht, und beide Zahlen hiessen "dein Minimum".
+
+**Was PBP seit v1.7.118 tut:**
+
+* Alle Auskuenfte zum Gehalt lesen dieselbe Stelle und sagen dazu, woher
+  die Zahl kommt.
+* Die Gehaltsfelder werden aus den Job-Praeferenzen entfernt. Was dort
+  stand, wird aufgeschrieben und einmalig als Hinweis genannt — ein
+  gesetzter Wert verschwindet nicht still.
+* `profil_bearbeiten(bereich='praeferenzen', ...)` nimmt diese Felder
+  nicht mehr an und nennt den richtigen Weg.
+* Die Ersterfassung und der Profil-Import legen eine genannte Zahl in
+  die Suchkriterien, statt sie in die Praeferenzen zu schreiben.
+* Die Profil-Zusammenfassung zeigt sie unter *Gehalt und Saetze (aus den
+  Suchkriterien)*.
+
+**Was in den Job-Praeferenzen bleibt:** Stellentyp, Arbeitsmodell,
+Remote-Anteil, maximale Vor-Ort-Tage, Reisebereitschaft und
+Umzugsbereitschaft. Diese Angaben gibt es nur an diesem einen Ort; sie
+zu entfernen waere kein Aufraeumen, sondern Datenverlust.
+
 ## Mindest-Score-Schwelle
 
 Neben den Slidern gibt es einen separaten Regler **Mindest-Score**

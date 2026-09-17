@@ -190,6 +190,39 @@ ausgewiesene Zahl schon nach Suchbegriffen gefiltert. Dadurch sehen
 "liefert nichts" und "liefert nichts Passendes" gleich aus. Erfasst
 als #995.
 
+## Was der Suchlauf in welcher Reihenfolge tut (v1.7.118, #1057)
+
+Die Reihenfolge ist nicht beliebig, und zwei Schritte haengen wirklich
+aneinander:
+
+1. **Doppelte zusammenlegen**, Gehalt und Anstellungsform erkennen.
+2. **Altersfilter** — eine Anzeige von vor Monaten faellt hier heraus.
+   Er braucht weder Score noch Entfernung.
+3. **Harter k.o. markieren** — Ausschluss-Begriff (#762) oder Ort
+   ausserhalb des Rechtsraums (#996). Reine Textarbeit, kein Netz.
+4. **Geocoding** fuer alles, was uebrig bleibt.
+5. **Score** — er liest die Entfernung, muss also nach dem Geocoding
+   kommen (#1034).
+6. Schwelle, Aufraeumen, Automatik.
+
+**Warum das dasteht.** Bis v1.7.117 lief das Geocoding an Stelle 2, also
+ueber die rohen Treffer: PBP fragte einen fremden Dienst nach Orten von
+Stellen, die es zwei Schritte spaeter wegwirft. Gemeldet wurde es ueber
+die Laufkarte, die "3540/4536 Standorte" zeigte, waehrend der ganze
+Bestand des Profils 2692 Stellen umfasste — mehr Standorte in EINEM
+Lauf, als es Stellen gibt.
+
+Stellen mit hartem k.o. werden uebersprungen. Sie bleiben in der Liste
+und werden im Filtertrichter weiter gezaehlt: gespart wird die
+Netzabfrage, nicht die Buchfuehrung.
+
+**Die Zahl auf der Laufkarte meint jetzt die Orte.** Gefragt wird der
+Dienst je ORT, und derselbe Ort kommt vielfach vor — in einem Bestand
+tragen 2458 Stellen mit Ort nur 501 verschiedene Ortsangaben, die
+haeufigste 918-mal. Die Karte nennt deshalb beides: *"Geocoding: 501
+verschiedene Orte aus 2458 Stellen (~9 Min)..."*. Die alte Rechnung sagte
+fuer denselben Lauf 75 Minuten voraus.
+
 ## Stellen aus dem Ausland (v1.7.45, #996)
 
 Frage des Nutzers am 08.09.2026: *"Was habe ich mit US zu tun? Denke das
