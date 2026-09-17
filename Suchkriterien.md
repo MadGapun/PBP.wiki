@@ -124,6 +124,56 @@ Remote-Anteil, maximale Vor-Ort-Tage, Reisebereitschaft und
 Umzugsbereitschaft. Diese Angaben gibt es nur an diesem einen Ort; sie
 zu entfernen waere kein Aufraeumen, sondern Datenverlust.
 
+## Passen die Listen zu deinem Profil? (v1.7.119, #1054)
+
+Der Fachwert misst, wie gut eine Anzeige deine Suchbegriffe trifft. Das
+sagt nur dann etwas ueber dich, wenn die Listen dein Profil abbilden —
+und die werden von Hand gepflegt. Von Hand gefunden in einem Bestand:
+zwanzig Skills mit Level 4 oder 5 in keiner Liste (Stellen, die genau
+das suchten, standen bei Fachwert 0), sechs MINUS-Begriffe auf dem
+eigenen Fachgebiet, neun Rahmenbegriffe in der PLUS-Liste.
+
+```
+profil_suchbegriffe_abgleichen()
+```
+
+liefert drei getrennte Listen, und nichts davon wird ohne dich
+geaendert:
+
+* **Fehlende Skills** — im Profil, in keiner Liste. Verglichen wird
+  ueber die Begriffsgruppierung aus #1012, nicht ueber Zeichenketten:
+  "PLM" im Profil erkennt den MUSS-Begriff "PLM System" als vorhanden.
+  Fachliches ab Level 4 wird fuer MUSS vorgeschlagen, Werkzeuge und
+  Methoden fuer PLUS; Sprachen und Soft Skills sind keine Suchbegriffe.
+  Unter Level 3 kommt kein Vorschlag — nach Grundkenntnissen sucht
+  niemand Stellen (`mindest_level=1` zeigt alles).
+* **Widersprueche** — ein MINUS-Begriff trifft einen deiner Skills,
+  oder er steht im Titel bzw. in mindestens zwei Anzeigentexten von
+  Stellen, auf die du dich beworben hast. Beide Seiten werden genannt;
+  aufgeloest wird nichts, ein bewusster MINUS bleibt deine Entscheidung.
+* **Rahmenbegriffe in den Fachlisten** — Orte, Arbeitsmodelle,
+  Vertragsformen, Zusatzleistungen. Sie gehoeren in Regionen und Regler;
+  in einer Fachliste verfaelschen sie den Fachwert, und Remote oder
+  Zeitarbeit zaehlen dann doppelt. Was ein Ort ist, weiss PBP aus
+  deinem Profil, deinen Regionen und deinem Stellenbestand — nicht aus
+  einer Staedteliste.
+
+`aktion='uebernehmen'` wendet EINEN Vorschlag an (Begriff in die Liste,
+aus MINUS heraus, aus der Fachliste heraus — wohin er stattdessen
+gehoert, steht in der Antwort). `aktion='verwerfen'` merkt sich die
+Entscheidung, bis sich Profil oder Liste an dieser Stelle aendern.
+
+Offene Vorschlaege stehen als Hinweis im Dashboard, gerechnet beim
+Lesen — also nach jeder Aenderung an Profil oder Listen aktuell.
+`suchkriterien_anzeigen()` und `skill_hinzufuegen()` nennen sie ebenfalls.
+
+**Was der Abgleich nicht kann, mit Absicht:** "Aenderungswesen" und
+"Engineering Change Management" stehen in keiner der drei belegbaren
+Beziehungen (Enthaltensein, Abkuerzung, Synonym-Karte). Der Skill
+erscheint dann als fehlend — ein Vorschlag, den du mit einem Klick
+verwirfst. Eine Aehnlichkeitsrechnung wuerde raten, und ein falsch als
+vorhanden gefuehrter Skill bliebe unsichtbar.
+
 ## Mindest-Score-Schwelle
 
 Neben den Slidern gibt es einen separaten Regler **Mindest-Score**

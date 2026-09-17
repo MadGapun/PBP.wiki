@@ -145,3 +145,33 @@ Loeschen einer unbekannten Sektion meldet `nicht_gefunden`.
 > *„Welche Profile habe ich?"*
 > *„Profil-Vollstaendigkeit zeigen"*
 > *„Profile-Cluster neu berechnen"*
+## Notizen zu einer Bewerbung gehoeren an die Bewerbung (v1.7.119, #1056)
+
+Die informellen Profilnotizen (`## SEKTION`-Bloecke) sollen beschreiben,
+wer du bist: Arbeitsweise, Kommunikationsmuster, Coaching-Hinweise.
+Jedes Anschreiben, jedes Dossier und jede Interview-Vorbereitung liest
+sie mit — auch die fuer eine ANDERE Firma. Eine Nachlese zum
+Erstgespraech bei Firma X hat dort nichts zu suchen, und die Details
+(Namen, Aussagen des Gespraechspartners) gehoeren nicht in einen
+Kontext, der an Dritte gehen kann. In einem Bestand gemessen: drei
+Sektionen mit 11.700 Zeichen zu einer einzigen, laengst abgelehnten
+Bewerbung.
+
+**Die Ueberschrift entscheidet.** Nennt sie genau eine Firma, bei der
+du dich beworben hast, gehoert die Sektion an diese Bewerbung. Nennt
+sie zwei ("Kommunikationsstil, belegt an Gespraechen bei X und Y"),
+sind die Firmen Beleg, nicht Gegenstand — die Sektion bleibt. Eine
+Firma nur im Text loest nichts aus.
+
+* **Beim Schreiben:** `profil_bearbeiten(bereich='notizen',
+  aktion='anhang')` leitet eine Notiz mit eindeutigem Bezug in die
+  Timeline der Bewerbung um und sagt es. Gibt es mehrere Bewerbungen bei
+  der Firma, fragt PBP nach (`daten.bewerbung_id`), statt zu raten. Soll
+  es doch ins Profil: `daten.ziel='profil'`.
+* **Im Bestand:** `profil_notizen_aufraeumen()` nennt die Sektionen mit
+  Bewerbungsbezug samt Zielbewerbung. `aktion='verschieben'` traegt eine
+  Sektion in die Timeline ein und entfernt sie aus dem Profil — in einem
+  Zug, und nur wenn der Eintrag gelungen ist. Nichts geschieht ohne
+  deine Bestaetigung; der Profil-Tab zeigt einen Hinweis, solange etwas
+  offen ist.
+
