@@ -223,6 +223,50 @@ haeufigste 918-mal. Die Karte nennt deshalb beides: *"Geocoding: 501
 verschiedene Orte aus 2458 Stellen (~9 Min)..."*. Die alte Rechnung sagte
 fuer denselben Lauf 75 Minuten voraus.
 
+## LinkedIn ueber JobSpy: langsam ist nicht ausgefallen (v1.7.120, #1038)
+
+`jobspy_linkedin` schickt jeden Suchbegriff einzeln an LinkedIn, und JobSpy
+wartet zwischen zwei Ergebnisseiten bewusst einige Sekunden. Gemessen: rund
+12 Sekunden je Begriff — bei 44 Begriffen also etwa acht Minuten.
+
+Bis v1.7.119 galt auch fuer diese Quelle das gemeinsame Zeitbudget der
+schnellen Quellen (rund drei Minuten). Das Ergebnis: LinkedIn fand ueber
+1.000 Stellen, PBP hatte die Quelle zu diesem Zeitpunkt laengst als
+`server_weg` verbucht, **warf die Treffer weg** und pausierte sie nach fuenf
+Laeufen. Die Diagnose sagte das Gegenteil dessen, was geschah.
+
+**Seit v1.7.120:**
+
+* Die schnellen Quellen warten nicht auf LinkedIn. Sind sie fertig, steht im
+  Fortschritt, dass LinkedIn noch laeuft und wie lange es dauern kann.
+* LinkedIn hat ein eigenes Budget, das mit der Zahl der Suchbegriffe waechst
+  (hoechstens 20 Minuten). Spaete Treffer laufen durch dieselben Filter wie
+  alle anderen und werden gespeichert.
+* Reicht auch das nicht, steht `zu langsam` in der Diagnose — mit dem
+  Hinweis, dass weniger Suchbegriffe den Lauf verkuerzen. Das ist kein
+  Ausfall: keine Fehlerserie, keine Pause, keine Abschaltung.
+
+**Was bleibt:** die Treffer ueber JobSpy kommen ohne Anzeigentext. Den
+Volltext liefert der Weg ueber den eingeloggten Browser (`linkedin_lauf_plan`).
+
+## Was die Etiketten auf einer Quellen-Karte bedeuten (v1.7.120, #1059)
+
+| Etikett | Bedeutung |
+|---|---|
+| **Aktiv / Inaktiv** | folgt dem Haken |
+| **Im eigenen Browser** | Die Quelle laeuft nicht von selbst, sondern ueber die Claude-Erweiterung in deinem Browser — Chrome, Brave, Edge oder Vivaldi. Das kostet mehr Token als eine automatische Quelle. |
+| **Wartet auf dich** | eine aktive Browser-Quelle: du startest sie ueber Claude |
+| **Schnell / Langsam** | das Tempo einer AUTOMATISCHEN Quelle. Eine Browser-Quelle traegt kein Tempo — ihr Weg sagt schon alles. |
+| **Konto noetig / Konto empfohlen** | ohne Konto geht es nicht — oder es geht, liefert aber weniger |
+| **Beta** | Reifegrad der Anbindung |
+| **Login: ...** | ein ZUSTAND (laeuft, bereit, fehlgeschlagen), keine Eigenschaft der Quelle |
+
+Bis v1.7.119 hiess das Tempo `langsam` auf der Karte "Browser" und las sich
+wie ein Wegweiser; XING trug zweimal "Manuell". **Indeed gibt es zweimal:**
+"Indeed.de (via JobSpy)" laeuft automatisch und deckt denselben Bestand ab
+wie die Browser-Quelle "Indeed" — wer beide aktiviert, sucht ihn ein zweites
+Mal von Hand ab.
+
 ## Stellen aus dem Ausland (v1.7.45, #996)
 
 Frage des Nutzers am 08.09.2026: *"Was habe ich mit US zu tun? Denke das

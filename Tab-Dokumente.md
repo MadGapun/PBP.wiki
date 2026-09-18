@@ -237,3 +237,17 @@ Bewerbung. Die UI zeigt das in beiden Richtungen.
 > *„Skills aus CV-Hauptversion extrahieren"*
 > *„Erstell mir einen Routing-Plan fuer die unverarbeiteten Dokumente"*
 > *„Archiviere die erledigten Eingangsbestaetigungen"*
+## Der Knopf "Dokumente verarbeiten" (v1.7.120)
+
+Der Knopf kopiert eine fertige Anleitung in die Zwischenablage — du fuegst
+sie in Claude Desktop ein, und Claude klassifiziert jedes offene Dokument
+und macht das Passende: Profil-Daten aus Lebenslaeufen und Zeugnissen,
+Status-Updates aus Absagen und Einladungen, Verknuepfung von Anschreiben,
+Termine aus Bestaetigungen.
+
+Bis v1.7.119 kopierte der Knopf stattdessen den Text `/dokumente_verarbeiten`,
+und Claude Desktop antwortete, diesen Skill gebe es nicht. PBP kannte die
+Anleitung, fand sie fuer den Knopf aber nicht — und meldete trotzdem
+"Anleitung kopiert!". Seit v1.7.120 gilt: **laesst sich eine Anleitung nicht
+laden, wird nichts kopiert**, und die Meldung sagt es.
+
