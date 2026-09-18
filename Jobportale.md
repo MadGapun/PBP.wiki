@@ -240,14 +240,36 @@ Laeufen. Die Diagnose sagte das Gegenteil dessen, was geschah.
 * Die schnellen Quellen warten nicht auf LinkedIn. Sind sie fertig, steht im
   Fortschritt, dass LinkedIn noch laeuft und wie lange es dauern kann.
 * LinkedIn hat ein eigenes Budget, das mit der Zahl der Suchbegriffe waechst
-  (hoechstens 20 Minuten). Spaete Treffer laufen durch dieselben Filter wie
-  alle anderen und werden gespeichert.
-* Reicht auch das nicht, steht `zu langsam` in der Diagnose — mit dem
-  Hinweis, dass weniger Suchbegriffe den Lauf verkuerzen. Das ist kein
+  (hoechstens 20 Minuten).
+* Reicht auch das nicht, steht `zu langsam` in der Diagnose. Das ist kein
   Ausfall: keine Fehlerserie, keine Pause, keine Abschaltung.
+
+**Berichtigt mit v1.7.121 (#1061):** hier stand, spaete Treffer wuerden
+gespeichert. Das stimmte nicht — reichte das Budget auch nur um Sekunden
+nicht, wurde alles verworfen; in einem gemessenen Lauf lagen 39 Sekunden
+nach dem Abbruch 1.075 Stellen vor. **Seit v1.7.121:**
+
+* Ist das Budget erreicht, haelt die Suche nach dem laufenden Begriff an,
+  und alles bis dahin Gefundene wird gefiltert und gespeichert.
+* PBP misst, wie lange ein Begriff bei LinkedIn dauert, und plant den
+  naechsten Lauf danach (nie unter 12 Sekunden je Begriff).
+* Die Diagnose nennt, wie viele Begriffe geschafft wurden und wie viele
+  ins Hoechstbudget passen.
 
 **Was bleibt:** die Treffer ueber JobSpy kommen ohne Anzeigentext. Den
 Volltext liefert der Weg ueber den eingeloggten Browser (`linkedin_lauf_plan`).
+
+## Dieselben Worte fuer jede Browser-Quelle (v1.7.121, #1060)
+
+Nach v1.7.120 waren die Etiketten einheitlich, die Texte daneben nicht:
+LinkedIn, XING und Google Jobs beschrieben den Weg jeweils anders, und
+"Chrome" stand, wo der Browser gemeint war. Seit v1.7.121 steht der
+gemeinsame Satz an einer Stelle und gilt fuer jede Quelle mit Browser-Zugang.
+Auf der Karte steht nur zusaetzlich, was eine Quelle besonders macht.
+
+**Dasselbe Portal zweimal:** Indeed, LinkedIn und Google gibt es als
+automatische Quelle (ueber JobSpy) und als Browser-Quelle. Beide Karten
+sagen es jetzt. Wer beide aktiviert, fragt dasselbe Portal zweimal ab.
 
 ## Was die Etiketten auf einer Quellen-Karte bedeuten (v1.7.120, #1059)
 

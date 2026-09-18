@@ -439,3 +439,12 @@ Die Auswahl liegt in `profile_settings` und ueberlebt Neustart und
 Update. Dasselbe laesst sich im Dashboard ueber „Auswaehlen" erledigen;
 beide Wege schreiben denselben Schluessel.
 
+## Saetze aus dem Dashboard (v1.7.121, #1062)
+
+Die Hinweise im Dashboard enden mit einem Satz, den du Claude sagen kannst,
+etwa **"PBP: Suchbegriffe mit meinem Profil abgleichen"**. Jeder Satz
+beginnt mit "PBP:" und nennt das Werkzeug beim Namen — damit trifft Claude
+es auch in einer neuen Sitzung, in der der Hinweis nicht zu sehen ist.
+`pbp_capabilities()` liefert die vollstaendige Liste unter
+`dashboard_saetze` (Satz, Werkzeug, Hinweis).
+
