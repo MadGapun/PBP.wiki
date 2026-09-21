@@ -1,93 +1,138 @@
 # Profile-Cluster
 
-PBP klassifiziert dein Profil heuristisch in einen von **9 Clustern**
-([#590](https://github.com/MadGapun/PBP/issues/590)). Das bestimmt
-welche Quellen primaer empfohlen werden, welche Elwosa-Linien
-kontextuell passen und welche Such-Profile vorgeschlagen werden.
+PBP ordnet dein Profil ein, um zu entscheiden, **welche Jobboersen es
+dir empfiehlt**. Eine falsche Einordnung kostet deshalb nicht ein
+Etikett, sondern die halbe Trefferliste.
 
-Eingefuehrt in v1.7.0-beta.35.
+Seit **v1.7.125** ([#1070](https://github.com/MadGapun/PBP/issues/1070))
+besteht die Einordnung aus **drei Angaben** statt aus einem Schluessel.
+Sie sind an der [Klassifikation der Berufe 2010](https://statistik.arbeitsagentur.de/DE/Navigation/Grundlagen/Klassifikationen/Klassifikation-der-Berufe/Archiv-KldB/KldB2010/KldB2010-Nav.html)
+der Bundesagentur fuer Arbeit orientiert, die genau dieselbe Trennung
+macht: zehn Berufsbereiche (wo jemand arbeitet) und vier
+Anforderungsniveaus (wie weit jemand ist).
 
-## Die 9 Cluster
+| Angabe | Frage | Werte |
+|---|---|---|
+| **Feld** | In welchem Berufsbereich arbeitest du? | 16 Felder, siehe unten |
+| **Niveau** | Auf welcher Stufe? | Helfer · Fachkraft · Spezialist · Experte · unbekannt |
+| **Form** | In welcher Beschaeftigungsform? | Festanstellung · freiberuflich · Studium/Werkstudent · Praktikum · unbekannt |
 
-| Cluster | Profil-Beispiele |
+## Warum drei statt einer
+
+Bis v1.7.124 beantwortete **ein** Schluessel alle drei Fragen — und die
+Pruefung kehrte beim **ersten** Treffer zurueck. Wer mehrfach passte,
+verlor alles ausser dem ersten Treffer. Gemessen am 21.09.2026:
+
+| Profil | alter Schluessel | was verlorenging |
+|---|---|---|
+| Freiberuflicher Senior-Entwickler | `freelance` | die Tech-Quellen |
+| Pflegedienstleitung, 12 Jahre | `executive` | die Gesundheits-Quellen |
+| Dualer Student im Handwerk | `student` | die Handwerks-Quellen |
+
+Dazu kamen beim Nachmessen vier Befunde, die niemand gemeldet hatte:
+**`leiter` steckt als Teilstring in `Begleiter`**. Schulbegleiterin,
+Alltagsbegleiterin, Integrationsbegleiter und Reisebegleiter galten ab
+zehn Berufsjahren als Fuehrungskraft und bekamen Konzern-Boards
+empfohlen — dieselbe Klasse wie *„ki" in „Kita"*
+([#970](https://github.com/MadGapun/PBP/issues/970)). Und Sicherheit,
+Recht sowie Wissenschaft hatten gar kein Feld und landeten in `mixed`.
+
+## Die 16 Felder
+
+| Feld | Berufsbereich (KldB 2010) |
 |---|---|
-| **`student`** | Im Studium oder kurz nach Bachelor, Werkstudent-Suche, Praktika |
-| **`service`** | Kassiererin, Verkauf, Pflege, Gastro, Hotel, Reinigung |
-| **`trade`** | Handwerk, Elektrik, Schreinerei, KFZ, Bau, Maler |
-| **`tech_junior`** | < 5 Jahre Tech-Erfahrung, Junior Engineer, Junior Data |
-| **`tech_senior`** | Senior Engineer, Tech Lead, Architect, > 5 Jahre Erfahrung |
-| **`engineering_senior`** | PLM, CAD, Maschinenbau, Konstruktion, Antriebsstrang |
-| **`freelance`** | Selbststaendig, Tagessatz-basiert, Mid-Cap-Beratung |
-| **`executive`** | Geschaeftsfuehrung, C-Level, Vorstand, Aufsichtsrat |
-| **`mixed`** | Profil-Konfidenz < 50%, vielfaeltig, Quereinsteiger |
+| `gesundheit` · `bildung` | Gesundheit, Soziales, Lehre und Erziehung |
+| `handwerk` | Bau, Architektur und Gebaeudetechnik |
+| `produktion` | Rohstoffe, Produktion und Fertigung |
+| `landwirtschaft` | Land- und Forstwirtschaft, Gartenbau |
+| `it` · `ingenieurwesen` · `wissenschaft` | Naturwissenschaft, Geografie und Informatik |
+| `logistik` · `sicherheit` | Verkehr, Logistik, Schutz und Sicherheit |
+| `handel` · `gastgewerbe` · `dienstleistung` | Kaufmaennische Dienstleistungen, Handel, Vertrieb, Hotel und Tourismus |
+| `verwaltung` · `recht` | Unternehmensorganisation, Buchhaltung, Recht und Verwaltung |
+| `medien` | Sprach-, Geistes- und Gesellschaftswissenschaften, Medien, Kunst und Gestaltung |
 
-## Heuristik — wie der Cluster bestimmt wird
+Das Militaer als zehnter Berufsbereich fehlt bewusst.
 
-`services/profile_classifier.py` schaut auf Profil-Felder:
+## Wie die Empfehlung entsteht
 
-- **Beruf / aktuelle Position** — Title-Pattern-Matching
-- **Skills** — Cluster-typische Skills (z.B. CAD/Catia → engineering_senior)
-- **Zeitraeume** — Berufsjahre als Cluster-Hinweis
-- **Ausbildung** — Studium → tech/engineering, Lehre → service/trade
-- **Job-Title-Filter** in den Suchkriterien — was suchst du selbst aus
+Die Quellen kommen aus der **Kombination**, nicht aus einem Schluessel:
 
-Die Heuristik gibt einen **Konfidenz-Wert** (0-100%) aus. Bei < 50%
-ist der Cluster `mixed` — kein eindeutiges Profil.
+* das **Feld** bestimmt die Fach- und Regionalportale,
+* die **Form** schaltet Freelance- oder Studenten-Boersen **dazu**,
+* das **Niveau** ab `spezialist` die Konzern-Quellen.
 
-## Wozu die Cluster?
+Ein freiberuflicher Senior-Entwickler bekommt damit beides — die
+Freelance-Boersen **und** die Tech-Quellen. In der Oberflaeche steht an
+jeder empfohlenen Quelle, woher sie kommt (`Feld`, `Form`, `Stufe` oder
+eine Kombination davon).
 
-### 1. Quellen-Empfehlung
+## Wenn etwas unbekannt ist
 
-Pro Cluster gibt es eine empfohlene Quellen-Auswahl:
+`unbekannt` heisst **nicht einzuordnen**, nicht *„trifft nicht zu"*.
 
-| Cluster | Primaer-Quellen |
-|---|---|
-| `student` | Bundesagentur, StudentJob, Praktikum.de, Berufsstart |
-| `service` | Bundesagentur, meinestadt.de, regionale |
-| `trade` | Bundesagentur, meinestadt.de, ingenieur.de (CAD) |
-| `tech_junior` | Greenhouse, RemoteOK, StepStone, Berufsstart, JobSpy |
-| `tech_senior` | Greenhouse, Workday-DAX, RemoteOK, JobSpy_*, Hays |
-| `engineering_senior` | VDI/ingenieur.de, Workday-DAX, FERCHAU, Hays |
-| `freelance` | freelance.de, freelancermap, GULP, SOLCOM |
-| `executive` | Hays, Personio, LinkedIn, XING |
+* **Kein Feld erkannt:** PBP empfiehlt **breit** statt schmal — lieber
+  eine Quelle zu viel als die falsche. Vor
+  [#970](https://github.com/MadGapun/PBP/issues/970) bekam ausgerechnet
+  dieser Fall die *kleinste* Liste.
+* **Niveau ohne Bezeichnung im Titel:** es bleibt bei `fachkraft`, auch
+  bei zwanzig Berufsjahren. Das Anforderungsniveau beschreibt die
+  Komplexitaet der Taetigkeit, nicht die Dauer — und ohne diesen Deckel
+  bekaeme jedes Profil ab sieben Jahren Konzern-Boards empfohlen.
+* Die Angabe `niveau_grundlage` sagt, ob der Wert aus einer
+  Berufsbezeichnung stammt (`titel`) oder nur aus den Berufsjahren
+  (`berufsjahre`).
 
-In Settings → Quellen sind die empfohlenen Quellen pro Cluster
-hervorgehoben.
+## Der alte Schluessel gilt weiter
 
-### 2. Such-Profile
+Elwosa-Linien, Such-Profile und aeltere Auswertungen zeigen seit
+[#590](https://github.com/MadGapun/PBP/issues/590) auf einen einzelnen
+Schluessel (`tech_senior`, `health`, `freelance`, …). Er wird aus den
+drei Angaben **abgeleitet** und bleibt gueltig; die Empfehlung haengt
+nicht mehr an ihm. Zwei Eigenheiten sind dabei Erbe und keine
+Systematik:
 
-Pro Cluster gibt es vorbereitete **portal-spezifische Such-Profile**
-(#564). Z.B. fuer LinkedIn unterschiedliche Filter-Sets je nach
-Cluster — Senior schaut nach Architect-Roles, Junior nach Trainee.
+* `tech_junior` / `tech_senior` trennen nach **Berufsjahren** (ab 7),
+  weil das Raster ausgerechnet dort feiner war.
+* `engineering_senior` ist der einzige Ingenieur-Schluessel — der
+  Namenszusatz *senior* sagt dort nichts aus. Das **Feld** ist das
+  genauere Wort.
 
-### 3. Elwosa-Linien-Pool
+## Mit Claude
 
-Jeder Cluster hat seinen eigenen Linien-Pool fuer Elwosa-Kommentare.
-Ein Student bekommt:
-> *„Praktikum, unbezahlt, drei Monate. Du bist im sechsten Semester. Vom Tisch."*
+> *„Wie ordnet PBP mein Profil ein?"*
+> *„Welche Quellen sind fuer mein Profil empfohlen?"*
+> *„Warum ist freelance.de dabei?"*
 
-Ein Tech-Senior bekommt:
-> *„'Lead Engineer mit Hands-on-Mentalitaet.' Sie meinen 'Senior bezahlt aber Junior arbeitet'."*
+Werkzeug: **`profil_einordnung()`** — liefert Feld, Berufsbereich,
+Niveau samt Grundlage, Form, Berufsjahre, die weiteren getroffenen
+Felder und die empfohlenen Quellen mit ihrer Herkunft.
 
-## Cluster wechseln / neu berechnen
+Das Werkzeug ist neu in v1.7.125. Bis dahin war die Einordnung ueber
+**gar kein** Werkzeug erreichbar — es gab sie nur im Dashboard und
+intern fuer Elwosa, obwohl diese Seite einen Weg ueber Claude
+versprach.
 
-Per Tool:
-- `profil_zusammenfassung` zeigt den aktuellen Cluster + Konfidenz
-- Bei Profil-Update wird der Cluster neu berechnet
-- Du kannst manuell ueberstimmen (z.B. wenn die Heuristik dich falsch
-  einsortiert)
+## Im Dashboard
+
+Einstellungen → Quellen → Karte **„Empfohlene Quellen fuer dein
+Profil"**. Sie nennt die Einordnung, die Begruendung, jede empfohlene
+Quelle samt Herkunft und schaltet die fehlenden auf Knopfdruck frei.
+Defekte Quellen werden nicht angeboten, sondern benannt
+([#1039](https://github.com/MadGapun/PBP/issues/1039)).
 
 ## Im Code
 
 ```python
-from bewerbungs_assistent.services.profile_classifier import classify_profile
-result = classify_profile(profile_dict)
-# result = {"cluster": "tech_senior", "confidence": 87, "reasons": [...]}
+from bewerbungs_assistent.services import berufsfeld
+ein = berufsfeld.einordnen(profil_dict)
+# {"feld": "it", "niveau": "spezialist", "form": "freiberuflich",
+#  "alle_felder": [...], "berufsjahre": 13, "mehrfach": False, ...}
+
+quellen = berufsfeld.quellen_fuer(ein)
+# {"quellen": [...], "aus_feld": [...], "aus_form": [...],
+#  "aus_niveau": [...]}
 ```
 
-## Mit Claude
-
-> *„Welcher Cluster bin ich?"*
-> *„Profile-Cluster neu berechnen"*
-> *„Welche Quellen sind fuer mein Cluster empfohlen?"*
-> *„Wie ist die Confidence?"*
+Der abgeleitete Alt-Schluessel kommt aus
+`services/profile_classifier.detect_profile_type()`, die fertige
+Empfehlung aus `recommend_sources()`.
