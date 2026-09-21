@@ -312,12 +312,20 @@ Eine Weiterleitung aus Gmail an deine Hauptadresse funktioniert
 ebenfalls, aendert aber den Absender — und an dem erkennt der
 Newsletter-Ingest die Quelle.
 
-> **Stand 21.09.2026:** Der Newsletter-Ingest erkennt Google-Mails noch
-> nicht automatisch (er kennt StepStone, LinkedIn, XING, JobLeads,
-> freelance.de, Indeed und die Arbeitsagentur). Das Muster dafuer wird
-> an einer **echten** Benachrichtigung gebaut und nicht geraten: Googles
-> Kontowarnungen kommen von derselben Domain, und ein zu breites Muster
-> wuerde sie als Stellen-Newsletter lesen. Siehe #1068.
+**Was PBP aus der Mail liest** (ab v1.8, siehe unten): Titel, Firma,
+Ort, das **Ursprungsportal** ("ueber XING") und das
+Veroeffentlichungsdatum. Das Datum ist wichtig — ein Alert liefert auch
+Monate alte Anzeigen, die sonst taufrisch aussaehen. Eine URL kommt
+nicht mit: in der Mail zeigt jeder Link auf einen Google-Redirect.
+
+Die Erkennung laeuft ueber Absender **und** Betreff. Googles
+Kontowarnungen und Zahlungsmails kommen von derselben Domain und sind
+ausdruecklich ausgenommen — ein Muster auf `google.com` allein wuerde
+sie als Stellen-Newsletter lesen.
+
+> **Nur in der 1.8-Linie.** Der Newsletter-Ingest ist ein
+> 1.8-Feature; in 1.7 gibt es ihn nicht. Auf einer 1.7-Installation
+> kommen Google-Alerts also noch nicht an. Siehe #1068.
 
 ## Wenn es eine Quelle nicht mehr gibt (v1.7.122, #1066)
 
