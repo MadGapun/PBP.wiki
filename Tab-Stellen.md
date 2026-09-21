@@ -1000,3 +1000,41 @@ Gruppe ueberschreiben (`ziele={"falschessystem": "falsches_system"}`).
   `veraltet` gespeichert wird, ist die normale Ablage. Waere das ein
   Fall, wuerde der Lauf saemtliche Label kleinschreiben — also die
   Anzeige umbauen statt Daten aufraeumen.
+
+## Die Detailanalyse liest die ganze Anzeige (v1.7.122, #1064)
+
+`fit_analyse` ist seit v1.7.61 die Grundlage fuer ein gespeichertes
+Urteil an einer Stelle. Bis v1.7.121 lieferte sie den Anzeigentext nur
+bis Zeichen 2.000 — mitten im Wort abgeschnitten, und in derselben
+Antwort stand „Beschreibung vollstaendig".
+
+Das ist teuer, weil Stellenanzeigen fast immer gleich aufgebaut sind:
+Unternehmensvorstellung, Aufgaben, **Anforderungen**, Benefits. Der
+Anforderungsteil steht hinten. Gemessen ueber den eigenen Bestand
+beginnt er bei **29,5 %** der langen Anzeigen erst hinter der alten
+Grenze. Das Urteil entstand also oft ueber die Aufgaben statt ueber die
+Anforderungen.
+
+Seit v1.7.122:
+
+* Der Text geht vollstaendig hinaus.
+* Die Antwort sagt immer, wie lang er insgesamt ist und wie viel davon
+  geliefert wurde (`beschreibung_ausgabe`).
+* Passt ein Text wirklich nicht in eine Antwort — etwa eine Seite, die
+  ihr komplettes Menue mitliefert —, steht das da, samt dem Weg zum Rest.
+  Eine stille Kuerzung gibt es nicht mehr.
+
+`beschreibung_unvollstaendig` meint weiterhin etwas anderes: dass schon
+der GESPEICHERTE Text unvollstaendig ist, weil die Quelle ihn gekappt
+hat. Zwei Fragen, zwei Felder.
+
+## Eine Stelle, auf die du dich schon beworben hast (v1.7.122, #1065)
+
+Legst du eine Stelle von Hand an, auf die du dich bereits beworben hast
+und abgelehnt wurdest, bekommst du jetzt einen Hinweis: Bewerbungs-ID,
+Status und Datum. **Die Stelle wird trotzdem angelegt** — eine
+Neuausschreibung nach einer Absage kann eine zweite Chance sein, mit
+neuen Ansprechpartnern oder geaenderten Anforderungen.
+
+Eine ANDERE Stelle bei derselben Firma bleibt wie bisher ohne Hinweis.
+

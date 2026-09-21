@@ -259,6 +259,27 @@ nach dem Abbruch 1.075 Stellen vor. **Seit v1.7.121:**
 **Was bleibt:** die Treffer ueber JobSpy kommen ohne Anzeigentext. Den
 Volltext liefert der Weg ueber den eingeloggten Browser (`linkedin_lauf_plan`).
 
+## Google Jobs: was die Auswertung liefert (v1.7.122, #1067)
+
+`google_jobs_url` gibt dir eine Suchadresse und ein kleines Skript, das
+Claude im Browser ausfuehrt. Bis v1.7.121 suchte dieses Skript nach
+Merkmalen, die Google im Mai 2026 hatte; inzwischen heissen sie anders.
+Es fand zuletzt nur noch die **Suchreiter** der Seite und gab sie als
+dreizehn Stellen namens „KI-Modus", „Bilder", „News" aus — ohne
+Fehlermeldung.
+
+Seit v1.7.122 liest es den sichtbaren Text. Pro Treffer kommen Titel,
+Firma, Ort und das **Ursprungsportal** („ueber XING", „ueber LinkedIn"),
+dazu der Link, wo er sich finden laesst. Das Portal ist nuetzlich: es
+sagt dir, ob PBP die Stelle ueber die Originalquelle schon hat.
+
+Findet das Skript nur Navigationselemente oder gar keinen Stellenblock,
+**meldet es einen Fehler statt einer Liste**. Kommt so eine Meldung:
+bitte als Issue melden — dann hat Google die Seite wieder umgebaut.
+
+Google laedt ausserdem nur die ersten Karten; weitere kommen beim
+Scrollen nach.
+
 ## Dieselben Worte fuer jede Browser-Quelle (v1.7.121, #1060)
 
 Nach v1.7.120 waren die Etiketten einheitlich, die Texte daneben nicht:
@@ -270,6 +291,29 @@ Auf der Karte steht nur zusaetzlich, was eine Quelle besonders macht.
 **Dasselbe Portal zweimal:** Indeed, LinkedIn und Google gibt es als
 automatische Quelle (ueber JobSpy) und als Browser-Quelle. Beide Karten
 sagen es jetzt. Wer beide aktiviert, fragt dasselbe Portal zweimal ab.
+
+## Wenn es eine Quelle nicht mehr gibt (v1.7.122, #1066)
+
+Manche Portale verschwinden. Bis v1.7.121 kannte PBP dafuer nur die
+Markierung *veraltet* — und die hat nicht gereicht: Monster stand seit
+Februar 2026 so markiert und wurde trotzdem weiter angeboten, mit
+Konto-Link, eigenem Zeitbudget und einem kopierbaren Prompt fuer Claude.
+monster.de leitet inzwischen auf die US-Seite um; dort gibt es keine
+deutschen Stellen mehr, und ein Profil dort wird US-Arbeitgebern
+gezeigt.
+
+Seit v1.7.122 gibt es dafuer einen eigenen Zustand: **entfernt**. Eine
+entfernte Quelle
+
+* steht nicht mehr in der Quellenliste und nicht im Claude-Handoff,
+* faellt aus deiner gespeicherten Auswahl heraus — mit einem einmaligen
+  Hinweis im Dashboard, der Grund und Ersatz nennt (still verschwinden
+  waere schlimmer),
+* bleibt fuer den Bestand erhalten: bereits gefundene Stellen behalten
+  ihre Quelle, und Links auf das Portal werden weiter zugeordnet.
+
+**Entfernt: Monster** (21.09.2026, urspruenglich #653). Ersatz fuer
+dieses Portal ist *Indeed.de (via JobSpy)*.
 
 ## Was die Etiketten auf einer Quellen-Karte bedeuten (v1.7.120, #1059)
 
@@ -453,7 +497,6 @@ mehr, die Quelle ist als defekt markiert.
 | Quelle | Schwerpunkt |
 |---|---|
 | `stepstone` | StepStone — DACH, breite Branchen |
-| `monster` | Monster — international |
 | `indeed` | Indeed — Aggregator, viele Branchen |
 | `xing` | XING — DACH, Tech + Mittelstand |
 | `linkedin` | LinkedIn — ueber die Voyager-API im eingeloggten Chrome (v1.7.42, siehe unten) |
@@ -540,8 +583,7 @@ Stellen-Seite manuell, ein Klick zieht die Stelle in PBP.
 
 Der Knopf **„Interne Jobsuche starten"** laeuft nur ueber die Quellen,
 die PBP selbst abfragen kann. Quellen, die ein eingeloggtes Konto im
-Browser brauchen (LinkedIn, XING, StepStone, Indeed, Monster, Google
-Jobs), ueberspringt er bewusst — sonst liefen sie in stumme Timeouts.
+Browser brauchen (LinkedIn, XING, StepStone, Indeed, Google Jobs), ueberspringt er bewusst — sonst liefen sie in stumme Timeouts.
 
 Stehen solche Quellen in deiner Auswahl, zeigt die **Stellen-Seite** eine
 Karte *„Diese Quellen laufen nur über den Browser"* mit dem Knopf

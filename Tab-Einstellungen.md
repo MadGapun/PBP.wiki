@@ -401,3 +401,22 @@ Kopieren statt einer Absage. Alternativ liegt im PBP-Ordner
 
 Siehe [Installation](Installation#deinstallation).
 
+## Woher PBP von neuen Versionen erfaehrt (v1.7.122, #1069)
+
+Die Update-Pruefung fragte bis v1.7.121 ausschliesslich GitHub. Faellt
+diese Quelle weg — Umzug der Entwicklung, geaendertem Pfad —, blieb die
+Anzeige stumm: dauerhaft „aktuell", ohne dass jemand merkt, dass gar
+nicht mehr nachgesehen wird.
+
+Seit v1.7.122 fragt PBP mehrere Quellen nacheinander und sagt, was dabei
+herauskam:
+
+* Welche Quellen gefragt werden, steht in der Einstellung
+  `update_quellen` — nicht mehr fest im Programm.
+* Antwortet eine Quelle mit einer eigenen Wartezeit, gilt sie statt der
+  festen Stunde.
+* Deine **Linie** zaehlt: wer auf 1.7 sitzt, bekommt keine 1.8-Beta als
+  Update angeboten.
+* **Antwortet keine Quelle, sagt PBP „Stand unbekannt"** samt Zeitpunkt
+  — statt stillschweigend zu behaupten, alles sei aktuell.
+
