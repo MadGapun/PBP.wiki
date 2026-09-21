@@ -441,6 +441,67 @@ Sie heissen aehnlich und meinen Verschiedenes:
 
 `scoring_konfigurieren('anzeigen')` zeigt beide nebeneinander.
 
+### Seit v1.7.124: benannte Stufen statt einer Zahl
+
+Beide Schwellen waehlst du jetzt als **Stufe**. Die Zahl dahinter
+rechnet PBP aus deinem eigenen Bestand und zieht sie nach, wenn sich
+Gewichte oder Listen aendern — die Stufe bleibt dabei dieselbe.
+
+| Stufe | bedeutet | abgeleitet aus |
+|---|---|---|
+| **Alles zeigen** (Vorgabe) | Nichts wird ausgeblendet | — |
+| **Offensichtliches aus** | Klare Fehlgriffe verschwinden | Median der aussortierten Stellen |
+| **Locker** | Was du ueblicherweise wegklickst, bleibt draussen | oberes Viertel der aussortierten Stellen |
+| **Ausgewogen** | Etwa das Niveau deiner schwaecheren Bewerbungen | unteres Viertel deiner Bewerbungen |
+| **Streng** | Etwa das Niveau deiner mittleren Bewerbungen | Median deiner Bewerbungen |
+| **Nur Volltreffer** | | oberes Viertel deiner Bewerbungen |
+
+Drei Gruende, warum die Zahl allein nicht taugte:
+
+1. **Sie sagt nichts.** Ob 7 viel oder wenig ist, weiss nur, wer die
+   Verteilung kennt. Ueber 2.780 Stellen gemessen: Median 1, p90 21,
+   hoechster Wert 110 — die 7 sah nach "eher niedrig" aus und verwarf
+   82 % des Bestands.
+2. **Sie verschiebt sich unter dir.** Seit der Begriffsgruppierung
+   (v1.7.66) faellt der Score fuer dieselbe Anzeige niedriger aus. Eine
+   feste Zahl filtert danach schaerfer, ohne dass du sie angefasst hast.
+3. **Direkt ueber der Vorgabe liegt eine Klippe.** Von Schwelle 1 auf 2
+   fiel der sichtbare Bestand von 1.710 auf 846 Stellen. Ein Schritt von
+   eins halbiert das Ergebnis.
+
+**Warum "Alles zeigen" die Vorgabe ist.** Die Kosten sind nicht
+symmetrisch: was die Speicher-Schwelle verwirft, kommt nie in den
+Bestand und ist unwiederbringlich. Auf einer Bestandskopie gemessen
+(57 bewertbare Bewerbungen, 2.765 Aussortierte):
+
+| Stufe | Wert | eigene Bewerbungen, die sie verworfen haette |
+|---|---|---|
+| Alles zeigen | 0,0 | 0 % |
+| Offensichtliches aus | 3,5 | 7 % |
+| Locker | 7,0 | 12 % |
+| Ausgewogen | 9,0 | 21 % |
+| Streng | 17,0 | 49 % |
+| Nur Volltreffer | 28,8 | 74 % |
+
+**Schon die mildeste Stufe haette 4 von 57 Stellen verworfen, auf die
+sich der Mensch tatsaechlich beworben hat.** Deshalb steht diese Zahl in
+der Oberflaeche neben jeder Stufe — "wie viele bleiben sichtbar" allein
+zeigt nur die eine Haelfte der Rechnung.
+
+**Wo du das einstellst:** Profil -> Scoring, direkt unter den Reglern.
+Ueber Claude: `schwelle_stufe_setzen(bereich='speichern'|'liste',
+stufe='...')`, die Uebersicht liefert `score_verteilung_anzeigen`.
+
+**Zu wenige Werte, keine Stufe.** Unter 20 bewertbaren Bewerbungen und
+20 aussortierten Stellen bleiben die berechneten Stufen gesperrt und
+sagen warum. Eine Stufe aus einer Handvoll Werte waere geraten.
+
+**Deine alte Zahl ist nicht verloren.** Beim ersten Start nach dem
+Update wandert ein gesetzter Wert auf die naechstliegende Stufe; ein
+Hinweis im Einstellungen-Tab nennt die alte Zahl und die Stufe, auf der
+sie jetzt liegt. Die Zahl selbst bleibt unter "fuer Fortgeschrittene"
+erreichbar — sie wirkt, solange die Stufe auf "Alles zeigen" steht.
+
 ### Der Vorschlag aus dem Backtest
 
 `kalibrierung_backtest()` rechnet deine Kriterien gegen die eigene
