@@ -292,6 +292,33 @@ Auf der Karte steht nur zusaetzlich, was eine Quelle besonders macht.
 automatische Quelle (ueber JobSpy) und als Browser-Quelle. Beide Karten
 sagen es jetzt. Wer beide aktiviert, fragt dasselbe Portal zweimal ab.
 
+## Google-Jobs-Benachrichtigungen per Mail (#1068)
+
+Im Stellenblock von Google gibt es einen **Folgen**-Knopf: Google
+schickt dann taeglich neue Treffer zu deiner Suche per Mail. Das ist ein
+nuetzlicher zweiter Kanal neben der Suche im Browser.
+
+**Nur: die Mails gehen an die Adresse deines Google-Kontos**, und die
+laesst sich bei Google nicht aendern. Ist das ein Gmail-Postfach, das du
+sonst nicht benutzt, kommt PBP nicht heran — PBP ruft keine Mailbox ab.
+Mails erreichen es auf drei Wegen: ueber das Thunderbird-Add-on, den
+Watch-Ordner oder den Upload im Dokumente-Tab.
+
+**Empfohlener Weg:** binde das Gmail-Postfach als zweites Konto in
+Thunderbird ein (IMAP). Dann greift das vorhandene Add-on ohne weitere
+Einrichtung, und der Absender bleibt unveraendert.
+
+Eine Weiterleitung aus Gmail an deine Hauptadresse funktioniert
+ebenfalls, aendert aber den Absender — und an dem erkennt der
+Newsletter-Ingest die Quelle.
+
+> **Stand 21.09.2026:** Der Newsletter-Ingest erkennt Google-Mails noch
+> nicht automatisch (er kennt StepStone, LinkedIn, XING, JobLeads,
+> freelance.de, Indeed und die Arbeitsagentur). Das Muster dafuer wird
+> an einer **echten** Benachrichtigung gebaut und nicht geraten: Googles
+> Kontowarnungen kommen von derselben Domain, und ein zu breites Muster
+> wuerde sie als Stellen-Newsletter lesen. Siehe #1068.
+
 ## Wenn es eine Quelle nicht mehr gibt (v1.7.122, #1066)
 
 Manche Portale verschwinden. Bis v1.7.121 kannte PBP dafuer nur die
