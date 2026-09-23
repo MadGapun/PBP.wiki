@@ -280,7 +280,7 @@ nach dem Abbruch 1.075 Stellen vor. **Seit v1.7.121:**
 **Was bleibt:** die Treffer ueber JobSpy kommen ohne Anzeigentext. Den
 Volltext liefert der Weg ueber den eingeloggten Browser (`linkedin_lauf_plan`).
 
-## Google Jobs: was die Auswertung liefert (v1.7.122, #1067)
+## Google Jobs: was die Auswertung liefert (v1.7.122, #1067 — Issue wegen PII geloescht)
 
 `google_jobs_url` gibt dir eine Suchadresse und ein kleines Skript, das
 Claude im Browser ausfuehrt. Bis v1.7.121 suchte dieses Skript nach
