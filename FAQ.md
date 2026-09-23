@@ -197,6 +197,15 @@ weil kein Lesewerkzeug die noetige Kennung herausgab. Ab v1.7.40 stehen
 die Kennungen sowohl in `positionen_anzeigen()` als auch in eckigen
 Klammern vor jedem Eintrag der Profil-Zusammenfassung. Also: aktualisieren.
 
+### Warum prueft PBP einen Fehlerbericht auf Namen, bevor er rausgeht?
+
+Issues, Kommentare und Release-Notizen auf GitHub sind oeffentlich. Ein Bericht, der eine Firma aus deiner Bewerbungshistorie oder den Namen einer Ansprechpartnerin nennt, veroeffentlicht Daten Dritter. Deshalb laeuft jeder ausgehende Text vorher durch `issue_text_pruefen` (Namen aus deinem Bestand) und durch den PII-Pruefer im Repository (Mailadressen, Telefonnummern, bekannte Firmen). Wird etwas gefunden, schlaegt PBP einen Platzhalter vor.
+
+Nicht gemeldet werden (#1078):
+
+- **Quellennamen, wenn erkennbar von der Quelle die Rede ist** — in einer Aufzaehlung mit anderen Quellen ("GULP, freelance.de und ..."), nach einem Wort wie "Quelle" oder "Portal", oder als technischer Begriff ("...-Kappung", "...-Adapter"). Steht in der Naehe etwas von Bewerbung, Interview, Absage oder Recruiterin, bleibt der Name ein Fund: dann ist er Teil deiner Bewerbungshistorie. Jedes Vorkommen wird einzeln bewertet.
+- **Platzhalter-Rufnummern** — die 555-Form (`040 555 0123`) und aufsteigende Ziffernfolgen (`01234-56789`). Eine Nummer mit acht aufsteigenden Ziffern in Folge ist keine echte.
+
 ## Troubleshooting
 
 ### Fehler gefunden oder eine Idee? Sag es einfach Claude (v1.7.4, #746)
