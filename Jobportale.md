@@ -10,6 +10,27 @@ LinkedIn und XING (Cookie-basiert) sowie einige Workday-Tenants
 > (24h/48h/72h/168h). So weisst du wo der Chrome-Extension-Workaround
 > noch gebraucht wird.
 
+## Eine Quelle abwaehlen — und ihre Stellen entfernen (v1.7.126, #1075)
+
+Wer eine Quelle abwaehlt, bekommt im Dashboard die Frage **"Auch
+entfernen?"**, sobald die Quelle Stellen im Bestand hat. Ueber Claude:
+`stellen_entfernen_nach_quelle(quelle='hays')` zeigt erst die Vorschau,
+mit `dry_run=False` wird geloescht.
+
+Entfernen ist nicht Aussortieren: eine aussortierte Stelle zaehlt weiter
+in Statistik, Ablehnungsmustern und den Schwellen-Stufen. **Es bleiben**
+Stellen mit Bewerbung und Stellen, die eine **gewaehlte** Quelle ebenfalls
+gefunden hat. Fundstellen, Verknuepfungen und Kontakt-Verweise gehen mit,
+die Kontakte selbst bleiben.
+
+## Remote bei JobSpy-Treffern (v1.7.126, #1072)
+
+JobSpy meldet `is_remote`, sobald "remote" irgendwo im Text steht — auch
+bei "bis zu 50 % remote". PBP entscheidet jetzt selbst auf dem ganzen
+Anzeigentext: Anteile unter 100 % und Homeoffice als Angebot sind
+**hybrid**, und die Entfernung zaehlt. "Bundesweit" ist kein
+Remote-Signal. Ohne Textbeleg wird ein JobSpy-Hinweis ebenfalls `hybrid`.
+
 ## Wenn eine Quelle nichts liefert (v1.7.51, #995)
 
 PBP unterscheidet jetzt zwei Faelle, die vorher gleich aussahen:

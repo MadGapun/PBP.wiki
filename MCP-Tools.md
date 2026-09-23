@@ -89,6 +89,15 @@ Zwei idempotente Reparatur-Tools. Beide laufen per Default als **Vorschau**
 - `stellen_anzeigen`, `stelle_bearbeiten`, `stelle_manuell_anlegen`
   - **beta.71 (#645):** `stelle_bearbeiten` akzeptiert jetzt `url=...` —
     setzt `is_search_url` automatisch via `is_search_result_url()`.
+  - **v1.7.126 (#1077):** `stelle_bearbeiten(entfernung_km=...)` setzt die
+    Entfernung von Hand (auch 0 = am Wohnort), `entfernung_zuruecksetzen`
+    gibt sie frei. Ein Handwert ueberlebt den naechsten Suchlauf.
+  - **v1.7.126 (#1076):** `stelle_manuell_anlegen` meldet einen
+    moeglichen Repost unter neuem Titel (`repost_verdacht`) und eine
+    laufende Vermittler-Bewerbung beim selben Endkunden
+    (`vermittler_bewerbung`). Beides blockt nicht.
+- `stellen_entfernen_nach_quelle` — **v1.7.126 (#1075):** Stellen einer
+  abgewaehlten Quelle endgueltig loeschen, Vorschau als Vorgabe.
 - `stelle_bewerten` (Score), `stellen_bulk_bewerten`
   - **beta.74 (#646):** `stellen_bulk_bewerten` hat ein 90s-Wall-Clock-
     Budget mit `status='timeout'` statt stillem Haengen.
@@ -123,6 +132,10 @@ Zwei idempotente Reparatur-Tools. Beide laufen per Default als **Vorschau**
   - Entscheidet **nichts** ueber aktiv oder ausgeblendet — er schafft
     nur die Grundlage, auf die die eigene Auswahl danach wirkt.
 - `stelle_vergleichen`, `stelle_mergen`, `aehnliche_stellen_finden`
+  - **v1.7.126 (#1077):** `stelle_mergen` respektiert `'master'` auch bei
+    leerem Feld; Entfernung und Koordinaten folgen dem Ort; alle Bezuege
+    (Verknuepfungen, Fundstellen, Kontakt-Verweise) wandern mit. Die
+    Vorschau nennt, was ohne Rueckfrage uebernommen wird.
 - `fit_analyse`, `scoring_konfigurieren`, `scores_neu_berechnen`
 - `jobsuche_starten`, `jobsuche_status`, `jobsuche_workflow_starten`
 - **`stelle_reaktivieren(<hash>, grund)` (#664, beta.82)** — holt eine

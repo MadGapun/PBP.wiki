@@ -44,6 +44,15 @@ ist fuers Ranking irrelevant.
 Nice-to-have-Skills. Hoeherer Wert = mehr Score-Bonus pro Match.
 Wirkt nur additiv, blockt nichts.
 
+**PLUS-Begriffe sind Bewertungs-, keine Suchbegriffe** (seit v1.7.126,
+[#1071](https://github.com/MadGapun/PBP/issues/1071)). Die automatischen
+Quellen suchen mit den MUSS-Begriffen; "Senior", "Aufbau" oder
+"Strategie" holten als Einzelsuche fast nur Beifang. Nur ohne MUSS-Liste
+tragen PLUS-Begriffe die Suche. Gibt es ein Suchprofil fuer Indeed
+(`suchprofil_aktualisieren('indeed', ...)`), sucht auch die automatische
+Indeed-Suche mit dessen erprobten Titelsuchen — der Operator
+`title:(PLM OR PDM)` wirkt dort.
+
 ### Remote (Modus)
 
 Wie stark Remote-/Hybrid-Stellen aufgewertet werden. Hoch = Remote-

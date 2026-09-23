@@ -66,6 +66,36 @@ Freelance-Boersen **und** die Tech-Quellen. In der Oberflaeche steht an
 jeder empfohlenen Quelle, woher sie kommt (`Feld`, `Form`, `Stufe` oder
 eine Kombination davon).
 
+## Woher die Angaben kommen
+
+Seit v1.7.126 ([#1074](https://github.com/MadGapun/PBP/issues/1074))
+liest die Einordnung nicht nur den Lebenslauf, sondern auch, **was du
+suchst**. Fuer einen Quereinsteiger ist das Feld, aus dem er heraus will,
+die falsche Antwort.
+
+* **Feld:** zaehlt aus dem **Ziel** (Kurzprofil, Jobtitel-Vorschlaege,
+  MUSS-Suchbegriffe) und aus dem Lebenslauf. Das Ziel entscheidet nur,
+  wenn das Feld des Lebenslaufs darin **gar nicht** vorkommt — sonst ist
+  es Kontinuitaet, kein Wechsel. Ein PLM-Berater, dessen Kurzprofil
+  "Data" und "Engineer" traegt, bleibt Ingenieurwesen. Die persoenlichen
+  Notizen bleiben draussen: dort steht "KEIN Vertrieb" genauso wie
+  "Vertrieb", und eine Verneinung erkennt eine Begriffsliste nicht.
+* **Form:** zuerst die **Job-Praeferenz** (`festanstellung` oder
+  `freelance`; `beides` ist die Vorgabe und keine Aussage), dann die
+  **aktuellen Stationen** — laufend oder vor hoechstens zwei Jahren
+  beendet — mit ihrer Anstellungsart. Eine Selbstaendigkeit, die 2018
+  endete, macht niemanden 2026 zum Freiberufler.
+* **Niveau:** bei einem **Quereinstieg** ist die Fuehrungsstufe des alten
+  Berufs auf `fachkraft` gedeckelt. Wer als Filialleiter Sachbearbeitung
+  sucht, sucht keine Bereichsleitung. Nennt das Ziel selbst eine Stufe,
+  gilt sie.
+
+`profil_einordnung()` nennt fuer jede Angabe ihre Grundlage:
+`feld_grundlage` (`ziel` / `lebenslauf`), `feld_aus_lebenslauf`,
+`quereinstieg`, `niveau_grundlage` (`titel` / `ziel` / `quereinstieg` /
+`berufsjahre`) und `form_grundlage` (`praeferenz` /
+`aktuelle_stationen` / `ausbildung`).
+
 ## Wenn etwas unbekannt ist
 
 `unbekannt` heisst **nicht einzuordnen**, nicht *„trifft nicht zu"*.
