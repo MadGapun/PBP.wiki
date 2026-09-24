@@ -395,6 +395,13 @@ Tool.
 - `dokument_text_setzen(dokument_id, text, quelle)` (#750) —
   OCR-/Extraktions-Text mit Provenienz-Pflicht nachtragen, ohne
   Direkt-SQL (Anti-DB-Bypass #514).
+- `dokument_lesen(dokument_id, ab_zeichen=0)` (#1083, v1.7.127) — Text
+  eines Dokuments seitenweise lesen (8.000 Zeichen je Seite, die Antwort
+  nennt `weiter_ab_zeichen`), z.B. eine verknuepfte Absagemail.
+  `bewerbung_details` zeigt bei Absagen und Recruiter-Mails den
+  Textanfang; die Repost-Warnung zitiert den dokumentierten Grund.
+- `stellen_anzeigen(ohne_schwelle=True)` (#1082, v1.7.127) — alle
+  aktiven Stellen, die unter der Score-Schwelle mit `unter_schwelle`.
 
 ## Neu in v1.8.0-beta.0
 

@@ -92,6 +92,23 @@ schlaegt einen neuen Wert vor: aus deiner eigenen Bewerbungshistorie,
 nicht aus einer Umrechnungsformel. Sobald du die Schwelle setzt — oder
 sie bewusst laesst — schweigt der Hinweis.
 
+### Die Schwelle vergleicht den Fachwert (v1.7.127, #1082)
+
+Die Listen-Schwelle blendet nur aus, was **fachlich** darunter liegt.
+Entfernung, Remote-Anteil und Gehalt verbergen keine Stelle — sie stehen
+im Rahmendaumen und wirken auf die Reihenfolge. Die Schwelle kommt aus
+der gewaehlten Stufe (sonst aus der Zahl), gilt im Stellen-Tab ebenso
+wie ueber Claude, und ein Wert unter 0 bleibt unter 0. Im Stellen-Tab
+schaltet "Unter Schwelle ausblenden" sie mit einem Klick ab; ueber
+Claude liefert `stellen_anzeigen(ohne_schwelle=True)` alle Stellen.
+
+**Mehrere Standorte.** Nennt eine Anzeige "Standorte: ... oder <Ort im
+Umkreis>" (auch Einsatzort, Arbeitsort, Dienstort, Niederlassung,
+"hybrid von"), rechnet PBP mit dem naechstgelegenen und nennt ihn.
+Koordinaten kommen aus Orten, die PBP im Bestand schon kennt — ein
+unbekannter Ort zaehlt nicht, weil ein Score nie an einer Netzabfrage
+haengen darf.
+
 ## Eine Anforderung zaehlt einmal (v1.7.66, #1012)
 
 Der Fachscore ist eine Summe ueber getroffene MUSS-Begriffe — und in
