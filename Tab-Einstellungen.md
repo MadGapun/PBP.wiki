@@ -176,6 +176,18 @@ linken Sidebar:
 
 Mehr Details: [Elwosa](Elwosa).
 
+## 2a. Claude (Cloud) (v1.7.135, H25)
+
+Gespeichert wird lokal auf deinem Rechner; was du mit Claude bearbeitest,
+geht an Anthropic — dein Profil samt Adresse und Geburtsdatum, der Text
+deiner Dokumente, Anzeigentexte und Notizen. In diesem Reiter legst du
+fest, welche Bereiche Claude bearbeiten darf (Jobsuche,
+Dokumentenanalyse, Stellenanalyse, Bewerbungserstellung, Coaching,
+Ersterfassung, Hinweise). Ist ein Schalter aus, gibt PBP für diesen
+Bereich nichts an Claude weiter; das Werkzeug sagt das und nennt, wo es
+geht, einen Weg ohne KI. Bis v1.7.134 standen die Schalter unter
+„Lokale KI“, und die Dokumentenauswertung lief an ihnen vorbei.
+
 ## 3. Automatik
 
 Konfiguration der **Auto-Engine**:
@@ -253,6 +265,11 @@ REST/MCP: `GET/POST /api/dismiss-reasons`, `PATCH /api/dismiss-reasons/{id}`
 - Systemstatus, MCP-Heartbeat
 - Speicherverbrauch und Datenbankgroesse
 
+**Expertenmodus** (v1.7.135, H21) — Vorgabe aus. Eingeschaltet sieht
+Claude zusätzlich rund zwanzig Werkzeuge für Reparaturen, Nachziehläufe
+und die Diagnose von PBP selbst. Im Bewerbungsalltag brauchst du sie
+nicht; siehe [MCP-Tools](MCP-Tools).
+
 ## 6. Erscheinungsbild
 
 Theme- und Farb-Anpassung:
@@ -285,8 +302,12 @@ Volle Transparenz ueber den Umgang mit deinen Daten:
 - **Telemetrie-Sharing** (opt-in, wochenweise) — anonymisierte Pattern
   zur Verbesserung der Lern-Algorithmen ([#594](https://github.com/MadGapun/PBP/issues/594) Stufe 5)
 
-PBP speichert alle Daten lokal. Keine Cloud, keine Telemetrie ohne
-explizite Zustimmung.
+Gespeichert wird lokal auf deinem Rechner; was du mit Claude bearbeitest,
+geht an Anthropic. Die Übersicht nennt dazu die übrigen Dienste:
+Jobbörsen (bei einer Suche), JobSpy, OpenStreetMap Nominatim (Orte für
+die Entfernung), OpenRouteService (Fahrstrecken, nur mit eigenem
+Schlüssel) und die anonyme Update-Prüfung bei GitHub und elwosa.de.
+Telemetrie gibt es nur mit ausdrücklicher Zustimmung.
 
 > **Telemetrie ueber Claude steuerbar (beta.93):** Stand abfragen mit
 > `telemetrie_status`, an/aus mit `telemetrie_setzen(aktiv=False)`. Das ist

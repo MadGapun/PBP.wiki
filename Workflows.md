@@ -20,9 +20,9 @@ dem Slash-Menu in Claude Desktop oder rufst sie ueber den
 - **`ersterfassung_starten`** — strukturierte Erstaufnahme deines
   Profils. Fragt nach Name, Beruf, Skills, Erfahrung, Zielen — legt
   Profil + Suchkriterien an
-- **`kennlerngespraech_abschliessen`** — nach dem ersten
-  Bewerbungs-Gespraech: Eindrucke festhalten, Lerneffekte, naechste
-  Schritte planen
+- **`kennlerngespraech_abschliessen`** — schliesst die Ersterfassung
+  nach dem Review ab; die Antwort fuehrt zu Suchbegriffen und der ersten
+  Suche
 - **`tipps_und_tricks`** — Bedien-Tipps fuer die AI-gestuetzte
   Jobsuche (seit beta.101 wieder ladbar, #692)
 - **`profil_sync`** — Profil-Abgleich mit LinkedIn/XING/Freelance.de
@@ -79,6 +79,30 @@ dem Slash-Menu in Claude Desktop oder rufst sie ueber den
 - **`stellen_bulk_bewerten`** — Bulk-Bewerten mit Filter
 - **`scores_neu_berechnen`** — alle Scores neu durchlaufen wenn sich
   Profil oder Gewichtung geaendert hat
+
+## Eine Quelle fuer Slash-Befehl und Dashboard (v1.7.135, H22)
+
+Jeder Prompt hat genau einen Text. Der Slash-Befehl in Claude und die
+Karte im Dashboard liefern denselben, auch mit Argumenten (Stelle,
+Firma). `workflow_starten()` ohne Namen listet den ganzen Katalog, und
+eine Katalog-Kennung wie `bewerbung_schreiben_lebenslauf` startet samt
+ihren festen Parametern.
+
+## Ersterfassung in Phasen (v1.7.135, H30)
+
+Der Ersterfassungs-Prompt nennt nur Ablauf und Regeln (rund 2.700
+Zeichen statt 12.700). Die Anleitung der jeweils naechsten Phase kommt
+mit der Werkzeugantwort im Feld `anleitung`:
+
+| Werkzeug | liefert |
+|---|---|
+| `erfassung_fortschritt_lesen()` | die Anleitung fuer den naechsten offenen Bereich |
+| `erfassung_fortschritt_speichern(bereich=...)` | nach jedem Bereich die naechste Phase (Erfassung, Review) |
+| `kennlerngespraech_abschliessen()` | Suchbegriffe und erste Suche |
+
+Wer vor dem Profil schon einen Lebenslauf hochgeladen hat: 
+`profil_erstellen` meldet die uebernommenen Dokumente, und der naechste
+Schritt ist `extraktion_starten()`.
 
 ## Workflow vs. Tool
 

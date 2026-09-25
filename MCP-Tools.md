@@ -409,6 +409,65 @@ lesend, z. B. alle `..._anzeigen`) und `destructiveHint` (loescht).
 Ein Test haelt jedes Werkzeug, dessen Name nach Loeschen oder
 Massenaenderung klingt, gegen die drei Listen.
 
+## Werkzeugkatalog und Expertenmodus (v1.7.135, H21)
+
+Jedes Werkzeug trägt genau einen Tag:
+
+| Tag | Bedeutung | sichtbar |
+|---|---|---|
+| alltag | Stellen, Bewerbungen, Profil, Dokumente, Termine | immer |
+| einstellung | Suchkriterien, Schwellen, Quellen, Schalter | immer |
+| wartung | einmalige Reparaturen und Nachziehläufe (z. B. `stellen_urls_heilen`, `skills_bereinigen`) | nur im Expertenmodus |
+| entwickler | Diagnose von PBP selbst (`pbp_mcp_diagnose`, `extraktions_verlauf`) | nur im Expertenmodus |
+
+Den **Expertenmodus** schaltest du unter Einstellungen › System oder
+mit `expertenmodus_setzen(an=True)` ein; Vorgabe ist aus.
+`pbp_capabilities(kategorie='wartung')` nennt die ausgeblendeten
+Werkzeuge. Eine Antwort, die auf ein ausgeblendetes Werkzeug verweist,
+sagt dazu, dass es den Expertenmodus braucht.
+
+Die Beschreibung, die Claude beim Auswählen liest, hat höchstens 600
+Zeichen und nennt Zweck und Einsatz — ohne Issue-Nummern und
+Versionsgeschichte. Die Parameter sind im Eingabeschema erklärt.
+
+## Neue Namen (v1.7.135, H29)
+
+| alter Name | neuer Name | warum |
+|---|---|---|
+| `stelle_bewerten` | `stelle_einordnen` | es sortiert aus oder behält, es bewertet nicht |
+| `stelle_analyse_speichern` | `stelle_urteil_speichern` | es speichert ein gelesenes Urteil |
+| `jobtitel_vorschlagen` | `jobtitel_speichern` | es speichert Titel |
+
+Die alten Namen leiten einen Release lang weiter. Außerdem:
+`bewerbung_bearbeiten(notes=...)` hängt eine Notiz an (ersetzen nur mit
+`notizen_ersetzen=True`), und `neues_profil_erstellen` legt ein zweites
+Profil erst nach `bestaetigung=True` an.
+
+## Links ins Dashboard (v1.7.135, H31)
+
+`stellen_anzeigen`, `bewerbungen_anzeigen`, `bewerbung_details`,
+`firma_kontext` und `aufgaben_uebersicht` tragen ein Feld
+`dashboard_link`, etwa `http://localhost:8200/#bewerbungen/<id>`. Der
+Link öffnet im Dashboard direkt die Timeline der Bewerbung bzw. springt
+zur Stelle; der Port folgt `BA_DASHBOARD_PORT`.
+
+## Keine Sackgassen (v1.7.135, H32)
+
+`jobsuche_status()` ohne Kennung zeigt die laufende oder letzte Suche.
+`profil_status()` nennt `naechster_schritt` aus derselben Lage wie das
+Dashboard (Profil, Suchbegriffe, Jobbörsen, Suche, Stellen,
+Nachfassungen). Ohne Profil antwortet jedes Werkzeug gleich und führt zur
+Ersterfassung.
+
+## KI-Sperre (v1.7.135, H25)
+
+Die Schalter unter Einstellungen › Claude (Cloud) sperren Bereiche, in
+denen Inhalte an Claude gehen. Welches Werkzeug zu welchem Bereich
+gehört, steht an einer Stelle; ein gesperrtes Werkzeug antwortet mit
+`ki_blockiert`, nennt den Schalter und, wo es eine gibt, eine
+Alternative ohne KI. Die Sperre gilt auch für `extraktion_starten` und
+für Abläufe über `workflow_starten`.
+
 ## Nur Abgeschlossenes ist nicht „nichts“ (v1.7.131, D49)
 
 `bewerbungen_anzeigen()` blendet Absagen, Rueckzuege und abgelaufene
@@ -422,7 +481,7 @@ erfasst“.
 
 > *„Welche Tools hast du?"*
 > *„pbp_capabilities"*
-> *„Verwende stelle_bewerten fuer S-0042"*
+> *„Verwende stelle_einordnen fuer S-0042"*
 
 ## Neu in v1.7.7
 
