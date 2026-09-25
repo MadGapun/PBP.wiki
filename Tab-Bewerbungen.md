@@ -5,6 +5,20 @@
 Zentrale Verwaltung deiner Bewerbungen. Lifecycle, Follow-ups,
 Anhaenge — alles an einem Ort.
 
+## Rückweg und Löschen (v1.7.136, G67)
+
+- **Status ändern** speichert sofort; der Hinweis unten bietet
+  „Rückgängig“. Wandert die Bewerbung dabei ins Archiv (abgelehnt,
+  zurückgezogen, abgelaufen), steht das im Hinweis. Rückgängig setzt den
+  vorigen Status, entfernt das Ereignis aus der Timeline und stellt
+  geschlossene Nachfassungen wieder her.
+- **Kleines** (Notiz, Aufgabe, Referenz) verschwindet sofort; „Rückgängig“
+  holt es mit Datum und Kennung zurück.
+- **Folgenreiches** (Bewerbung, Kontakt, Dokument, Profil) fragt vorher in
+  einem Dialog der Seite.
+- Jeder Dialog hat ein **Schließen-Kreuz** und fragt, bevor ungespeicherte
+  Eingaben verloren gehen.
+
 ## Status-Lifecycle
 
 Bewerbungen durchlaufen einen klar definierten Status-Pfad:

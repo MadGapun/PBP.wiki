@@ -1,5 +1,12 @@
 # FAQ und Troubleshooting
 
+**Im Dashboard** (Fragezeichen oben rechts, seit v1.7.136, G68) steht für
+jeden Bereich eine eigene Hilfe mit den passenden Prompts. Der Reiter
+**Melden** bietet zwei Wege: ein GitHub-Issue oder, ohne Konto, eine Mail
+an PBP-Service@Elwosa.de. Den Text schreibt Claude mit dem Prompt
+„Problem melden“ — erst mit einem Lösungsversuch, dann ohne Namen und
+Kontaktdaten.
+
 ---
 
 ## Haeufige Fragen

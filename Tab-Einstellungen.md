@@ -2,9 +2,21 @@
 
 ![Einstellungen](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/08_einstellungen.png?v=174)
 
-Zentrale Konfiguration. Sub-Navigation in 9 Bereiche:
-**Quellen**, **Lokale KI**, **Automatik**, **Bewertung**, **System**,
-**Erscheinungsbild**, **Datenschutz**, **Logs**, **Gefahrenzone**.
+Zentrale Konfiguration, seit v1.7.136 in zwei Gruppen (#1087 G70):
+
+| Gruppe | Reiter |
+|---|---|
+| **Grundlagen** — reicht für den Anfang | Quellen, Erscheinungsbild, Datenschutz, Ordner, Claude (Cloud) |
+| **Erweitert** — eingeklappt, klappt auf, wenn ein Link dorthin führt | Quellen im Detail, Lokale KI, Automatik, Ablehnungsgründe, Bewerbungsbericht, Erweiterungen, System, Logs, Gefahrenzone |
+
+Der Reiter **Quellen** zeigt die Empfehlung für dein Profil mit einem
+Haken je Quelle und einem Satz, was man dort findet. Die ganze Liste mit
+Zustand, Zugangsschlüsseln und Fahrstrecke steht unter **Quellen im
+Detail**. Die Nachfass-Frist nach einer Bewerbung steht nur noch unter
+**Automatik**, daneben die Frist nach einem Interview. Die Angaben für
+den Bewerbungsbericht (Arbeitsamt-Block, Tätigkeitsbericht) haben den
+Reiter **Bewerbungsbericht**. Die Suchbegriffe, Regler und Schwellen
+stehen nicht hier, sondern unter [Suche & Bewertung](Tab-Profil#suche--bewertung-v17136-g69).
 
 ## 1. Quellen
 
@@ -60,11 +72,11 @@ Luftlinie — Details unter [Stellen → Entfernung](Tab-Stellen).
   ihr). Angezeigt bleibt die gespeicherte Fahrstrecke. Die schon
   gespeicherten Scores zieht `scores_neu_berechnen()` nach.
 
-## 1a. Ordner fuer Dokumente und Vorlagen (System-Tab)
+## 1a. Ordner fuer Dokumente und Vorlagen (Reiter Ordner)
 
 Seit v1.7.59 ([#973](https://github.com/MadGapun/PBP/issues/973)) legst du
 selbst fest, **wohin** PBP schreibt und **woher** es dein Layout nimmt.
-Beide Felder stehen im Tab **System**, beide sind optional.
+Beide Felder stehen im Reiter **Ordner** (bis v1.7.135 unter System), beide sind optional.
 
 ### Ausgabe-Ordner
 
@@ -222,7 +234,7 @@ Monatlich). Je Task: Anzeige „letzter / naechster Lauf" + ein **Jetzt-Button**
 Ueber Claude steuerbar: `automatik_status`, `automatik_setzen(jobsuche_
 intervall_tage=..., lernen_intervall_tage=...)`.
 
-## 4. Bewertung — Ablehnungsgruende-Editor (#663, beta.85/90)
+## 4. Ablehnungsgründe (#663, beta.85/90; bis v1.7.135 „Bewertung“)
 
 Hier verwaltest du, mit welchen Gruenden Stellen als „passt nicht"
 aussortiert werden. Standardmaessig gibt es eine feste Whitelist

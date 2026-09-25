@@ -7,6 +7,24 @@ Fit-Analysen und Empfehlungen basieren auf den Daten, die du hier
 hinterlegst. Je vollstaendiger dein Profil, desto besser kann Claude
 dich unterstuetzen.
 
+## Suche & Bewertung (v1.7.136, G69)
+
+Suchbegriffe, Gehalt, Stellenart, Schwellen und die Blacklist stehen
+seit v1.7.136 nicht mehr im Profil, sondern im eigenen Bereich **Suche &
+Bewertung** (Seitenleiste, direkt unter Profil; Adresse `#suche`). Das
+Profil beschreibt dich, die Suche beschreibt, was du suchst.
+
+- **Suchbegriffe**: MUSS, PLUS, MINUS, AUSSCHLUSS und Regionen.
+- **Gehalt und Stellenart**: Mindestwerte (zählen als Preis), Nennwerte
+  fürs Gespräch, Stellenarten und Entfernung je Stellenart.
+- **Schwellen**: die Stufen beim Speichern und in der Liste.
+- **Feinabstimmung**: die Regler für die Gewichte — eingeklappt, weil
+  man sie zum Anfangen nicht braucht.
+- **Blacklist**: Firmen, Begriffe und Orte, die nie erscheinen sollen.
+
+Gespeichert wird wie bisher beim Ändern; die gespeicherten Werte sind
+dieselben.
+
 ## Stammdaten
 
 - Name, Adresse, Kontakt

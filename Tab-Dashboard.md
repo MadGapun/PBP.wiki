@@ -7,6 +7,19 @@ was hier steht** — welche Bereiche erscheinen, in welcher Reihenfolge
 und ob offen oder eingeklappt. Voreinstellung sind **Offen** (was zu
 tun ist) und **Schnellzugriff**.
 
+## Kennzahlen mit fester Bedeutung (v1.7.136, G61)
+
+- **Bewerbungen pro Woche** ist der Durchschnitt seit der ersten
+  Bewerbung. Der beschriftete Umschalter zeigt stattdessen die letzten 30
+  Tage. Ohne Bewerbung steht „—“.
+- **Top-Stellen** folgen denselben Regeln wie der Stellen-Tab (ohne
+  Blacklist, ohne ausgeblendete) und zeigen nur Stellen mit Punkten über
+  0.
+- **Gehalt**: fehlt eine Angabe, steht „—“ mit dem Grund statt „0 EUR“.
+- **Zahlen in der Seitenleiste** stehen nur, wenn etwas deine
+  Aufmerksamkeit braucht (bei Bewerbungen: fällige Nachfassungen), und
+  sagen beim Zeigen, was sie zählen.
+
 ## Kopieren für Claude (v1.7.134, G72)
 
 Jeder Knopf, der eine Anleitung für Claude in die Zwischenablage legt,
