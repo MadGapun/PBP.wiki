@@ -71,3 +71,26 @@ G8 (#630) ist die einzige offene Position. Vorschlag: Server-Sent-Events (SSE) s
 ---
 
 Wiki-Anchor: [Dashboard](Dashboard), [Tab-Dashboard](Tab-Dashboard).
+
+## UX-Review 25.09.2026 (#1087)
+
+Positionen aus der Bewertung aus Bewerbersicht; Details, Belege und Akzeptanzkriterien im Master-Plan und im Issue.
+
+| Nr | Funktion | Issue | Status |
+|---|---|---|---|
+| G57 | Vier verifizierte Defekte im Kernweg | #1087 | ⬜ |
+| G58 | Bewerbungs-Formulare in Bewerber-Sprache | #1087 | ⬜ |
+| G59 | Ein Einstieg statt drei | #1087 | ⬜ |
+| G60 | Hinweiszone statt Hinweis-Stapel | #1087 | ⬜ |
+| G61 | Kennzahlen mit fester Bedeutung | #1087 | ⬜ |
+| G62 | Stellenkarte und Filterleiste entschlacken | #1087 | ⬜ |
+| G63 | Ein Status je Seite, Leerzustaende nach Onboarding-Stufe | #1087 | ⬜ |
+| G64 | Eine Arbeitsliste fuer Offenes | #1087 | ⬜ |
+| G65 | Anzeigenamen statt Rohwerte im UI | #1087 | ⬜ |
+| G66 | Ein Wort je Begriff, echte Umlaute | #1087 | ⬜ |
+| G67 | Rueckweg und Loeschmuster | #1087 | ⬜ |
+| G68 | Hilfe-Dialog stimmt und deckt alle Tabs | #1087 | ⬜ |
+| G69 | Profil-Tab entflechten | #1087 | ⬜ |
+| G70 | Einstellungen: Grundlagen und Erweitert | #1087 | ⬜ |
+| G71 | Heller Modus und Barrierefreiheit | #1087 | ⬜ |
+| G72 | Kopieren fuer Claude: ein Muster, Klartext bei Fehlern | #1087 | ⬜ |

@@ -70,3 +70,12 @@ Wiki-Anchor: [Tab-Stellen](Tab-Stellen), [Stellen-Qualitaet](Stellen-Qualitaet).
 
 Tests: `tests/test_v177_minus_keywords_755.py` (17 Tests, inkl.
 Praxisfall-Regression „product portfolio … project management").
+
+## UX-Review 25.09.2026 (#1087)
+
+Positionen aus der Bewertung aus Bewerbersicht; Details, Belege und Akzeptanzkriterien im Master-Plan und im Issue.
+
+| Nr | Funktion | Issue | Status |
+|---|---|---|---|
+| C96 | Ein Score-Wert an allen Orten | #1087 | ⬜ |
+| C97 | Die erste Trefferliste sagt, was noch fehlt | #1087 | ⬜ |

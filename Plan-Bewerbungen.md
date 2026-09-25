@@ -139,3 +139,11 @@ Issue-Level-Detail pro Status-Uebergang ist Roadmap. Aktuell ist der Cluster sta
 ---
 
 Wiki-Anchor: [Tab-Bewerbungen](Tab-Bewerbungen), [Workflows](Workflows).
+
+## UX-Review 25.09.2026 (#1087)
+
+Positionen aus der Bewertung aus Bewerbersicht; Details, Belege und Akzeptanzkriterien im Master-Plan und im Issue.
+
+| Nr | Funktion | Issue | Status |
+|---|---|---|---|
+| D49 | Nur archivierte Bewerbungen sind nicht „keine“ | #1087 | ⬜ |

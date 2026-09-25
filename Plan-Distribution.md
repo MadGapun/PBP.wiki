@@ -65,3 +65,11 @@ liefern.
 ---
 
 Wiki-Anchor: [Installation](Installation), [Tab-Einstellungen](Tab-Einstellungen).
+
+## UX-Review 25.09.2026 (#1087)
+
+Positionen aus der Bewertung aus Bewerbersicht; Details, Belege und Akzeptanzkriterien im Master-Plan und im Issue.
+
+| Nr | Funktion | Issue | Status |
+|---|---|---|---|
+| I15 | Installer-Abschluss sagt die Wahrheit | #1087 | ⬜ |

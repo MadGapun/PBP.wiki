@@ -190,3 +190,22 @@ Pro Sub-Position gilt:
 | H18 | #753 | `firma_kontext(firmenname)`: dokumentierter Firmen-Stand in einem Call (Bewerbungen+Status+Termine, aktive Stellen, Aussortierungen mit Gruenden je Stelle). PFLICHT-Regel „Firmen-Status nie aus dem Gedaechtnis" in Server-Instructions, `willkommen`-Prompt und CLAUDE.md | ✅ |
 
 Tests: `tests/test_v177_tools_750_753.py` (TestFirmaKontext).
+
+## UX-Review 25.09.2026 (#1087)
+
+Positionen aus der Bewertung aus Bewerbersicht; Details, Belege und Akzeptanzkriterien im Master-Plan und im Issue.
+
+| Nr | Funktion | Issue | Status |
+|---|---|---|---|
+| H21 | Werkzeugkatalog verschlanken und kennzeichnen | #1087 | ⬜ |
+| H22 | Prompts aus einer Quelle | #1087 | ⬜ |
+| H23 | Prompt-Aufrufe und Werkzeugnamen gegen die echten Signaturen | #1087 | ⬜ |
+| H24 | Score-Bedeutung an einer Stelle | #1087 | ⬜ |
+| H25 | Datenschutz-Anzeige und KI-Sperre stimmen mit dem Datenfluss ueberein | #1087 | ⬜ |
+| H26 | `pbp_grenze_melden` anonymisiert vor dem Link | #1087 | ⬜ |
+| H27 | Loeschschutz vereinheitlichen | #1087 | ⬜ |
+| H28 | Server-Instructions fuer den Bewerber | #1087 | ⬜ |
+| H29 | Werkzeugnamen nach Wirkung | #1087 | ⬜ |
+| H30 | Ersterfassung: kuerzer, und der Lebenslauf-zuerst-Weg traegt | #1087 | ⬜ |
+| H31 | Der Weg zurueck ins Dashboard | #1087 | ⬜ |
+| H32 | Sackgassen auf der Claude-Seite | #1087 | ⬜ |

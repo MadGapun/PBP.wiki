@@ -226,3 +226,12 @@ Pro Sub-Position gilt:
 3. Wiki-Eintrag in [Jobportale](Jobportale), [Stellen-Qualitaet](Stellen-Qualitaet) oder [Tab-Stellen](Tab-Stellen).
 
 Solange auch nur eines fehlt: 🟨 oder ⬜.
+
+## UX-Review 25.09.2026 (#1087)
+
+Positionen aus der Bewertung aus Bewerbersicht; Details, Belege und Akzeptanzkriterien im Master-Plan und im Issue.
+
+| Nr | Funktion | Issue | Status |
+|---|---|---|---|
+| B69 | Quellen-Erstauswahl ist die Profil-Empfehlung | #1087 | ⬜ |
+| B70 | Suchprofil, Suchkriterien, Suchbegriffe: ein Begriff je Sache | #1087 | ⬜ |
