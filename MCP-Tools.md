@@ -1,4 +1,4 @@
-# MCP-Tools — Die 261 Werkzeuge von PBP (Stand main nach v1.7.129; Stable v1.7.129: 248)
+# MCP-Tools — Die 261 Werkzeuge von PBP (Stand main nach v1.7.130; Stable v1.7.130: 248)
 
 ## Was ist MCP?
 
@@ -318,7 +318,7 @@ Mehr unter [Lokale KI & KI-Steuerung](Lokale-KI).
   steht die lokale KI auf `off` oder `paused`, greift der Autostart nicht,
   und genau das sagt das Werkzeug — eine Einstellung, die stillschweigend
   nichts tut, waere schlimmer als gar keine. PBP installiert Ollama nicht.
-- `ollama_beenden(aktion, wert, bestaetigt)` (seit v1.7.129, #1086) —
+- `ollama_beenden(aktion, wert, bestaetigt)` (seit v1.7.130, #1086) —
   `anzeigen`, `jetzt` (nur mit `bestaetigt=True`), `beim_pbp_ende` mit
   `wert` = `aus` / `gestartet` / `immer` (`immer` nur mit Bestaetigung),
   `verknuepfung` legt "Ollama beenden" auf den Desktop.
@@ -396,12 +396,12 @@ Tool.
   Firma in einem Call: Bewerbungen (Status, Datum, Termine), aktive
   Stellen, Aussortierungen mit Gruenden. Pflicht-Lookup bevor ein
   Firmen-Status behauptet wird — Gruende gelten je Stelle (#757).
-  **Seit v1.7.129 (#1080)** findet es die Firma in jeder Rolle —
+  **Seit v1.7.130 (#1080)** findet es die Firma in jeder Rolle —
   Vermittler, Endkunde hinter einem Vermittler, frueherer/aktueller
   Arbeitgeber, Projektkunde, Kontakt, Anfrage, Korrespondenz, Recherche,
   Blacklist — jeweils als Verweis (`bereich`, `oeffnen`) statt Volltext,
   und warnt zuerst vor einer Doppelvorstellung.
-- `firmen_bestand_pruefen()` (#1080, v1.7.129) — nur lesend: Firmennamen
+- `firmen_bestand_pruefen()` (#1080, v1.7.130) — nur lesend: Firmennamen
   in mehreren Schreibweisen und Vermittler-Bewerbungen, deren Endkunde
   nur in den Notizen steht.
 - `dokument_text_setzen(dokument_id, text, quelle)` (#750) —

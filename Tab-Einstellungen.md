@@ -136,7 +136,7 @@ Verwaltung der lokalen AI (Ollama).
   `"aus"`). PBP **installiert** Ollama nicht — dafuer gibt es weiterhin
   ollama.com/download.
 - **Ollama beenden** ([#1086](https://github.com/MadGapun/PBP/issues/1086),
-  seit v1.7.129) — Ollama haelt das Modell im Arbeitsspeicher, auch wenn
+  seit v1.7.130) — Ollama haelt das Modell im Arbeitsspeicher, auch wenn
   du PBP stundenlang nicht benutzt. Drei Wege:
 
   * **Ollama jetzt beenden** — Knopf mit Rueckfrage.

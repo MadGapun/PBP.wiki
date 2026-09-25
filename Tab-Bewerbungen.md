@@ -198,7 +198,7 @@ Statistik (kein `applied_at`). Seit v1.7.10:
   und ein vorher vorliegendes Angebot bleibt in der Angebots-Quote.
   Der Prozess endete ohne dein Zutun — die Statistik sagt das jetzt auch.
 
-## Was weiss PBP ueber eine Firma? (v1.7.129, #1080)
+## Was weiss PBP ueber eine Firma? (v1.7.130, #1080)
 
 Frag Claude "kenne ich die Firma X?" — Claude ruft `firma_kontext` auf
 und antwortet nur aus deinem Bestand. Gefunden wird die Firma in jeder
