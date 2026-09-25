@@ -5,6 +5,20 @@ Stellen** PBP fuer dich findet und **wie sie gerankt** werden. Jede
 Stelle bekommt einen Score von 0-100. Diese Seite erklaert die
 Faktoren, die in den Score einfliessen.
 
+## Suchkriterien und Suchbegriffe je Jobbörse (v1.7.134, B70)
+
+Zwei Dinge, zwei Namen:
+
+- **Suchkriterien** (MUSS, PLUS, MINUS, Ort, Gehalt) gelten für alle
+  Quellen — diese Seite.
+- **Suchbegriffe je Jobbörse** sind Begriffe, die auf einer bestimmten
+  Browser-Jobbörse (etwa LinkedIn) Treffer bringen — oft ein Titel statt
+  einer Abkürzung. Claude pflegt sie beim Suchen im Browser.
+
+Der Tipp „Suchbegriffe je Jobbörse“ erscheint nur, wenn eine **gewählte**
+Browser-Jobbörse keinen eigenen Eintrag hat, und nennt sie. Gepflegte
+Suchkriterien lösen ihn nicht mehr aus.
+
 ## Keyword-Listen
 
 Vier Listen unterhalb der Slider:

@@ -234,4 +234,4 @@ Positionen aus der Bewertung aus Bewerbersicht; Details, Belege und Akzeptanzkri
 | Nr | Funktion | Issue | Status |
 |---|---|---|---|
 | B69 | Quellen-Erstauswahl ist die Profil-Empfehlung | #1087 | ✅ |
-| B70 | Suchprofil, Suchkriterien, Suchbegriffe: ein Begriff je Sache | #1087 | ⬜ |
+| B70 | Suchprofil, Suchkriterien, Suchbegriffe: ein Begriff je Sache | #1087 | ✅ |

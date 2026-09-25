@@ -16,6 +16,25 @@ Nutzungsmuster, sondern ein Zugangsproblem: die beiden am längsten
 festhängenden Bewerbungen waren genau die mit den ältesten
 **unsichtbaren** Nachfassungen (#814/#815).
 
+## Die eine Arbeitsliste (v1.7.134, G64)
+
+Der Aufgaben-Tab ist **die** Liste für alles, was ansteht. Das Dashboard
+(Block „Offen“) und der Bewerbungen-Tab („Offene Aktionen“) zeigen nur
+eine **Vorschau von höchstens fünf Zeilen** — überfällig zuerst — und einen
+Knopf „Alle Aufgaben (n weitere)“. Der Kalender zeigt nur noch **echte
+Termine**; Nachfassungen stehen dort als Verweis „n Nachfassungen stehen
+unter Aufgaben“.
+
+## Wörter statt Rohwerte (v1.7.134, G65)
+
+Aufgabentexte, Statistik und Einstellungen zeigen Wörter statt
+gespeicherter Schlüssel: „Beworben mit Unterlagen“ statt
+„Beworben per: mit_dokumenten“, „04.09.2026“ statt „2026-09-04“,
+„Indeed.de (via JobSpy)“ statt „jobspy_indeed“, „Falsche Branche“ statt
+„falsche_branche“. Die gespeicherten Werte selbst ändern sich nicht. Eine
+Aufgabe vom Typ Vorbereitung trägt das Abzeichen „Vorbereitung“ (vorher
+„?“).
+
 ## Gruppierung
 
 Die Liste ist nach Fälligkeit gruppiert: **Überfällig**, **Heute**,

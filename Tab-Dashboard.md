@@ -7,6 +7,18 @@ was hier steht** — welche Bereiche erscheinen, in welcher Reihenfolge
 und ob offen oder eingeklappt. Voreinstellung sind **Offen** (was zu
 tun ist) und **Schnellzugriff**.
 
+## Kopieren für Claude (v1.7.134, G72)
+
+Jeder Knopf, der eine Anleitung für Claude in die Zwischenablage legt,
+trägt dasselbe Symbol und endet auf **„mit Claude“** — „Lebenslauf mit
+Claude“, „Recherche mit Claude“, „Detailbewertung mit Claude“. So ist
+sichtbar, ob ein Klick etwas im Dashboard tut oder etwas für Claude
+bereitlegt.
+
+Verweigert der Browser die Zwischenablage, erscheint der Text in einem
+Fenster **zum Selbstkopieren** (markieren, Strg+C) — vorher stand dort
+eine englische Browsermeldung, und der Text war weg.
+
 ## Die Hinweiszone: hoechstens ein Hinweis (v1.7.133, G60)
 
 Vor dem Inhalt steht **hoechstens ein** Hinweis, und nur auf dem

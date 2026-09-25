@@ -5,6 +5,49 @@
 Der Stellen-Tab ist deine zentrale Uebersicht fuer alle gesammelten
 Stellenangebote — importiert, bewertet und organisiert.
 
+## Eine Karte, eine Aussage (v1.7.134, G62)
+
+Jede Stellenkarte sagt oben **eine** Sache: wie gut die Stelle fachlich
+passt. Liegt ein gelesenes Urteil vor (Detailbewertung mit Claude), steht
+das Urteil da — „Empfohlen“, „Bedingt“, „Nicht empfohlen“, mit „⚠ überholt“,
+wenn sich Profil oder Anzeige seither geändert haben; ein Klick zeigt die
+Begründung. Sonst steht der fachliche Daumen aus deinem eigenen Bestand da.
+
+Darunter steht **ein Grund** in Klartext, falls es einen gibt — etwa
+„Ohne Beschreibung — noch nicht bewertet“, „Keiner deiner Pflichtbegriffe
+kommt vor“ oder „Nicht angegeben: Entfernung, Gehalt“. Daneben der
+Rahmen-Daumen (Ort, Gehalt, Arbeitsmodell). Entfernung, Arbeitsort,
+Anstellungsform, Umfang und Befristung stehen als eine Textzeile unter
+Firma und Ort — Angaben der Anzeige, keine Bewertung.
+
+Kennung und Quelle stehen nicht mehr als Abzeichen auf der Karte, sondern
+im Menü **„Für Claude kopieren“** (Symbol rechts oben): Kennung kopieren
+oder Kennung mit Titel und Quelle — damit zeigst du Claude genau diese
+Stelle.
+
+### Genauer prüfen
+
+Statt „Fit-Analyse“ und „Detailbewertung“ nebeneinander gibt es einen
+Knopf **„Genauer prüfen“** mit zwei Wegen:
+
+| Weg | Was passiert |
+|---|---|
+| **Sofort prüfen** | PBP rechnet die Punkte hier auf dem Rechner nach und zeigt, woher sie kommen. |
+| **Detailbewertung mit Claude** | Claude liest Anzeige und Profil und speichert ein Urteil an der Stelle. |
+
+### Suche und „Filter (n)“
+
+Die Filterleiste zeigt nur noch die Suche, **„Filter (n)“** und die
+Sortierung. n ist die Zahl der Filter, die gerade wirken — auch die
+Vorgaben (beworbene ausgeblendet, Rahmen passt nicht ausgeblendet, unter
+der Schwelle ausgeblendet). Welche es sind, steht in einem Satz neben den
+Ansichten; ein Klick auf „Filter (n)“ klappt alle Einstellungen auf. Die
+Seitengröße ist weg: die Liste lädt beim Scrollen nach.
+
+Ein Wort je Sache: was ein Filter verbirgt, ist **ausgeblendet**; was du
+mit „Passt nicht“ weggelegt hast, ist **aussortiert** (Ansicht
+„Aussortiert“).
+
 ## Ein Status je Seite (v1.7.133, G63)
 
 Oben auf dem Tab steht **ein** Status. Bis v1.7.132 standen darueber

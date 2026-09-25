@@ -83,14 +83,14 @@ Positionen aus der Bewertung aus Bewerbersicht; Details, Belege und Akzeptanzkri
 | G59 | Ein Einstieg statt drei | #1087 | ✅ |
 | G60 | Hinweiszone statt Hinweis-Stapel | #1087 | ✅ |
 | G61 | Kennzahlen mit fester Bedeutung | #1087 | ⬜ |
-| G62 | Stellenkarte und Filterleiste entschlacken | #1087 | ⬜ |
+| G62 | Stellenkarte und Filterleiste entschlacken | #1087 | ✅ |
 | G63 | Ein Status je Seite, Leerzustaende nach Onboarding-Stufe | #1087 | ✅ |
-| G64 | Eine Arbeitsliste fuer Offenes | #1087 | ⬜ |
-| G65 | Anzeigenamen statt Rohwerte im UI | #1087 | ⬜ |
-| G66 | Ein Wort je Begriff, echte Umlaute | #1087 | ⬜ |
+| G64 | Eine Arbeitsliste fuer Offenes | #1087 | ✅ |
+| G65 | Anzeigenamen statt Rohwerte im UI | #1087 | ✅ |
+| G66 | Ein Wort je Begriff, echte Umlaute | #1087 | ✅ |
 | G67 | Rueckweg und Loeschmuster | #1087 | ⬜ |
 | G68 | Hilfe-Dialog stimmt und deckt alle Tabs | #1087 | ⬜ |
 | G69 | Profil-Tab entflechten | #1087 | ⬜ |
 | G70 | Einstellungen: Grundlagen und Erweitert | #1087 | ⬜ |
 | G71 | Heller Modus und Barrierefreiheit | #1087 | ⬜ |
-| G72 | Kopieren fuer Claude: ein Muster, Klartext bei Fehlern | #1087 | ⬜ |
+| G72 | Kopieren fuer Claude: ein Muster, Klartext bei Fehlern | #1087 | ✅ |

@@ -1,8 +1,28 @@
-# PBP — Persoenlicher Bewerbungs-Pilot
+# PBP — Persönliches Bewerbungs-Portal
 
-PBP ist dein KI-gestuetzter Bewerbungsbegleiter. Die Anwendung laeuft lokal auf deinem Rechner — alle Daten bleiben bei dir. Claude unterstuetzt dich proaktiv durch den gesamten Bewerbungsprozess: von der Stellensuche ueber die Bewerbung bis zum Vertragsangebot.
+PBP ist dein KI-gestütztes Bewerbungs-Portal. Die Anwendung laeuft lokal auf deinem Rechner — alle Daten bleiben bei dir. Claude unterstuetzt dich proaktiv durch den gesamten Bewerbungsprozess: von der Stellensuche ueber die Bewerbung bis zum Vertragsangebot.
 
 ---
+
+## Ein Wort je Sache (v1.7.134, G66)
+
+PBP benutzt für jede Sache ein Wort — im Dashboard, in den Hinweisen und
+im Prompt-Katalog:
+
+| Wort | Nicht mehr |
+|---|---|
+| **Stelle** | Job, Treffer, Eintrag |
+| **Nachfassen / Nachfassung** | Follow-up, Nachfass, Nachfassaktion |
+| **Aussortieren** (Knopf „Passt nicht“) | Verwerfen, Ignorieren |
+| **Aufgabe** | Todo |
+| **Dokumente** (Menü) | Docs |
+| **PBP** — Persönliches Bewerbungs-Portal | Bewerbungs-Assistent, -Begleiter, -Pilot |
+| **Fachvorgesetzte/r**, **Gesprächspartner/in**, **Personalabteilung** | Hiring Manager, Interviewer, HR |
+
+Sichtbare Texte stehen mit echten Umlauten. Eine Prüfung in der CI
+(`scripts/ui_texte_pruefen.py`) meldet Umschriften (ae/oe/ue) und die
+Wörter aus der rechten Spalte. Gespeicherte Werte (etwa die Kontaktrolle
+`hiring_manager`) bleiben, geändert hat sich nur die Beschriftung.
 
 ## Globale Sidebar
 
