@@ -198,6 +198,38 @@ Statistik (kein `applied_at`). Seit v1.7.10:
   und ein vorher vorliegendes Angebot bleibt in der Angebots-Quote.
   Der Prozess endete ohne dein Zutun — die Statistik sagt das jetzt auch.
 
+## Was weiss PBP ueber eine Firma? (v1.7.129, #1080)
+
+Frag Claude "kenne ich die Firma X?" — Claude ruft `firma_kontext` auf
+und antwortet nur aus deinem Bestand. Gefunden wird die Firma in jeder
+Rolle, in der sie vorkommt:
+
+| Rolle | Wo es steht | Details oeffnen mit |
+|---|---|---|
+| Bewerbungsziel, Endkunde, Vermittler | Bewerbungen › Timeline | `bewerbung_details` |
+| frueherer / aktueller Arbeitgeber | Profil › Berufserfahrung | `positionen_anzeigen` |
+| Projektkunde | Profil › Berufserfahrung | `projekte_anzeigen` |
+| Kontakt | Kontakte | `kontakt_anzeigen` |
+| Anfrage, Korrespondenz, Stellenanzeige | Docs | `dokument_lesen` |
+| aktive oder aussortierte Stelle | Stellen | `fit_analyse` |
+| Blacklist | Profil › Blacklist | `blacklist_verwalten` |
+
+Jeder Treffer ist eine Zeile mit Verweis — die Details holt Claude nur,
+wenn die Frage sie braucht. Auch eine aussortierte Stelle steht mit
+ihrem Grund da: sie zeigt, welche Rollen die Firma ausschreibt.
+
+**Doppelvorstellung.** Laeuft eine Bewerbung ueber einen Vermittler bei
+dieser Firma, steht die Warnung ganz oben: eine direkte Bewerbung oder
+ein zweiter Vermittler waere eine Doppelvorstellung. Nennen nur die
+Notizen die Firma, kommt ein Pruefhinweis — trag den Endkunden dann in
+der Bewerbung nach, damit PBP ihn kennt.
+
+**Schreibweisen.** Rechtsform, Umlaut, Bindestrich und Grossschreibung
+spielen keine Rolle; ein Namensteil findet die ganze Firma, aber nur
+als ganzes Wort. `firmen_bestand_pruefen()` listet, wo derselbe Name
+verschieden geschrieben steht und wo ein Endkunde nur in den Notizen
+genannt ist. Es aendert nichts.
+
 ## Kontakte verknuepfen
 
 Pro Bewerbung kannst du Recruiter, Hiring Manager, Inhouse-Empfehler

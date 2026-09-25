@@ -1,4 +1,4 @@
-# MCP-Tools — Die 253 Werkzeuge von PBP (Stand main nach v1.7.96; Stable v1.7.96: 240)
+# MCP-Tools — Die 260 Werkzeuge von PBP (Stand main nach v1.7.129; Stable v1.7.129: 247)
 
 ## Was ist MCP?
 
@@ -30,9 +30,9 @@ PBP teilt seine Tools in 12 Domain-Module auf (Stand v1.7.70 / v1.8.0-beta.15):
 | **tasks** | 8 | TODOs pro Bewerbung |
 | **workflows** | 4 | Workflow-Starter und Erfassung |
 
-> Summe: **245** registrierte Tools auf der Beta-Linie, **232** auf
+> Summe: **260** registrierte Tools auf der Beta-Linie, **247** auf
 > Stable (verifiziert via `test_mcp_registry.py`; die Zahlen je Modul
-> gelten fuer die Beta-Linie). Die Diagnose-/System-Tools (`pbp_capabilities`,
+> stammen aus einem aelteren Stand und sind nicht nachgezaehlt). Die Diagnose-/System-Tools (`pbp_capabilities`,
 > `pbp_diagnose`, `pbp_mcp_diagnose`, `pbp_grenze_melden`) sind im
 > `analyse`-Modul mitgezaehlt.
 
@@ -392,6 +392,14 @@ Tool.
   Firma in einem Call: Bewerbungen (Status, Datum, Termine), aktive
   Stellen, Aussortierungen mit Gruenden. Pflicht-Lookup bevor ein
   Firmen-Status behauptet wird — Gruende gelten je Stelle (#757).
+  **Seit v1.7.129 (#1080)** findet es die Firma in jeder Rolle —
+  Vermittler, Endkunde hinter einem Vermittler, frueherer/aktueller
+  Arbeitgeber, Projektkunde, Kontakt, Anfrage, Korrespondenz, Recherche,
+  Blacklist — jeweils als Verweis (`bereich`, `oeffnen`) statt Volltext,
+  und warnt zuerst vor einer Doppelvorstellung.
+- `firmen_bestand_pruefen()` (#1080, v1.7.129) — nur lesend: Firmennamen
+  in mehreren Schreibweisen und Vermittler-Bewerbungen, deren Endkunde
+  nur in den Notizen steht.
 - `dokument_text_setzen(dokument_id, text, quelle)` (#750) —
   OCR-/Extraktions-Text mit Provenienz-Pflicht nachtragen, ohne
   Direkt-SQL (Anti-DB-Bypass #514).
