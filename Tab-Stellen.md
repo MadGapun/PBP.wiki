@@ -5,6 +5,22 @@
 Der Stellen-Tab ist deine zentrale Uebersicht fuer alle gesammelten
 Stellenangebote — importiert, bewertet und organisiert.
 
+## Die erste Trefferliste (v1.7.132, C97)
+
+Viele Quellen liefern zuerst nur eine Kurzfassung der Anzeige; der
+Volltext kommt beim Nachladen. Nach einem Suchlauf steht deshalb im
+Hinweis oben, wie viele der neuen Stellen noch **ohne Volltext** sind
+(„Fertig — 44 neue Stellen, 32 ohne Volltext“). Der Stellen-Tab sagt
+dasselbe: „32 von 44 ohne Volltext — PBP lädt ihn nach, die Bewertung
+folgt“. Bis dahin sind die Punkte dieser Stellen aus dem Titel geraten.
+
+Ein **geschätztes Gehalt** trägt auf der Karte „(geschätzt)“. Ein grauer
+Daumen sagt, **warum** er ungeprüft ist, z. B. „Rahmen passt nicht
+(ungeprüft: Entfernung unbekannt)“ oder „fachlich im Mittelfeld
+(ungeprüft: ohne Anzeigentext)“.
+
+Die Zahl auf der Karte heißt **Punkte** — siehe [Scoring](Scoring).
+
 ## Verwaltungsnummer
 
 Jede Stelle hat eine **kurze Verwaltungsnummer** (z.B. `S-0042`), die du

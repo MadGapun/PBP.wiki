@@ -7,6 +7,40 @@ Entscheidung.** Die trifft weiterhin ein Mensch.
 Diese Seite erklaert, woraus die Zahl besteht — damit nachvollziehbar
 ist, warum eine Stelle oben steht und eine andere nicht.
 
+## Punkte: ein Wert, ein Name, eine Bedeutung (v1.7.132, C96/H24)
+
+**Was die Punkte bedeuten** — derselbe Satz steht in jeder Antwort von
+Claude, im Fit-Dialog und im Profil-Tab:
+
+> Die Punkte zeigen, wie gut eine Anzeige deine Suchbegriffe trifft
+> (Pflicht- und Wunschbegriffe, abzüglich Ausschlussbegriffe). Mehr ist
+> besser. Sie sind kein Urteil darüber, ob du passt — dein Lebenslauf
+> geht nicht ein, und Ort, Gehalt und Arbeitsmodell stehen getrennt
+> daneben. Es gibt keine Prozentangabe und keine feste Skala; wo ein
+> Höchstwert erreichbar ist, steht er dabei.
+
+**Welche Zahl wo steht.** Bis v1.7.131 trug dieselbe Stelle je nach Ort
+eine andere Zahl: die Karte „Fachwert“ (samt Entfernungs-, Remote- und
+Gehaltsreglern), die Timeline den gespeicherten Wert ohne Regler, der
+Fit-Dialog einen frisch gerechneten „Gesamtscore“ mit Faktoren, die sich
+nicht zu ihm addierten. Seit v1.7.132 zeigen **Stellenkarte,
+Dashboard, Fit-Dialog, Bewerbungs-Timeline und `stellen_anzeigen`**
+dieselben Punkte:
+
+| Geht ein | Geht nicht ein |
+|---|---|
+| Pflicht-, Wunsch- und Ausschlussbegriffe | Entfernung, Remote-Anteil, Gehalt, Vertragsform (→ Rahmen-Daumen) |
+| deine Regler für Begriffe (z. B. `keyword/...`, „Beworben-Bonus“) | deine Regler für Ort, Remote und Gehalt (→ nur die Reihenfolge) |
+
+Der Fit-Dialog listet unter „Woraus sich die Punkte ergeben“ nur die
+Faktoren, die sich genau zur Zahl addieren; Ort, Gehalt und
+Arbeitsmodell stehen darunter getrennt. Weicht der gespeicherte Stand
+ab (der Anzeigentext oder deine Suchbegriffe haben sich seit der letzten
+Bewertung geändert), sagt der Dialog das und nennt beide Zahlen.
+
+Mit einer Bewerbung greift der Regler „Beworben-Bonus“ — die Punkte
+einer Stelle können deshalb nach dem Anlegen einer Bewerbung steigen.
+
 ## Zwei Zahlen, zwei Fragen (v1.7.117, #1052)
 
 Seit v1.7.117 gibt es **keine** Gesamtzahl mehr. Was frueher "Score"

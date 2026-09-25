@@ -77,5 +77,5 @@ Positionen aus der Bewertung aus Bewerbersicht; Details, Belege und Akzeptanzkri
 
 | Nr | Funktion | Issue | Status |
 |---|---|---|---|
-| C96 | Ein Score-Wert an allen Orten | #1087 | ⬜ |
-| C97 | Die erste Trefferliste sagt, was noch fehlt | #1087 | ⬜ |
+| C96 | Ein Score-Wert an allen Orten | #1087 | ✅ |
+| C97 | Die erste Trefferliste sagt, was noch fehlt | #1087 | ✅ |
