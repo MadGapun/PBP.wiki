@@ -1,4 +1,4 @@
-# MCP-Tools — Die 260 Werkzeuge von PBP (Stand main nach v1.7.129; Stable v1.7.129: 247)
+# MCP-Tools — Die 261 Werkzeuge von PBP (Stand main nach v1.7.129; Stable v1.7.129: 248)
 
 ## Was ist MCP?
 
@@ -30,7 +30,7 @@ PBP teilt seine Tools in 12 Domain-Module auf (Stand v1.7.70 / v1.8.0-beta.15):
 | **tasks** | 8 | TODOs pro Bewerbung |
 | **workflows** | 4 | Workflow-Starter und Erfassung |
 
-> Summe: **260** registrierte Tools auf der Beta-Linie, **247** auf
+> Summe: **261** registrierte Tools auf der Beta-Linie, **248** auf
 > Stable (verifiziert via `test_mcp_registry.py`; die Zahlen je Modul
 > stammen aus einem aelteren Stand und sind nicht nachgezaehlt). Die Diagnose-/System-Tools (`pbp_capabilities`,
 > `pbp_diagnose`, `pbp_mcp_diagnose`, `pbp_grenze_melden`) sind im
@@ -318,6 +318,10 @@ Mehr unter [Lokale KI & KI-Steuerung](Lokale-KI).
   steht die lokale KI auf `off` oder `paused`, greift der Autostart nicht,
   und genau das sagt das Werkzeug — eine Einstellung, die stillschweigend
   nichts tut, waere schlimmer als gar keine. PBP installiert Ollama nicht.
+- `ollama_beenden(aktion, wert, bestaetigt)` (seit v1.7.129, #1086) —
+  `anzeigen`, `jetzt` (nur mit `bestaetigt=True`), `beim_pbp_ende` mit
+  `wert` = `aus` / `gestartet` / `immer` (`immer` nur mit Bestaetigung),
+  `verknuepfung` legt "Ollama beenden" auf den Desktop.
 
 - `ollama_kontext(aktion="anzeigen"|"setzen"|"zuruecksetzen", wert)` (seit
   v1.7.90, #787) — das **Kontextfenster** der lokalen KI in Tokens,

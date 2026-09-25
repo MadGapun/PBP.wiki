@@ -130,12 +130,28 @@ Verwaltung der lokalen AI (Ollama).
   * Der Autostart greift nur, wenn die lokale KI auf **aktiv** steht. Bei
     "aus" oder "pausiert" startet PBP nichts und sagt das auch — ein Dienst,
     den du gerade abbestellt hast, soll keinen Arbeitsspeicher belegen.
-  * Ollama laeuft **weiter**, wenn du PBP beendest. Andersherum verschwaende
-    ein Modell mitten in einem Lauf.
+  * Ob Ollama mit PBP endet, stellst du darunter ein (siehe naechster Punkt).
 
   Ueber Claude: `ollama_autostart` (ohne Argument anzeigen, sonst `"an"` /
   `"aus"`). PBP **installiert** Ollama nicht — dafuer gibt es weiterhin
   ollama.com/download.
+- **Ollama beenden** ([#1086](https://github.com/MadGapun/PBP/issues/1086),
+  seit v1.7.129) — Ollama haelt das Modell im Arbeitsspeicher, auch wenn
+  du PBP stundenlang nicht benutzt. Drei Wege:
+
+  * **Ollama jetzt beenden** — Knopf mit Rueckfrage.
+  * **Desktop-Verknuepfung anlegen** — legt "Ollama beenden" auf den
+    Desktop; ein Doppelklick fragt noch einmal (J/N) und beendet dann.
+  * **Beim Beenden von PBP:** weiterlaufen lassen (Vorgabe) / beenden,
+    wenn PBP es gestartet hat / immer beenden. "Immer" fragt beim
+    Einschalten nach — PBP endet meist mit Claude Desktop, und dann kann
+    niemand mehr antworten. "Wenn PBP es gestartet hat" laesst ein
+    Ollama stehen, das schon vorher lief.
+
+  Unter Windows wird auch die Ollama-Tray-App beendet, sonst startet sie
+  den Dienst gleich wieder. Laeuft Ollama unter Linux als Systemdienst,
+  sagt PBP das und nennt den Befehl. Ueber Claude:
+  `ollama_beenden(aktion="anzeigen"|"jetzt"|"beim_pbp_ende"|"verknuepfung")`.
 
 ### Elwosa-Section (#599)
 
