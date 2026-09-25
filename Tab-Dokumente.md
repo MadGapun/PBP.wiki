@@ -59,6 +59,21 @@ sind zum Nachschlagen und Zuordnen da, und das ist Dokumentenarbeit.
 Wer sie doch auf dem Dashboard haben will, kann den Bereich dort
 wieder einschalten — siehe [Dashboard](Tab-Dashboard).
 
+**Eine Mail öffnen** (seit v1.7.131, G57): Klick auf die Mail zeigt
+Absender, Empfänger, Datum, Inhalt, erkannten Status und Anhänge. Von
+dort aus kannst du
+
+- im Mail-Programm **antworten**,
+- die Mail einer **Bewerbung zuordnen** (Auswahl aller Bewerbungen),
+- eine **Bewerbung aus dieser Mail anlegen**, wenn noch keine passt.
+
+Bis v1.7.130 stürzte dieser Bereich beim Öffnen einer Mail ab
+(„buildReplyMailto is not defined“) — Zuordnen war damit nur über Claude
+möglich.
+
+**Sprung zur Bewerbung:** Der Link unter einem verknüpften Dokument
+öffnet direkt die Timeline dieser Bewerbung.
+
 ## Auto-Klassifikation (lokale AI, v1.7.0-beta.25)
 
 Wenn die lokale AI laeuft, erkennt PBP beim Upload automatisch:

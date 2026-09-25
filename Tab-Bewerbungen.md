@@ -33,6 +33,30 @@ Pro Bewerbung siehst du:
 - Verlinkte Dokumente (CV, Anschreiben, Zeugnisse, Mails)
 - Notizen + Kontakte + Termine
 
+## Bewerbung anlegen (v1.7.131, G58)
+
+Der Knopf heißt überall **„Bewerbung anlegen“** — im Bewerbungen-Tab,
+auf der Stellenkarte, im Stellendetail und im Leerzustand. Das Formular
+fragt:
+
+| Feld | Bedeutung |
+|---|---|
+| Stellentitel | wie in der Anzeige |
+| Firma | der Arbeitgeber bzw. der Vermittler |
+| Link zur Anzeige | die Adresse der Ausschreibung |
+| Wo stehst du? | **Ich will mich bewerben** (Vorgabe) oder schon beworben |
+| Beworben am | erscheint erst, wenn die Bewerbung raus ist (Datumsfeld) |
+
+Warum „Ich will mich bewerben“ die Vorgabe ist: nur eine Bewerbung mit
+Status „beworben“ startet das automatische Nachfassen. Wer eine Stelle
+erst vorbereiten will, legte vor v1.7.131 aus der Stellenkarte
+versehentlich „beworben“ an.
+
+**Sprünge in die Timeline:** Aus dem Kalender, aus Dokumenten, aus den
+Aufgaben und aus Elwosa-Hinweisen öffnet sich direkt die Timeline der
+Bewerbung. Termine lassen sich dort löschen und verschwinden sofort aus
+der Ansicht.
+
 ## Fit-Analyse pro Bewerbung
 
 Du kannst pro Bewerbung eine Fit-Analyse fahren. Hilft beim Anschreiben:

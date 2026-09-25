@@ -101,6 +101,21 @@ In Claude Desktop:
 > *„Bewerbungsbericht exportieren als PDF"*
 
 
+## Aufrufe in Prompts sind geprueft (v1.7.131, H23)
+
+Prompts sagen Claude, welches Werkzeug es mit welchen Parametern
+aufrufen soll. Stimmt ein Parametername nicht, scheitert der Schritt
+— in `dokumente_verarbeiten` betraf das ausgerechnet Absage und
+Termin (`rejection_reason` statt `ablehnungsgrund`,
+`meeting_hinzufuegen(application_id, modus, beschreibung)` statt
+`(bewerbung_id, datum, typ, platform, ort, titel)`).
+
+Seit v1.7.131 prueft ein Test **jeden** gerenderten Prompt, jeden
+Dashboard-Text und jede Zeichenkette der Werkzeugmodule: jedes
+`werkzeug(parameter=...)` muss zur echten Signatur passen, und kein
+Werkzeugname darf einen Umlaut tragen. Beim ersten Lauf fand er sechs
+weitere falsche Aufrufe in Werkzeugantworten.
+
 ## Bewerbungsunterlagen (v1.7.32, #981)
 
 Der Workflow `bewerbung_schreiben` erstellt **Lebenslauf und/oder

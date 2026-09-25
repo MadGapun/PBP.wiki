@@ -199,13 +199,13 @@ Positionen aus der Bewertung aus Bewerbersicht; Details, Belege und Akzeptanzkri
 |---|---|---|---|
 | H21 | Werkzeugkatalog verschlanken und kennzeichnen | #1087 | ⬜ |
 | H22 | Prompts aus einer Quelle | #1087 | ⬜ |
-| H23 | Prompt-Aufrufe und Werkzeugnamen gegen die echten Signaturen | #1087 | ⬜ |
+| H23 | Prompt-Aufrufe und Werkzeugnamen gegen die echten Signaturen | #1087 | ✅ |
 | H24 | Score-Bedeutung an einer Stelle | #1087 | ⬜ |
 | H25 | Datenschutz-Anzeige und KI-Sperre stimmen mit dem Datenfluss ueberein | #1087 | ⬜ |
-| H26 | `pbp_grenze_melden` anonymisiert vor dem Link | #1087 | ⬜ |
-| H27 | Loeschschutz vereinheitlichen | #1087 | ⬜ |
+| H26 | `pbp_grenze_melden` anonymisiert vor dem Link | #1087 | ✅ |
+| H27 | Loeschschutz vereinheitlichen | #1087 | ✅ |
 | H28 | Server-Instructions fuer den Bewerber | #1087 | ⬜ |
 | H29 | Werkzeugnamen nach Wirkung | #1087 | ⬜ |
 | H30 | Ersterfassung: kuerzer, und der Lebenslauf-zuerst-Weg traegt | #1087 | ⬜ |
 | H31 | Der Weg zurueck ins Dashboard | #1087 | ⬜ |
-| H32 | Sackgassen auf der Claude-Seite | #1087 | ⬜ |
+| H32 | Sackgassen auf der Claude-Seite | #1087 | 🟨 |

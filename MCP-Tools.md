@@ -382,7 +382,41 @@ Lerneffekt, Statistik) konsistent durchlaeuft.
 `pbp_capabilities` und `pbp_grenze_melden` decken Edge-Cases ab —
 wenn Claude eine Operation ausfuehren will fuer die es kein Tool gibt,
 meldet es das ueber `pbp_grenze_melden` zurueck und wir ergaenzen das
-Tool.
+Tool. Seit v1.7.131 (H26) werden Titel und Text dabei **vor** dem Bau
+des GitHub-Links durch denselben Anonymisierer geschickt wie
+`issue_text_pruefen(anonymisieren=True)`; die Antwort nennt unter
+`anonymisiert`, was ersetzt wurde, und unter `zur_entscheidung`, was
+ein Mensch ansehen sollte.
+
+## Loeschen in zwei Schritten (v1.7.131, H27)
+
+Alles Destruktive folgt einem Muster: **ohne Bestaetigung kommt eine
+Vorschau mit Zahlen, erst der zweite Aufruf wirkt.** Die Einordnung
+steht an einer Stelle (`services/werkzeug_schutz.py`):
+
+| Klasse | Bedeutung | Beispiele |
+|---|---|---|
+| zweistufig | Vorschau als Vorgabe; `bestaetigung=True` (bei aelteren Werkzeugen `dry_run=False` bzw. `anwenden=True`) wirkt | `profil_loeschen`, `bewerbung_loeschen`, `interview_reflexion_loeschen`, `ablehnungsgrund_loeschen`, `stellen_bulk_bewerten`, `daten_bereiche_leeren` |
+| klein, sofort | ein einzelnes kleines Objekt | `kosten_loeschen`, `kontakt_entknuepfen`, `stelle_analyse_loeschen` |
+| umkehrbar | aendert einen Zustand, der sich zurueckholen laesst | `stelle_bewerten`, `stellen_auto_aussortieren`, `todo_hinfaellig`, `dokument_archivieren` |
+
+`profil_loeschen` fragte bis v1.7.130 nur beim **einzigen** Profil nach;
+ein Zweitprofil wurde sofort geloescht. Jetzt zeigt es fuer jedes
+Profil zuerst Zeilen je Bereich und Dateien.
+
+Dazu tragen die Werkzeuge die MCP-Kennzeichen `readOnlyHint` (nur
+lesend, z. B. alle `..._anzeigen`) und `destructiveHint` (loescht).
+Ein Test haelt jedes Werkzeug, dessen Name nach Loeschen oder
+Massenaenderung klingt, gegen die drei Listen.
+
+## Nur Abgeschlossenes ist nicht „nichts“ (v1.7.131, D49)
+
+`bewerbungen_anzeigen()` blendet Absagen, Rueckzuege und abgelaufene
+Bewerbungen aus. Stehen nur solche im Bestand, lautet die Antwort
+„Keine laufenden Bewerbungen — N abgeschlossene“ mit dem Weg
+`bewerbungen_anzeigen(archiv=True)` und einem naechsten Schritt
+(Absagen auswerten, neue Stellen) — nicht mehr „Noch keine Bewerbungen
+erfasst“.
 
 ## Mit Claude
 
