@@ -5,6 +5,15 @@
 Der Stellen-Tab ist deine zentrale Uebersicht fuer alle gesammelten
 Stellenangebote — importiert, bewertet und organisiert.
 
+## Ein Status je Seite (v1.7.133, G63)
+
+Oben auf dem Tab steht **ein** Status. Bis v1.7.132 standen darueber
+zusaetzlich die Kopfleiste „Die Jobsuche ist noch nicht startbereit“ und
+darunter „Auf Kurs — die Stellenliste ist arbeitsfaehig“ zugleich; die
+Kopfleiste steht jetzt nur noch auf dem Dashboard. Ohne Profil sagt der
+Tab **„Zuerst dein Profil“** und fuehrt zum Einstieg; ohne Stellen sagt
+er „Noch keine Stellen“ statt „Auf Kurs“.
+
 ## Die erste Trefferliste (v1.7.132, C97)
 
 Viele Quellen liefern zuerst nur eine Kurzfassung der Anzeige; der

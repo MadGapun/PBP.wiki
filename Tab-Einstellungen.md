@@ -8,6 +8,12 @@ Zentrale Konfiguration. Sub-Navigation in 9 Bereiche:
 
 ## 1. Quellen
 
+**Die erste Auswahl** (seit v1.7.133, B69): beim ersten Oeffnen waehlt
+PBP die Jobboersen, die zu deinem Profil passen (ohne verwertbare
+Empfehlung: Bundesagentur, Arbeitnow und Indeed), und sagt das oben in
+einem Kasten — „Passt so“ oder selbst auswaehlen. Bis v1.7.132 wurden
+alle Quellen ohne Anmeldung still aktiviert (im Test 29 von 34).
+
 Verwaltung der **35 Jobportale** (siehe [Jobportale](Jobportale)).
 Pro Quelle:
 

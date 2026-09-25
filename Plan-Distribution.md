@@ -72,4 +72,4 @@ Positionen aus der Bewertung aus Bewerbersicht; Details, Belege und Akzeptanzkri
 
 | Nr | Funktion | Issue | Status |
 |---|---|---|---|
-| I15 | Installer-Abschluss sagt die Wahrheit | #1087 | ⬜ |
+| I15 | Installer-Abschluss sagt die Wahrheit | #1087 | ✅ |

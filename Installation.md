@@ -293,9 +293,17 @@ Du kannst das Datenverzeichnis ueber die Umgebungsvariable `BA_DATA_DIR` aendern
 
 ### Pruefen ob alles funktioniert
 
-1. **Claude Desktop starten** (nach Neustart)
-2. Unten links bei den MCP-Tools pruefen, ob **"bewerbungs-assistent"** aufgefuehrt wird
-3. Eingeben: **"Starte die Ersterfassung"** — PBP sollte sich melden
+Der Installer endet mit einer **Ampel** (seit v1.7.133):
+
+- **[GRUEN] Installation erfolgreich** — Claude Desktop ist eingerichtet und das Dashboard laeuft.
+- **[GELB] Installiert — ein Schritt fehlt noch** — mit dem konkreten naechsten Schritt: Claude Desktop installieren bzw. einmal starten und beenden und den Installer erneut ausfuehren, oder das Dashboard ueber die Desktop-Verknuepfung starten.
+- Rot sind die Abbrueche mit Fehlermeldung (z. B. ZIP nicht entpackt, kein Internet).
+
+Danach:
+
+1. **Claude Desktop komplett beenden und neu starten**, damit es PBP findet
+2. Im Dashboard oben links nachsehen: steht dort gruen **„Claude Desktop: verbunden“**, ist alles bereit
+3. Lebenslauf im Dashboard hochladen, dann in Claude eingeben: **"Starte die Ersterfassung"**
 
 ### Erste Schritte
 

@@ -80,11 +80,11 @@ Positionen aus der Bewertung aus Bewerbersicht; Details, Belege und Akzeptanzkri
 |---|---|---|---|
 | G57 | Vier verifizierte Defekte im Kernweg | #1087 | ✅ |
 | G58 | Bewerbungs-Formulare in Bewerber-Sprache | #1087 | ✅ |
-| G59 | Ein Einstieg statt drei | #1087 | ⬜ |
-| G60 | Hinweiszone statt Hinweis-Stapel | #1087 | ⬜ |
+| G59 | Ein Einstieg statt drei | #1087 | ✅ |
+| G60 | Hinweiszone statt Hinweis-Stapel | #1087 | ✅ |
 | G61 | Kennzahlen mit fester Bedeutung | #1087 | ⬜ |
 | G62 | Stellenkarte und Filterleiste entschlacken | #1087 | ⬜ |
-| G63 | Ein Status je Seite, Leerzustaende nach Onboarding-Stufe | #1087 | ⬜ |
+| G63 | Ein Status je Seite, Leerzustaende nach Onboarding-Stufe | #1087 | ✅ |
 | G64 | Eine Arbeitsliste fuer Offenes | #1087 | ⬜ |
 | G65 | Anzeigenamen statt Rohwerte im UI | #1087 | ⬜ |
 | G66 | Ein Wort je Begriff, echte Umlaute | #1087 | ⬜ |

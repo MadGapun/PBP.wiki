@@ -7,6 +7,40 @@ was hier steht** — welche Bereiche erscheinen, in welcher Reihenfolge
 und ob offen oder eingeklappt. Voreinstellung sind **Offen** (was zu
 tun ist) und **Schnellzugriff**.
 
+## Die Hinweiszone: hoechstens ein Hinweis (v1.7.133, G60)
+
+Vor dem Inhalt steht **hoechstens ein** Hinweis, und nur auf dem
+Dashboard — die anderen Tabs beginnen direkt mit ihrem Inhalt. Welcher,
+bestimmt eine feste Reihenfolge, das Dringendste zuerst:
+
+| Stufe | Wann | Beispiel |
+|---|---|---|
+| 1 | Profil da, aber Claude Desktop nicht verbunden | „Claude Desktop ist nicht verbunden“ |
+| 2 | keine Jobboersen ausgewaehlt | „Noch keine Jobboersen ausgewaehlt“ |
+| 3 | noch nie gesucht oder letzte Suche vor 7 Tagen oder mehr | „Letzte Jobsuche vor 9 Tagen“ |
+| 4 | ein Update ist bekannt | „Neue Version verfuegbar“ |
+| 5 | Ollama ist installiert, der Einstieg ist fertig | „Lokale KI verfuegbar (optional)“ |
+
+Ist die Zone leer, kommt hoechstens ein weiterer Hinweis (Einstieg,
+gelernter Hinweis, Ankuendigung). Eine Suche von gestern ist kein Anlass
+fuer Rot — die Erinnerung kommt erst nach sieben Tagen.
+
+**Die Seitenleiste** nennt, was nicht verbunden ist („Claude Desktop:
+nicht verbunden“, rot nur mit Profil) und faerbt Optionales grau
+(„Lokale KI: nicht eingerichtet (optional)“). Hat keine Update-Quelle
+geantwortet, steht leise „Update-Stand unbekannt“ unter der Version —
+kein gelbes Banner mehr ueber jedem Tab.
+
+## Ohne Profil: ein Einstieg (v1.7.133, G59)
+
+Ohne Profil zeigt das Dashboard **einen** Einstieg — kein zweites
+Fenster darueber: der Kasten „So arbeiten Dashboard und Claude
+zusammen“, dann 1. Lebenslauf hochladen, 2. „Gespraech mit Claude
+starten“. Der zweite Knopf kopiert die Anleitung fuer Claude; auf „laeuft“
+springt der Einstieg erst, wenn Claude das Gespraech wirklich begonnen
+hat. Stellen- und Bewerbungen-Tab sagen ohne Profil „Zuerst dein Profil“
+und fuehren zum Einstieg (G63).
+
 ## Dein Dashboard zusammenstellen (v1.7.35, #985)
 
 Rechts oben das Zahnrad **"Dashboard anpassen"** (seit v1.7.67 ein

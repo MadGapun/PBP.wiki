@@ -15,7 +15,17 @@ Bevor du loslegst, stelle sicher:
 - **Claude Desktop** ist installiert und laeuft ([Download](https://claude.ai/download)) — Free reicht zum Ausprobieren, [Pro empfohlen](https://github.com/MadGapun/PBP#voraussetzungen) fuer taegliche Nutzung
 - **PBP** ist installiert und eingerichtet — siehe [Installation](Installation)
 
-Wenn beides steht, oeffne Claude Desktop. Unten im Chat siehst du das MCP-Symbol — das zeigt dir, dass PBP verbunden ist.
+Wenn beides steht, oeffne das Dashboard (Desktop-Verknuepfung „PBP Bewerbungs-Portal“). **Oben links steht gruen „Claude Desktop: verbunden“**, sobald Claude PBP gefunden hat — das ist der Nachweis, dass alles bereit ist. Steht dort „nicht verbunden“: Claude Desktop komplett beenden (Rechtsklick auf das Symbol in der Taskleiste → Beenden) und neu starten.
+
+### So arbeiten Dashboard und Claude zusammen (seit v1.7.133)
+
+| | Wofuer |
+|---|---|
+| **Dashboard** | Uebersicht und Verwaltung: Stellen, Bewerbungen, Termine, Dokumente |
+| **Claude Desktop** | Gespraech und Texte: Profil erfassen, Anschreiben, Vorbereitung |
+| **Die Verbindung** | Knoepfe mit „… mit Claude“ legen einen Text in die Zwischenablage. In Claude mit Strg+V einfuegen und abschicken — auf den genauen Wortlaut kommt es nicht an. |
+
+Der Einstieg auf dem Dashboard hat **einen** Weg: 1. Lebenslauf hochladen, 2. „Gespraech mit Claude starten“ — Claude ergaenzt, was im Lebenslauf fehlt. Wer keinen Lebenslauf hat, faengt mit Schritt 2 an. In Claude kannst du auch einfach tippen: **„Starte die Ersterfassung“**.
 
 ---
 
