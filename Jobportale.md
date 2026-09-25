@@ -166,6 +166,21 @@ Stand der Quellen aus `scraper_diagnose`:
 | `xing` | ⛔ deprecated | — | Bot-Block-Wall, Chrome-Extension nutzen |
 | `linkedin` | 🔑 wartet auf Login | — | seit v1.7.42 wieder nutzbar — siehe unten |
 
+### Firma, Ort und Region (v1.7.128)
+
+- **Nachladen fuellt Firma und Ort.** Traegt eine Detailseite ein
+  `JobPosting` mit Arbeitgeber und Arbeitsort (stellenanzeigen.de,
+  Jobware, ingenieur.de), ergaenzt jedes Nachladen fehlende Angaben,
+  berechnet die Entfernung und bewertet neu. Vorhandenes wird nie
+  ueberschrieben. Fuer den Altbestand:
+  `beschreibungen_nachladen_bestand(umfang='ohne_firma_ort')`.
+- **Region.** Mit einer Region in den Suchkriterien fragen Jobware und
+  ingenieur.de zuerst dort und danach bundesweit (gemessen 25.09.2026:
+  Jobware 15 von 20 Treffern in der Region statt 2 von 20; ingenieur.de
+  filtert mit Region eng, deshalb zusaetzlich statt stattdessen).
+  stellenanzeigen.de wertet eine Region nicht aus (gemessen 13.09.2026).
+
+
 → **Effektiv 6 produktive Quellen** aus 35 konfigurierten. **Workaround:** Chrome-
 Extension fuer LinkedIn/XING/Stepstone, manuelle `stelle_manuell_anlegen`
 fuer alles andere.
