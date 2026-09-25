@@ -31,7 +31,7 @@ Der Einstieg auf dem Dashboard hat **einen** Weg: 1. Lebenslauf hochladen, 2. �
 
 ## Schritt 1: Profil erstellen
 
-![So sieht PBP aus, wenn du noch kein Profil hast](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/00_willkommen.png?v=174)
+![So sieht PBP aus, wenn du noch kein Profil hast](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/00_willkommen.png?v=175)
 
 > **✍️ Wichtigster Tipp gleich vorab:** Wenn du bereits einen
 > Lebenslauf, Anschreiben oder Zeugnisse hast — lade sie zuerst hoch.
@@ -76,7 +76,7 @@ wird:
 
 ### Nach Variante A oder B: Dashboard zeigt offene Punkte
 
-![Dashboard zeigt, welche Profil-Bereiche noch unvollstaendig sind](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/00b_profil_unvollstaendig.png?v=174)
+![Dashboard zeigt, welche Profil-Bereiche noch unvollstaendig sind](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/00b_profil_unvollstaendig.png?v=175)
 
 ---
 
@@ -95,9 +95,9 @@ Claude hilft dir, dein Suchprofil zu definieren:
 | **AUSSCHLUSS-Keywords** | "Praktikum", "Zeitarbeit" | Stellen mit diesen Begriffen werden ausgefiltert |
 | **Standort & Radius** | "Hamburg, 50 km" | Wo du arbeiten moechtest |
 | **Gehalt** | "55.000 - 70.000 EUR" | Deine Gehaltsvorstellung |
-| **Quellen** | Bundesagentur, Hays, Kimeta | Welche Jobportale durchsucht werden |
+| **Quellen** | die Empfehlung für dein Profil | Welche Jobbörsen durchsucht werden |
 
-> Tipp: Fang mit 2-3 schnellen Quellen an — Bundesagentur, Hays und Kimeta liefern zuverlaessig Ergebnisse. Du kannst spaeter jederzeit weitere Portale aktivieren (insgesamt 35 konfiguriert, siehe [Jobportale](Jobportale)).
+> Tipp: Übernimm die Empfehlung unter **Einstellungen › Quellen** — PBP wählt sie nach deinem Berufsfeld aus und lässt Quellen weg, die gerade nicht liefern. Weitere Börsen kannst du jederzeit unter **Erweitert › Quellen im Detail** dazunehmen (siehe [Jobportale](Jobportale)).
 
 ---
 
@@ -111,7 +111,9 @@ PBP durchsucht alle aktiven Portale gleichzeitig, erkennt Duplikate automatisch 
 
 Fuer jede Stelle kannst du dir eine **Fit-Analyse** erstellen lassen:
 
-> **"Mach eine Fit-Analyse fuer Stelle #3"**
+> **"Mach eine Fit-Analyse für die Stelle JOB-3f9a1c2e"**
+
+Die Kennung steht auf jeder Stellenkarte; du kannst auch Titel und Firma nennen.
 
 Claude vergleicht dein Profil Punkt fuer Punkt mit der Stellenbeschreibung — ehrlich, nicht schoengerechnet.
 
@@ -136,7 +138,7 @@ Beide Dokumente bekommst du als DOCX, damit du den Feinschliff selbst machen kan
 
 ## Schritt 5: Nachverfolgen
 
-![So sieht dein Dashboard aus wenn alles laeuft — Bewerbungen, Termine, Follow-ups](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/00c_dashboard_vollstaendig.png?v=174)
+![So sieht dein Dashboard aus wenn alles laeuft — Bewerbungen, Termine, Follow-ups](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/00c_dashboard_vollstaendig.png?v=175)
 
 Bewerbung abgeschickt? Damit sie nicht in Vergessenheit geraet:
 
@@ -165,8 +167,8 @@ Hier ein paar Beispiele:
 | "Lade meinen Lebenslauf" | Dokument-Upload und automatische Extraktion |
 | "Suche nach Python-Entwickler-Stellen in Hamburg" | Multi-Portal-Jobsuche |
 | "Zeige mir die besten Stellen" | Stellen nach Fit-Score sortiert |
-| "Mach eine Fit-Analyse fuer Stelle #3" | Detaillierter Vergleich Profil vs. Stelle |
-| "Schreibe ein Anschreiben fuer die Hays-Stelle" | Personalisiertes Anschreiben |
+| "Mach eine Fit-Analyse für die Stelle JOB-3f9a1c2e" | Detaillierter Vergleich Profil vs. Stelle |
+| "Schreibe ein Anschreiben für die Stelle bei Musterbetrieb" | Personalisiertes Anschreiben |
 | "Erstelle einen angepassten Lebenslauf fuer Firma XY" | Stellenspezifischer CV |
 | "Exportiere meinen Lebenslauf als DOCX" | Standard-CV-Export |
 | "Bereite mich auf das Interview bei Firma XY vor" | Interview-Simulation mit Feedback |
@@ -191,7 +193,7 @@ Hier ein paar Beispiele:
 
 - **Lade deinen bestehenden Lebenslauf hoch** — Das spart dir 80% der Ersterfassung. PBP extrahiert alles Relevante und fragt nur nach, was fehlt.
 
-- **Fang mit 2-3 schnellen Quellen an** — Bundesagentur, Hays und Kimeta liefern zuverlaessig Ergebnisse. Du kannst spaeter jederzeit mehr aktivieren.
+- **Fang mit der Quellen-Empfehlung an** — sie passt zu deinem Berufsfeld und enthält keine Quelle, die gerade nicht liefert. Du kannst später jederzeit mehr aktivieren.
 
 - **Nutze das Dashboard parallel zu Claude Desktop** — Claude ist dein Gespraechspartner, das Dashboard (`localhost:8200`) deine Uebersicht. Beides zusammen ergibt das volle Bild.
 

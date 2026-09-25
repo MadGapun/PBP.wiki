@@ -49,10 +49,11 @@ Zum Vergleich: Ein einziger professioneller Bewerbungscheck kostet oft 50-150 Eu
 
 ### Wo werden meine Daten gespeichert?
 
-**Alles bleibt lokal auf deinem Rechner.** PBP speichert alle Daten in einer einzigen SQLite-Datenbankdatei (`pbp.db`) auf deiner Festplatte.
+**Gespeichert wird lokal auf deinem Rechner; was du mit Claude bearbeitest, geht an Anthropic.** PBP speichert alle Daten in einer einzigen SQLite-Datenbankdatei (`pbp.db`) auf deiner Festplatte.
 
-- Kein Server, kein Account, kein Cloud-Speicher
-- Deine Bewerbungsdaten verlassen niemals deinen Computer
+- Kein PBP-Server, kein PBP-Konto, kein Cloud-Speicher
+- Was Claude für dich bearbeitet (Profil samt Adresse und Geburtsdatum, Text deiner Dokumente, Anzeigentexte, Notizen), liest Claude und damit Anthropic. Einzelne Bereiche sperrst du unter **Einstellungen › Claude (Cloud)**.
+- Weitere Anfragen ins Netz: die Jobbörsen bei einer Suche, OpenStreetMap für Entfernungen, auf Wunsch OpenRouteService für Fahrstrecken, und eine anonyme Update-Prüfung. Die vollständige Liste steht unter **Einstellungen › Datenschutz**.
 - Wenn du die Datei loeschst, ist alles weg
 - Wenn du sie kopierst, hast du ein komplettes Backup
 
@@ -387,7 +388,7 @@ Verzeichnisse abzusuchen und findet die Store-Version damit zuverlaessig.
 
 3. **Selbst suchen und Link teilen.** Oeffne das Portal im Browser, finde interessante Stellen und teile Claude den Link. Er liest die Stellenanzeige und legt sie fuer dich an.
 
-4. **Schnelle Quellen bevorzugen.** Die schnellen HTTP/API-Quellen (Bundesagentur, Hays, Kimeta, Heise Jobs etc.) sind deutlich zuverlaessiger und schneller. Fuer die meisten Suchen reichen sie aus.
+4. **Schnelle Quellen bevorzugen.** Quellen, die ohne Browser auskommen, sind deutlich zuverlässiger und schneller. Welche das sind und welche gerade liefern, steht unter **Einstellungen › Erweitert › Quellen im Detail**.
 
 ### Scraper-Status verstehen (ab beta.106, #719)
 
@@ -421,7 +422,7 @@ markiert das transparent.
 
 **Loesung (beta.71+):**
 
-> *"Stelle S-0042 hat keine richtige URL. Pflege sie nach."*
+> *"Die Stelle JOB-3f9a1c2e hat keine richtige URL. Pflege sie nach."*
 
 Claude sucht via WebSearch nach Firma+Titel, findet die echte URL und
 setzt sie:

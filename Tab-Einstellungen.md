@@ -1,6 +1,6 @@
 # Einstellungen
 
-![Einstellungen](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/08_einstellungen.png?v=174)
+![Einstellungen](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/08_einstellungen.png?v=175)
 
 Zentrale Konfiguration, seit v1.7.136 in zwei Gruppen (#1087 G70):
 
@@ -293,6 +293,10 @@ Theme- und Farb-Anpassung:
   - **Modern Blau** — kuehler Blauton, ruhiger fuer lange Sessions
   - **Warm Sand** — warme Erdtoene, weicher Kontrast
   - **High Contrast** — maximaler Kontrast, fuer Sehschwache
+
+  Seit v1.7.137 (G71) erreicht jede Voreinstellung in beiden Modi fuer
+  Lesetext mindestens 4,5:1 — ein Test prueft das bei jedem Release. Eigene
+  Farben im Editor bleiben, wie du sie gesetzt hast.
 - **Custom Theme Editor** — jeder der 10 Color-Tokens
   (shell/panel/ink/muted/line/teal/amber/coral/sky/...) ist einzeln
   per Color-Picker einstellbar fuer Hell- und Dunkel-Modus getrennt.
@@ -305,7 +309,7 @@ erlaubt — du kannst z.B. "Modern Blau" waehlen und dann nur den
 
 ## 7. Datenschutz
 
-![Datenschutz](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/08b_datenschutz.png?v=174)
+![Datenschutz](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/08b_datenschutz.png?v=175)
 
 Volle Transparenz ueber den Umgang mit deinen Daten:
 

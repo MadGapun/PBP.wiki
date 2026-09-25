@@ -152,7 +152,7 @@ source .venv/bin/activate
 # Core installieren
 pip install -e ".[docs]"
 
-# Optional: Scraper mit Playwright (fuer StepStone, Indeed, Monster etc.)
+# Optional: Browser-Komponente (Playwright) fuer Quellen, die nur im Browser liefern
 pip install -e ".[all]"
 playwright install chromium
 ```

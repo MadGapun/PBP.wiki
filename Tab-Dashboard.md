@@ -1,11 +1,30 @@
 # Dashboard
 
-![Dashboard](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/01_dashboard.png?v=174)
+![Dashboard](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/01_dashboard.png?v=175)
 
 Erste Anlaufstelle nach dem Start. **Seit v1.7.35 bestimmst du selbst,
 was hier steht** — welche Bereiche erscheinen, in welcher Reihenfolge
 und ob offen oder eingeklappt. Voreinstellung sind **Offen** (was zu
 tun ist) und **Schnellzugriff**.
+
+## Heller Modus und Bedienung ohne Maus (v1.7.137, G71)
+
+- **Lesbar in beiden Modi.** Jede Farbvoreinstellung erreicht für Lesetext
+  auf allen Flächen mindestens 4,5:1; Suche, Auswahllisten und Menüs
+  nehmen ihre Fläche aus dem Farbschema statt aus festen dunklen Werten.
+  Schrift ist mindestens 12 px groß (Abzeichen ausgenommen).
+- **Dialoge** sind als Dialog ausgezeichnet: der Fokus geht beim Öffnen
+  hinein, Tab bleibt im Dialog, Escape schließt, und danach steht der
+  Fokus wieder dort, wo er war.
+- **Hinweise unten rechts** werden von Bildschirmlesern vorgelesen, ohne
+  den Fokus zu nehmen.
+- **Auswahlfelder** lassen sich mit den Pfeiltasten, Pos1/Ende, Enter und
+  Escape bedienen.
+- **Knöpfe mit Symbol** tragen einen Namen; Aktionen erscheinen nicht erst
+  beim Überfahren mit der Maus.
+- **Auf dem Handy** (unter 768 px) öffnet das Lupen-Symbol oben die Suche.
+- Ein Dashboard-Bereich, der gerade nichts zu zeigen hat, zeigt auch
+  keinen Einklapp-Pfeil.
 
 ## Kennzahlen mit fester Bedeutung (v1.7.136, G61)
 

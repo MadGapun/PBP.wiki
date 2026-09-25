@@ -92,5 +92,5 @@ Positionen aus der Bewertung aus Bewerbersicht; Details, Belege und Akzeptanzkri
 | G68 | Hilfe-Dialog stimmt und deckt alle Tabs | #1087 | ✅ |
 | G69 | Profil-Tab entflechten | #1087 | ✅ |
 | G70 | Einstellungen: Grundlagen und Erweitert | #1087 | ✅ |
-| G71 | Heller Modus und Barrierefreiheit | #1087 | ⬜ |
+| G71 | Heller Modus und Barrierefreiheit | #1087 | ✅ |
 | G72 | Kopieren fuer Claude: ein Muster, Klartext bei Fehlern | #1087 | ✅ |
