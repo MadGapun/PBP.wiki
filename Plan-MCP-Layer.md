@@ -209,3 +209,4 @@ Positionen aus der Bewertung aus Bewerbersicht; Details, Belege und Akzeptanzkri
 | H30 | Ersterfassung: kuerzer, und der Lebenslauf-zuerst-Weg traegt | #1087 | ✅ |
 | H31 | Der Weg zurueck ins Dashboard | #1087 | ✅ |
 | H32 | Sackgassen auf der Claude-Seite | #1087 | ✅ |
+| H33 | Echte Umlaute in den Texten fuer Claude | #1089 | ✅ |

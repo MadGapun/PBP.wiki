@@ -430,6 +430,16 @@ Die Beschreibung, die Claude beim Auswählen liest, hat höchstens 600
 Zeichen und nennt Zweck und Einsatz — ohne Issue-Nummern und
 Versionsgeschichte. Die Parameter sind im Eingabeschema erklärt.
 
+## Echte Umlaute für Claude (v1.7.139, H33)
+
+Werkzeugbeschreibungen, Antworten, Prompts und die Anleitung, die PBP Claude
+beim Start mitgibt, stehen mit echten Umlauten. In Umschrift bleiben die
+Werte, die Claude zurückschickt: Werkzeug- und Parameternamen, Statuswerte
+(`zurueckgezogen`, `zweitgespraech`), Aktionen (`loeschen`, `hinzufuegen`),
+Gehaltsarten (`jaehrlich`) und alles in Anführungszeichen. Die Prüfung in der
+CI (`scripts/ui_texte_pruefen.py`) rechnet diese Werte aus dem Code und meldet
+jede andere Umschrift.
+
 ## Neue Namen (v1.7.135, H29)
 
 | alter Name | neuer Name | warum |
