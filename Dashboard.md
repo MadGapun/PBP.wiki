@@ -24,6 +24,11 @@ Sichtbare Texte stehen mit echten Umlauten. Eine Prüfung in der CI
 Wörter aus der rechten Spalte. Gespeicherte Werte (etwa die Kontaktrolle
 `hiring_manager`) bleiben, geändert hat sich nur die Beschriftung.
 
+Seit v1.7.138 gilt das auch für Texte, die vom Server kommen: Tagesimpuls,
+Elwosa, Hinweise, Quellenbeschreibungen, Faktoren im Fit-Dialog und Meldungen.
+Die Prüfung liest diese Dateien mit. Suchmuster, mit denen PBP Mails und
+Anzeigen liest, kennen weiter beide Schreibweisen.
+
 ## Globale Sidebar
 
 Die Sidebar ist auf allen Tabs sichtbar und bietet:

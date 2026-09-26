@@ -94,3 +94,4 @@ Positionen aus der Bewertung aus Bewerbersicht; Details, Belege und Akzeptanzkri
 | G70 | Einstellungen: Grundlagen und Erweitert | #1087 | ✅ |
 | G71 | Heller Modus und Barrierefreiheit | #1087 | ✅ |
 | G72 | Kopieren fuer Claude: ein Muster, Klartext bei Fehlern | #1087 | ✅ |
+| G73 | Echte Umlaute auch in den Server-Texten | #1088 | ✅ |
