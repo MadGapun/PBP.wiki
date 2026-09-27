@@ -79,3 +79,4 @@ Positionen aus der Bewertung aus Bewerbersicht; Details, Belege und Akzeptanzkri
 |---|---|---|---|
 | C96 | Ein Score-Wert an allen Orten | #1087 | ✅ |
 | C97 | Die erste Trefferliste sagt, was noch fehlt | #1087 | ✅ |
+| C98 | Ohne gesetzten Standort keine Entfernung | #1090 | ⬜ |
