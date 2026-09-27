@@ -210,3 +210,4 @@ Positionen aus der Bewertung aus Bewerbersicht; Details, Belege und Akzeptanzkri
 | H31 | Der Weg zurueck ins Dashboard | #1087 | ✅ |
 | H32 | Sackgassen auf der Claude-Seite | #1087 | ✅ |
 | H33 | Echte Umlaute in den Texten fuer Claude | #1089 | ✅ |
+| H34 | CLAUDE.md verschlanken, ohne Wissen zu verlieren | — | ⬜ |
