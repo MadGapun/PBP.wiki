@@ -50,7 +50,7 @@ gab, und blieben still leer.
 
 Jeder Knopf, der eine Anleitung für Claude in die Zwischenablage legt,
 trägt dasselbe Symbol und endet auf **„mit Claude“** — „Lebenslauf mit
-Claude“, „Recherche mit Claude“, „Detailbewertung mit Claude“. So ist
+Claude“, „Recherche mit Claude“, „Bewerten mit Claude“. So ist
 sichtbar, ob ein Klick etwas im Dashboard tut oder etwas für Claude
 bereitlegt.
 

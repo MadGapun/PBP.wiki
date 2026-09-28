@@ -46,7 +46,7 @@ nicht wie ein belegter.
 ## Eine Karte, eine Aussage (v1.7.134, G62)
 
 Jede Stellenkarte sagt oben **eine** Sache: wie gut die Stelle fachlich
-passt. Liegt ein gelesenes Urteil vor (Detailbewertung mit Claude), steht
+passt. Liegt ein gelesenes Urteil vor (Bewerten mit Claude), steht
 das Urteil da — „Empfohlen“, „Bedingt“, „Nicht empfohlen“, mit „⚠ überholt“,
 wenn sich Profil oder Anzeige seither geändert haben; ein Klick zeigt die
 Begründung. Sonst steht der fachliche Daumen aus deinem eigenen Bestand da.
@@ -63,15 +63,19 @@ im Menü **„Für Claude kopieren“** (Symbol rechts oben): Kennung kopieren
 oder Kennung mit Titel und Quelle — damit zeigst du Claude genau diese
 Stelle.
 
-### Genauer prüfen
+### Punkte ansehen oder mit Claude bewerten (v1.7.140, #1113)
 
-Statt „Fit-Analyse“ und „Detailbewertung“ nebeneinander gibt es einen
-Knopf **„Genauer prüfen“** mit zwei Wegen:
+Zwei Knöpfe, ein Klick je Weg. Bis v1.7.139 lagen beide hinter „Genauer
+prüfen“, und das Menü wurde von der nächsten Karte verdeckt.
 
-| Weg | Was passiert |
+| Knopf | Was passiert |
 |---|---|
-| **Sofort prüfen** | PBP rechnet die Punkte hier auf dem Rechner nach und zeigt, woher sie kommen. |
-| **Detailbewertung mit Claude** | Claude liest Anzeige und Profil und speichert ein Urteil an der Stelle. |
+| **Punkte ansehen** | PBP rechnet die Punkte hier auf dem Rechner nach und zeigt, woher sie kommen („Woher die Punkte kommen“). |
+| **Bewerten mit Claude** (bzw. **Neu bewerten mit Claude**) | Legt den Prompt für Claude bereit: Anzeige und Profil lesen, Urteil an der Stelle speichern. |
+
+Der Detail-Dialog der Stelle trägt dieselben zwei Knöpfe, der Dialog
+„Woher die Punkte kommen“ den Claude-Weg in der Fußzeile. Das Menü „Für
+Claude kopieren“ schließt per Klick daneben oder Escape.
 
 ### Suche und „Filter (n)“
 

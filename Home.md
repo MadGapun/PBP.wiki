@@ -20,7 +20,7 @@
 |---|---|
 | [Dashboard](Tab-Dashboard) | Was ansteht, und der nächste Schritt |
 | [Profil und Suche & Bewertung](Tab-Profil) | Wer du bist — und was du suchst |
-| [Stellen](Tab-Stellen) | Treffer, Punkte, Detailbewertung, Aussortieren |
+| [Stellen](Tab-Stellen) | Treffer, Punkte, Bewerten mit Claude, Aussortieren |
 | [Bewerbungen](Tab-Bewerbungen) | Status, Timeline, Nachfassen, Rückgängig |
 | [Kontakte](Tab-Kontakte) | Ansprechpartner und Referenzen |
 | [Dokumente](Tab-Dokumente) | Lebenslauf, Zeugnisse, Mails — gelesen und zugeordnet |
