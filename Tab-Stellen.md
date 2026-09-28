@@ -5,6 +5,44 @@
 Der Stellen-Tab ist deine zentrale Uebersicht fuer alle gesammelten
 Stellenangebote — importiert, bewertet und organisiert.
 
+## Entfernung: gleitend, Luftlinie vorn, Fahrstrecke nur mit Haken (v1.7.140, #1036, #1037, #1090)
+
+- **Standort:** Ist kein eigener gesetzt, gilt der Wohnort aus dem
+  Profil. Die Entfernungen ziehen nach, sobald er da ist. Der Hinweis
+  „Standort fehlt“ kommt erst, wenn Stellen mit Ort eine Entfernung
+  brauchen.
+- **Nähe-Punkte gleitend bis zur Grenze:** je näher, desto mehr, bis zur
+  Grenze der Anstellungsform. Leer heißt Vorgabe, **0 heißt nur am
+  Wohnort oder remote** — die 0 bleibt 0. Profil und Filter nutzen
+  dieselben Formen und dieselben Vorgaben.
+- **Luftlinie ist die Hauptangabe.** Die echte Fahrstrecke gilt nur mit
+  dem Haken **„Echte Fahrstrecke und Fahrzeit verwenden (nur Auto)“**
+  und einem Routing-Schlüssel. Ohne Haken rechnet PBP überall mit der
+  Luftlinie. Wer vor v1.7.140 schon einen Schlüssel hatte, bekam den
+  Haken einmal gesetzt.
+
+## Aussortieren und Bearbeiten wirken wie über Claude (v1.7.140, #1095)
+
+Aussortieren im Dashboard zählt jetzt für die Statistik und den
+Lerneffekt wie über Claude; eine bearbeitete Stelle wird neu berechnet.
+
+## Anzeigentexte nach der Suche nachgeladen (v1.7.140, #1038)
+
+Stellen ohne Anzeigentext bekommen ihn nach der Suche im Hintergrund,
+höchstens 60 je Lauf und nur für Treffer, die den Filter passiert haben.
+
+## Liste abgleichen mit Claude (v1.7.140, #1112)
+
+Über der Stellenliste startet „Liste abgleichen“ den Prompt
+`stellen_abgleich`: Claude geht die neuen Stellen gegen dein Profil
+durch. `stellen_anzeigen(gefunden_seit=...)` begrenzt auf einen Zeitraum.
+
+## Belegt, geschätzt, unbekannt (v1.7.140, #954)
+
+Je Angabe einer Stelle hält PBP fest, ob sie belegt, geschätzt oder
+unbekannt ist, mit Methode und Zeitpunkt. Ein geschätzter Wert wirkt so
+nicht wie ein belegter.
+
 ## Eine Karte, eine Aussage (v1.7.134, G62)
 
 Jede Stellenkarte sagt oben **eine** Sache: wie gut die Stelle fachlich

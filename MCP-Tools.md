@@ -1,5 +1,16 @@
 # MCP-Tools — Die 261 Werkzeuge von PBP (Stand main nach v1.7.130; Stable v1.7.130: 248)
 
+## Neu in v1.7.140
+
+- `sicherung_anlegen`, `sicherungen_anzeigen` — Datensicherung (#1098)
+- `lernprotokoll_anzeigen`, `lerndaten_exportieren` — was PBP lernt (#792)
+- `dokument_dateien_uebersicht` — lesender Bericht über Dokument-Dateien,
+  Expertenmodus (#1099)
+- Prompt `stellen_abgleich` und `stellen_anzeigen(gefunden_seit=...)` (#1112)
+- `fahrstrecken_verwalten` schaltet die echte Fahrstrecke ein und aus (#1037)
+- `jobtitel_verwalten` und `bewerbung_event_datum_setzen` zeigen ihre IDs
+  und melden „nicht gefunden“ statt Erfolg
+
 ## Was ist MCP?
 
 Das **Model Context Protocol (MCP)** ist ein offener Standard, der es

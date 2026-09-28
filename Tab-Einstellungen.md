@@ -18,6 +18,49 @@ den Bewerbungsbericht (Arbeitsamt-Block, Tätigkeitsbericht) haben den
 Reiter **Bewerbungsbericht**. Die Suchbegriffe, Regler und Schwellen
 stehen nicht hier, sondern unter [Suche & Bewertung](Tab-Profil#suche--bewertung-v17136-g69).
 
+## Datensicherung und ein früherer Stand (v1.7.140, #1098)
+
+Unter **Einstellungen › Datenschutz › Daten & Sicherung** stehen alle
+Sicherungen mit Datum, Anlass und dem Vermerk, ob die Dokumente dabei
+sind.
+
+- **Wann gesichert wird:** täglich, vor dem Leeren eines Bereichs, vor
+  dem Zusammenführen zweier Stellen, vor einem Schema-Upgrade und auf
+  Knopfdruck („Jetzt sichern“). Jede Sicherung enthält die Datenbank und
+  die Dokumente (als ZIP).
+- **Wie lange sie bleiben:** alles aus den letzten 7 Tagen, dazu die
+  neueste Sicherung jeder der 4 Wochen davor. Reicht der Platz nicht,
+  sagt PBP das, statt die Platte zu füllen.
+- **Einen früheren Stand zurückholen:** Sicherung wählen, „Diesen Stand
+  wiederherstellen“, bestätigen. PBP sichert vorher den aktuellen Stand.
+  Dann **PBP und Claude Desktop ganz beenden** und neu starten; der Stand
+  wird beim Start eingespielt, bevor die Datenbank geöffnet wird. Läuft
+  Claude Desktop noch, wartet die Vormerkung bis zum nächsten Start.
+
+Über Claude: `sicherungen_anzeigen`, `sicherung_anlegen`.
+
+### DSGVO-Löschung: alles, was PBP angelegt hat (v1.7.140, #1097)
+
+„Alle Daten löschen (DSGVO)“ entfernt jetzt alles, was PBP im Datenordner
+anlegt — auch Sicherungen, Mails, Logs, WAL-Dateien und
+Browser-Sitzungen. Was PBP nicht angelegt hat, bleibt liegen und wird in
+der Rückmeldung genannt, ebenso Programmteile, wenn PBP selbst im
+Datenordner installiert ist. Was sich im Moment des Löschens nicht
+entfernen lässt, holt PBP beim nächsten Start nach.
+
+### Eine 0 bleibt 0 (v1.7.140, #1091)
+
+Eine eingetragene 0 wird nicht mehr still zu einem anderen Wert, etwa
+bei der Aufnahmeschwelle oder beim Nachfassen nach einem Interview
+(0 = aus).
+
+### Aussortieren nach der Suche nur mit Schalter (v1.7.140, #1092)
+
+Unter **Automatik** steht „Nach jeder Suche mit der lokalen KI
+aussortieren“, Vorgabe **aus**. Ist er an, beurteilt die KI nur Stellen
+mit Anzeigentext und setzt keinen festen Score; der Lauf-Hinweis nennt,
+wie viele aussortiert wurden, und den Weg zurück.
+
 ## 1. Quellen
 
 **Die erste Auswahl** (seit v1.7.133, B69): beim ersten Oeffnen waehlt

@@ -10,6 +10,16 @@ LinkedIn und XING (Cookie-basiert) sowie einige Workday-Tenants
 > (24h/48h/72h/168h). So weisst du wo der Chrome-Extension-Workaround
 > noch gebraucht wird.
 
+## Ein Startweg für die Jobsuche (v1.7.140, #1096, #1085)
+
+- Claude (`jobsuche_starten`), der Knopf im Dashboard und die Automatik
+  starten die Suche über denselben Weg: gleiche Quellen, Browser-Quellen,
+  Warnung bei Stellentypen ohne Quelle und derselbe Nachlauf.
+- Lange LinkedIn-Läufe werden nicht mehr nach 10 Minuten als Fehler
+  markiert; die Frist richtet sich nach den Quellen des Laufs.
+- Der LinkedIn-Anzeigentext kommt ohne Gehaltskasten und ohne
+  Ansprechperson.
+
 ## Eine Quelle abwaehlen — und ihre Stellen entfernen (v1.7.126, #1075)
 
 Wer eine Quelle abwaehlt, bekommt im Dashboard die Frage **"Auch

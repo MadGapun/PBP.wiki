@@ -8,6 +8,11 @@ Du hast PBP installiert und Claude Desktop ist bereit? Dann kann es losgehen. Di
 
 ---
 
+## Ersterfassung ohne Berufserfahrung (v1.7.140, #1108)
+
+Die Ersterfassung endet auch ohne Berufserfahrung oder Ausbildung, etwa
+beim Berufseinstieg. Der gespeicherte Fortschritt zählt mit.
+
 ## Voraussetzungen
 
 Bevor du loslegst, stelle sicher:

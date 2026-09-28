@@ -6,6 +6,13 @@ Zentrale Verwaltung aller Personen rund um deine Bewerbungen — Recruiter,
 Hiring Manager, Inhouse-Empfehler, HR. Mit Rollen, farbigen Kategorien und
 Verknuepfung zu Bewerbungen, Stellen und Terminen (#563, #606, #607).
 
+## Kategorien und Übernahme (v1.7.140, #1109, #1110)
+
+- Eine Kategorie umbenennen behält ihren Schlüssel und damit ihre
+  Kontakte.
+- Die Übernahme von Kontakten aus Bewerbungen legt keine Dubletten an,
+  und ein abgelehnter Vorschlag kommt nicht wieder.
+
 ## Kontakt-Card
 
 Pro Kontakt siehst du:

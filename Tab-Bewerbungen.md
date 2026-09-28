@@ -5,6 +5,18 @@
 Zentrale Verwaltung deiner Bewerbungen. Lifecycle, Follow-ups,
 Anhaenge — alles an einem Ort.
 
+## Ein Weg für Dashboard und Claude (v1.7.140, #1094, #1100, #1103)
+
+- **Anlegen und Status ändern** laufen im Dashboard durch dieselben Regeln
+  wie über Claude: Bewerbungsdatum, Aussortieren der Stelle,
+  Nachfass-Erinnerung und veraltete Dokumente.
+- **Löschen räumt alle Bezüge ab:** Stellen-Verknüpfungen, Kontakte,
+  Kosten und Dokumentversionen. Recherchen zur Firma bleiben und
+  verlieren nur die Verknüpfung.
+- **`arbeitgeber_ausgefallen`** gilt überall als abgeschlossen —
+  Kopfzeile, Mail- und Dokumentzuordnung, Auswertung. Der Hinweis
+  „Seit N Tagen keine Aktivität“ nimmt das jüngste Datum.
+
 ## Rückweg und Löschen (v1.7.136, G67)
 
 - **Status ändern** speichert sofort; der Hinweis unten bietet

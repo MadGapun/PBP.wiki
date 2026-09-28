@@ -5,6 +5,14 @@
 Verwaltung aller bewerbungsrelevanten Dokumente. Mit lokaler AI laeuft
 viel Arbeit von alleine.
 
+## Dateien gehören genau einem Eintrag (v1.7.140, #1099, #1101)
+
+- PBP löscht nur Dateien in seinem Datenordner, auf die kein anderer
+  Eintrag zeigt. Dein Original außerhalb von PBP oder die Datei eines
+  anderen Dokuments bleibt liegen, und PBP nennt den Grund.
+- Exportnamen sind dateisicher (Sonderzeichen im Firmennamen brechen
+  nichts mehr), und ein zweiter Export überschreibt den ersten nicht.
+
 ## Welche Formate gelesen werden (v1.7.35, #833)
 
 PBP liest den Text aus:

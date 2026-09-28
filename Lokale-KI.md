@@ -5,6 +5,16 @@ auf deinem Rechner, kostenlos) und **Claude Desktop** (Anthropic-API,
 Token-basiert). Diese Seite erklaert wie sie zusammenspielen und wie
 du steuerst, was wo passiert.
 
+## Was PBP lernt, nachlesbar (v1.7.140, #792, #1107)
+
+Unter **Einstellungen › Lokale KI** zeigt PBP, aus welchen Quellen es
+lernt (mit ausdrücklichem „nein“ für das, was nicht einfließt), ein
+Protokoll je Lernlauf (mit Grund, wenn nichts gelernt wurde) und einen
+Export der Lerndaten als ZIP. „Lernen aus“ hält jetzt jeder Lauf ein,
+und ein Lauf startet nicht doppelt.
+
+Über Claude: `lernprotokoll_anzeigen`, `lerndaten_exportieren`.
+
 ## Die zwei Schichten
 
 ### Lokale AI (Ollama)

@@ -11,6 +11,26 @@ Kontaktdaten.
 
 ## Haeufige Fragen
 
+### Wie hole ich einen früheren Stand zurück? (v1.7.140)
+
+Einstellungen › Datenschutz › Daten & Sicherung: Sicherung wählen,
+„Diesen Stand wiederherstellen“, bestätigen. Dann PBP **und** Claude
+Desktop ganz beenden und neu starten — der Stand wird beim Start
+eingespielt. Details: [Tab-Einstellungen](Tab-Einstellungen).
+
+### Die Fahrzeit ist viel zu kurz oder fehlt (v1.7.140)
+
+Die echte Fahrstrecke gilt nur mit dem Haken „Echte Fahrstrecke und
+Fahrzeit verwenden (nur Auto)“ und einem Routing-Schlüssel, und nur fürs
+Auto. Ohne Haken zeigt PBP die Luftlinie. Siehe
+[Tab-Stellen](Tab-Stellen).
+
+### Stellen ohne Anzeigentext (v1.7.140)
+
+PBP lädt fehlende Anzeigentexte nach der Suche im Hintergrund nach
+(höchstens 60 je Lauf). Bis dahin beurteilt die lokale KI solche Stellen
+nicht.
+
 ### Brauche ich ueberhaupt eine KI?
 
 **Nein!** PBP ist ein eigenstaendiges Verwaltungstool, das auch komplett ohne KI funktioniert. Ohne Claude kannst du:

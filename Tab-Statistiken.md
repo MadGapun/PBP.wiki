@@ -5,6 +5,13 @@
 Visualisiert deinen Bewerbungsprozess mit interaktiven Charts und
 liefert den vollstaendigen **Bewerbungsbericht** als PDF/XLSX.
 
+## Trends und Bericht (v1.7.140, #1104, #1111)
+
+- **Branchen-Trends** zählen Anzeigen (nicht Vorkommen) mit Wortgrenzen;
+  Aufwand und Termin-Export gelten je Profil.
+- **Bewerbungsbericht:** Dashboard und Claude nutzen einen Weg — mit
+  Tätigkeitsbericht-Modus und Beginn der PBP-Nutzung auf beiden.
+
 ## Charts (Chart.js, interaktiv)
 
 - **Bewerbungs-Funnel** — beworben → eingangsbest. → interview → angenommen

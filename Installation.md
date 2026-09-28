@@ -4,6 +4,12 @@ PBP laesst sich auf **Windows**, **macOS** und **Linux** installieren. Auf Windo
 
 ---
 
+## Python 3.11 auf macOS und Linux (v1.7.140)
+
+Bis v1.7.139 startete das Dashboard unter Python 3.11 nicht, obwohl
+3.11 als Mindestversion gilt. Ab v1.7.140 läuft es; die CI prüft das mit
+echtem Python 3.11.
+
 ## Inhaltsverzeichnis
 
 - [Windows (Empfohlen)](#windows-empfohlen)

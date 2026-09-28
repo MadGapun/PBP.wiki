@@ -5,6 +5,15 @@
 Termin-Uebersicht fuer alle Bewerbungs-Aktivitaeten. Interviews,
 Nachfass-Erinnerungen, Follow-ups — alles auf einer Achse.
 
+## Termine in einer Form (v1.7.140, #1102)
+
+Termine werden als Ortszeit gespeichert; Leerzeichen- und deutsche
+Schreibweise werden umgewandelt, ein reines Datum ist ganztägig.
+Heutige Termine erscheinen unter „kommende Termine“. Der Kalenderexport
+schreibt Zeiten mit Zeitzone richtig, und Einzel- wie Gesamtexport
+maskieren Sonderzeichen gleich. Eine unlesbare Terminzeit in einer Mail
+kostet nur diesen Termin.
+
 ## Termin-Typen
 
 - **Interview** — Erst-/Zweitgespraech aus dem Bewerbungs-Lifecycle

@@ -7,6 +7,13 @@ was hier steht** — welche Bereiche erscheinen, in welcher Reihenfolge
 und ob offen oder eingeklappt. Voreinstellung sind **Offen** (was zu
 tun ist) und **Schnellzugriff**.
 
+## Nur das aktive Profil (v1.7.140, #1106)
+
+Heatmap, Rückschau, Suche, Datenauskunft, Stil-Auswertung,
+Schwellen-Regler und weitere Stellen zeigen nur noch Daten des aktiven
+Profils. Heatmap und Rückschau fragten dazu Spalten ab, die es nicht
+gab, und blieben still leer.
+
 ## Heller Modus und Bedienung ohne Maus (v1.7.137, G71)
 
 - **Lesbar in beiden Modi.** Jede Farbvoreinstellung erreicht für Lesetext
