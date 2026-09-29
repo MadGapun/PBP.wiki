@@ -11,6 +11,11 @@ Kontaktdaten.
 
 ## Haeufige Fragen
 
+### Die Jobsuche steht dauerhaft auf „läuft (100 %)“ (v1.7.141)
+
+Auf v1.7.141 aktualisieren und eine neue Suche starten — der alte Lauf gilt
+dann als abgebrochen. Details: [Jobportale](Jobportale).
+
 ### Wie hole ich einen früheren Stand zurück? (v1.7.140)
 
 Einstellungen › Datenschutz › Daten & Sicherung: Sicherung wählen,

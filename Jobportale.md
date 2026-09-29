@@ -10,6 +10,20 @@ LinkedIn und XING (Cookie-basiert) sowie einige Workday-Tenants
 > (24h/48h/72h/168h). So weisst du wo der Chrome-Extension-Workaround
 > noch gebraucht wird.
 
+## Wenn die Suche auf „läuft“ stehen bleibt (v1.7.141, #1118)
+
+Ein Suchlauf, der länger als sein Zeitlimit keine Rückmeldung gibt und
+nicht mehr arbeitet, gilt als abgebrochen: beim Start der nächsten Suche,
+in der Laufanzeige des Dashboards, beim Neustart und bei
+`jobsuche_status`. Er wird mit Grund abgeschlossen und blockiert keinen
+neuen Start. Ein langer LinkedIn-Lauf meldet sich bis zu 20 Minuten nicht
+und gilt so lange nicht als tot.
+
+Bis v1.7.141 konnte ein toter Lauf jede weitere Suche verhindern. Beim
+ersten Start nach dem Update auf v1.7.140 hielt die Entfernungs-Nachrechnung
+die Datenbank lange gesperrt. Sie fragt jetzt erst alle Orte ab, speichert
+danach kurz und wartet, bis eine laufende Suche fertig ist.
+
 ## Ein Startweg für die Jobsuche (v1.7.140, #1096, #1085)
 
 - Claude (`jobsuche_starten`), der Knopf im Dashboard und die Automatik
