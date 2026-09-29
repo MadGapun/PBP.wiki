@@ -375,13 +375,49 @@ Newsletter-Ingest die Quelle.
 **Was PBP aus der Mail liest** (ab v1.8, siehe unten): Titel, Firma,
 Ort, das **Ursprungsportal** ("ueber XING") und das
 Veroeffentlichungsdatum. Das Datum ist wichtig — ein Alert liefert auch
-Monate alte Anzeigen, die sonst taufrisch aussaehen. Eine URL kommt
-nicht mit: in der Mail zeigt jeder Link auf einen Google-Redirect.
+Monate alte Anzeigen, die sonst taufrisch aussaehen. Eine Stellen-URL
+kommt nicht mit: in der Mail zeigt jeder Link auf eine Google-Suche, die
+oft nur die Trefferliste oeffnet. Diesen **Google-Link** traegt die
+Stelle deshalb nur im Vermerk, mit genau diesem Hinweis.
 
-Die Erkennung laeuft ueber Absender **und** Betreff. Googles
-Kontowarnungen und Zahlungsmails kommen von derselben Domain und sind
-ausdruecklich ausgenommen — ein Muster auf `google.com` allein wuerde
-sie als Stellen-Newsletter lesen.
+Die Erkennung laeuft ueber Absender **und** Betreff — in der Mehrzahl
+("10 neue Jobs fuer ...") wie in der Einzahl ("1 neuer Job fuer ...").
+Googles Kontowarnungen und Zahlungsmails kommen von derselben Domain und
+sind ausdruecklich ausgenommen — ein Muster auf `google.com` allein
+wuerde sie als Stellen-Newsletter lesen.
+
+**Nachbesserung #1120 (29.09.2026, Branch, kommt mit der naechsten
+Beta):** Die erste Fassung war nach einer Beschreibung gebaut und las
+aus neun echten Alert-Mails keinen einzigen Treffer — sechs wurden
+wegen der Einzahl im Betreff nicht erkannt, und der echte Textteil hat
+Leerzeilen, weiche Zeilenumbrueche im Titel und Symbol-Woerter vor Datum
+und Vertragsart. Jetzt liest PBP zuerst den HTML-Teil der Mail (jedes
+Feld steht dort getrennt, und nur dort haengt der Link an der Karte)
+und faellt auf den Textteil zurueck. Gemessen an denselben neun Mails:
+alle erkannt, alle 25 Treffer gelesen, HTML und Text in jedem Feld
+gleich. Orte mit Postleitzahl oder Strassenadresse werden auf die Stadt
+gekuerzt.
+
+### Weiterverbreiter: Kopien statt Anzeigen (#1120)
+
+Manche Seiten, ueber die Google einen Treffer meldet, spiegeln nur
+fremde Anzeigen — ohne Auftrag des Arbeitgebers und ohne eigene
+Inhalte. Ein Treffer ueber so eine Seite bekommt den Vermerk
+**"Weiterverbreiter ... Original beim Arbeitgeber suchen (Firma)"**:
+
+- Das Datum auf der Karte ist das Kopierdatum. PBP speichert es nicht
+  als Veroeffentlichungsdatum; das bleibt **unbekannt**.
+- Titel und Ort koennen vom Original abweichen. Im ersten gemessenen
+  Fall nannte die Kopie die Nachbarstadt statt des Arbeitsorts und
+  haengte "Job in <Ort> <Seite>" an den Titel (das entfernt PBP).
+- Naechster Schritt: die Stelle auf der Karriereseite des Arbeitgebers
+  suchen und von dort uebernehmen.
+
+Die Liste steht an einer Stelle im Code (`services/weiterverbreiter.py`),
+je Eintrag mit Beleg. Aufgenommen wird nur, was gemessen ist — ein
+falscher Eintrag nimmt einer echten Anzeige ihr Datum. Derzeit:
+**Move Collective Jobs**. Die Browser-Auswertung der Google-Seite
+(`google_jobs_url`) nennt dieselbe Liste.
 
 > **Nur in der 1.8-Linie.** Der Newsletter-Ingest ist ein
 > 1.8-Feature; in 1.7 gibt es ihn nicht. Auf einer 1.7-Installation
