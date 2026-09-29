@@ -416,8 +416,23 @@ Inhalte. Ein Treffer ueber so eine Seite bekommt den Vermerk
 Die Liste steht an einer Stelle im Code (`services/weiterverbreiter.py`),
 je Eintrag mit Beleg. Aufgenommen wird nur, was gemessen ist — ein
 falscher Eintrag nimmt einer echten Anzeige ihr Datum. Derzeit:
-**Move Collective Jobs**. Die Browser-Auswertung der Google-Seite
-(`google_jobs_url`) nennt dieselbe Liste.
+
+| Seite | Beleg (29.09.2026) |
+|---|---|
+| **Move Collective Jobs** | britische Seite, spiegelt Anzeigen aus Grossbritannien, den USA und Deutschland ohne eigene Inhalte; Anzeigen von 2024 noch online |
+| **LilyLifestyle Jobs** | nennt sich selbst Teil des JobBoard.com-Netzes und zeigt darueber fremde Stellen an |
+
+Beide laufen auf derselben Miet-Software fuer Jobboersen (JobBoard.com)
+und haengen dasselbe Anhaengsel an den Titel. **Eine Schnittstelle (API)
+oder einen Feed bieten beide nicht**, nur E-Mail-Alerts — und selbst
+eine API wuerde nur Kopien liefern. Als eigene PBP-Quelle kommen sie
+deshalb nicht in Frage.
+
+Noch nicht auf der Liste, weil nicht belegt: *German Careers* (gleiches
+Titel-Anhaengsel, die Seite selbst ist nicht auffindbar). Die Browser-
+Auswertung der Google-Seite (`google_jobs_url`) nennt dieselbe Liste.
+Dass du die Liste kuenftig selbst im Dashboard pflegen kannst, ist als
+#1125 geplant.
 
 > **Nur in der 1.8-Linie.** Der Newsletter-Ingest ist ein
 > 1.8-Feature; in 1.7 gibt es ihn nicht. Auf einer 1.7-Installation

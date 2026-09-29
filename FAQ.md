@@ -465,6 +465,33 @@ stellenbeschreibung_nachladen('<hash>')
 zieht die Beschreibung nach und der Score wird neu berechnet. Siehe
 [Stellen-Qualitaet](Stellen-Qualitaet) fuer den Vollzyklus.
 
+### Bei einer Stelle steht „Weiterverbreiter“ — was heisst das? (#1120)
+
+**Kurz:** Die Stelle kam ueber eine Seite herein, die Anzeigen anderer
+nur **kopiert**. Die Anzeige selbst gibt es meist wirklich — aber beim
+Arbeitgeber, nicht auf dieser Seite.
+
+**Was du tun solltest:** Such die Stelle auf der Karriereseite der Firma
+(der Firmenname steht im Vermerk in Klammern) und bewirb dich dort. Sag
+Claude einfach: *„Such mir das Original zu dieser Stelle beim
+Arbeitgeber.“*
+
+**Warum PBP das so deutlich sagt:**
+
+- **Das Datum stimmt nicht.** Auf der Kopie steht der Tag, an dem sie
+  kopiert wurde. Im ersten Fall lief die echte Anzeige schon seit Juni,
+  die Kopie sah aus wie von gestern. PBP zeigt das Datum deshalb als
+  *unbekannt*.
+- **Ort und Titel koennen falsch sein.** Die Kopie nannte die
+  Nachbarstadt statt des Arbeitsorts und formulierte den Titel um.
+- **Vielleicht hast du dich schon beworben.** Genau das war im ersten
+  Fall so: die Kopie kam als „neu“, die Bewerbung auf das Original lief
+  schon drei Wochen. Ein Blick auf die Firma in PBP klaert das.
+
+Welche Seiten als Kopier-Seiten gelten und warum, steht auf
+[Jobportale](Jobportale#weiterverbreiter-kopien-statt-anzeigen-1120).
+Eine Seite kommt nur auf die Liste, wenn es dafuer einen Beleg gibt.
+
 ### #646 — `stellen_bulk_bewerten` / `stellen_auto_aussortieren` haengen 4 Minuten
 
 **Symptom (vor beta.74):** Aufruf von `stellen_bulk_bewerten` oder
