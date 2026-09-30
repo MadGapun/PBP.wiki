@@ -1148,3 +1148,40 @@ neuen Ansprechpartnern oder geaenderten Anforderungen.
 
 Eine ANDERE Stelle bei derselben Firma bleibt wie bisher ohne Hinweis.
 
+## „Schon beworben?“ — der Hinweis an der Stelle (v1.7.143, #1126, #1117)
+
+Bei jeder neuen Stelle fragst du dich zuerst: *Habe ich mich da schon
+beworben?* PBP beantwortet das jetzt **direkt an der Stelle** — in der
+Liste und im Detail, ohne dass du Claude fragen musst. Bis v1.7.142 kam
+dieser Hinweis nur in der Antwort von Claude an; wer PBP nur im Dashboard
+nutzte, sah ihn nie.
+
+**Was du siehst:** ein Streifen unter den Abzeichen der Karte, mit dem
+nächsten Schritt daneben: **Zur Bewerbung** öffnet sie.
+
+| Streifen | Bedeutung | Was du tun solltest |
+|---|---|---|
+| **Schon beworben am 07.09.2026 — die Bewerbung läuft noch** (gelb) | Dieselbe Anzeige: die Adresse (URL) stimmt mit einer Bewerbung überein. | Nicht noch einmal bewerben. Bei der laufenden Bewerbung nachfassen. |
+| **Schon beworben? Bewerbung vom 07.09.2026 — läuft noch** (gelb) | Firma und Titel passen zu einer laufenden Bewerbung, die Adresse ist eine andere — oft eine Kopie der Anzeige auf einem anderen Portal. | Kurz vergleichen. Ist es dieselbe Stelle: nicht noch einmal bewerben. |
+| **Schon beworben am 12.05.2026 — Abgelehnt** (grau) | Auf diese Anzeige gab es eine Bewerbung, sie ist abgeschlossen. Im Detail steht der dokumentierte Absagegrund, wenn es einen gibt. | Eine Neuausschreibung kann eine zweite Chance sein — aber nur, wenn sich seit dem Grund etwas geändert hat. |
+| **Schon beworben? Läuft über &lt;Vermittler&gt;** (gelb) | Eine laufende Bewerbung über einen Vermittler nennt diese Firma als Endkunden. | Prüfen, ob es dieselbe Stelle ist — sonst bewirbst du dich am Vermittler vorbei ein zweites Mal beim selben Arbeitgeber. |
+
+**Woran PBP das erkennt:** zuerst an der Anzeigen-Adresse — gleiche Adresse
+heißt dieselbe Anzeige, auch wenn Titel und Firmenschreibweise abweichen.
+Dann an Firma und Titel; dabei stören Rechtsform, Landesgesellschaft und
+Akzente im Firmennamen nicht („Société Beispiel“ und „Societe Beispiel
+Deutschland GmbH“ sind dieselbe Firma). Eine Suchergebnisseite gilt nie
+als Beleg, weil dort viele verschiedene Stellen dieselbe Adresse haben.
+Beim Vermittler zählt das Feld **Endkunde** der Bewerbung — trage ihn dort
+ein, wenn du dich über einen Vermittler beworben hast.
+
+**Was PBP nicht tut:** Es ändert nichts. Die Stelle bleibt in der Liste,
+nichts wird aussortiert; der Hinweis ist eine Auskunft, keine Entscheidung.
+Auch der Suchlauf sortiert eine Stelle, die einer früheren Bewerbung
+entspricht, nicht automatisch aus — sie wird gezeigt und markiert.
+
+**Von Hand angelegte Stellen:** Legst du eine Stelle an, deren Adresse zu
+einer abgelehnten Bewerbung gehört, bekommst du denselben Hinweis samt
+Bewerbungs-ID, Datum und Absagegrund. Bis v1.7.142 kam er nur bei ähnlichem
+Titel und ähnlicher Firma — eine zeichengleiche Adresse blieb ohne Hinweis
+(#1117).

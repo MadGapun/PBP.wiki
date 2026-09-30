@@ -107,6 +107,19 @@ Zwei idempotente Reparatur-Tools. Beide laufen per Default als **Vorschau**
     moeglichen Repost unter neuem Titel (`repost_verdacht`) und eine
     laufende Vermittler-Bewerbung beim selben Endkunden
     (`vermittler_bewerbung`). Beides blockt nicht.
+  - **v1.7.143 (#1126, #1117):** die Antwort auf „schon beworben?“ kommt
+    aus EINER Funktion (`services/bewerbungs_hinweis.py`) und steht in
+    `stellen_anzeigen`, `fit_analyse`, `firma_kontext` und im Dashboard
+    (`GET /api/jobs`, `GET /api/jobs/{hash}`) unter denselben Feldern:
+    `repost_warnung` (ein Satz) und `repost_details` (`art` =
+    `wiederholung` oder `vermittler`, `laeuft`, `sicher`, `kurz`,
+    `bewerbung_id`, `bewerbung_id_voll`, `beworben_am`, `status`,
+    `match_grund`, bei abgeschlossenen ggf. `ablehnungsgrund`).
+    `laeuft: true` heißt: die Bewerbung ist noch offen — der Satz lautet
+    dann „nicht noch einmal bewerben“ statt einer Frage nach dem
+    Absagegrund. `stelle_manuell_anlegen` übergibt jetzt die URL: eine
+    zeichengleiche Adresse zu einer abgelehnten Bewerbung meldet
+    `wiedergaenger_bewerbung` (`match_grund: url_match`).
 - `stellen_entfernen_nach_quelle` — **v1.7.126 (#1075):** Stellen einer
   abgewaehlten Quelle endgueltig loeschen, Vorschau als Vorgabe.
 - `stelle_bewerten` (Score), `stellen_bulk_bewerten`

@@ -234,6 +234,8 @@ Klammern vor jedem Eintrag der Profil-Zusammenfassung. Also: aktualisieren.
 
 Issues, Kommentare und Release-Notizen auf GitHub sind oeffentlich. Ein Bericht, der eine Firma aus deiner Bewerbungshistorie oder den Namen einer Ansprechpartnerin nennt, veroeffentlicht Daten Dritter. Deshalb laeuft jeder ausgehende Text vorher durch `issue_text_pruefen` (Namen aus deinem Bestand) und durch den PII-Pruefer im Repository (Mailadressen, Telefonnummern, bekannte Firmen). Wird etwas gefunden, schlaegt PBP einen Platzhalter vor.
 
+**Ein Ortsname allein gilt als unsicher (v1.7.143, #1124).** Steht im Bestand eine Stadt als „Firma“ (etwa ein oeffentlicher Arbeitgeber), meldet PBP sie zwar, aber als *unsicher*: In einem Bericht steht die Stadt fast immer als Ort („PLM <Stadt>“), nicht als Firma. Der Text gilt dann als veroeffentlichbar, und beim Anonymisieren wird die Stadt nicht ersetzt, sondern dir zur Entscheidung vorgelegt. Eine Firma mit Ort im Namen („<Stadt> Beispielwerk GmbH“) bleibt ein sicherer Fund.
+
 Nicht gemeldet werden (#1078):
 
 - **Quellennamen, wenn erkennbar von der Quelle die Rede ist** — in einer Aufzaehlung mit anderen Quellen ("GULP, freelance.de und ..."), nach einem Wort wie "Quelle" oder "Portal", oder als technischer Begriff ("...-Kappung", "...-Adapter"). Steht in der Naehe etwas von Bewerbung, Interview, Absage oder Recruiterin, bleibt der Name ein Fund: dann ist er Teil deiner Bewerbungshistorie. Jedes Vorkommen wird einzeln bewertet.
@@ -510,11 +512,42 @@ Arbeitgeber.“*
   Nachbarstadt statt des Arbeitsorts und formulierte den Titel um.
 - **Vielleicht hast du dich schon beworben.** Genau das war im ersten
   Fall so: die Kopie kam als „neu“, die Bewerbung auf das Original lief
-  schon drei Wochen. Ein Blick auf die Firma in PBP klaert das.
+  schon drei Wochen. Seit v1.7.143 sagt PBP das direkt an der Stelle
+  (siehe „Schon beworben?“ weiter unten).
 
 Welche Seiten als Kopier-Seiten gelten und warum, steht auf
 [Jobportale](Jobportale#weiterverbreiter-kopien-statt-anzeigen-1120).
 Eine Seite kommt nur auf die Liste, wenn es dafuer einen Beleg gibt.
+
+### An einer Stelle steht „Schon beworben?“ — was heißt das? (v1.7.143, #1126)
+
+PBP vergleicht jede Stelle mit deinen Bewerbungen und sagt es **direkt an
+der Stelle**, in der Liste und im Detail. Du musst dafür nicht Claude
+fragen.
+
+- **„Schon beworben … — die Bewerbung läuft noch“ (gelb):** Auf diese
+  Anzeige oder eine Kopie davon hast du dich beworben, und die Bewerbung
+  ist noch offen. Nicht noch einmal bewerben — **Zur Bewerbung** bringt
+  dich dorthin, dort kannst du nachfassen.
+- **Mit Fragezeichen („Schon beworben? Bewerbung vom …“):** Firma und
+  Titel passen, die Adresse ist eine andere. Das ist oft dieselbe Anzeige
+  auf einem anderen Portal. PBP weiß es nicht sicher — schau kurz nach.
+- **„… — Abgelehnt“ (grau):** Die Bewerbung ist abgeschlossen. Eine
+  Neuausschreibung kann eine zweite Chance sein, aber nur, wenn sich seit
+  dem Absagegrund etwas geändert hat. Der Grund steht im Detail der
+  Stelle, wenn er dokumentiert ist.
+- **„Läuft über &lt;Vermittler&gt;“:** Eine laufende Bewerbung über einen
+  Vermittler nennt diese Firma als Endkunden. Prüfen, ob es dieselbe
+  Stelle ist.
+
+**PBP ändert dabei nichts.** Die Stelle bleibt in der Liste, nichts wird
+aussortiert.
+
+**Es steht nichts da, obwohl ich mich beworben habe?** Dann kennt PBP die
+Bewerbung nicht unter dieser Firma oder Adresse. Hast du dich über einen
+Vermittler beworben, trage bei der Bewerbung das Feld **Endkunde** ein —
+dann findet PBP sie. Mehr dazu unter
+[Stellen](Tab-Stellen#schon-beworben--der-hinweis-an-der-stelle-v17143-1126-1117).
 
 ### #646 — `stellen_bulk_bewerten` / `stellen_auto_aussortieren` haengen 4 Minuten
 
