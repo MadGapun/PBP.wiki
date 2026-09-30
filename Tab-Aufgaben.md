@@ -80,6 +80,76 @@ läuft bereits ein Gespräch oder steht ein Termin, ist eine
 Routine-Nachfrage gegenstandslos. Sie wird nicht gelöscht — die Historie
 bleibt.
 
+### Wenn du mit der Firma gesprochen hast, fragt PBP nicht mehr nach (v1.7.142, #1123)
+
+Wer heute mit dem Arbeitgeber gesprochen hat und das PBP meldet, muss
+morgen nicht nach dem Sachstand fragen. Bis v1.7.141 stand die
+Erinnerung trotzdem weiter da — als „überfällig“ und im roten Zähler.
+Jetzt erledigt sie sich **sofort**, sobald du einen dieser Kontakte
+meldest:
+
+- der **Status** wechselt, weil die Firma geantwortet hat
+  (Eingangsbestätigung, Interview, Zweitgespräch, Angebot),
+- ein **Termin** wird vereinbart oder verschoben,
+- du legst eine **Gesprächsnotiz** an (Telefonat, Rückmeldung),
+- eine **E-Mail** wird der Bewerbung zugeordnet.
+
+Die Erinnerung wird nicht gelöscht, sondern auf `hinfällig` gesetzt; an
+der Bewerbung steht ein Verlaufseintrag „Nachfrage erledigt (…)“.
+
+Zwei Grenzen, die dabei gelten:
+
+- **Was du selbst danach einplanst, bleibt.** Wer nach dem Gespräch
+  bewusst „in zwei Wochen nachfragen“ einplant, behält genau diese
+  Erinnerung.
+- **Nur Nachfragen.** Eine Danke-Mail oder eine Interview-Erinnerung ist
+  keine Nachfrage nach dem Sachstand und bleibt stehen.
+
+Die Wartezeit beginnt danach von vorn: Bleibt die Bewerbung im Stand
+„beworben“ oder „Eingangsbestätigung“, plant PBP die nächste Nachfrage
+frühestens 7 Tage nach dem letzten Kontakt (Einstellung
+`followup_default_days`; das geschieht bei geöffnetem Dashboard). Nach
+einem abgeschlossenen Interview gilt die eigene Nachfrage nach dem
+Gesprächsergebnis.
+
+### Verschobener Termin: die Vorbereitung zieht mit (v1.7.142, #1123)
+
+Verschiebt die Firma ein Interview, passt PBP die Aufgabe „Interview
+vorbereiten“ an — im Dashboard und über Claude gleich:
+
+- Gibt es **genau eine** offene Vorbereitung zur Bewerbung, wandert ihre
+  Fälligkeit um dieselbe Zahl Tage mit. Sie steht dann nicht mehr als
+  „überfällig“ da, obwohl der Termin noch eine Woche entfernt ist.
+- An die Beschreibung kommt eine Zeile „Termin verschoben von … auf …“.
+  **Titel und Beschreibung schreibt PBP nicht um** — das ist dein Text.
+  Nennt der Titel noch das alte Datum, sagt PBP es dir.
+- Gibt es **mehrere** Vorbereitungen, rät PBP nicht, sondern nennt sie
+  dir zur Prüfung.
+- Wird ein Termin **abgesagt oder gelöscht**, schlägt PBP vor, die
+  Vorbereitung auf „hinfällig“ zu setzen. Es macht das nicht allein.
+
+Die Diagnose (`pbp_diagnose`) meldet außerdem Vorbereitungen, deren Titel
+ein Datum nennt, das zu keinem kommenden Termin mehr passt.
+
+### Lange Titel schieben die Knöpfe nicht mehr aus dem Fenster (v1.7.142, #1122)
+
+Bei langen Titeln und Beschreibungen ohne Umbruchstelle (E-Mail-Adressen,
+Kennungen) wurde die Aufgabenliste breiter als das Fenster. Die Knöpfe
+rechts (Verschieben, Hinfällig, Kopieren) lagen außerhalb, und ein
+Scrollbalken war nicht zu sehen. Jetzt bleibt die Zeile im Fenster, der
+Titel wird gekürzt (ganz zu sehen im Detail, Klick auf die Zeile) und die
+Beschreibung bricht um.
+
+Zwei Kleinigkeiten aus demselben Fund:
+
+- **`&amp;` im Titel** („PLM Dokumentenmanager &amp; Prozessmanager“)
+  wird zu „&“ — bei neuen Bewerbungen sofort, im Bestand einmalig beim
+  nächsten Start.
+- **Nachfass-Texte sind sendefertig.** Ein Text wie „ich habe mich am
+  {applied_at} …“ enthielt den Platzhalter wörtlich. Jetzt steht dort
+  das Datum deiner Bewerbung und der Name des Ansprechpartners; fehlt
+  einer, fällt die Wendung weg statt eine Lücke zu lassen.
+
 ## Über den Chat
 
 | Was | Aufruf |

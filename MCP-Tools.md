@@ -223,6 +223,16 @@ REST-Pendant: `GET/POST /api/applications/{id}/tasks`,
     Pflicht + Ausschluss (hart) + **Minus (weich)**. Siehe
     [Suchkriterien](Suchkriterien).
 - `suchprofil_aktualisieren`, `suchprofil_lesen`, `suchprofile_auflisten`
+- **Standardgründe (v1.7.142, #1115):** Es gibt fünfzehn, darunter
+  `falsches_system` (Fachgebiet stimmt, Plattform nicht) und
+  `falsche_branche` (Rolle stimmt, Branche nicht). Die Liste steht im
+  Code an EINER Stelle; die Beschreibung von `stelle_einordnen` und die
+  Schreibweisen-Prüfung folgen ihr. Bis v1.7.141 kannte Claude die
+  letzten zwei nicht und konnte sie nicht wählen. Ein eigener Grund, der
+  nur anders geschrieben ist (`falsches system`), wird beim Start in den
+  Standardgrund **zusammengeführt** — Stellen und Zähler wandern mit.
+  `ablehnungsgruende_vereinheitlichen` ist ein Wartungswerkzeug und nur
+  im Expertenmodus sichtbar.
 - `ablehnungsgruende_anzeigen`, `ablehnungsgrund_anlegen`,
   `ablehnungsgrund_umbenennen`, `ablehnungsgrund_aktivieren_setzen`
   (Editor, #663) — plus `ablehnungsgrund_loeschen` mit

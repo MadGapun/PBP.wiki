@@ -35,6 +35,13 @@ Im Kalender erscheint der Nachfass dann als faelliger Termin. Du kannst:
 
 - **Erledigt** abhaken (Nachfass-Mail gesendet)
 - **Verschieben** auf einen anderen Tag
+
+**Termin verschoben — was passiert mit meinen Aufgaben?** (ab v1.7.142,
+#1123) Die Vorbereitung zum Termin zieht mit, und eine offene
+Routine-Nachfrage erledigt sich, weil die Firma ja geantwortet hat.
+Bei mehreren Vorbereitungen fragt PBP nach, statt zu raten; bei einer
+Absage schlägt es „hinfällig“ vor. Genaueres im
+[Aufgaben-Tab](Tab-Aufgaben#verschobener-termin-die-vorbereitung-zieht-mit-v17142-1123).
 - **Hinfaellig** markieren (Antwort kam doch)
 
 ## ICS-Export

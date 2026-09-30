@@ -465,6 +465,30 @@ stellenbeschreibung_nachladen('<hash>')
 zieht die Beschreibung nach und der Score wird neu berechnet. Siehe
 [Stellen-Qualitaet](Stellen-Qualitaet) fuer den Vollzyklus.
 
+### Ich habe mit der Firma gesprochen — warum ist die Nachfrage weg? (v1.7.142, #1123)
+
+**Weil sie sich erledigt hat.** Wer heute mit dem Arbeitgeber spricht und
+das PBP meldet, muss morgen nicht nach dem Sachstand fragen. Als
+„gemeldet“ zählt: ein neuer Status (Firma hat geantwortet, Interview,
+Angebot), ein vereinbarter oder verschobener Termin, eine
+Gesprächsnotiz oder eine zugeordnete E-Mail. Die Erinnerung ist dann
+auf „hinfällig“ gesetzt, nicht gelöscht, und an der Bewerbung steht ein
+Eintrag „Nachfrage erledigt“.
+
+**Wenn du trotzdem nachfragen willst:** plane die Nachfrage neu
+(*„Erinnere mich in zwei Wochen, bei der Firma nachzufragen“*). Was du
+NACH dem Gespräch einplanst, bleibt stehen.
+
+### Mein Termin wurde verschoben — was passiert mit der Vorbereitung? (v1.7.142, #1123)
+
+**Sie zieht mit.** Gibt es genau eine offene Vorbereitung zu dieser
+Bewerbung, rückt ihre Fälligkeit um dieselbe Zahl Tage nach hinten; sie
+steht nicht mehr als „überfällig“ da. Titel und Text ändert PBP nicht
+(das ist dein Text), sondern hängt „Termin verschoben von … auf …“ an
+und sagt dir, wenn im Titel noch das alte Datum steht. Bei mehreren
+Vorbereitungen fragt PBP nach, bei einer Absage schlägt es „hinfällig“
+vor.
+
 ### Bei einer Stelle steht „Weiterverbreiter“ — was heisst das? (#1120)
 
 **Kurz:** Die Stelle kam ueber eine Seite herein, die Anzeigen anderer
