@@ -245,7 +245,7 @@ Fuege folgenden Eintrag in die Datei ein (oder ergaenze den bestehenden `mcpServ
 
 ## Datenverzeichnis
 
-PBP speichert alle deine Daten **lokal** auf deinem Rechner. Nichts wird in die Cloud hochgeladen.
+PBP speichert alle deine Daten **lokal** auf deinem Rechner, in einer einzigen Datenbankdatei. Es gibt kein PBP-Konto und keinen PBP-Server. **Was du mit Claude bearbeitest, geht an Anthropic**, und einige Funktionen fragen das Internet (Jobportale, Kartendienst, Update-Pruefung bei GitHub). Einzelne Claude-Bereiche sperrst du unter *Einstellungen › Claude (Cloud)*; die Uebersicht steht unter *Einstellungen › Datenschutz*.
 
 ### Standard-Pfade
 

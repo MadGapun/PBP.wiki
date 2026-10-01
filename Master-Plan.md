@@ -212,7 +212,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | B5 | Profile-Cluster-basierte Quellen-Empfehlung | #590 | [Profile-Cluster](Profile-Cluster) | ✅ |
 | B6 | Workday-DAX-Cluster fuer Konzern-Bewerbungen | #590 | [Jobportale](Jobportale) | ✅ |
 | B7 | Suchprofile (mehrere parallel verwaltbar) | #564 | [Suchkriterien](Suchkriterien) | ✅ |
-| B8 | Scoring (6 Kriterien: Skills/Erfahrung/Branche/Standort/Gehalt/Modell) | mehrere | [Tab-Stellen](Tab-Stellen) | ✅ |
+| B8 | Scoring: Punkte aus den Suchbegriffen (Fachwert), Rahmen (Ort, Gehalt, Arbeitsmodell) getrennt daneben | mehrere | [Scoring](Scoring) | ✅ |
 | B9 | URL-Pflege-Pipeline (Detail-URL > jobId-rekonstruiert > Such-URL Fallback) | #436, #645 | [Stellen-Qualitaet](Stellen-Qualitaet) | ✅ |
 | B10 | Stellenbeschreibung-Auto-Refetch (max 8/Lauf, Backoff bei 3 Fehlern) | #622 | [Tab-Stellen](Tab-Stellen) | ✅ |
 | B11 | URL-Aging-Auto-Cleanup (404/expired → dismiss `veraltet_url`) | #645 | [Stellen-Qualitaet](Stellen-Qualitaet) | 🟨 (beta.73 ausgespielt, beta.72 hat es noch nicht) |
@@ -808,8 +808,8 @@ Solange ein Punkt fehlt, bleibt die Position 🟨 oder ⬜. Diese Disziplin ist 
 - **Plan-Fortschritt:** Status-Spalten oben werden mit jedem Schritt aktualisiert.
 - **Wiki-Vollstaendigkeit:** Stub-Verweise werden ergaenzt sobald die Position fertig ist.
 - **Issue-Verlinkung:** Jede Position verweist auf das relevante GitHub-Issue (wenn vorhanden).
-- **Test-Anzahl:** wird im CI gemessen (aktuell **1679 passed, 1 skipped** — Stand Beta-Stabilisierung 2026-06-09, +7 Regressionstests; automatischer Gate via K5).
-- **MCP-Tool-Count:** aktuell **177 Tools, 24 Prompts**, `pbp_capabilities` ist die kuratierte Uebersicht.
+- **Test-Anzahl:** wird im CI gemessen (Stand 01.10.2026, v1.7.144: **6.003 Tests** in der Stable-Linie; die aktuelle Zahl steht in der README; automatischer Gate via K5).
+- **MCP-Tool-Count:** Stand 01.10.2026 **257 Werkzeuge in Stable (270 in der Beta), 26 Prompts, 6 Ressourcen**; `pbp_capabilities` ist die kuratierte Uebersicht.
 - **QA-Selbsttest (beta.90):** voller Test-Lauf + Migration v43→v45 auf einer Real-DB-Kopie + 10/10 REST-Endpoints (FastAPI-TestClient) gruen. Wiki-Drift (beta.74→beta.90) korrigiert, beta.78-90-Features user-seitig dokumentiert. Details: [`docs/QA-Audit-beta90.md`](https://github.com/MadGapun/PBP/blob/main/docs/internal/QA-Audit-beta90.md).
 - **Beta-Stabilisierung (2026-06-09):** FastMCP-3.x-Prompt-Bug (#692), `kontakt_verknuepfen` Meeting+CON-Praefix (#685/#684), Nachlade-Cap (#690), auto_aussortieren-Schema+Begruendung (#691) gefixt — je mit Regressionstest; Jobsuche-Timeout (#668) entschaerft; CI-Test-Gate eingefuehrt (K5); fastmcp gepinnt (K6); 14 im Code erledigte Issues geschlossen (Hygiene). Volle Suite gruen (1679 passed). Siehe Teil K.
 

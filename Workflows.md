@@ -110,7 +110,7 @@ Schritt ist `extraktion_starten()`.
 - **Workflow** = ganzer Prozess mit Schritten + Fragen + mehreren
   Tool-Aufrufen
 
-Workflows sind dafuer da, dass User die nicht alle 177 Tools im Kopf
+Workflows sind dafuer da, dass User die nicht alle 257 Tools im Kopf
 haben trotzdem produktiv sein koennen. Wenn du einen Workflow startest,
 erklaert Claude was als naechstes passiert.
 

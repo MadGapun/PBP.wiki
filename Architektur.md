@@ -9,10 +9,10 @@ Browser-Oberflaeche fuer Visualisierung und Interaktion.
 ```
 ┌──────────────────┐      stdio MCP      ┌──────────────────┐
 │  Claude Desktop  │◄───────────────────►│   PBP MCP-Server │
-└──────────────────┘                      │   (FastMCP 2.x)  │
+└──────────────────┘                      │   (FastMCP 3.x)  │
                                           │                  │
-┌──────────────────┐      HTTP/JSON       │   - 177 Tools    │
-│  Web-Dashboard   │◄────────────────────►│   - 24 Prompts   │
+┌──────────────────┐      HTTP/JSON       │   - 257 Tools    │
+│  Web-Dashboard   │◄────────────────────►│   - 26 Prompts   │
 │   (FastAPI +     │                      │   - Auto-Engine  │
 │    React/Vite)   │                      │   - Elwosa       │
 └──────────────────┘                      └────────┬─────────┘
@@ -32,10 +32,10 @@ Browser-Oberflaeche fuer Visualisierung und Interaktion.
 
 | Komponente | Technologie |
 |---|---|
-| **MCP-Server** | Python 3.11+, FastMCP 2.12+ |
+| **MCP-Server** | Python 3.11+, FastMCP 3.x (`>=3.0,<4`) |
 | **Web-Dashboard Backend** | FastAPI (im selben Process) |
-| **Web-Dashboard Frontend** | React 18 + Vite + Tailwind |
-| **Datenbank** | SQLite (WAL-Mode), Schema v48 |
+| **Web-Dashboard Frontend** | React 19 + Vite + Tailwind |
+| **Datenbank** | SQLite (WAL-Mode), Schema v48 (Stable) / v52 (Beta) |
 | **Lokale AI** | Ollama (optional, modular per Task) |
 | **Scraper** | httpx (parallel) + Playwright (sequenziell) |
 | **CV/Doku-Parsing** | Mammoth (DOCX), pypdfium2 (PDF), Pillow (Bild) |
@@ -134,10 +134,10 @@ erstellt PBP automatisch ein Backup in `data/backups/`.
 
 ## Sicherheits-Modell
 
-- Alles laeuft **lokal** auf deinem Rechner
+- PBP selbst laeuft **lokal** auf deinem Rechner; was du mit Claude bearbeitest, geht an Anthropic (siehe [FAQ](FAQ))
 - **Keine Telemetrie** ohne explizite Opt-in-Zustimmung
 - **MCP-Bridge** ueber stdio — keine Netzwerk-Ports
-- **Web-Dashboard** auf `localhost:8765` (nur lokal)
+- **Web-Dashboard** auf `localhost:8200` (nur lokal, Port einstellbar mit `BA_DASHBOARD_PORT`)
 - **DSGVO-Funktionen** (Loeschung, Export) in der Gefahrenzone
 - **Anti-DB-Bypass** stellt sicher dass Claude nichts unkontrolliert
   schreibt

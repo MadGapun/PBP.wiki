@@ -2,8 +2,9 @@
 
 Die Suchkriterien-Section in [Tab-Profil](Tab-Profil) bestimmt, **welche
 Stellen** PBP fuer dich findet und **wie sie gerankt** werden. Jede
-Stelle bekommt einen Score von 0-100. Diese Seite erklaert die
-Faktoren, die in den Score einfliessen.
+Stelle bekommt Punkte, die zeigen, wie gut die Anzeige deine
+Suchbegriffe trifft (keine Prozentzahl, siehe [Scoring](Scoring)). Diese
+Seite erklaert die Faktoren, die in die Punkte einfliessen.
 
 ## Suchkriterien und Suchbegriffe je Jobbörse (v1.7.134, B70)
 

@@ -108,7 +108,7 @@ So kannst du dein Profil zwischen mehreren Rechnern mitnehmen.
 
 ### Brauche ich Accounts bei den Jobportalen?
 
-**Nein.** PBP durchsucht ausschliesslich oeffentlich zugaengliche Stellenanzeigen. Bei keinem der Portale ist ein Account noetig, um Stellen zu finden.
+**Meistens nein.** PBP durchsucht oeffentlich zugaengliche Stellenanzeigen; bei den allermeisten Portalen ist kein Account noetig, um Stellen zu finden. **Ausnahme:** LinkedIn und XING suchen nur mit deiner Anmeldung im eigenen Browser (siehe [Jobportale](Jobportale)).
 
 Fuer die **Bewerbung selbst** kann es sein, dass einzelne Portale einen Account verlangen (z.B. freelance.de, StepStone). Das ist kein PBP-Limit, sondern eine Regel der Stellenboersen. Siehe auch die Wiki-Seite [Jobportale](Jobportale).
 
@@ -379,7 +379,7 @@ Verzeichnisse abzusuchen und findet die Store-Version damit zuverlaessig.
 
 4. **Jobsuche-Workflow nutzen.** Sage Claude: *"Starte den Jobsuche-Workflow"* -- er hilft dir Schritt fuer Schritt bei der optimalen Konfiguration.
 
-5. **Haengt die Suche bei 0%?** beta.101 installieren — der #668-Fix behebt das Haengenbleiben beim Suchstart.
+5. **Haengt die Suche bei 0%?** Warte etwa eine Minute und lade das Dashboard neu. Haengt sie weiter, starte Claude Desktop komplett neu (Rechtsklick auf das Symbol in der Taskleiste, *Beenden*) und starte die Suche erneut. Hilft auch das nicht, melde es: sage Claude *"Problem melden"* — PBP macht daraus einen anonymisierten Bericht.
 
 ---
 

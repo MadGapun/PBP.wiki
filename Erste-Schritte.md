@@ -112,7 +112,7 @@ Jetzt wird es spannend:
 
 > **"Suche nach Stellen"**
 
-PBP durchsucht alle aktiven Portale gleichzeitig, erkennt Duplikate automatisch und bewertet jede Stelle anhand deines Profils. Im Dashboard (`localhost:8200`) siehst du die Ergebnisse sofort — sortiert nach Fit-Score, Entfernung oder Gehalt.
+PBP durchsucht alle aktiven Portale gleichzeitig, erkennt Duplikate automatisch und bewertet jede Stelle danach, wie gut die Anzeige deine Suchbegriffe trifft. Im Dashboard (`localhost:8200`) siehst du die Ergebnisse sofort — sortiert nach Punkten, Entfernung oder Gehalt.
 
 Fuer jede Stelle kannst du dir eine **Fit-Analyse** erstellen lassen:
 
@@ -171,7 +171,7 @@ Hier ein paar Beispiele:
 | "Starte die Ersterfassung" | Profilerstellung im Gespraech |
 | "Lade meinen Lebenslauf" | Dokument-Upload und automatische Extraktion |
 | "Suche nach Python-Entwickler-Stellen in Hamburg" | Multi-Portal-Jobsuche |
-| "Zeige mir die besten Stellen" | Stellen nach Fit-Score sortiert |
+| "Zeige mir die besten Stellen" | Stellen nach Punkten sortiert |
 | "Mach eine Fit-Analyse für die Stelle JOB-3f9a1c2e" | Detaillierter Vergleich Profil vs. Stelle |
 | "Schreibe ein Anschreiben für die Stelle bei Musterbetrieb" | Personalisiertes Anschreiben |
 | "Erstelle einen angepassten Lebenslauf fuer Firma XY" | Stellenspezifischer CV |

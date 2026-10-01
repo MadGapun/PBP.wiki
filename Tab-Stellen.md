@@ -131,18 +131,9 @@ Die Stellenliste ist in zwei Bereiche unterteilt:
 
 Beide Bereiche sind getrennt sortier- und filterbar.
 
-## Scoring (6 Kriterien)
+## Punkte (Fachwert und Rahmen)
 
-Jede Stelle erhaelt einen **Fit-Score** basierend auf 6 Kriterien:
-
-| Kriterium | Was wird geprueft |
-|-----------|-------------------|
-| **Skills** | Uebereinstimmung deiner Skills mit den Anforderungen |
-| **Erfahrung** | Passende Berufserfahrung und Senioriaet |
-| **Branche** | Branchenerfahrung und -praeferenz |
-| **Standort** | Arbeitsort vs. deine Standortpraeferenz |
-| **Gehalt** | Gehaltsrange vs. dein Gehaltswunsch |
-| **Arbeitsmodell** | Remote/Hybrid/Vor-Ort vs. deine Praeferenz |
+Die Punkte zeigen, wie gut eine Anzeige deine Suchbegriffe trifft (Pflicht- und Wunschbegriffe, abzüglich Ausschlussbegriffe). Mehr ist besser. Sie sind kein Urteil darüber, ob du passt — dein Lebenslauf geht nicht ein, und Ort, Gehalt und Arbeitsmodell stehen getrennt daneben. Es gibt keine Prozentangabe und keine feste Skala; wo ein Höchstwert erreichbar ist, steht er dabei. Ob eine Stelle zu dir passt, entsteht erst, wenn Anzeige und Profil gelesen und verglichen sind (die **Fit-Analyse**, siehe [Scoring](Scoring)).
 
 **Der Gesamtscore ist KEIN Prozentwert** (korrigiert in v1.7.49,
 #999). Er ist eine Punktsumme, und ihre Obergrenze folgt aus deinen
