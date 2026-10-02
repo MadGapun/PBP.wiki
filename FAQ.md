@@ -177,6 +177,65 @@ Deine Daten (Profil, Bewerbungen, Dokumente) bleiben erhalten -- sie liegen im D
 
 ---
 
+### Installiert PBP von allein Updates, ohne mich zu fragen? (ab 1.8.0)
+
+**Nein.** Ohne deine Wahl installiert PBP nichts. Die Vorgabe heißt „Nur Hinweis“: PBP sagt Bescheid, du entscheidest. Wer möchte,
+stellt unter **Einstellungen › Erweitert › Updates** auf „Mit einem Klick“ oder „Automatisch“ um. Die Automatik startet nie neben
+anderer Arbeit (zum Beispiel einer laufenden Jobsuche), lädt nur stabile Versionen von der festen GitHub-Adresse und prüft jede Datei.
+Das automatische Aktualisieren gibt es zurzeit nur unter Windows. Mehr: [Updates](Updates).
+
+---
+
+### Was passiert, wenn ein Update nicht startet? (ab 1.8.0)
+
+PBP schaltet **von selbst auf die vorige Version zurück** und sagt es dir. Deine Daten bleiben unberührt, die vorige Version liegt
+unverändert daneben. Die gescheiterte Version bietet PBP nicht noch einmal von selbst an, eine neuere schon. Sag danach Claude
+„Problem melden“, damit das Team es erfährt. Mehr: [Updates](Updates#wenn-etwas-schiefgeht).
+
+---
+
+### Kann PBP mein Postfach lesen? (ab 1.8.0)
+
+**Nein, PBP öffnet nie selbst ein Postfach.** Der Ordner-Scan ist standardmäßig **aus**. Schaltest du ihn ein, gibst du einzelne Ordner
+**ausdrücklich** frei (genaue Liste, keine Platzhalter); nur daraus nimmt PBP Mails an, die ein Add-on schickt. Ein Add-on, das Ordner
+von sich aus liest, gibt es noch nicht: das Thunderbird-Add-on schickt nur, was du selbst markierst. Mehr: [Mail-Ordner](Mail-Ordner).
+
+---
+
+### Wie viel Platz belegt PBP, und was darf ich aufräumen? (ab 1.8.0)
+
+**Einstellungen › Erweitert › Speicher & Downloads** zeigt, wohin PBP schreibt und lädt und wie viel dort liegt. Aufgeräumt wird in
+**zwei Schritten**: erst die Vorschau, dann dein Ja, nie bei laufender Arbeit. Was anderen Programmen gehört (Browser der Jobsuche,
+KI-Modelle), wird nur gezeigt. Mehr: [Speicher & Downloads](Speicher-und-Downloads).
+
+---
+
+### Mein PDF ist ein Scan: kann PBP den Text lesen? (ab 1.8.0)
+
+Ja, mit der optionalen **Texterkennung (Tesseract)**. Sie wird nie ungefragt installiert: Unter **Einstellungen › Erweitert › Erweiterungen**
+siehst du Größe (rund 55 MB) und Lizenz und klickst selbst auf *Herunterladen & installieren*; jeder Download wird gegen eine Prüfsumme
+geprüft. Danach liest PBP gescannte PDFs beim Hochladen selbst ein und vermerkt im Text, dass er per Texterkennung entstand. Was bei einer
+Fehlermeldung hilft, steht unter [Einstellungen](Tab-Einstellungen) (Abschnitt Erweiterungen).
+
+---
+
+### Muss ich Firmen-Einträge anlegen? (ab 1.8.0)
+
+Nein, die Ansicht **Kontakte › Firmen** geht auch ohne. Ein Eintrag lohnt sich, wenn eine Firma unter mehreren Namen vorkommt („Alt AG“
+heißt heute „Neu GmbH“) oder zu einem Konzern gehört. PBP schlägt Einträge aus deinem Bestand vor und legt **nie ohne deine zweite
+Rückfrage** etwas an. Bewerbungen, Stellen und Kontakte behalten ihren Firmennamen als Text; löschst du den Eintrag, ist alles wie
+vorher. Mehr: [Firmen](Firmen).
+
+---
+
+### Was bedeutet „Bitte zuerst lesen“ bei einer Firma? (ab 1.8.0)
+
+PBP warnt, bevor du etwas tust: Läuft bei dieser Firma schon eine Bewerbung über einen **Vermittler**, wäre eine direkte Bewerbung oder
+ein zweiter Vermittler eine **Doppelvorstellung**. Dasselbe gilt für laufende Bewerbungen bei Mutter- oder Tochterfirma. Mehr:
+[Firmen](Firmen#die-ansicht).
+
+---
+
 ### Kann ich mehrere Profile haben?
 
 **Ja.** PBP unterstuetzt Multi-Profil. Mehrere Benutzer auf einem PC? Kein Problem:
