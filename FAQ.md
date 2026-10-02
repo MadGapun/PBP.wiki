@@ -424,7 +424,7 @@ Der Installer schreibt vor jedem Ueberinstallieren eine Sicherung nach `%LOCALAP
 wurde. Bis v1.7.148 war das eine einfache Dateikopie, die bei laufendem Programm unvollstaendig sein konnte und bei jedem Update
 denselben Namen bekam. Gelingt die Sicherung nicht, warnt der Installer im Fenster.
 
-### Der Installer meldet Fehler, und mein Windows-Benutzername hat Sonderzeichen (behoben in v1.8.0, #1163)
+### Der Installer meldet Fehler, und mein Windows-Benutzername hat Sonderzeichen (behoben in v1.7.150, #1163)
 
 **Symptom:** Der Windows-Benutzername enthält einen Buchstaben, den die deutsche Zeichentabelle nicht kennt (zum Beispiel
 ł, ş, ğ, ř oder griechische und kyrillische Buchstaben; Umlaute und ß sind unproblematisch). Der Installer meldet
@@ -434,9 +434,9 @@ denselben Namen bekam. Gelingt die Sicherung nicht, warnt der Installer im Fenst
 **Ursache:** Der Benutzername steckt in jedem Pfad. Die Hilfsprogramme des Installers und die Texterkennung (Tesseract) lasen
 Pfade in der Zeichentabelle des Rechners und scheiterten an dem einen Zeichen. Auf Rechnern mit einfachem Namen fällt das nie auf.
 
-**Lösung:** auf **v1.8.0 oder neuer** aktualisieren und `INSTALLIEREN.bat` noch einmal ausführen (die Daten bleiben erhalten).
-Die Texterkennung greift für die Sprachdaten auf den Kurznamen (8.3) des Ordners zurück; führt das Laufwerk keine Kurznamen
-(selten), bleibt die Meldung bestehen. Dann bitte Claude sagen: „Problem melden“.
+**Lösung:** auf **v1.7.150 oder neuer** aktualisieren und `INSTALLIEREN.bat` noch einmal ausführen (die Daten bleiben erhalten).
+Die Texterkennung (ab **v1.8.0**) greift für die Sprachdaten auf den Kurznamen (8.3) des Ordners zurück; führt das Laufwerk keine
+Kurznamen (selten), bleibt die Meldung bestehen. Dann bitte Claude sagen: „Problem melden“.
 
 ### Claude Desktop aus dem Microsoft Store wird nicht gefunden (behoben in v1.7.37)
 
