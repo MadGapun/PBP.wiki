@@ -27,7 +27,21 @@ sind.
 - **Wann gesichert wird:** täglich, vor dem Leeren eines Bereichs, vor
   dem Zusammenführen zweier Stellen, vor einem Schema-Upgrade und auf
   Knopfdruck („Jetzt sichern“). Jede Sicherung enthält die Datenbank und
-  die Dokumente (als ZIP).
+  die Dokumente (als ZIP). **Die tägliche Sicherung läuft seit v1.7.146
+  auch dann, wenn du PBP über Claude Desktop nutzt** (vorher nur im
+  eigenständigen Dashboard, #1138).
+- **Platz sparen:** Bei vielen großen Dokumenten wachsen die Sicherungen
+  mit. Der Schalter **„Dokumente in die tägliche Sicherung aufnehmen“**
+  (die Karte nennt die Größe deines Dokumentenordners) nimmt die ZIP-Datei
+  aus der täglichen Sicherung heraus; die Datenbank bleibt immer drin.
+  Sicherungen, die du selbst anlegst, enthalten die Dokumente immer.
+- **Wenn eine Sicherung nicht klappt:** Die Karte zeigt den Ausgang des
+  letzten Versuchs (Rot: fehlgeschlagen, Gelb: gesichert, aber nicht
+  vollständig). Eine Datei, die ein anderes Programm gerade festhält
+  (Virenscanner, Office), wird übersprungen und genannt; die Datenbank wird
+  trotzdem gesichert (#1142). Nach einem Fehlschlag wartet die Automatik 15
+  Minuten, dann länger (bis 8 Stunden), statt es alle 5 Minuten zu
+  versuchen.
 - **Wie lange sie bleiben:** alles aus den letzten 7 Tagen, dazu die
   neueste Sicherung jeder der 4 Wochen davor. Reicht der Platz nicht,
   sagt PBP das, statt die Platte zu füllen.
@@ -521,4 +535,26 @@ herauskam:
   Update angeboten.
 * **Antwortet keine Quelle, sagt PBP „Stand unbekannt"** samt Zeitpunkt
   — statt stillschweigend zu behaupten, alles sei aktuell.
+
+### Nach einem Netzfehler fragt PBP bald noch einmal (v1.7.144, #1134)
+
+Bis v1.7.143 merkte sich PBP auch ein gescheitertes Nachsehen eine ganze
+Stunde lang, und die Seite fragte nur einmal beim Laden. Ein einziger
+Netzfehler beim Start — das Netz war noch nicht bereit — ließ „Update-Stand
+unbekannt“ deshalb stundenlang stehen, obwohl die neue Version längst auf
+GitHub lag.
+
+Seit v1.7.144:
+
+* **Ein Fehlschlag gilt nur kurz:** zwei Minuten, bei Wiederholung länger
+  (höchstens 15 Minuten). Ein Erfolg bleibt eine Stunde gemerkt.
+* **Die Seite fragt von selbst wieder,** solange das Dashboard offen ist:
+  bald nach einem Fehlschlag, sonst stündlich. Eine Version, die erst später
+  erscheint, siehst du auch ohne Neuladen.
+* **Jetzt prüfen:** Steht in der Seitenleiste „Update-Stand unbekannt“,
+  gibt es daneben den Knopf **Jetzt prüfen**. Er fragt sofort (nicht öfter
+  als alle 15 Sekunden). Hältst du die Maus über den Hinweis, steht dort der
+  Grund („github: keine Verbindung“) und wann PBP wieder fragt.
+* Ist die Prüfung wieder gelungen und es gibt nichts Neues, verschwindet
+  „unbekannt“ von selbst.
 

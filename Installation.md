@@ -293,6 +293,25 @@ Du kannst das Datenverzeichnis ueber die Umgebungsvariable `BA_DATA_DIR` aendern
 }
 ```
 
+Seit v1.7.145 (#1136) bleibt dieser Eintrag beim Update erhalten: Der
+Installer aktualisiert nur den Programmpfad (`PYTHONPATH`) und lässt deinen
+Datenordner, einen eigenen Port und alle anderen Einstellungen des Eintrags
+stehen. Bis v1.7.144 baute er den Eintrag bei jedem Lauf neu, und wer seine
+Daten verlegt hatte, startete danach mit leerem Profil.
+
+### Das Dashboard unter einem anderen Namen erreichen (v1.7.145, #1135)
+
+Das Dashboard nimmt Änderungen nur noch von seiner eigenen Oberfläche an
+und antwortet nur unter `localhost`, `127.0.0.1` und `[::1]`. Das schützt
+davor, dass eine fremde Webseite, die im selben Browser offen ist, PBP
+Anfragen schickt und Daten ändert. Wer PBP trotzdem unter einem anderen
+Namen öffnet (zum Beispiel über einen Tunnel), trägt den Namen in die
+Umgebungsvariable `BA_ERLAUBTE_HOSTS` ein (mehrere durch Komma getrennt);
+weitere Herkünfte schreibender Aufrufe, zum Beispiel einen
+Entwicklungsserver, in `BA_ERLAUBTE_HERKUENFTE`. Im Alltag brauchst du
+beides nicht. Eine abgewiesene Anfrage antwortet mit 403 und einem Satz, was
+zu tun ist.
+
 ---
 
 ## Nach der Installation
@@ -347,6 +366,13 @@ Der Deinstaller fuehrt 7 Schritte durch:
 | 7/7 | **Optional:** Alle Bewerbungsdaten loeschen (muss mit "LOESCHEN" bestaetigt werden) |
 
 > **Standardmaessig bleiben deine Bewerbungsdaten erhalten.** Du wirst explizit gefragt, ob du sie loeschen moechtest. Ein Desktop-Backup kann vorher erstellt werden.
+
+Seit v1.7.145 (#1136) meldet der Deinstaller „Backup erstellt“ nur noch, wenn
+die Datei wirklich da ist. Gelingt das Backup nicht (zum Beispiel weil die
+Datenbank noch gesperrt ist), steht vor der Frage nach dem endgültigen
+Löschen eine Warnung. Die Claude-Einstellungen schreibt er ohne das
+unsichtbare Zeichen am Dateianfang, das den nächsten Installerlauf bis
+v1.7.144 die Datei für „defekt“ halten ließ.
 
 Nach der Deinstallation: Claude Desktop einmal komplett neu starten.
 

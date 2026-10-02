@@ -9,7 +9,13 @@ Nachfass-Erinnerungen, Follow-ups — alles auf einer Achse.
 
 Termine werden als Ortszeit gespeichert; Leerzeichen- und deutsche
 Schreibweise werden umgewandelt, ein reines Datum ist ganztägig.
-Heutige Termine erscheinen unter „kommende Termine“. Der Kalenderexport
+Heutige Termine erscheinen unter „kommende Termine“. **Das Ende eines
+Termins** rechnet PBP aus Beginn und Dauer in deiner Ortszeit (bis
+v1.7.145 rechnete das Formular in UTC: aus „14:00, 60 Minuten“ wurde im
+Sommer das Ende 13:00, und die Kalenderdatei sowie die Kollisionsprüfung
+stimmten nicht, #1140). Termine, die das alte Formular schon gespeichert
+hat, korrigiert PBP beim Start einmal; ohne Dauer bleibt das Ende leer statt
+falsch. Der Kalenderexport
 schreibt Zeiten mit Zeitzone richtig, und Einzel- wie Gesamtexport
 maskieren Sonderzeichen gleich. Eine unlesbare Terminzeit in einer Mail
 kostet nur diesen Termin.

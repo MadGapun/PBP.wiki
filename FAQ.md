@@ -319,6 +319,13 @@ Verzeichnisse abzusuchen und findet die Store-Version damit zuverlaessig.
 
    > **Achtung:** Vergleiche nur, ob der Eintrag `bewerbungs-assistent` existiert — die Werte NICHT von Hand aendern. Bei kaputter Config einfach `INSTALLIEREN.bat` erneut ausfuehren.
 
+   Seit v1.7.145 geht der Installer vorsichtiger mit der Datei um: Ist sie
+   wirklich unlesbar, sichert er sie zuerst als Kopie daneben
+   (`claude_desktop_config.json.pbp-defekt-…`) und lässt deine anderen
+   MCP-Server nicht verschwinden; einen verlegten Datenordner (`BA_DATA_DIR`)
+   und einen eigenen Port behält er bei. Eine bereits beschädigte
+   Konfiguration stellt er allerdings nicht wieder her — dafür ist die Kopie da.
+
    Die Datei muss einen Eintrag wie diesen haben:
    ```json
    {

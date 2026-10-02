@@ -424,3 +424,23 @@ Stufe 2 dazu — ohne ihn haette der Report nach dem Zusammenfuehren
 weiter „abweichend" gemeldet. Technisch richtig, in der Sache falsch:
 beide Fassungen liegen dann ja an einem Ort. Ein Hinweis, der bei
 korrektem Zustand erscheint, wird nach dem zweiten Mal ignoriert.
+
+## Der aktuelle Stand zuerst (v1.7.146, #1153)
+
+Über Claude zeigt `bewerbung_details` jetzt **zuerst** den Block
+`aktueller_stand`: Status, nächster Termin mit Datum und seinem Status
+(geplant, bestätigt, abgesagt), letzter Eintrag im Verlauf, offene
+Aufgaben und offene Nachfassungen. Danach folgen die Termine (kommende und
+vergangene), der Verlauf mit dem **Neuesten zuerst** und ganz am Ende die
+Notizen mit dem Hinweis, dass sie älter sein können.
+
+- **Termine im Verlauf:** Wird ein Termin verschoben, bestätigt oder
+  abgesagt (im Dashboard oder über Claude), steht eine Zeile im Verlauf der
+  Bewerbung (`termin_verschoben`, `termin_bestaetigt`, `termin_abgesagt`).
+  Ältere Einträge, die etwas als „offen“ schildern, bekommen danach den
+  Hinweis „möglicherweise überholt“; ihr Text bleibt unverändert.
+- **Vorschläge passen zur Zeit:** Liegt das Gespräch vor dir, geht es um die
+  Vorbereitung (nicht um die Nachbereitung eines Gesprächs, das noch nicht
+  war). Ohne Termin steht „kein Termin hinterlegt“ mit dem Angebot, ihn
+  einzutragen. Mit einem kommenden Termin kommt kein „Wartest du seit … Tagen
+  auf Antwort“.
