@@ -7,7 +7,7 @@ Zentrale Konfiguration, seit v1.7.136 in zwei Gruppen (#1087 G70):
 | Gruppe | Reiter |
 |---|---|
 | **Grundlagen** — reicht für den Anfang | Quellen, Erscheinungsbild, Datenschutz, Ordner, Claude (Cloud) |
-| **Erweitert** — eingeklappt, klappt auf, wenn ein Link dorthin führt | Quellen im Detail, Lokale KI, Automatik, Ablehnungsgründe, Bewerbungsbericht, Erweiterungen, System, Logs, Gefahrenzone |
+| **Erweitert** — eingeklappt, klappt auf, wenn ein Link dorthin führt | **Updates** und **Speicher & Downloads** (ab 1.8.0), Quellen im Detail (mit dem **Mail-Ordner**), Lokale KI, Automatik, Ablehnungsgründe, Bewerbungsbericht, Erweiterungen, System, Logs, Gefahrenzone |
 
 Der Reiter **Quellen** zeigt die Empfehlung für dein Profil mit einem
 Haken je Quelle und einem Satz, was man dort findet. Die ganze Liste mit
@@ -17,6 +17,15 @@ Detail**. Die Nachfass-Frist nach einer Bewerbung steht nur noch unter
 den Bewerbungsbericht (Arbeitsamt-Block, Tätigkeitsbericht) haben den
 Reiter **Bewerbungsbericht**. Die Suchbegriffe, Regler und Schwellen
 stehen nicht hier, sondern unter [Suche & Bewertung](Tab-Profil#suche--bewertung-v17136-g69).
+
+## Updates, Speicher & Mail-Ordner (ab 1.8.0)
+
+- **Updates** (Erweitert › Updates, #1093): PBP kann sich selbst aktualisieren — in vier Stufen von „Nur Hinweis“ (Vorgabe) bis „Automatisch, still“,
+  mit Rückfall auf die vorige Version, wenn eine neue nicht startet. Ohne deine Wahl installiert PBP nichts. → [Updates](Updates)
+- **Speicher & Downloads** (Erweitert › Speicher & Downloads, #1131): wohin PBP schreibt und lädt, wie viel dort liegt, und Aufräumen in zwei
+  Schritten, nie ohne dein Ja. → [Speicher & Downloads](Speicher-und-Downloads)
+- **Mail-Ordner (Add-on)** (Erweitert › Quellen im Detail, #947): ein Ordner-Scan für Jobmails, **standardmäßig aus**, nur freigegebene Ordner. →
+  [Mail-Ordner](Mail-Ordner)
 
 ## Datensicherung und ein früherer Stand (v1.7.140, #1098)
 
@@ -529,6 +538,8 @@ Kopieren statt einer Absage. Alternativ liegt im PBP-Ordner
 Siehe [Installation](Installation#deinstallation).
 
 ## Woher PBP von neuen Versionen erfaehrt (v1.7.122, #1069)
+
+> **Ab 1.8.0** kann PBP die neue Version auch selbst installieren: [Updates](Updates). Was hier steht (die Prüfung auf GitHub), bleibt die Grundlage.
 
 Die Update-Pruefung fragte bis v1.7.121 ausschliesslich GitHub. Faellt
 diese Quelle weg — Umzug der Entwicklung, geaendertem Pfad —, blieb die

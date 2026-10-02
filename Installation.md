@@ -357,6 +357,11 @@ Danach:
 2. Im Dashboard oben links nachsehen: steht dort gruen **„Claude Desktop: verbunden“**, ist alles bereit
 3. Lebenslauf im Dashboard hochladen, dann in Claude eingeben: **"Starte die Ersterfassung"**
 
+### Updates (ab 1.8.0)
+
+Ab Version 1.8.0 kann PBP sich selbst aktualisieren — wenn du es einschaltest (**Einstellungen › Erweitert › Updates**). Bis dahin gilt
+weiter: neue Version laden, entpacken, `INSTALLIEREN.bat` erneut starten; deine Daten bleiben. Einzelheiten: [Updates](Updates).
+
 ### Erste Schritte
 
 | Schritt | Was du sagst | Was passiert |

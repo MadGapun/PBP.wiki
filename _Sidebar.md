@@ -4,6 +4,7 @@
 - [Installation](Installation)
 - [Erste Schritte](Erste-Schritte)
 - [FAQ](FAQ)
+- [Updates](Updates)
 
 **Bereiche im Dashboard**
 - [Dashboard](Tab-Dashboard)
@@ -25,6 +26,9 @@
 - [Workflows mit Claude](Workflows)
 - [Lokale KI & KI-Steuerung](Lokale-KI)
 - [Elwosa](Elwosa)
+- [Firmen](Firmen)
+- [Mail-Ordner](Mail-Ordner)
+- [Speicher & Downloads](Speicher-und-Downloads)
 - [Lern-System](Lern-System)
 - [Profile-Cluster](Profile-Cluster)
 - [Stellen-Qualität](Stellen-Qualitaet)

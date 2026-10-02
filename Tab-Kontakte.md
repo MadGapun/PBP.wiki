@@ -6,6 +6,13 @@ Zentrale Verwaltung aller Personen rund um deine Bewerbungen — Recruiter,
 Hiring Manager, Inhouse-Empfehler, HR. Mit Rollen, farbigen Kategorien und
 Verknuepfung zu Bewerbungen, Stellen und Terminen (#563, #606, #607).
 
+## Firmen (ab 1.8.0, #1080)
+
+Der Reiter **Firmen** zeigt zu jeder Firma **alles, was PBP weiß**, als eine Zeitleiste — Bewerbungen (auch als Vermittler und als Endkunde),
+Stellen, Kontakte, früherer Arbeitgeber, Dokumente, Recherchen, Blacklist. Ein **Firmen-Eintrag** fasst Schreibweisen zusammen („Alt AG“ heißt
+heute „Neu GmbH“) und kennt die Mutterfirma. Ein Kontakt kann mehreren Firmen angehören, **aktuell und früher**, mit Rolle und Zeitraum. Der
+Firmenname führt in Stellen, Bewerbungen und im Kontakt-Dialog mit einem Klick dorthin. Alles Weitere: [Firmen](Firmen).
+
 ## Kategorien und Übernahme (v1.7.140, #1109, #1110)
 
 - Eine Kategorie umbenennen behält ihren Schlüssel und damit ihre

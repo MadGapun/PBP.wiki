@@ -142,9 +142,19 @@ erstellt PBP automatisch ein Backup in `data/backups/`.
 - **Anti-DB-Bypass** stellt sicher dass Claude nichts unkontrolliert
   schreibt
 
+## Auto-Update (v1.8.0)
+
+Unter Windows liegt das Programm in `%LOCALAPPDATA%\BewerbungsAssistent\app\` mit `python\`, `boot\` und `versions\<Fassung>\`; `aktuell.txt` nennt
+die laufende Fassung. Claude Desktop startet `python -m bewerbungs_assistent_boot`: ein kleiner **Startbaustein** (nur Standardbibliothek,
+eingefroren) wählt die Fassung, setzt den Suchpfad und führt sie aus. Startet die neue Fassung nicht, fällt er auf die vorige zurück.
+
+Ein Update läuft so: feste GitHub-Quelle › Paket und `SHA256SUMS` laden › Prüfsumme (und Signatur) prüfen › sicher entpacken › Manifest prüfen ›
+**Selbsttest der neuen Fassung** › `aktuell.txt` zuletzt setzen. Ist die Datenbank neuer als das Programm (nach einem Zurückschalten), weist der alte
+Prozess schreibende Aufrufe ab (Schema-Schutz). Die Sicherheitsprüfungen sind mit einer **Gegenprobe** (Mutationstest) belegt: je ein Eingriff, der
+eine Prüfung wirkungslos macht, muss einen Test rot werden lassen. Für Nutzer: [Updates](Updates).
+
 ## Erweiterbarkeit
 
-Plugin-Plattform ([#504](https://github.com/MadGapun/PBP/issues/504))
-ist fuer **v1.8** geplant — soll Mail-Integrationen, Newsletter-Ingest
-und andere optionale Features als Plug-Ins ermoeglichen statt im
-Kern-Code.
+Die Plugin-Plattform ([#504](https://github.com/MadGapun/PBP/issues/504)) gibt es seit den 1.8-Betas: Plugins sind **externe Prozesse** gegen die
+versionierte Ingest-API — siehe [Plugins](Plugins). Mail-Integrationen und der Newsletter-Ingest laufen darüber; welche Ordner ein Mail-Add-on lesen
+darf, regelt PBP selbst ([Mail-Ordner](Mail-Ordner)).

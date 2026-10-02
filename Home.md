@@ -13,6 +13,7 @@
 | [Installation](Installation) | Windows, macOS, Linux — Schritt für Schritt |
 | [Erste Schritte](Erste-Schritte) | Profil anlegen, Suchbegriffe festlegen, erste Suche, erste Bewerbung |
 | [FAQ](FAQ) | Häufige Fragen und Lösungen, Fehler melden mit und ohne GitHub-Konto |
+| [Updates](Updates) | PBP aktuell halten — von Hand, mit einem Klick oder automatisch (ab 1.8.0) |
 
 ## Die Bereiche im Dashboard
 
@@ -31,7 +32,7 @@
 
 ## Wie PBP arbeitet
 
-[Suchkriterien](Suchkriterien) · [Scoring](Scoring) · [Jobportale](Jobportale) · [Profil aus Dokumenten](Profil-aus-Dokumenten) · [Workflows mit Claude](Workflows) · [Lokale KI](Lokale-KI) · [Elwosa](Elwosa) · [Lern-System](Lern-System)
+[Suchkriterien](Suchkriterien) · [Scoring](Scoring) · [Jobportale](Jobportale) · [Profil aus Dokumenten](Profil-aus-Dokumenten) · [Workflows mit Claude](Workflows) · [Lokale KI](Lokale-KI) · [Elwosa](Elwosa) · [Firmen](Firmen) · [Mail-Ordner](Mail-Ordner) · [Speicher & Downloads](Speicher-und-Downloads) · [Lern-System](Lern-System)
 
 ## Version und Neuigkeiten
 

@@ -1,0 +1,72 @@
+# Updates — PBP aktuell halten
+
+Ab **Version 1.8.0** kann PBP sich selbst aktualisieren. Das ist eine Möglichkeit, kein Zwang: **Ohne deine Wahl installiert PBP nichts.**
+Es sagt Bescheid, wenn es eine neue Version gibt, und du entscheidest, wie viel PBP dir abnimmt.
+
+Gesteuert wird alles unter **Einstellungen › Erweitert › Updates** (#1093). Die Hinweise erscheinen oben im Dashboard und führen mit
+„Update-Optionen“ direkt dorthin.
+
+> **Einmalig von Hand:** Die allererste Version mit dieser Funktion ist 1.8.0. Wer von einer älteren Version kommt, installiert 1.8.0 noch
+> wie gewohnt (ZIP laden, `INSTALLIEREN.bat`, siehe [Installation](Installation)). Ab dann kann PBP den Rest selbst.
+> Das automatische Aktualisieren gibt es zurzeit **nur unter Windows**; unter macOS und Linux bleibt es beim Hinweis und der Anleitung.
+
+## Die vier Stufen
+
+| Stufe | Was passiert |
+|---|---|
+| **Nur Hinweis** (Vorgabe) | PBP sagt Bescheid, wenn es eine neue Version gibt. Du installierst sie selbst. |
+| **Mit einem Klick** | Der Hinweis in PBP startet das Update mit einem Klick. Du musst nichts herunterladen. |
+| **Automatisch, mit Meldung** | PBP lädt und installiert selbst, sobald nichts anderes läuft, und sagt danach Bescheid. |
+| **Automatisch, still** | Wie zuvor, aber ohne Meldung. Die Version steht im Verlauf und in der Seitenleiste. |
+
+Beim ersten Update fragt PBP einmal nach („Soll PBP Updates künftig selbst installieren?“): *Ja, automatisch*, *Mit einem Klick*, *Nein, ich
+mache es selbst* oder *Später*. **Später** heißt: PBP fragt erst beim **nächsten** Update wieder, nicht jeden Tag.
+
+PBP springt immer **direkt auf die neueste Version**; Zwischenstände werden nicht einzeln installiert.
+
+## Was bei einem Update geschieht
+
+1. PBP lädt das Update-Paket von der offiziellen Veröffentlichungsseite auf GitHub. **Die Adresse ist fest im Programm eingebaut**; eine andere
+   Quelle nimmt PBP nicht an. Es kommen nur **stabile** Versionen der eigenen Linie in Frage, keine Vorabversionen.
+2. Das Paket wird geprüft: Die **Prüfsumme** (SHA-256) muss stimmen, sonst wird nichts installiert. Sobald Signatur-Schlüssel im Programm
+   hinterlegt sind, muss auch die **Signatur** stimmen.
+3. Entpackt wird in einen **neuen Ordner neben der laufenden Version** (`versions\<Nummer>` im Programmordner). Die laufende Version wird
+   nicht angefasst.
+4. Die neue Version macht einen **Selbsttest**. Erst wenn er besteht, schaltet PBP um (ein einziger kleiner Schritt am Schluss).
+5. Die neue Version gilt **nach dem nächsten Neustart**: PBP und Claude Desktop einmal komplett beenden (Rechtsklick auf das Symbol in der
+   Taskleiste › *Beenden*) und neu starten. Bis dahin läuft alles wie bisher; die Seitenleiste zeigt „läuft vX · installiert vY“.
+
+Die Automatik startet **nie neben anderer Arbeit** (zum Beispiel einer laufenden Jobsuche). Deine Daten bleiben, wo sie sind; vor einem Schema-Upgrade
+legt PBP wie immer eine Sicherung an.
+
+## Wenn etwas schiefgeht
+
+- **Die neue Version startet nicht:** PBP schaltet **von selbst auf die vorige zurück** und sagt es („Version X ließ sich nicht starten – PBP
+  läuft wieder mit Version Y“). Dieselbe Version wird nicht noch einmal automatisch installiert.
+- **Das Update bricht ab:** Die bisherige Version läuft unverändert weiter. Der Hinweis bietet „Erneut versuchen“ und die Anleitung für die
+  Installation von Hand.
+- **Du willst zurück:** Unter *Frühere Versionen* steht, welche Versionen noch da sind. **Zurückschalten** wählt eine davon; PBP bleibt dann
+  bewusst dort und installiert nicht von selbst wieder die neuere.
+- **Die Datenbank ist neuer als das Programm** (nach einem Zurückschalten): Das ältere Programm **schreibt dann nichts mehr** und sagt es
+  deutlich, statt Daten zu beschädigen.
+
+## Einstellungen im Einzelnen
+
+- **Frühere Versionen behalten:** 1 bis 10, Vorgabe **3**. Sie liegen im Programmordner (nicht bei deinen Daten) und kosten Platz; das
+  Aufräumen steht unter [Speicher & Downloads](Speicher-und-Downloads).
+- **Nach einer Installation von Hand:** Wer das ZIP lädt und `INSTALLIEREN.bat` startet, hinterlässt das ZIP und den entpackten Ordner. Der
+  Installer kann beides am Ende löschen: *Fragen* (Vorgabe), *Immer löschen*, *Nie löschen*.
+- **Verlauf:** Jede Installation mit Version, Ergebnis und Prüfsumme.
+
+## Mit Claude
+
+Claude kennt vier Werkzeuge dazu: `update_status` (Stand und Hinweis), `update_einstellungen_setzen` (Stufe, Anzahl früherer Versionen),
+`update_jetzt_installieren` und `update_zurueckschalten`. Die beiden letzten **fragen erst nach** und installieren nur mit deiner Bestätigung
+(`bestaetigt=True`).
+
+## Für Entwickler
+
+Aufbau, Startbaustein und Rückfall, Sicherheitsprüfungen und die Gegenprobe (Mutationstest) stehen in [Architektur](Architektur#auto-update-v180)
+und im Abschnitt „Auto-Update“ der `CLAUDE.md`. Das Update-Archiv baut `scripts/build_update_archive.py` beim Release; es hängt als
+`pbp-update-X.Y.Z.zip` samt `SHA256SUMS` an der Veröffentlichung. Fehlen die Dateien, meldet PBP „Update noch nicht bereit“ — kein Schaden,
+nur kein Auto-Update.

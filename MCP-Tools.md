@@ -1,4 +1,24 @@
-# MCP-Tools — Die 261 Werkzeuge von PBP (Stand main nach v1.7.130; Stable v1.7.130: 248)
+# MCP-Tools — Die 281 Werkzeuge von PBP (Stand main vor 1.8.0, verifiziert via `test_mcp_registry.py`; die Stable-Linie hat weniger)
+
+## Neu in v1.8.0
+
+| Werkzeug | Wofür |
+|---|---|
+| `update_status` | Welche Version läuft, ob es eine neuere gibt, die gewählte Stufe (#1093) |
+| `update_einstellungen_setzen` | Stufe (aus, Hinweis, automatisch mit/ohne Meldung) und Zahl der behaltenen früheren Versionen |
+| `update_jetzt_installieren(version, bestaetigt)` | installiert die neue Version — **fragt vorher nach** (ohne `bestaetigt=True` nur die Vorschau) |
+| `update_zurueckschalten(version)` | schaltet auf eine noch vorhandene frühere Version zurück |
+| `speicher_anzeigen` | wohin PBP schreibt und lädt, wie viel dort liegt (#1131) |
+| `speicher_bereinigen(aktion, auswahl, bestaetigung)` | räumt in zwei Schritten auf: erst Vorschau, dann mit Bestätigung |
+| `mail_quelle_anzeigen` | Zustand des Ordner-Scans und die Liste der freigegebenen Ordner (#947) |
+| `mail_quelle_einstellen(aktion, …)` | ein-/ausschalten, Ordner freigeben oder zurücknehmen — Einschalten und Posteingang nur mit Bestätigung |
+| `firmen_stamm_anzeigen(firma)` | Firmen-Einträge: Schreibweisen, Mutter- und Tochterfirmen, Kontakte (#1080) |
+| `firmen_vorschlaege_anzeigen` | welche Namen im Bestand vermutlich dieselbe Firma sind — ändert nichts |
+| `firmen_stamm_bearbeiten(aktion, …)` | anlegen, Schreibweisen, Mutterfirma, zusammenführen, löschen, **Kontakt zuordnen** — Vorschläge anwenden, Zusammenführen und Löschen nur mit `bestaetigung=True` |
+
+Erweitert wurden `firma_kontext` (liest über die Firmen-Einträge, nennt `dashboard_link`), `kontakt_verknuepfen(ziel_typ='firma', …, von, bis)`,
+`kontakt_anzeigen`, `bewerbung_details` und `fit_analyse` (je ein `firma_oeffnen`). Siehe [Updates](Updates), [Speicher & Downloads](Speicher-und-Downloads),
+[Mail-Ordner](Mail-Ordner) und [Firmen](Firmen).
 
 ## Neu in v1.7.140
 

@@ -166,6 +166,9 @@ PBP gibt dir Perspektive, Struktur und ehrliches Feedback. Die Entscheidungen tr
 
 ### Wie aktualisiere ich PBP?
 
+**Ab 1.8.0 kann PBP das selbst** — wenn du es willst: **Einstellungen › Erweitert › Updates** (vier Stufen: nur Hinweis, mit einem Klick, automatisch mit
+Meldung, automatisch still). Ohne deine Wahl installiert PBP nichts. Mehr: [Updates](Updates). Von Hand geht es weiterhin so:
+
 1. Lade die [neueste Version](https://github.com/MadGapun/PBP/releases/latest) herunter (ZIP-Datei)
 2. Entpacke das ZIP in denselben Ordner (z.B. `C:\PBP`)
 3. Fuehre den Installer erneut aus (`INSTALLIEREN.bat` auf Windows, `INSTALLIEREN.command` auf macOS)
