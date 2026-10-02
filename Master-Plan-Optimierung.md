@@ -177,6 +177,8 @@ Diese Seite enthaelt die kritische Analyse des [Master-Plans](Master-Plan). Sie 
 
 ## v1.8 — Reihenfolge & Risiken (Planungswelle 2026-07-14)
 
+> **Stand 02.10.2026:** Neuzuschnitt — 1.8 ist das Auto-Update-Release, die ELWOSA-Linie heißt 2.0 (siehe „Neuzuschnitt 1.8 / 2.0“ im [Master-Plan](Master-Plan)). Die Überlegungen unten gelten für die 1.8.0-Betas, die geliefert sind; die offenen Wellen (F, D, J8) wandern nach 2.0.
+
 ### Warum beta.0 = I10+E19 (Komponenten) und NICHT J1 (Plugin-Plattform)?
 
 1. **Der Master-Plan verlangt es selbst:** „Plugins docken gegen eine STABILE

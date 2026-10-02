@@ -158,6 +158,6 @@ Wiki-Anchor: [Tab-Dokumente](Tab-Dokumente), [Profil-aus-Dokumenten](Profil-aus-
 | Pos | Issue | Funktion | Status |
 |---|---|---|---|
 | E18 | #750 | `dokument_text_setzen(dokument_id, text, quelle)`: extrahierten Text (z.B. Claude-OCR eines gescannten Zeugnisses) regulaer nachtragen — Provenienz-Pflicht als Header, danach `dokument_profil_extrahieren` als naechster Schritt | ✅ |
-| E19 | #750 | Auto-OCR beim Import (Tesseract, OSD-Rotation) — braucht I10-Komponenten-Framework (#751) | ⬜ (v1.8) |
+| E19 | #750 | Auto-OCR beim Import (Tesseract, OSD-Rotation) — braucht I10-Komponenten-Framework (#751) | ✅ (v1.8.0-beta.0) |
 
 Tests: `tests/test_v177_tools_750_753.py` (TestDokumentTextSetzen).
