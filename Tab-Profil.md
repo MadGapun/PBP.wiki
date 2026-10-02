@@ -157,6 +157,20 @@ deines Profils — fuer Beratung, Job-Center, Mentor-Gespraeche.
 lesen, gezielt ersetzen und loeschen — vorher ging nur anhaengen.
 Loeschen einer unbekannten Sektion meldet `nicht_gefunden`.
 
+### Löschen fragt zuerst (v1.7.147, #1145)
+
+Station, Projekt, Ausbildung, Kompetenz und ein ganzer Notiz-Abschnitt
+lassen sich über Claude nur noch in zwei Schritten löschen. Der erste
+Aufruf (`profil_bearbeiten(…, aktion='loeschen')`) zeigt, was alles
+mitgeht – eine Station nimmt ihre Projekte mit, eine Kompetenz ihre
+Zeiträume – und löscht nichts. Erst `bestaetigung=True` löscht.
+
+Beim Ändern der Notizen (`aktion='aendern'`) wird ein fehlender oder
+leerer Text abgewiesen. Bis v1.7.146 ersetzte ein falscher Schlüssel (zum
+Beispiel `notizen` statt `informal_notes`) alle persönlichen Notizen durch
+einen leeren Text und meldete „aktualisiert“. Leeren geht nur ausdrücklich
+mit `daten={'informal_notes': '', 'leeren': True}`.
+
 ## Mit Claude
 
 > *„Skill Python mit Zeitraum 2015-heute hinzufuegen"*

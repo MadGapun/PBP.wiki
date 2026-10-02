@@ -601,6 +601,29 @@ Abrufbar mit `scoring_konfigurieren('verlauf')`, fuer eine Dimension mit
 `dimension=...`. Denselben Wert erneut zu setzen erzeugt keinen Eintrag
 und laesst den Vorgaengerwert stehen.
 
+## Eine Anzeige ohne Text ist unbekannt, nicht abgelehnt (v1.7.147, #1146)
+
+Bis v1.7.146 urteilte `fit_analyse` „NICHT_EMPFOHLEN“, wenn die
+Stellenbeschreibung fehlte oder nur eine Kurznotiz war (typisch nach
+`stelle_manuell_anlegen`). Bei einem Kurztext stand darunter sogar
+„ausdrücklich keine fachliche Absage“. Eine gute Stelle mit kurzem
+Anzeigentext wurde so abgeraten und vielleicht aussortiert.
+
+Jetzt gilt: **Was nicht gelesen werden kann, wird nicht beurteilt.**
+
+- Fehlt die Beschreibung oder ist sie nur ein Kurztext, lautet das Urteil
+  `NICHT_BEURTEILBAR`. Der Befund trägt einen `datenlage_hinweis`: den
+  Anzeigen-Volltext nachladen (`stellenbeschreibung_nachladen`), dann
+  neu bewerten.
+- Das k.o. „kein einziger Pflichtbegriff belegt“ gilt nur auf einer
+  Anzeige, die man lesen kann. Ohne Text findet sich kein Begriff, und das
+  wäre derselbe Fehler auf dem Umweg.
+- Echte k.o.-Gründe bleiben: der Wiedergänger-Fall (dieselbe Firma mehrfach
+  aus fachlichem Grund aussortiert) gilt auch ohne Beschreibung, dann mit
+  dem Hinweis auf die Datenlage daneben.
+- Ein gespeichertes, wirklich gelesenes Urteil (`stelle_analyse_speichern`)
+  behält Vorrang.
+
 ## Warum der Score reproduzierbar sein muss
 
 Bis v1.7.35 rechnete der Suchlauf mit angereicherten Kriterien, das

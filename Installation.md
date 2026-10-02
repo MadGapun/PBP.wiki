@@ -88,10 +88,14 @@ Du musst **nichts** selber installieren oder konfigurieren.
 
 **Repository klonen und Installer starten:**
    ```bash
-   git clone https://github.com/MadGapun/PBP.git
+   git clone --branch v1.7.148 --depth 1 https://github.com/MadGapun/PBP.git
    cd PBP
    bash installer/install.sh
    ```
+
+   `v1.7.148` ist die aktuelle stabile Version; die neueste Nummer steht auf der Seite der
+   [Veröffentlichungen](https://github.com/MadGapun/PBP/releases/latest). Ohne `--branch` bekäme
+   man die Vorabversion (Beta) von `main`.
 
 ### Was der Installer macht
 
@@ -133,7 +137,7 @@ Doppelklick auf `Dashboard starten.command` oder:
 
 ```bash
 # Repository klonen
-git clone https://github.com/MadGapun/PBP.git
+git clone --branch v1.7.148 --depth 1 https://github.com/MadGapun/PBP.git
 cd PBP
 
 # Installer starten (inkl. Claude Desktop Config)

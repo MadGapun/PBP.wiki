@@ -24,6 +24,28 @@ ersten Start nach dem Update auf v1.7.140 hielt die Entfernungs-Nachrechnung
 die Datenbank lange gesperrt. Sie fragt jetzt erst alle Orte ab, speichert
 danach kurz und wartet, bis eine laufende Suche fertig ist.
 
+## Ohne Netz startet keine Suche (v1.7.148, #1141)
+
+Vor dem Start fragt PBP mehrere Server an. Antwortet keiner, endet der Start
+mit „kein Netz“: bei Claude (`jobsuche_starten` → Status `kein_netz`), im
+Dashboard (Statuscode 503 mit der Meldung) und in der Automatik (Eintrag im
+Protokoll, nächster Versuch beim nächsten Takt). Fällt das Netz während eines
+Laufs aus und kommt nichts zurück, endet der Lauf als Fehler „kein Netz“, und
+keine Quelle wird als gescheitert gebucht. Eine pausierte Quelle bekommt bei
+einem Lauf keinen Fehler mehr gebucht; ihre Statuszeile sagt „pausiert (wird
+später erneut geprüft)“.
+
+Bis v1.7.147 lieferten die Quellen ohne Netz „ok, null Treffer“; nach fünf
+solchen Läufen waren sie pausiert. Wer das erlebt hat, findet seine Quellen
+unter *Einstellungen › Quellen* wieder und kann sie dort mit einem Klick
+aktivieren.
+
+Gefragt werden vier Ziele: `api.github.com`, `www.arbeitsagentur.de`,
+`www.google.com` und `www.cloudflare.com`; jede HTTP-Antwort, gleich mit
+welchem Status, zählt als „Netz da“. Sperrt eine Firewall alle vier, lässt
+sich die Prüfung mit der Umgebungsvariablen `PBP_NETZ_PRUEFUNG=0`
+abschalten; die Suche verhält sich dann wie bis v1.7.147.
+
 ## Ein Startweg für die Jobsuche (v1.7.140, #1096, #1085)
 
 - Claude (`jobsuche_starten`), der Knopf im Dashboard und die Automatik
@@ -544,6 +566,20 @@ seit v1.7.42 als Werkzeug bereit.
 3. Titel sichten, Job-IDs fuer den Volltext auswaehlen.
 4. **`linkedin_treffer_uebernehmen(treffer=[...])`** — schreibt die
    Ernte nach PBP, ueber denselben Weg wie `stelle_manuell_anlegen`.
+
+### Das Suchprofil startet leer (v1.7.148, #1147)
+
+Die Suchbegriffe je Jobbörse (`suchprofil_lesen('linkedin')`) beginnen ohne
+Fachbegriffe, mit den allgemeinen Erfahrungen zu LinkedIn als Notiz: kurze
+Abkürzungen treffen viel Unbeteiligtes, ein ausgeschriebener Titel schlägt
+sie, ein Branchenfilter ist wichtiger als ein Phrase-Match. Bis v1.7.147
+wurde das Profil beim ersten Lesen für jeden mit den Suchbegriffen des
+Entwicklers angelegt (eine Pflegekraft bekam „PLM“ und den Filter
+Maschinenbau). Eine Zeile, die du nie gespeichert hast und die noch der alten
+Vorgabe gleicht, setzt PBP beim Start auf den neutralen Anfang; eine
+gespeicherte bleibt. Ohne eigene Begriffe meldet `linkedin_lauf_plan` „keine
+Suchbegriffe“ und nimmt die MUSS-Begriffe aus deinen Suchkriterien. Das Lesen
+legt nichts mehr an.
 
 ### Ohne Anzeigentext keine Anlage
 

@@ -718,6 +718,29 @@ beides an, gewinnt `beides` gegen einen einzelnen gespeicherten Wert —
 vorher las der Lauf seinen eigenen frueheren Wert als Angabe der Quelle
 und bestaetigte ihn nur.
 
+## Ein Filter ohne Treffer ist kein leerer Bestand (v1.7.147, #1146)
+
+Bis v1.7.146 antwortete `stellen_anzeigen(quelle="StepStone")` bei einem
+Bestand ohne diese Quelle mit „Keine Stellen gefunden. Starte eine
+Jobsuche“ – der falsche nächste Schritt, denn es gibt Stellen, nur keine
+für diesen Filter. Jetzt sagt PBP: „Keine Stelle für diesen Filter (…) –
+ohne Filter gibt es N aktive Stellen“ und nennt die Quellen, die im Bestand
+vorkommen. Gibt es wirklich keine Stelle, bleibt der Hinweis auf die
+Jobsuche.
+
+## Große Bestände bleiben schnell (v1.7.147, #1143)
+
+Mit 1.200 Stellen und 100 Bewerbungen dauerte die Stellenliste (in Claude
+und im Tab) fünf Sekunden und mehr, weil der Beworben-Bonus für jede Stelle
+alle Bewerbungen samt Verlauf neu las. Jetzt wird die Menge der beworbenen
+Stellen einmal gebildet: gemessen 0,3 Sekunden. Der Tab zählt die
+Aussortierten, statt sie samt Anzeigentext zu laden, und der Takt des
+Dashboards fragt den Zeitstempel der Stellen über einen Index. Lange
+Arbeit (Modell-Download, Ortssuche, Ordner-Import, Nachladen von
+Beschreibungen) läuft im Hintergrund-Thread und hält das Dashboard nicht
+mehr an. Offen: der Modell-Download hat noch keine Fortschrittsanzeige
+(#1154).
+
 ## Filter „Nur ohne Beschreibung" + Refetch (v1.7.0-beta.44)
 
 Wenn der Score unzuverlaessig ist weil eine Beschreibung fehlt oder zu

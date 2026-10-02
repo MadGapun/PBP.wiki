@@ -443,6 +443,18 @@ lesend, z. B. alle `..._anzeigen`) und `destructiveHint` (loescht).
 Ein Test haelt jedes Werkzeug, dessen Name nach Loeschen oder
 Massenaenderung klingt, gegen die drei Listen.
 
+**Seit v1.7.147 (#1145) entscheidet nicht mehr der Name, sondern der
+Quelltext.** Drei Werkzeuge löschten, obwohl ihr Name es nicht sagte
+(`bewerbung_zu_anfrage_konvertieren`, `profil_bearbeiten`,
+`scoring_konfigurieren('reset')`), und standen deshalb in keiner Liste.
+Jetzt liest ein zweiter Test den Quelltext aller Werkzeuge: Jedes, das
+`db.delete_*`, `remove_*`, `clear_*`, `reset_*` oder ein rohes
+`DELETE FROM` aufruft, braucht einen Eintrag in einer der drei Listen. Bei
+Werkzeugen mit mehreren Aktionen (`profil_bearbeiten`,
+`scoring_konfigurieren`) gilt die Vorschau nur für die löschenden
+Aktionen. `jobtitel_verwalten` hat die Vorgabe `anzeigen` (vorher
+`loeschen`).
+
 ## Werkzeugkatalog und Expertenmodus (v1.7.135, H21)
 
 Jedes Werkzeug trägt genau einen Tag:
@@ -511,6 +523,36 @@ gehört, steht an einer Stelle; ein gesperrtes Werkzeug antwortet mit
 `ki_blockiert`, nennt den Schalter und, wo es eine gibt, eine
 Alternative ohne KI. Die Sperre gilt auch für `extraktion_starten` und
 für Abläufe über `workflow_starten`.
+
+## Wiederholung legt nichts doppelt an (v1.7.148, #1148)
+
+`position_hinzufuegen`, `ausbildung_hinzufuegen`, `projekt_hinzufuegen`,
+`skill_hinzufuegen`, `todo_anlegen`, `kontakt_anlegen`, `kosten_erfassen` und
+die Sammelform von `profil_bearbeiten` (`hinzufuegen_bulk`) antworten
+`status: bereits_vorhanden` mit der vorhandenen Kennung, wenn es dieselbe
+Sache schon gibt:
+
+| Werkzeug | gleich ist … |
+|---|---|
+| Position | Firma, Titel und Beginn (Monat) |
+| Ausbildung | Einrichtung, Abschluss, Fachrichtung (und Beginnjahr, wenn beide eines nennen) |
+| Projekt | der Name in derselben Position |
+| Skill | der Name (Groß-/Kleinschreibung egal); bleibt unverändert, die Antwort nennt die vorhandenen Werte |
+| Aufgabe | Titel, Bewerbung und Fälligkeit — nur eine noch offene |
+| Kontakt | Name, und E-Mail oder Firma stimmen überein (oder fehlen auf beiden Seiten) |
+| Kosten | alle Angaben, innerhalb von zehn Minuten (eine Wiederholung); eine erfundene Bewerbungs-ID wird abgewiesen |
+
+Die Skill-IDs stehen jetzt in `profil_zusammenfassung` (in eckigen Klammern
+und als Liste `skills_liste`), damit `profil_bearbeiten(bereich='skill', …)`
+aufrufbar ist. `kontakt_loeschen` und `meeting_loeschen` zeigen ohne
+Bestätigung, WEN beziehungsweise WELCHEN Termin es trifft und was daran
+hängt. `gehalt_marktanalyse` und `firmen_recherche` zählen nur belegte
+Gehälter. `suchprofil_lesen` legt nichts an. `stellen_anzeigen` korrigiert
+Seitenwerte unter 1 und sagt es (`eingabe_korrigiert`).
+
+Nach einer Zeitüberschreitung (60 Sekunden) antwortet PBP mit einer
+deutschen Fehlermeldung statt mit „Output validation error“; derselbe
+Aufruf wird nicht noch einmal gestartet, solange die erste Rechnung läuft.
 
 ## Nur Abgeschlossenes ist nicht „nichts“ (v1.7.131, D49)
 

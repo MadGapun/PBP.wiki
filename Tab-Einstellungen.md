@@ -291,6 +291,17 @@ Monatlich). Je Task: Anzeige „letzter / naechster Lauf" + ein **Jetzt-Button**
 Ueber Claude steuerbar: `automatik_status`, `automatik_setzen(jobsuche_
 intervall_tage=..., lernen_intervall_tage=...)`.
 
+### Zwei PBP-Fenster teilen sich das Dashboard nicht (v1.7.148, #1155)
+
+Das Dashboard und mit ihm die Automatik (tägliche Sicherung, geplante
+Suche, Lernen) gehören dem Prozess, der Port 8200 zuerst bekommt. Hast du
+das eigenständige Dashboard über die Desktop-Verknüpfung geöffnet, während
+Claude Desktop startete, läuft beides dort; der Claude-Prozess startet es
+nicht doppelt. Bis v1.7.147 blieb er danach für immer ohne — schloss man das
+andere Fenster, gab es bis zum Neustart von Claude Desktop weder Dashboard
+noch Sicherung. Jetzt sieht er alle fünf Minuten nach und übernimmt beides,
+sobald der Port frei ist. `pbp_diagnose` nennt, wer das Dashboard hält.
+
 ## 4. Ablehnungsgründe (#663, beta.85/90; bis v1.7.135 „Bewertung“)
 
 Hier verwaltest du, mit welchen Gruenden Stellen als „passt nicht"

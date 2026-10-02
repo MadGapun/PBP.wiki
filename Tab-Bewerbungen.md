@@ -194,6 +194,26 @@ wird mit Status `recruiter_anfrage` angelegt und kann via
 `bewerbung_zu_anfrage_konvertieren` umgewandelt werden, wenn du
 tatsaechlich antrittst.
 
+**Achtung, das löscht die Bewerbung:** samt Verlauf, Terminen, Aufgaben und
+Reflexionen. Von ihr bleibt nur ein Notiztext (Status, Notizen, Absagegrund,
+höchstens 500 Zeichen) an der aussortierten Stelle. Seit v1.7.147 (#1145)
+zeigt der erste Aufruf nur die Vorschau mit Zahlen; erst
+`bestaetigung=True` wandelt um, und die Bewerbung wird nur gelöscht, wenn
+die Stelle vorher sicher aussortiert ist. Soll die Bewerbung bleiben, ist
+`bewerbung_status_aendern(…, 'zurueckgezogen')` der richtige Weg.
+
+### Nach Status fragen (v1.7.147, #1146)
+
+`bewerbungen_anzeigen(status_filter=…)` nimmt die Status-Wörter von
+`bewerbung_status_aendern`. Groß- und Kleinschreibung, Umlaute
+(„Zweitgespräch“) und Leerzeichen („in Vorbereitung“) sind gleich. Ein Wort,
+das kein Status ist („Absage“, „eingeladen“), wird mit der Liste der
+gültigen beantwortet; bei den häufigen Umgangswörtern nennt PBP den meist
+gemeinten Status als Vorschlag und wendet ihn nicht von selbst an. Ein
+gültiger Filter ohne Treffer sagt „Keine Bewerbung für diesen Filter. Du
+hast N insgesamt“ statt „Noch keine Bewerbungen erfasst“ (das würde zum
+Anlegen doppelter Einträge einladen).
+
 ## Welcher Link fuehrt zur Anzeige? (v1.7.9, #765/#764)
 
 In der Bewerbungs-Timeline standen frueher **zwei Buttons mit derselben

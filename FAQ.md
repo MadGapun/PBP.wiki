@@ -11,6 +11,48 @@ Kontaktdaten.
 
 ## Haeufige Fragen
 
+### Die Seitenleiste zeigt „PBP antwortet nicht“ (v1.7.148, #1144)
+
+Die Seite bekommt keine Antwort mehr von PBP. Meist wurde das PBP-Fenster
+geschlossen, oder der Rechner war im Ruhezustand. Starte PBP neu
+(Verknüpfung „PBP Bewerbungs-Portal“ auf dem Desktop). Hilft das nicht:
+Claude Desktop vollständig beenden (auch unten rechts in der Taskleiste) und
+neu starten. Sobald PBP wieder antwortet, nimmt die Seitenleiste die Meldung
+selbst zurück und lädt die Seite nach; ein einzelner Aussetzer reicht
+nicht, erst der zweite Fehlschlag in Folge schaltet die Anzeige um. Bis
+v1.7.147 blieb dort „Claude Desktop: verbunden“ grün stehen, obwohl nichts
+mehr lief. Die Zeile zur lokalen KI sagt in dieser Zeit „Stand unbekannt“.
+
+### Die Jobsuche meldet „kein Netz“ (v1.7.148, #1141)
+
+PBP prüft vor jeder Suche, ob eine Verbindung ins Internet besteht (mehrere
+Server werden gefragt, jede Antwort zählt). Ohne Verbindung startet die
+Suche nicht, und PBP ändert nichts an deinen Quellen. Die Automatik versucht
+es beim nächsten Takt wieder. Bis v1.7.147 meldete jede Quelle ohne Netz
+„ok, null Treffer“, und nach fünf solchen Läufen waren alle Quellen
+pausiert — ein kurzer WLAN-Ausfall kostete die Quellenauswahl. Einstellungen,
+die du vorher getroffen hast, bleiben unverändert. Details:
+[Jobportale](Jobportale).
+
+### Die Marktanalyse nennt nur wenige Gehälter (v1.7.148, #1147)
+
+`gehalt_marktanalyse` und die Firmenrecherche zählen nur Gehälter, die in
+der Anzeige standen. Steht dort nichts, trägt der Suchlauf eine feste
+Standardspanne ein (50.000 bis 70.000 € im Jahr, 700 bis 1.100 € am Tag);
+die ist geschätzt, kein Beleg, und zählt nicht mehr mit. Die Antwort nennt,
+wie viele Schätzwerte ausgelassen wurden, und sagt bei weniger als drei
+belegten Angaben „keine Marktzahl“. Für eine Gehaltsverhandlung sind zwei
+belegte Angaben tatsächlich zu wenig — Claude sollte das dann so sagen.
+
+### Claude antwortet „bereits vorhanden“ (v1.7.148, #1148)
+
+Das ist gewollt: Eine Position, Ausbildung, ein Projekt, eine offene
+Aufgabe, ein Kontakt, ein Skill oder eine Zahlung mit denselben Angaben
+wird nicht noch einmal angelegt — sonst stünde nach jeder Wiederholung eines
+Aufrufs alles doppelt im Profil. Die Antwort nennt die vorhandene Kennung und
+den Weg zum Ändern. Ist es eine andere Sache (anderer Titel, andere Firma,
+anderes Datum, bei Kontakten eine andere Firma oder E-Mail), legt PBP an.
+
 ### Die Jobsuche steht dauerhaft auf „läuft (100 %)“ (v1.7.141)
 
 Auf v1.7.141 aktualisieren und eine neue Suche starten — der alte Lauf gilt
