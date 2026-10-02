@@ -617,3 +617,88 @@ es auch in einer neuen Sitzung, in der der Hinweis nicht zu sehen ist.
 `pbp_capabilities()` liefert die vollstaendige Liste unter
 `dashboard_saetze` (Satz, Werkzeug, Hinweis).
 
+## Weitere Werkzeuge (Nachtrag Stand v1.7.147)
+
+Diese Werkzeuge standen auf dieser Seite noch nicht. Sie gehören zum Alltag
+oder erklären, was PBP tut; die Reparatur- und Entwicklerwerkzeuge bleiben im
+Expertenmodus.
+
+### Bewerbungen, Aufgaben und Nachfassen
+
+- `bewerbung_stellen_anzeigen` — alle Stellen, die mit einer Bewerbung
+  verknüpft sind; `bewerbung_stelle_entknuepfen` löst eine Verknüpfung (beide
+  Seiten bleiben).
+- `position_aus_bewerbung_uebernehmen` — macht aus einer angenommenen
+  Bewerbung eine neue Station im Profil (Titel und Firma, Startdatum
+  wählbar).
+- `dokumente_ohne_bewerbung` — Dokumente, die vermutlich zu einer Bewerbung
+  gehören, aber an keiner hängen (Mail-Thread, Firmenname im Dateinamen,
+  Dokumenttyp); verknüpft wird erst nach deiner Bestätigung.
+- `follow_up_bearbeiten` — ändert den Text einer Nachfassung (an wen, worauf
+  bezogen, über welchen Kanal).
+- `todo_bearbeiten` — ändert nur die übergebenen Felder einer Aufgabe;
+  `todo_details` zeigt die Aufgabe samt Bewerbung, Terminen, Kontakten und
+  Dokumenten in einem Aufruf.
+
+### Interview-Reflexion
+
+- `interview_reflexion_speichern` — legt statt Freitext einen strukturierten
+  Fragebogen ab (was lief gut, was schlecht, was war überraschend, Gefühl,
+  nächste Schritte); alle Felder sind optional.
+- `interview_reflexion_lesen` (alle Reflexionen einer Bewerbung, neueste
+  zuerst), `interview_reflexionen_anzeigen` (die letzten, für die nächste
+  Vorbereitung) und `interview_lehren_auswerten` (Querauswertung über alle
+  Reflexionen).
+
+### Stellen, Punkte und Quellen
+
+- `aussortier_protokoll` — was wurde wann und von wem aussortiert.
+- `gehalt_setzen` — setzt oder löscht die Gehaltsangabe einer Stelle von
+  Hand (die Automatik liest denselben Text sonst beim nächsten Mal wieder
+  gleich).
+- `muss_tor_setzen` — ohne Pflichttreffer verwerfen oder weit unten zeigen
+  (siehe [Scoring](Scoring)); `umgang_mit_unbekannt_setzen` — wie PBP mit
+  ungeprüften Angaben umgeht.
+- `schwelle_stufe_setzen` — die Score-Schwelle als benannte Stufe;
+  `score_verteilung_anzeigen` zeigt, wie die Punkte im Bestand verteilt sind.
+- `quellen_health_check` — prüft pro Quelle mit einer Minimalanfrage, ob die
+  Schnittstelle erreichbar ist.
+
+### Profil
+
+- `profil_einordnung` — wie PBP dein Profil einordnet (Feld, Niveau, Form);
+  daraus folgt, welche Quellen empfohlen werden.
+- `profil_suchbegriffe_abgleichen` — gleicht die Suchbegriffe gegen das
+  Profil ab; `profil_notizen_aufraeumen` verschiebt Profilnotizen mit
+  Bewerbungsbezug an die Bewerbung.
+- `fachprofil_exportieren` — Fachprofil mit den Projekten als eigener
+  Abschnitt, nach Stellen-Relevanz sortiert (anders als der Lebenslauf mit
+  Projekten unter den Stationen).
+- `skill_zeitraum_loeschen` — löscht einen einzelnen Zeitraum einer
+  Kompetenz.
+
+### Kontakte und Referenzen
+
+- `kontakt_kategorien_auflisten`, `kontakt_kategorie_bearbeiten`,
+  `kontakt_kategorie_loeschen` — die Kategorien samt Farben (nur unbenutzte
+  lassen sich löschen).
+- `kontakte_aus_bewerbungen_extrahieren` — holt Kontakte aus Verlaufsnotizen
+  und verknüpften Dokumenten, nicht nur aus den Stammdaten der Bewerbungen.
+- `referenz_markieren`, `referenz_bearbeiten`, `referenz_entfernen`,
+  `referenzen_anzeigen` und `referenzliste_exportieren` (DOCX oder PDF).
+
+### Dokumente
+
+- `dokument_typen_anzeigen` — alle bekannten Dokumenttypen mit dem
+  Vorschlag, was damit zu tun ist.
+- `dokument_regeln_pruefen` — prüft ein erzeugtes Dokument gegen die
+  Versandregeln.
+
+### Hinweise und Diagnose
+
+- `onboarding_hints_anzeigen` und `onboarding_hint_dismiss` — die Hinweise
+  für noch ungenutzte Funktionen und das dauerhafte Wegklicken.
+- `diagnose_befund_abweisen` — weist einen Vollständigkeits-Befund
+  dauerhaft ab, damit er nicht mehr wiederkehrt.
+- `daten_bereiche_anzeigen` — zeigt, was in welchem Datenbereich steht,
+  ohne etwas zu ändern (die Vorschau vor dem Leeren eines Bereichs).
