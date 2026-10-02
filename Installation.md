@@ -10,6 +10,13 @@ Bis v1.7.139 startete das Dashboard unter Python 3.11 nicht, obwohl
 3.11 als Mindestversion gilt. Ab v1.7.140 läuft es; die CI prüft das mit
 echtem Python 3.11.
 
+**Python wird erkannt (v1.7.149).** Bis v1.7.148 konnte der Installer unter macOS ein vorhandenes Python übersehen:
+der Doppelklick-Installer (`INSTALLIEREN.command`) hielt jede Fassung 3.13.x für zu alt und meldete „Python 3.11 oder
+neuer wird benötigt“, und der Installer für das Terminal (`installer/install.sh`) scheiterte mit dem `grep` von macOS an
+jeder Fassung. Beides ist behoben. Getestet wurde mit Attrappen, nicht auf einem echten Mac. Meldet der Installer trotz
+installiertem Python 3.11 oder neuer, es sei keins da, sag es bitte; der Befehl `python3 --version` im Terminal zeigt,
+was installiert ist.
+
 ## Inhaltsverzeichnis
 
 - [Windows (Empfohlen)](#windows-empfohlen)
@@ -47,7 +54,7 @@ Der Installer fuehrt folgende Schritte automatisch durch:
 2. **Pakete installieren** — Alle Abhaengigkeiten werden installiert (inkl. setuptools, wheel)
 3. **Claude Desktop konfigurieren** — Der MCP-Server-Eintrag `bewerbungs-assistent` wird in die Claude-Konfiguration geschrieben
 4. **Desktop-Verknuepfung erstellen** — "PBP Bewerbungs-Portal" erscheint auf dem Desktop
-5. **Backup deiner Datenbank** — vor jedem Update wird automatisch ein Backup erstellt (`data\backups\`)
+5. **Sicherung deiner Datenbank** — vor jedem Update schreibt der Installer eine Sicherung nach `data\backups\` (Name mit Datum und Uhrzeit, Endung `-vor_update.db`; die letzten fünf bleiben liegen). Seit v1.7.149 ist das eine echte SQLite-Sicherung, die auch bei laufendem Claude oder PBP einen vollständigen Stand enthält, und der Installer liest sie zur Probe. Gelingt sie nicht, steht eine Warnung im Fenster — kopiere dann die Datei `pbp.db` bitte von Hand, bevor du PBP das nächste Mal startest.
 6. **Automatischer Start** — am Ende werden Claude Desktop und das Dashboard automatisch gestartet
 
 Du musst **nichts** selber installieren oder konfigurieren.
@@ -56,6 +63,22 @@ Du musst **nichts** selber installieren oder konfigurieren.
 
 - Claude Desktop **beenden** und **neu starten**
 - In Claude eingeben: *"Starte die Ersterfassung"*
+
+### Ohne Claude Desktop (v1.7.149)
+
+PBP läuft auch ohne Claude Desktop: das Dashboard im Browser (`http://localhost:8200`) geht immer.
+Fehlt Claude Desktop, sagt der Installer das, öffnet die Download-Seite und sucht danach noch einmal.
+Findet er Claude auch dann nicht, geht es weiter, und der Abschluss ist **gelb** statt grün, mit dem Satz,
+dass PBP trotzdem läuft. Was dann fehlt, ist der Chat mit Claude (Ersterfassung, Anschreiben, Analysen).
+Bis v1.7.148 stand an dieser Stelle „Claude Desktop gefunden“ und der Abschluss war grün, auch wenn Claude fehlte.
+
+### Wenn der Installer „Port belegt“ meldet (v1.7.149)
+
+Hält ein **anderes Programm** (kein PBP) den Port 8200, sagt PBP das jetzt so, statt „läuft bereits“ zu behaupten.
+Das Startfenster nennt den nächsten Schritt: das Programm beenden, das den Port belegt, oder den Rechner neu starten
+und PBP zuerst öffnen. Welches Programm es ist, zeigt `netstat -ano | findstr :8200`. PBP erkennt sein eigenes Dashboard
+an der Antwort auf `/api/health`; der Gesundheitstest am Ende der Installation prüft dasselbe (und fragt `127.0.0.1`
+statt `localhost`, weil das Dashboard nur auf IPv4 lauscht).
 
 ---
 

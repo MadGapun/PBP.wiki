@@ -741,6 +741,16 @@ Beschreibungen) läuft im Hintergrund-Thread und hält das Dashboard nicht
 mehr an. Offen: der Modell-Download hat noch keine Fortschrittsanzeige
 (#1154).
 
+Mit vielen **aussortierten** Stellen wurde die Liste trotzdem mit jedem
+Aussortieren etwas langsamer (2.000 Aussortierte zu je 8 KB Text: 2,9 statt
+0,3 Sekunden). Die Ursache war nicht das Lesen der Anzeigentexte, wie
+zuerst vermutet, sondern die Wiedergänger-Prüfung: sie normalisierte für
+jede Stelle der Liste die Firma jeder aussortierten Stelle neu (2,4
+Millionen Aufrufe). Seit v1.7.149 merkt sich jede Zeile ihre normalisierte
+Firma, ein Index nach Firma ersetzt den Durchlauf, und die Aussortierten
+werden ohne die langen Texte gelesen: gemessen 0,35 Sekunden, das Ergebnis
+ist dasselbe.
+
 ## Filter „Nur ohne Beschreibung" + Refetch (v1.7.0-beta.44)
 
 Wenn der Score unzuverlaessig ist weil eine Beschreibung fehlt oder zu

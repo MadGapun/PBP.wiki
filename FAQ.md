@@ -331,6 +331,37 @@ C:\PBP\PBP-<version>\python\python.exe C:\PBP\PBP-<version>\_setup_claude.py
 
 Danach Claude Desktop komplett beenden und neu starten.
 
+### Der Installer endet gelb: „Claude Desktop wurde nicht gefunden“ (v1.7.149)
+
+**Symptom:** Am Ende der Installation steht ein gelber Abschluss mit dem Satz, dass Claude Desktop nicht gefunden wurde
+und PBP trotzdem laeuft.
+
+**Ursache:** Claude Desktop ist nicht installiert (oder liegt an einem Ort, den der Installer nicht kennt). PBP selbst
+ist fertig installiert; das Dashboard im Browser geht. Bis v1.7.148 meldete der Installer hier faelschlich
+„Claude Desktop gefunden“ und endete gruen.
+
+**Loesung:** [Claude Desktop installieren](https://claude.ai/download), einmal starten und wieder komplett beenden,
+dann `INSTALLIEREN.bat` noch einmal ausfuehren (die Daten bleiben erhalten). Wer Claude gar nicht nutzen will,
+kann das Dashboard direkt ueber die Desktop-Verknuepfung „PBP Bewerbungs-Portal“ oeffnen.
+
+### macOS: „Python 3.11 oder neuer wird benötigt“, obwohl Python installiert ist (behoben in v1.7.149)
+
+**Symptom:** Der Doppelklick-Installer (`INSTALLIEREN.command`) oder `bash installer/install.sh` meldet, Python 3.11 oder
+neuer fehle, obwohl `python3 --version` zum Beispiel „Python 3.13.5“ zeigt.
+
+**Ursache:** Der Installer las die Nebenversion falsch (aus „3.13.5“ wurde 5) oder gar nicht (das `grep` von macOS kennt
+die benutzte Option nicht). Betroffen war jede Fassung 3.13.x.
+
+**Loesung:** auf **v1.7.149 oder neuer** aktualisieren. Bis dahin hilft es, zusaetzlich Python 3.12 zu installieren
+(`brew install python@3.12`); der Installer findet es dann.
+
+### Wo liegt die Sicherung vor dem Update? (v1.7.149)
+
+Der Installer schreibt vor jedem Ueberinstallieren eine Sicherung nach `%LOCALAPPDATA%\BewerbungsAssistent\data\backups\`
+(Name `pbp-backup-<Datum>_<Uhrzeit>-vor_update.db`, die letzten fuenf bleiben). Sie enthaelt auch, was zuletzt geschrieben
+wurde. Bis v1.7.148 war das eine einfache Dateikopie, die bei laufendem Programm unvollstaendig sein konnte und bei jedem Update
+denselben Namen bekam. Gelingt die Sicherung nicht, warnt der Installer im Fenster.
+
 ### Claude Desktop aus dem Microsoft Store wird nicht gefunden (behoben in v1.7.37)
 
 **Symptom:** Im Installations-Log steht
@@ -392,7 +423,7 @@ Verzeichnisse abzusuchen und findet die Store-Version damit zuverlaessig.
 
 **Loesung:**
 
-1. **Port 8200 bereits belegt?** Ein anderer Prozess oder eine alte PBP-Instanz koennte den Port blockieren.
+1. **Port 8200 bereits belegt?** Ein anderer Prozess oder eine alte PBP-Instanz koennte den Port blockieren. Seit v1.7.149 unterscheidet PBP beides: haelt ein *anderes Programm* den Port, steht im Startfenster „Port 8200 wird von einem ANDEREN Programm benutzt“ mit dem naechsten Schritt, und `pbp_diagnose` in Claude nennt es (vorher hiess es „PBP laeuft bereits“).
 
    **Windows:**
    ```
