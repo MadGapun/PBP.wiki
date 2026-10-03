@@ -243,6 +243,9 @@ REST-Pendant: `GET/POST /api/applications/{id}/tasks`,
 - `kontakt_anlegen`, `kontakt_bearbeiten`, `kontakt_loeschen`
 - `kontakte_auflisten`, `kontakt_anzeigen`
 - `kontakt_verknuepfen`, `kontakt_entknuepfen`, `kontakte_zu_bewerbung`
+  - Kennungen mit Vorsilbe (`APP-…`, `JOB-…`, `SKL-…`, `DOC-…`, `APT-…`, `EML-…` und die
+    übrigen) nimmt seit v1.7.150 **jedes** Werkzeug an (#1148 Punkt 9); eine
+    Kennung der falschen Art wird mit einer deutschen Meldung abgewiesen;
   - `kontakt_verknuepfen` akzeptiert das CON-Praefix bei Kontakt-IDs;
     Ziel `meeting` funktioniert (beta.101, #684/#685).
 - `kontakt_kategorie_anlegen` / `bearbeiten` / `loeschen` / `auflisten`

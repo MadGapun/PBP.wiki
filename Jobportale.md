@@ -341,6 +341,28 @@ nach dem Abbruch 1.075 Stellen vor. **Seit v1.7.121:**
 **Was bleibt:** die Treffer ueber JobSpy kommen ohne Anzeigentext. Den
 Volltext liefert der Weg ueber den eingeloggten Browser (`linkedin_lauf_plan`).
 
+## JobSpy 1.2: was sich ändert (v1.7.150, #1159)
+
+PBP verlangt jetzt `python-jobspy` ab **1.2** (erschienen am 02.10.2026).
+Bestehende Installationen ziehen beim Drüberinstallieren nach. Gemessen mit
+je einer kleinen echten Abfrage: dieselben Stellen in derselben Reihenfolge,
+keine leeren Pflichtfelder; LinkedIn mit 25 Treffern 11,6 Sekunden (das
+Zeitbudget bleibt).
+
+- **Ein ausgefallenes Board wird als Fehler gemeldet.** JobSpy 1.2 wirft bei
+  einem ausgefallenen Board keine Ausnahme mehr, sondern schreibt nur ins
+  Protokoll. Bis v1.7.149 sah PBP daraus „ok, 0 Treffer“. Jetzt liest PBP die
+  Fehlermeldungen der vier JobSpy-Protokolle mit; sind alle Abfragen einer
+  Quelle gescheitert und kam keine Stelle, endet die Quelle mit einem Fehler
+  (Gesundheitsanzeige, automatischer Rückzug).
+- **Google Jobs über JobSpy liefert nichts mehr** („Google returned no job
+  data“; Google braucht jetzt JavaScript). Die Quelle `jobspy_google` meldet
+  das als Fehler. Der Weg über den Browser (`google_jobs_url`) bleibt.
+- **Gehälter von Indeed Deutschland** kommen jetzt an. PBP rechnet sie nach
+  dem Zeitraum auf ein Jahr (stündlich ×2080, täglich ×260, wöchentlich ×52,
+  monatlich ×12) und nur in Euro; ein unbekannter Zeitraum oder eine fremde
+  Währung ergibt „kein Gehalt“ statt einer falschen Zahl.
+
 ## Google Jobs: was die Auswertung liefert (v1.7.122, #1067 — Issue wegen PII geloescht)
 
 `google_jobs_url` gibt dir eine Suchadresse und ein kleines Skript, das
