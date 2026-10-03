@@ -614,3 +614,18 @@ Seit v1.7.144:
 * Ist die Prüfung wieder gelungen und es gibt nichts Neues, verschwindet
   „unbekannt“ von selbst.
 
+### Wenn eine neuere Linie erscheint (v1.7.151, #1144)
+
+Sobald Version 1.8.0 als neueste stabile Version auf GitHub steht, würde eine
+1.7-Installation sie verwerfen (PBP wechselt nie von selbst auf eine andere
+Linie) — und früher dauerhaft „Update-Stand unbekannt“ zeigen, mit dem falschen
+Grund „Keine Update-Quelle hat geantwortet“. Seit v1.7.151:
+
+* PBP fragt zusätzlich die **Liste der Veröffentlichungen** und nimmt daraus die
+  neueste Version der **eigenen Linie**: Ist sie neuer als deine, bietet PBP sie an;
+  sonst steht „aktuell“.
+* Antwortet GitHub, nennt aber keine Version deiner Linie, sagt die Anzeige das
+  ehrlich („… nennt aber keine veröffentlichte Version der Linie 1.7“).
+* **Auf 1.8 wechselst du selbst:** ZIP der neuen Version laden und `INSTALLIEREN.bat`
+  starten, wie bei jedem Update. Deine Daten bleiben.
+
