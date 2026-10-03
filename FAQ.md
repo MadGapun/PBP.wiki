@@ -197,8 +197,9 @@ unverändert daneben. Die gescheiterte Version bietet PBP nicht noch einmal von 
 ### Kann PBP mein Postfach lesen? (ab 1.8.0)
 
 **Nein, PBP öffnet nie selbst ein Postfach.** Der Ordner-Scan ist standardmäßig **aus**. Schaltest du ihn ein, gibst du einzelne Ordner
-**ausdrücklich** frei (genaue Liste, keine Platzhalter); nur daraus nimmt PBP Mails an, die ein Add-on schickt. Ein Add-on, das Ordner
-von sich aus liest, gibt es noch nicht: das Thunderbird-Add-on schickt nur, was du selbst markierst. Mehr: [Mail-Ordner](Mail-Ordner).
+**ausdrücklich** frei (genaue Liste, keine Platzhalter); Mails, die ein Add-on beim Durchsuchen eines Ordners schickt, nimmt PBP nur aus diesen
+Ordnern an. Ein Add-on, das Ordner von sich aus durchsucht, gibt es noch nicht: das Thunderbird-Add-on schickt nur, was du selbst markierst und
+sendest. Mehr: [Mail-Ordner](Mail-Ordner).
 
 ---
 
