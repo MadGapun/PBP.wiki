@@ -72,6 +72,15 @@ Findet er Claude auch dann nicht, geht es weiter, und der Abschluss ist **gelb**
 dass PBP trotzdem läuft. Was dann fehlt, ist der Chat mit Claude (Ersterfassung, Anschreiben, Analysen).
 Bis v1.7.148 stand an dieser Stelle „Claude Desktop gefunden“ und der Abschluss war grün, auch wenn Claude fehlte.
 
+### Beim Start über die Desktop-Verknüpfung: Claude neu starten? (v1.7.150)
+
+Läuft Claude Desktop, wenn du PBP über die Verknüpfung startest, fragt PBP,
+ob Claude neu gestartet werden soll (damit es PBP als Werkzeug lädt). **Die
+Vorgabe ist „Nein“**, und die Frage sagt, was beim Beenden verloren geht
+(noch nicht abgeschickter Text, eine laufende Antwort). Bis v1.7.149 war die
+Vorgabe „Ja“: ein bloßes Enter beendete Claude gewaltsam. Gelingt der Neustart
+nicht, steht es im Fenster, mit dem Hinweis, Claude selbst zu öffnen.
+
 ### Wenn der Installer „Port belegt“ meldet (v1.7.149)
 
 Hält ein **anderes Programm** (kein PBP) den Port 8200, sagt PBP das jetzt so, statt „läuft bereits“ zu behaupten.

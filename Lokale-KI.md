@@ -75,7 +75,9 @@ Tools: `ki_features_lesen`, `ki_features_setzen`.
 
 Direkt darunter folgt die klassische Verwaltung der lokalen AI:
 
-- **Modell-Auswahl** mit Pull-Buttons fuer empfohlene Modelle
+- **Modell-Auswahl** mit Pull-Buttons fuer empfohlene Modelle (seit v1.7.150 mit
+  Fortschrittsbalken: Prozent und ein Satz, was gerade passiert; kein Abbruch
+  mehr nach zehn Minuten)
 - **Health-Check** — Modell installiert? Ollama erreichbar?
 - **Aktiviert / Pausiert / Off** als drei Zustaende
 - **Routing-Tabelle** pro LLM-Task einstellbar (lokal / Claude /

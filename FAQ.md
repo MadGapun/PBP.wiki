@@ -362,6 +362,18 @@ Der Installer schreibt vor jedem Ueberinstallieren eine Sicherung nach `%LOCALAP
 wurde. Bis v1.7.148 war das eine einfache Dateikopie, die bei laufendem Programm unvollstaendig sein konnte und bei jedem Update
 denselben Namen bekam. Gelingt die Sicherung nicht, warnt der Installer im Fenster.
 
+### Der Installer meldet Fehler, und mein Windows-Benutzername hat Sonderzeichen (behoben in v1.7.150, #1163)
+
+**Symptom:** Der Windows-Benutzername enthält einen Buchstaben, den die deutsche Zeichentabelle nicht kennt (zum Beispiel
+ł, ş, ğ, ř oder griechische und kyrillische Buchstaben; Umlaute und ß sind unproblematisch). Der Installer meldet
+„Claude-Konfiguration fehlgeschlagen“ oder „Sicherung NICHT gelungen“.
+
+**Ursache:** Der Benutzername steckt in jedem Pfad. Die Hilfsprogramme des Installers lasen und schrieben Pfade in der
+Zeichentabelle des Rechners und scheiterten an dem einen Zeichen. Auf Rechnern mit einfachem Namen fällt das nie auf.
+
+**Lösung:** auf **v1.7.150 oder neuer** aktualisieren und `INSTALLIEREN.bat` noch einmal ausführen (die Daten bleiben erhalten).
+Hilft das nicht, bitte Claude sagen: „Problem melden“.
+
 ### Claude Desktop aus dem Microsoft Store wird nicht gefunden (behoben in v1.7.37)
 
 **Symptom:** Im Installations-Log steht

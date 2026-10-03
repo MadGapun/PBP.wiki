@@ -188,7 +188,9 @@ oder `"vorlagen"` plus Pfad; `-` setzt zurueck).
 
 Verwaltung der lokalen AI (Ollama).
 
-- **Modell-Auswahl** mit Pull-Buttons fuer empfohlene Modelle
+- **Modell-Auswahl** mit Pull-Buttons fuer empfohlene Modelle (seit v1.7.150 mit
+  Fortschrittsbalken: Prozent und ein Satz, was gerade passiert; kein Abbruch
+  mehr nach zehn Minuten)
   (kleinere = schneller, groessere = praeziser)
 - **Health-Check** — Modell installiert? Ollama erreichbar?
 - **Aktiviert / Pausiert / Off** als drei klare Zustaende

@@ -80,10 +80,12 @@ Claude kopieren“ schließt per Klick daneben oder Escape.
 ### Suche und „Filter (n)“
 
 Die Filterleiste zeigt nur noch die Suche, **„Filter (n)“** und die
-Sortierung. n ist die Zahl der Filter, die gerade wirken — auch die
-Vorgaben (beworbene ausgeblendet, Rahmen passt nicht ausgeblendet, unter
-der Schwelle ausgeblendet). Welche es sind, steht in einem Satz neben den
-Ansichten; ein Klick auf „Filter (n)“ klappt alle Einstellungen auf. Die
+Sortierung. n ist die Zahl der Filter, die gerade wirken. Beim Öffnen ist es nur
+einer: „Beworbene ausblenden“ (eine Stelle mit laufender Bewerbung ist
+keine offene Stelle). Rahmen- und Schwellenfilter sind seit v1.7.150 beim
+Öffnen aus. Welche Filter wirken, steht in einem Satz neben den Ansichten;
+ein Klick auf „Filter (n)“ klappt alle Einstellungen auf. Deine Auswahl
+bleibt nach dem Neuladen erhalten (Suchtext und Ansicht nicht). Die
 Seitengröße ist weg: die Liste lädt beim Scrollen nach.
 
 Ein Wort je Sache: was ein Filter verbirgt, ist **ausgeblendet**; was du
@@ -167,12 +169,13 @@ nicht mehr aus der Zahl, sondern aus einer gelesenen Detailanalyse —
 steht dort *Nicht beurteilbar*, hat niemand die Anzeige gegen dein
 Profil gelesen.
 
-**Der Filter "Rahmen passt nicht ausblenden"** steht in der Filterzeile
-und ist **vorgegeben eingeschaltet**. Er blendet nur Stellen aus, deren
-Rahmenbedingungen BELEGT nicht passen — zu weit entfernt, unter dem
-Gehaltsminimum, unerwuenschte Vertragsform. Ungeprueftes bleibt
-stehen. Er nennt die Zahl der ausgeblendeten Stellen und ist mit einem
-Klick aus.
+**Der Filter "Rahmen passt nicht ausblenden"** steht in der Filterzeile.
+Er blendet nur Stellen aus, deren Rahmenbedingungen BELEGT nicht passen —
+zu weit entfernt, unter dem Gehaltsminimum, unerwuenschte Vertragsform.
+Ungeprueftes bleibt stehen. Er nennt die Zahl der ausgeblendeten Stellen
+und ist mit einem Klick an oder aus. **Seit v1.7.150 ist er beim Öffnen aus**
+(vorher an; #1158) — wer ihn will, schaltet ihn ein, und die Einstellung
+bleibt erhalten.
 
 ## Entfernung und Remote einstellen (v1.7.48, #1000)
 
@@ -271,8 +274,9 @@ Anwendung fuer defekt. Sie war es nicht — sie hat gefiltert.
 Zwei Dinge sind daraus geworden:
 
 * **Ueber der Liste steht, wie viele Eintraege verborgen sind**, welche
-  Filter das bewirken ("Score ab 15 · beworbene ausgeblendet") und ein
-  Knopf **„Filter aufheben"** daneben.
+  Filter das bewirken und wie viele Stellen jeder allein verbirgt
+  („Punkte ab 15 (2) · beworbene ausgeblendet (1)“) und ein Knopf
+  **„Filter zurücksetzen"** daneben (seit v1.7.150, #1158).
 * **Die Kennzahl-Karte benennt, was sie zeigt.** Steht dort die Zahl der
   angezeigten Stellen, heisst die Ueberschrift „Angezeigte Stellen" —
   nicht mehr „Aktive Stellen".
@@ -291,6 +295,55 @@ Dasselbe gilt jetzt fuer `stellen_anzeigen`: liegen alle aktiven Stellen
 unter der Anzeige-Schwelle, meldet das Werkzeug das samt Zahl — statt
 "Keine Stellen gefunden. Starte eine Jobsuche", was die falsche Ursache
 und den falschen naechsten Schritt nannte.
+
+## Alle offenen Stellen sehen (v1.7.150, #1158)
+
+Am 02.10.2026 zeigte der Tab zwei von vier aktiven Stellen, obwohl kein
+Filter eingeschaltet war. Die beiden fehlenden hatten einen **negativen
+Punktestand** (ein Abzug für Entfernung oder Gehalt, kein Urteil über die
+Passung), und eine eingebaute Untergrenze „Punkte ≥ 0“ verbarg sie, ohne
+dass es jemand sagte. Dazu kamen: das Feld „Punkte ≥“ nahm keine negativen
+Werte an, der Streifen nannte den wirksamen Filter nicht, „Filter
+zurücksetzen“ schaltete Filter ein statt aus, der Filterzustand ging beim
+Neuladen verloren, und Stellen mit Bewerbung zählten im Tab als aktiv.
+
+Seit v1.7.150 gilt:
+
+- **„Filter zurücksetzen“ zeigt alle offenen Stellen** — unabhängig von
+  Punkten, Rahmen, Schwelle, Gehalt, Entfernung, Remote und Quelle.
+  Ausgenommen sind nur Aussortierte (eigener Tab) und Stellen mit laufender
+  Bewerbung. Beim Öffnen der Seite gilt derselbe Zustand.
+- **Das Feld „Punkte ≥“** nimmt jede Zahl an, auch 0 und negative Werte.
+  Leer heißt: keine Untergrenze.
+- **Der Streifen nennt jeden wirksamen Filter mit der Zahl der Stellen, die
+  er allein verbirgt.** Stellen, die mehrere Filter zugleich verbergen,
+  stehen bei keinem einzelnen; der Streifen nennt sie als „durch mehrere
+  Filter zugleich“, damit die Rechnung aufgeht.
+- **Menü, Tab „Aktive (n)“ und die Zahl neben der Liste** zählen offene
+  Stellen, also Stellen ohne laufende Bewerbung.
+- **Deine Filter bleiben erhalten**, auch nach dem Neuladen und nach einem
+  Neustart. Der Suchtext und die Ansicht (aktiv/aussortiert) werden nicht
+  gemerkt, sonst würde ein vergessener Suchtext die Liste beim nächsten
+  Öffnen unbemerkt verkürzen.
+- **Die Top-Stellen auf dem Dashboard** behalten Rahmen- und Schwellenfilter;
+  sie sind eine Auswahl der besten Treffer und nicht die Stellenliste.
+
+Noch offen: ein ausdrücklich gesetzter Standard (zum Beispiel „beim Öffnen
+sind diese Filter an“). Bis dahin gilt beim Öffnen der zuletzt eingestellte
+Zustand.
+
+### Orte mit Zusatz („Hamburg (hybrid), remote möglich“)
+
+Dieser Ort landete beim Kartendienst bei Mainz (410 statt 20 Kilometer) und
+zog die beste Stelle des Tages mit dem Entfernungsabzug unter null.
+Seit v1.7.150 wird der **Ortsname vor der Abfrage herausgelöst**; ein Text
+ohne Ort („Remote möglich“, „Homeoffice möglich“, „Deutschland“) wird nie
+gefragt — die Entfernung bleibt dann unbekannt statt erfunden. Bereits
+gespeicherte Entfernungen mit solchem Zusatz rechnet PBP **nach jeder Suche**
+neu (höchstens 40 Orte je Lauf; von Hand gesetzte Entfernungen bleiben;
+eine Fahrstrecke zum falschen Ort wird verworfen; danach werden die Punkte
+neu gerechnet). Findet der Kartendienst den Ort nicht oder ist er nicht
+erreichbar, bleibt die gespeicherte Zahl stehen.
 
 ## Filter und Sortierung gelten für den ganzen Bestand (v1.7.93, #1030, #1032)
 
