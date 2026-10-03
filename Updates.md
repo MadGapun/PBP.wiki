@@ -69,5 +69,7 @@ Claude kennt vier Werkzeuge dazu: `update_status` (Stand und Hinweis), `update_e
 
 Aufbau, Startbaustein und Rückfall, Sicherheitsprüfungen und die Gegenprobe (Mutationstest) stehen in [Architektur](Architektur#auto-update-v180)
 und im Abschnitt „Auto-Update“ der `CLAUDE.md`. Das Update-Archiv baut `scripts/build_update_archive.py` beim Release; es hängt als
-`pbp-update-X.Y.Z.zip` samt `SHA256SUMS` an der Veröffentlichung. Fehlen die Dateien, meldet PBP „Update noch nicht bereit“ — kein Schaden,
+`pbp-update-X.Y.Z.zip` samt `SHA256SUMS` und `SHA256SUMS.sig` an der Veröffentlichung. Signiert wird dabei automatisch mit
+dem Schlüssel des Release-Rechners (`scripts/update_schluessel.py`); das Release-Tor prüft vorher, dass er da ist, passt und gesichert ist.
+Anwender brauchen keinen Schlüssel. Fehlen die Dateien, meldet PBP „Update noch nicht bereit“ — kein Schaden,
 nur kein Auto-Update.
