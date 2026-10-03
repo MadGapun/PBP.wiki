@@ -80,7 +80,9 @@ fuer Rot — die Erinnerung kommt erst nach sieben Tagen.
 nicht verbunden“, rot nur mit Profil) und faerbt Optionales grau
 („Lokale KI: nicht eingerichtet (optional)“). Hat keine Update-Quelle
 geantwortet, steht leise „Update-Stand unbekannt“ unter der Version —
-kein gelbes Banner mehr ueber jedem Tab.
+kein gelbes Banner mehr ueber jedem Tab. Ist eine neue Linie erschienen
+(zum Beispiel 1.8), steht dort „Version 1.8 ist erschienen“ mit Link zur
+Anleitung (v1.7.152, #1168); der Wechsel geht einmal von Hand.
 
 ## Ohne Profil: ein Einstieg (v1.7.133, G59)
 
