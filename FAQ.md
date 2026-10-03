@@ -355,6 +355,20 @@ die benutzte Option nicht). Betroffen war jede Fassung 3.13.x.
 **Loesung:** auf **v1.7.149 oder neuer** aktualisieren. Bis dahin hilft es, zusaetzlich Python 3.12 zu installieren
 (`brew install python@3.12`); der Installer findet es dann.
 
+### Die Seitenleiste zeigt „Update-Stand unbekannt“ (v1.7.144, v1.7.151, #1134, #1144)
+
+**Symptom:** Unter der Version steht leise „Update-Stand unbekannt“, statt „aktuell“ oder eines Hinweises auf eine neue Version.
+
+**Ursachen und was hilft:**
+
+* **Das Netz war nicht bereit** (zum Beispiel direkt nach dem Hochfahren): Klick auf **Jetzt prüfen** neben dem Hinweis. Seit v1.7.144 fragt PBP
+  nach einem Fehlschlag schon nach wenigen Minuten wieder.
+* **Eine neuere Linie ist erschienen** (zum Beispiel 1.8.0), und deine Version kennt sie nicht: bis v1.7.150 stand dann dauerhaft „unbekannt“.
+  Seit **v1.7.151** zeigt PBP „aktuell“ oder das nächste Update der eigenen Linie. Auf 1.8 wechselst du selbst: ZIP laden,
+  `INSTALLIEREN.bat` starten.
+
+Hält die Maus über dem Hinweis, steht dort der Grund und wann PBP wieder fragt.
+
 ### Wo liegt die Sicherung vor dem Update? (v1.7.149)
 
 Der Installer schreibt vor jedem Ueberinstallieren eine Sicherung nach `%LOCALAPPDATA%\BewerbungsAssistent\data\backups\`
