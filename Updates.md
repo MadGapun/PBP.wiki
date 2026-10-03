@@ -28,8 +28,9 @@ PBP springt immer **direkt auf die neueste Version**; Zwischenstände werden nic
 
 1. PBP lädt das Update-Paket von der offiziellen Veröffentlichungsseite auf GitHub. **Die Adresse ist fest im Programm eingebaut**; eine andere
    Quelle nimmt PBP nicht an. Es kommen nur **stabile** Versionen der eigenen Linie in Frage, keine Vorabversionen.
-2. Das Paket wird geprüft: Die **Prüfsumme** (SHA-256) muss stimmen, sonst wird nichts installiert. Sobald Signatur-Schlüssel im Programm
-   hinterlegt sind, muss auch die **Signatur** stimmen.
+2. Das Paket wird geprüft: Die **Prüfsumme** (SHA-256) muss stimmen, und die **Signatur** muss stimmen: jedes Update ist vom Entwickler
+   mit einem geheimen Schlüssel unterschrieben (Ed25519), und PBP kennt zwei fest eingebaute öffentliche Schlüssel dazu (Haupt- und Notfallschlüssel).
+   Passt eines von beidem nicht, wird nichts installiert.
 3. Entpackt wird in einen **neuen Ordner neben der laufenden Version** (`versions\<Nummer>` im Programmordner). Die laufende Version wird
    nicht angefasst.
 4. Die neue Version macht einen **Selbsttest**. Erst wenn er besteht, schaltet PBP um (ein einziger kleiner Schritt am Schluss).
