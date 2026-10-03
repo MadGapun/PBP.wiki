@@ -172,6 +172,9 @@ PBP gibt dir Perspektive, Struktur und ehrliches Feedback. Die Entscheidungen tr
 
 Deine Daten (Profil, Bewerbungen, Dokumente) bleiben erhalten -- sie liegen im Datenverzeichnis, nicht im Installationsordner.
 
+**Eine neue Hauptversion** (zum Beispiel 1.8) zeigt PBP ab v1.7.152 in der Seitenleiste an („Version 1.8 ist erschienen“).
+Der Wechsel geht genauso: ZIP laden, Installer starten. PBP wechselt nie von selbst.
+
 ---
 
 ### Kann ich mehrere Profile haben?

@@ -586,3 +586,18 @@ Grund „Keine Update-Quelle hat geantwortet“. Seit v1.7.151:
 * **Auf 1.8 wechselst du selbst:** ZIP der neuen Version laden und `INSTALLIEREN.bat`
   starten, wie bei jedem Update. Deine Daten bleiben.
 
+### PBP sagt Bescheid, wenn eine neue Linie erscheint (v1.7.152, #1168)
+
+Bis v1.7.151 hätte eine 1.7-Installation nach dem Erscheinen von 1.8 nur „aktuell“
+gezeigt — sie schaut nach Versionen der eigenen Linie, und von 1.8 hätte in PBP
+niemand erfahren. Seit v1.7.152:
+
+* Unter der Versionsnummer in der Seitenleiste steht **„Version 1.8 ist erschienen“**.
+  Der Link führt zur Veröffentlichung mit der Installationsanleitung; der Tooltip sagt,
+  wie der Wechsel geht.
+* Auf dem Dashboard erscheint ein ruhiger Hinweis mit **„So wechselst du“** (nach einem
+  Update deiner eigenen Linie, falls es eines gibt).
+* **Nichts wird automatisch installiert.** Der Wechsel geht einmal von Hand; ab 1.8 kann
+  PBP Updates dann auf Wunsch selbst installieren.
+* Eine Vorabversion (Beta) einer neuen Linie löst den Hinweis nie aus.
+
