@@ -415,12 +415,17 @@ Der Deinstaller fuehrt 7 Schritte durch:
 | 1/7 | Laufende PBP-Prozesse beenden |
 | 2/7 | MCP-Eintrag aus Claude Desktop entfernen |
 | 3/7 | Desktop-Verknuepfung entfernen |
-| 4/7 | Runtime-Dateien (Python, Source) entfernen |
-| 5/7 | Windows Apps & Features Eintrag (Registry) entfernen |
+| 4/7 | Windows Apps & Features Eintrag (Registry) entfernen |
+| 5/7 | Runtime-Dateien (Python, Source) entfernen |
 | 6/7 | **Optional:** Backup der Bewerbungsdaten auf dem Desktop erstellen |
 | 7/7 | **Optional:** Alle Bewerbungsdaten loeschen (muss mit "LOESCHEN" bestaetigt werden) |
 
 > **Standardmaessig bleiben deine Bewerbungsdaten erhalten.** Du wirst explizit gefragt, ob du sie loeschen moechtest. Ein Desktop-Backup kann vorher erstellt werden.
+
+> **Was der Windows-Deinstaller in dieser Version nicht entfernt:** den Browser für Quellen, die nur im Browser liefern (Playwright, `%LOCALAPPDATA%\ms-playwright`, rund 700 MB),
+> und den Zwischenspeicher von pip (`%LOCALAPPDATA%\pip\Cache`, rund 125 MB). Beides lädt der Installer außerhalb des PBP-Ordners; der Deinstaller erwähnt es bis
+> einschließlich 1.7.153 nicht (macOS und Linux fragen danach). Wer den Platz braucht, löscht die beiden Ordner von Hand — andere Programme können sie ebenfalls nutzen,
+> sie laden die Dateien bei Bedarf neu.
 
 Seit v1.7.145 (#1136) meldet der Deinstaller „Backup erstellt“ nur noch, wenn
 die Datei wirklich da ist. Gelingt das Backup nicht (zum Beispiel weil die
