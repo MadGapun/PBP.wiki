@@ -419,13 +419,14 @@ Der Deinstaller fuehrt 7 Schritte durch:
 | 5/7 | Runtime-Dateien (Python, Source) entfernen |
 | 6/7 | **Optional:** Backup der Bewerbungsdaten auf dem Desktop erstellen |
 | 7/7 | **Optional:** Alle Bewerbungsdaten loeschen (muss mit "LOESCHEN" bestaetigt werden) |
+| Zum Schluss (ab 1.8.0) | **Optional:** Browser-Dateien (Playwright) und pip-Zwischenspeicher entfernen — Vorgabe ist **behalten** |
 
 > **Standardmaessig bleiben deine Bewerbungsdaten erhalten.** Du wirst explizit gefragt, ob du sie loeschen moechtest. Ein Desktop-Backup kann vorher erstellt werden.
 
-> **Was der Windows-Deinstaller in dieser Version nicht entfernt:** den Browser für Quellen, die nur im Browser liefern (Playwright, `%LOCALAPPDATA%\ms-playwright`, rund 700 MB),
-> und den Zwischenspeicher von pip (`%LOCALAPPDATA%\pip\Cache`, rund 125 MB). Beides lädt der Installer außerhalb des PBP-Ordners; der Deinstaller erwähnt es bis
-> einschließlich 1.7.153 nicht (macOS und Linux fragen danach). Wer den Platz braucht, löscht die beiden Ordner von Hand — andere Programme können sie ebenfalls nutzen,
-> sie laden die Dateien bei Bedarf neu.
+> **Ab 1.8.0 fragt der Deinstaller zum Schluss nach den Dateien, die der Installer außerhalb des PBP-Ordners geladen hat:** dem Browser für Quellen, die nur im Browser liefern
+> (Playwright, `%LOCALAPPDATA%\ms-playwright`, rund 700 MB), und dem Zwischenspeicher von pip (`%LOCALAPPDATA%\pip\Cache`, rund 125 MB). Die Frage nennt Ort und Größe;
+> die Vorgabe ist **behalten**, nur ein einzelnes `j` löscht. Andere Programme können dieselben Ordner nutzen (sie laden die Dateien bei Bedarf neu), darum im Zweifel behalten.
+> Liegen im pip-Ordner fremde Dateien (etwa eine `pip.ini`), geht nur `Cache`. Bis einschließlich 1.7.153 fragte der Deinstaller nicht danach: die beiden Ordner dann von Hand löschen.
 
 Seit v1.7.145 (#1136) meldet der Deinstaller „Backup erstellt“ nur noch, wenn
 die Datei wirklich da ist. Gelingt das Backup nicht (zum Beispiel weil die
@@ -472,8 +473,9 @@ Nach der Deinstallation: Claude Desktop einmal komplett neu starten.
 Konsolen- bzw. Terminalfenster mit den Fragen von oben.
 
 Die Karte nennt dabei, was auf **deinem** System entfernt wird: unter
-Windows Programmdateien, Registry-Eintrag und Desktop-Verknuepfung,
-unter macOS und Linux MCP-Eintrag, Datenverzeichnis und Chromium-Cache.
+Windows Programmdateien, Registry-Eintrag und Desktop-Verknuepfung
+(ab 1.8.0 auch nachinstallierte Komponenten und, nur auf Nachfrage, Browser-Dateien und
+pip-Zwischenspeicher), unter macOS und Linux MCP-Eintrag, Datenverzeichnis und Chromium-Cache.
 Findet PBP kein Terminal, erscheint der fertige Befehl zum Kopieren.
 
 > **Hinweis (Windows, bis einschließlich 1.7.152):** Der Knopf öffnete unter Windows kein Fenster, sondern zeigte „Kein Terminal gefunden“ und
