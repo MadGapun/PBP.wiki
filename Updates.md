@@ -34,8 +34,13 @@ PBP springt immer **direkt auf die neueste Version**; Zwischenstände werden nic
 3. Entpackt wird in einen **neuen Ordner neben der laufenden Version** (`versions\<Nummer>` im Programmordner). Die laufende Version wird
    nicht angefasst.
 4. Die neue Version macht einen **Selbsttest**. Erst wenn er besteht, schaltet PBP um (ein einziger kleiner Schritt am Schluss).
-5. Die neue Version gilt **nach dem nächsten Neustart**: PBP und Claude Desktop einmal komplett beenden (Rechtsklick auf das Symbol in der
-   Taskleiste › *Beenden*) und neu starten. Bis dahin läuft alles wie bisher; die Seitenleiste zeigt „läuft vX · installiert vY“.
+5. Die neue Version gilt **nach dem nächsten Neustart**. So geht er (die Updates-Seite zeigt dieselben drei Schritte):
+   1. Schließe das schwarze Fenster „PBP Bewerbungs-Portal“, falls es offen ist. Das ist das Dashboard.
+   2. Beende Claude Desktop ganz: Rechtsklick auf das Claude-Symbol unten rechts in der Taskleiste › *Beenden*. Das Fenster zu schließen reicht nicht.
+   3. Starte Claude Desktop und danach „PBP Bewerbungs-Portal“ vom Desktop neu.
+
+   Bis dahin läuft alles wie bisher; die Seitenleiste sagt „Neustart nötig für vY“, und auf der Updates-Seite steht „Ab dem nächsten Neustart: vY“
+   (ohne „Aktuell“ daneben, denn es steht ja noch etwas aus).
 
 Die Automatik startet **nie neben anderer Arbeit** (zum Beispiel einer laufenden Jobsuche). Deine Daten bleiben, wo sie sind; vor einem Schema-Upgrade
 legt PBP wie immer eine Sicherung an.
