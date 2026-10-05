@@ -46,6 +46,10 @@ was installiert ist.
 
 > **Wichtig:** Das ZIP muss vollstaendig entpackt werden. Die BAT-Datei darf **nicht** direkt aus dem ZIP heraus gestartet werden.
 
+> **Windows fragt beim ersten Start nach:** Beim Doppelklick auf `INSTALLIEREN.bat` kann ein Fenster **„Der Herausgeber konnte nicht
+> verifiziert werden“** erscheinen. Das ist normal für Dateien aus dem Internet — PBP wird nicht mit einem bezahlten Zertifikat signiert.
+> Klicke **„Ausführen“**. Der Quelltext liegt offen auf [GitHub](https://github.com/MadGapun/PBP).
+
 ### Was der Installer macht
 
 Der Installer fuehrt folgende Schritte automatisch durch:
@@ -456,6 +460,11 @@ Die Karte nennt dabei, was auf **deinem** System entfernt wird: unter
 Windows Programmdateien, Registry-Eintrag und Desktop-Verknuepfung,
 unter macOS und Linux MCP-Eintrag, Datenverzeichnis und Chromium-Cache.
 Findet PBP kein Terminal, erscheint der fertige Befehl zum Kopieren.
+
+> **Hinweis (Windows, bis einschließlich 1.7.152):** Der Knopf öffnete unter Windows kein Fenster, sondern zeigte „Kein Terminal gefunden“ und
+> den Pfad zum Deinstaller. Dann genügt es, `DEINSTALLIEREN.bat` zu **doppelklicken** (sie liegt im Ordner
+> `%LOCALAPPDATA%\BewerbungsAssistent\app`, bei einem entpackten ZIP auch im PBP-Ordner) oder den angezeigten Befehl in ein Terminal zu kopieren.
+> Die Fragen sind dieselben.
 
 ### Manuelle Deinstallation
 
