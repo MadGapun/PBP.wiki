@@ -85,6 +85,10 @@ Vorgabe ist „Nein“**, und die Frage sagt, was beim Beenden verloren geht
 Vorgabe „Ja“: ein bloßes Enter beendete Claude gewaltsam. Gelingt der Neustart
 nicht, steht es im Fenster, mit dem Hinweis, Claude selbst zu öffnen.
 
+**Seit v1.7.153 kommt die Frage erst, nachdem das Dashboard läuft** (im Hintergrund, Vorgabe weiter „Nein“). Bis v1.7.152 stand sie VOR dem
+Start: solange niemand antwortete (das Fenster liegt oft hinter anderen), lief kein Dashboard, und der Installer öffnete nach einer Minute
+„Verbindung verweigert“. Wer das erlebt hat: das Fenster mit der Frage mit Enter beantworten, dann startet das Dashboard.
+
 ### Wenn der Installer „Port belegt“ meldet (v1.7.149)
 
 Hält ein **anderes Programm** (kein PBP) den Port 8200, sagt PBP das jetzt so, statt „läuft bereits“ zu behaupten.
@@ -460,6 +464,11 @@ Findet PBP kein Terminal, erscheint der fertige Befehl zum Kopieren.
 > den Pfad zum Deinstaller. Dann genügt es, `DEINSTALLIEREN.bat` zu **doppelklicken** (sie liegt im Ordner
 > `%LOCALAPPDATA%\BewerbungsAssistent\app`, bei einem entpackten ZIP auch im PBP-Ordner) oder den angezeigten Befehl in ein Terminal zu kopieren.
 > Die Fragen sind dieselben.
+>
+> Ebenfalls bis einschließlich 1.7.152: Der Deinstaller räumte die Konfiguration von **Claude aus dem Microsoft Store** nicht auf
+> (`%LOCALAPPDATA%\Packages\Claude_…\LocalCache\Roaming\Claude\claude_desktop_config.json`); den Eintrag `bewerbungs-assistent` dort bitte von Hand
+> streichen, sonst meldet Claude bei jedem Start einen Server ohne Programm. Und wer ihn per Doppelklick im App-Ordner startete, behielt einen
+> leeren Ordner `%LOCALAPPDATA%\BewerbungsAssistent\app` (löschen genügt). Beides ist seit v1.7.153 behoben.
 
 ### Manuelle Deinstallation
 
