@@ -85,8 +85,9 @@ Vorgabe ist „Nein“**, und die Frage sagt, was beim Beenden verloren geht
 Vorgabe „Ja“: ein bloßes Enter beendete Claude gewaltsam. Gelingt der Neustart
 nicht, steht es im Fenster, mit dem Hinweis, Claude selbst zu öffnen.
 
-**Seit 1.8.0** kommt die Frage erst, **nachdem das Dashboard läuft** (sie steht dann im Fenster der Verknüpfung). Vorher stand sie
-*vor* dem Start: solange niemand antwortete, lief kein Server, und der Installer öffnete nach einer Minute „Verbindung verweigert“.
+**Seit v1.7.153 kommt die Frage erst, nachdem das Dashboard läuft** (im Hintergrund, Vorgabe weiter „Nein“). Bis v1.7.152 stand sie VOR dem
+Start: solange niemand antwortete (das Fenster liegt oft hinter anderen), lief kein Dashboard, und der Installer öffnete nach einer Minute
+„Verbindung verweigert“. Wer das erlebt hat: das Fenster mit der Frage mit Enter beantworten, dann startet das Dashboard.
 Wer Claude lieber selbst beendet, tut das wie im Dashboard beschrieben (Rechtsklick auf das Claude-Symbol in der Taskleiste › Beenden).
 
 ### Wenn der Installer „Port belegt“ meldet (v1.7.149)
@@ -475,8 +476,10 @@ Findet PBP kein Terminal, erscheint der fertige Befehl zum Kopieren.
 > `%LOCALAPPDATA%\BewerbungsAssistent\app`, bei einem entpackten ZIP auch im PBP-Ordner) oder den angezeigten Befehl in ein Terminal zu kopieren.
 > Die Fragen sind dieselben.
 >
-> **Ab 1.8.0** öffnet der Knopf das Fenster wirklich (die beiden Prozess-Flags, die sich ausschließen, sind behoben), und der Deinstaller räumt
-> bei Claude aus dem Microsoft Store auch dessen Konfiguration auf.
+> Ebenfalls bis einschließlich 1.7.152: Der Deinstaller räumte die Konfiguration von **Claude aus dem Microsoft Store** nicht auf
+> (`%LOCALAPPDATA%\Packages\Claude_…\LocalCache\Roaming\Claude\claude_desktop_config.json`); den Eintrag `bewerbungs-assistent` dort bitte von Hand
+> streichen, sonst meldet Claude bei jedem Start einen Server ohne Programm. Und wer ihn per Doppelklick im App-Ordner startete, behielt einen
+> leeren Ordner `%LOCALAPPDATA%\BewerbungsAssistent\app` (löschen genügt). Beides ist seit v1.7.153 behoben.
 
 ### Manuelle Deinstallation
 
