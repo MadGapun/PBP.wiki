@@ -85,6 +85,10 @@ Vorgabe ist „Nein“**, und die Frage sagt, was beim Beenden verloren geht
 Vorgabe „Ja“: ein bloßes Enter beendete Claude gewaltsam. Gelingt der Neustart
 nicht, steht es im Fenster, mit dem Hinweis, Claude selbst zu öffnen.
 
+**Seit 1.8.0** kommt die Frage erst, **nachdem das Dashboard läuft** (sie steht dann im Fenster der Verknüpfung). Vorher stand sie
+*vor* dem Start: solange niemand antwortete, lief kein Server, und der Installer öffnete nach einer Minute „Verbindung verweigert“.
+Wer Claude lieber selbst beendet, tut das wie im Dashboard beschrieben (Rechtsklick auf das Claude-Symbol in der Taskleiste › Beenden).
+
 ### Wenn der Installer „Port belegt“ meldet (v1.7.149)
 
 Hält ein **anderes Programm** (kein PBP) den Port 8200, sagt PBP das jetzt so, statt „läuft bereits“ zu behaupten.
@@ -245,6 +249,11 @@ Get-AppxPackage -Name "*Claude*" | Select-Object Name, PackageFamilyName, Instal
 ```
 
 Kommt dort nichts zurueck, ist es die Direktdownload-Variante — auch gut.
+
+**Ab 1.8.0:** Der Installer startet die Store-Fassung auch am Ende (vorher stand dort „Claude Desktop nicht gefunden“, obwohl es installiert war),
+und der Deinstaller entfernt den PBP-Eintrag aus **beiden** Konfigurationsdateien: der im Ordner `%APPDATA%\Claude` und der im Paketordner der
+Store-App (`%LOCALAPPDATA%\Packages\Claude_…\LocalCache\Roaming\Claude`). Bis 1.7.x blieb der Eintrag dort stehen, und Claude meldete danach bei
+jedem Start einen Server, dessen Programm es nicht mehr gab; er lässt sich von Hand aus der Datei streichen.
 
 ## Claude Desktop konfigurieren
 
@@ -465,6 +474,9 @@ Findet PBP kein Terminal, erscheint der fertige Befehl zum Kopieren.
 > den Pfad zum Deinstaller. Dann genügt es, `DEINSTALLIEREN.bat` zu **doppelklicken** (sie liegt im Ordner
 > `%LOCALAPPDATA%\BewerbungsAssistent\app`, bei einem entpackten ZIP auch im PBP-Ordner) oder den angezeigten Befehl in ein Terminal zu kopieren.
 > Die Fragen sind dieselben.
+>
+> **Ab 1.8.0** öffnet der Knopf das Fenster wirklich (die beiden Prozess-Flags, die sich ausschließen, sind behoben), und der Deinstaller räumt
+> bei Claude aus dem Microsoft Store auch dessen Konfiguration auf.
 
 ### Manuelle Deinstallation
 
