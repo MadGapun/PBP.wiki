@@ -96,3 +96,4 @@ Positionen aus der Bewertung aus Bewerbersicht; Details, Belege und Akzeptanzkri
 | G72 | Kopieren fuer Claude: ein Muster, Klartext bei Fehlern | #1087 | ✅ |
 | G73 | Echte Umlaute auch in den Server-Texten | #1088 | ✅ |
 | G74 | Eine eingetragene 0 wird still zu einem anderen Wert | #1091 | ⬜ |
+| G85 | Wege durch PBP: jeder nächste Schritt einen Klick entfernt, überall gleich angeordnet, ohne Scrollen zum Klicken | #1171 | 🟨 |
