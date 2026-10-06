@@ -203,7 +203,12 @@ Uhrzeit — sie ist eine Erinnerung, kein Termin
 
 Aufgaben und Nachfassungen hakst du direkt in der Zeile ab. Ein Klick
 auf den Titel springt zur Aufgabe, zum Kalender oder in die
-Interview-Anleitung.
+Interview-Anleitung. Seit 1.8 (#1171) führt eine Aufgabe oder
+Nachfassung, die zu einer Bewerbung gehört, **direkt in deren Timeline**
+(Ansprechpartner, Stelle, Lebenslauf, Verlauf) statt nur auf die
+Aufgabenliste. Eine Aufgabe ohne Bewerbung bleibt in der Aufgabenliste.
+Auch eine **Top-Stelle** öffnet beim Klick ihre Details, statt nur in der
+Stellenliste zu blättern.
 
 **Dieselbe Quelle wie der Aufgaben-Tab.** Der Block liest
 `aufgaben_uebersicht` — was du hier siehst, siehst du dort auch, und

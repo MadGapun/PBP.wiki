@@ -46,6 +46,13 @@ siehst du an der Bewerbung sofort die Ansprechpartner und am Kontakt die
 zugehoerigen Prozesse. Per MCP: `kontakt_verknuepfen`, `kontakt_entknuepfen`,
 `kontakte_zu_bewerbung`.
 
+**Ein Klick hin und zurück (ab 1.8, #1171):** In der Timeline einer
+Bewerbung öffnet der Name unter „Beteiligte Personen“ die Karte der
+Person. Dort steht oben „Verknüpft mit“ — zum Beispiel „Bewerbung: Titel
+bei Firma“ —, und ein Klick führt zurück in die Timeline. Im Reiter
+**Firmen** öffnen „Stelle öffnen“ und „Kontakt öffnen“ die Stelle bzw. die
+Person selbst, nicht nur die Liste.
+
 ## Wann ein Kontakt entsteht (v1.7.67, #1011)
 
 **Sobald mit einer Stelle mehr geschieht als eine Analyse, entsteht der

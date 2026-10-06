@@ -83,6 +83,35 @@ Aufgaben und aus Elwosa-Hinweisen öffnet sich direkt die Timeline der
 Bewerbung. Termine lassen sich dort löschen und verschwinden sofort aus
 der Ansicht.
 
+## Ein Klick zum Nächsten (v1.8, #1171)
+
+Jeder Schritt einer Bewerbung ist einen Klick vom nächsten entfernt: von
+der Stelle zur Bewerbung, vom Nachfassen zur Timeline, von der Timeline
+zur Person.
+
+| Du bist … | und willst … | dann klickst du … |
+|---|---|---|
+| im Dashboard, Block „Offen“ | bei einer Bewerbung nachfassen | auf die Zeile „Nachfassen: …“ — die Timeline der Bewerbung öffnet sich (früher: nur die Aufgabenliste) |
+| bei einer Stelle | dich bewerben | „Bewerbung anlegen“, dann „Bewerbung speichern“ — die neue Bewerbung liegt offen vor dir, im Fuß stehen „Lebenslauf mit Claude“ und „Anschreiben mit Claude“ (solange sie in Vorbereitung ist) |
+| in der Timeline | wissen, wer der Ansprechpartner ist | auf den Namen unter „Beteiligte Personen“ — die Karte der Person öffnet sich |
+| bei einer Person | wissen, wozu sie gehört | oben steht „Verknüpft mit“: „Bewerbung: Titel bei Firma“ führt zurück zur Timeline |
+| auf einer Bewerbungskarte | die Stelle dazu sehen | „Zur Stelle“ |
+| in den Aufgaben | zur Bewerbung der Aufgabe | „Zur Bewerbung“ in der Zeile |
+| in einer Firma | die Stelle oder die Person ansehen | „Stelle öffnen“ bzw. „Kontakt öffnen“ öffnen die Stelle bzw. die Person selbst (nicht nur die Liste) |
+| im Dashboard, „Top-Stellen“ | die Stelle ansehen | auf die Zeile — die Details öffnen sich |
+
+**Sprungleiste in der Timeline.** Der Dialog ist lang (Stelle, Dokumente,
+Personen, Aufgaben, Termine, Verlauf). Oben steht „Springe zu: Status ·
+Stelle · Dokumente · Personen · Aufgaben · Termine · Verlauf“. Die Leiste
+bleibt beim Scrollen stehen, markiert den Abschnitt, in dem du gerade
+bist, und ein Klick legt einen Abschnitt direkt unter sie — ohne zu
+scrollen und zu suchen. Abschnitte, die es für diese Bewerbung nicht gibt
+(zum Beispiel Termine), fehlen in der Leiste.
+
+**Der Link aus dem Chat.** `#bewerbungen/<Kennung>` öffnet die Timeline,
+`#stellen/<Kennung>` die Stelle, `#kontakte/firma:Name` die Firma —
+dieselben Wege, die dir die Klicks oben gehen.
+
 ## Fit-Analyse pro Bewerbung
 
 Du kannst pro Bewerbung eine Fit-Analyse fahren. Hilft beim Anschreiben:

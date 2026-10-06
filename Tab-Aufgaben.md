@@ -51,6 +51,9 @@ Routinenachfrage nach zwanzig Tagen Stille (#945).
   bei Nachfassungen zusätzlich einen fertigen Claude-Auftrag für die
   Mail.
 - **Löschen** — nur bei frei angelegten Aufgaben.
+- **Zur Bewerbung** (ab 1.8, #1171) — gehört die Aufgabe zu einer
+  Bewerbung, öffnet dieser Knopf direkt deren Timeline, ohne den Umweg
+  über die Detail-Ansicht.
 
 Die Kennung ist bewusst **qualifiziert** („Aufgabe cf8dffcf" statt
 „cf8dffcf"): Aufgaben- und Nachfass-IDs sind beide achtstellig
