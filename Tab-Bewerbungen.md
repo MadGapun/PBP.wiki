@@ -108,6 +108,9 @@ bist, und ein Klick legt einen Abschnitt direkt unter sie — ohne zu
 scrollen und zu suchen. Abschnitte, die es für diese Bewerbung nicht gibt
 (zum Beispiel Termine), fehlen in der Leiste.
 
+**Claude schreibt, du liest weiter.** Hat Claude etwas gespeichert, während du die Timeline offen hast (eine Notiz, einen Termin, eine
+Mail, eine Aufgabe), erscheint es nach ein bis drei Sekunden im offenen Fenster. Du musst es nicht schließen und neu öffnen, die Leseposition bleibt, nichts flackert.
+
 **Der Link aus dem Chat.** `#bewerbungen/<Kennung>` öffnet die Timeline,
 `#stellen/<Kennung>` die Stelle, `#kontakte/firma:Name` die Firma —
 dieselben Wege, die dir die Klicks oben gehen.

@@ -1110,6 +1110,15 @@ wuerde).
 
 > *„Ich hab S-0042 zu schnell aussortiert, hol sie zurueck."*
 
+## Bewerten lassen, ohne das Fenster zu schließen (v1.8, #1171)
+
+Du liest eine Stelle und lässt Claude sie bewerten („Bewerten“ legt die Anweisung für Claude in die Zwischenablage). Speichert Claude sein Urteil,
+erscheint es nach ein bis drei Sekunden **im offenen Fenster**: der Knopf wechselt zu „Neu bewerten“. Du musst das Fenster weder schließen noch neu
+öffnen, die Leseposition bleibt, nichts flackert. Der nächste Schritt liegt im selben Fenster: **Bewerbung anlegen**; nach „Bewerbung speichern“
+öffnet sich die neue Bewerbung gleich, mit den Knöpfen für Lebenslauf und Anschreiben.
+
+Der Link aus dem Chat (`#stellen/<Kennung>`) öffnet die Stelle selbst, nicht nur die Liste.
+
 ## Mit Claude
 
 > *„Welcher Score hat Stelle S-0042?"*
