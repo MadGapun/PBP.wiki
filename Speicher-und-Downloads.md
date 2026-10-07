@@ -14,10 +14,30 @@ dort belegt ist, **wer** sie angelegt hat und **was** darin steckt. Von dort aus
 | **Browser für die Jobsuche** | *fremd* (Playwright) | ein Chromium, den PBP für manche Quellen braucht |
 | **Lokale KI (Ollama)** | *fremd* (Ollama) | die heruntergeladenen Modelle |
 | **Installationsdateien im Downloads-Ordner** | du | PBP-ZIP-Dateien, die du für eine Installation geladen hast |
-| **Deine eigenen Ordner** | du | Ablage- und Vorlagenordner, die du in den Einstellungen gewählt hast |
+| **Deine eigenen Ordner** | du | der Ordner, in den PBP deine Lebensläufe, Anschreiben und Berichte legt, und der mit deinen Vorlagen — **hier änderst du sie** |
 
 Zu jedem Ort gehört **Ordner öffnen** (öffnet ihn im Datei-Explorer) und, bei den größeren, eine Liste der Einzelheiten.
 **„oder mehr“** hinter einer Größe heißt: Die Messung wurde nach einer Zeitgrenze abgebrochen (sehr große Ordner); die Zahl ist eine Untergrenze.
+
+## Den Ordner für deine Lebensläufe und Anschreiben ändern
+
+Die meisten Orte stehen durch die Installation fest — sie werden nur gezeigt. **Eine Ausnahme ist die Karte „Deine eigenen Ordner“** (#1173):
+Sie steht immer da und trägt zwei Eingabefelder.
+
+- **Ausgabe-Ordner** — hierhin legt PBP erzeugte Lebensläufe, Anschreiben, Fachprofile, Berichte und Profil-Sicherungen. Trag den **vollständigen
+  Pfad** ein (zum Beispiel `D:\Bewerbungen`) und wähle **Speichern**. Ohne eigenen Ordner steht auf der Karte, wohin die Dateien gerade gehen
+  (in den Datenordner von PBP).
+- **Vorlagen-Ordner** — liegt dort eine `lebenslauf.docx`, `anschreiben.docx` oder `fachprofil.docx`, baut PBP das Dokument auf dieser Grundlage
+  (Näheres unter [Einstellungen](Tab-Einstellungen)).
+- **Zurück zum Datenordner:** Feld leeren und **Speichern**.
+
+PBP **prüft den Pfad, bevor es ihn speichert**: Einen Ordner, den es nicht gibt, legt PBP bewusst nicht selbst an (ein Tippfehler würde sonst
+als neuer Ordner enden, und deine Dateien lägen ab dann dort). Der Grund steht direkt unter dem Feld. Nach dem Speichern misst die Seite neu:
+Pfad, Größe und **Ordner öffnen** erscheinen auf der Karte. Ist der Ordner einmal nicht erreichbar (externe Platte), schreibt PBP in den
+Datenordner und **sagt das** auf der Karte; die Einstellung bleibt bestehen.
+
+Die beiden Felder gibt es weiterhin auch unter **Einstellungen › Ordner** — es ist dieselbe Einstellung. Was in deinen Ordnern liegt, **löscht
+PBP nie**.
 
 ## Was PBP aufräumen darf — und was nicht
 

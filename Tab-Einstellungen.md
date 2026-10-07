@@ -143,6 +143,9 @@ Luftlinie — Details unter [Stellen → Entfernung](Tab-Stellen).
 Seit v1.7.59 ([#973](https://github.com/MadGapun/PBP/issues/973)) legst du
 selbst fest, **wohin** PBP schreibt und **woher** es dein Layout nimmt.
 Beide Felder stehen im Reiter **Ordner** (bis v1.7.135 unter System), beide sind optional.
+Ab 1.8.0 stehen dieselben Felder auch unter **Erweitert › Speicher & Downloads** in der Karte „Deine eigenen Ordner“
+([#1173](https://github.com/MadGapun/PBP/issues/1173)) — dort siehst du daneben, wie viel im Ordner liegt, und kannst ihn öffnen
+(siehe [Speicher & Downloads](Speicher-und-Downloads)). Es ist dieselbe Einstellung.
 
 ### Ausgabe-Ordner
 
