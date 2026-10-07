@@ -210,6 +210,11 @@ Aufgabenliste. Eine Aufgabe ohne Bewerbung bleibt in der Aufgabenliste.
 Auch eine **Top-Stelle** öffnet beim Klick ihre Details, statt nur in der
 Stellenliste zu blättern.
 
+**Rot ist nur das Überfällige** (1.8, #1174). Die Karte selbst bleibt ruhig,
+auch wenn etwas überfällig ist. Rot sind die Überschrift „Überfällig“ und das
+Datum der Zeilen darunter; „Heute“ und „Diese Woche“ sehen normal aus. (Bis
+1.7.154 färbte eine einzige überfällige Zeile die ganze Karte rot.)
+
 **Dieselbe Quelle wie der Aufgaben-Tab.** Der Block liest
 `aufgaben_uebersicht` — was du hier siehst, siehst du dort auch, und
 Claude sieht es ebenfalls. Was weiter als sieben Tage weg ist, steht
