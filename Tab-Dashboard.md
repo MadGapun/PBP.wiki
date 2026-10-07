@@ -14,6 +14,22 @@ Schwellen-Regler und weitere Stellen zeigen nur noch Daten des aktiven
 Profils. Heatmap und Rückschau fragten dazu Spalten ab, die es nicht
 gab, und blieben still leer.
 
+## Die Suche oben (ab 1.8.0, #1177)
+
+Das Suchfeld oben findet Bewerbungen, Stellen, Dokumente, E-Mails, Termine und Skills des aktiven Profils. Ein **Klick auf einen Treffer öffnet das Objekt**:
+
+| Treffer | Was aufgeht |
+|---|---|
+| Bewerbung | die Timeline der Bewerbung |
+| Stelle | die Details der Stelle |
+| Dokument | die Dokumente-Seite; das Dokument ist aufgeklappt, sein Name steht im Suchfeld der Seite (das × daneben zeigt wieder alle Dokumente) |
+| E-Mail | das Fenster der Mail auf der Dokumente-Seite (Absender, Text, „Bewerbung zuordnen“) — auch wenn sie noch zu keiner Bewerbung gehört |
+| Termin | gehört er zu einer Bewerbung: deren Timeline, am Abschnitt „Termine“; sonst der Kalender mit dem geöffneten Termin |
+| Skill | das Profil, die Skills-Liste auf den Namen gefiltert (ab sieben Skills) |
+
+Das gilt auch, wenn du schon auf der Zielseite bist. Bis v1.7.154 passierte beim Klick nichts. Dieselben Ziele erreichst du über Links, die Claude nennt
+(`#dokumente/<Kennung>`, `#kalender/<Kennung>`, `#profil/skills`).
+
 ## Heller Modus und Bedienung ohne Maus (v1.7.137, G71)
 
 - **Lesbar in beiden Modi.** Jede Farbvoreinstellung erreicht für Lesetext
