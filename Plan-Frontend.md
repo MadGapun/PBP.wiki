@@ -100,3 +100,4 @@ Positionen aus der Bewertung aus Bewerbersicht; Details, Belege und Akzeptanzkri
 | G86 | Speicher & Downloads: den eigenen Ordner für Lebensläufe und Anschreiben dort ändern können | #1173 | 🟨 |
 | G87 | Dashboard › Offen: nur das Überfällige rot hervorheben, der Rest normal | #1174 | 🟨 |
 | G88 | Globale Suche: ein Klick auf einen Treffer öffnet das Objekt (statt nichts zu tun) | #1177 | 🟨 |
+| G89 | Update-Hinweis für Vorabversionen: ein Weg statt „Aktuell“ und kein Knopf | #1179 | ⬜ |
