@@ -170,3 +170,13 @@ Jeder Tipp traegt zwei Klick-Aktionen direkt in der Nachricht:
 Feature-Tipps laufen als Tipp-Klasse: Tonfall-Modus, Frequenz-Slider,
 Tages-Drossel und Anti-Repeat gelten unveraendert. Quelle sind die
 nutzungsbasierten Hints aus #652.
+
+## Neue Version erschienen (#1180)
+
+Neben dem Kanal „Changelog“ (nach einem Update: was neu ist) gibt es den Kanal **Update**. Findet die Update-Prüfung eine neue Version, sagt Elwosa das **einmal je
+Version**, mit dem Titel der Veröffentlichung (er sagt, was sie verbessert) und einem Link „Zu den Notizen“ auf GitHub. Eine Vorabversion nennt sie als solche
+(„kommt nie von selbst“). Ist die Version schon von Hand installiert und wartet nur auf den Neustart, schweigt sie.
+
+Der Kanal ist regelbasiert (ohne Sprachmodell) und geht durch dieselben Regeln wie jede Linie: Sprach-DNA, Tonfall „aus“, Pause, Cooldown, Sperrfristen. Eine Frage
+stellt Elwosa dabei nicht, denn sie nimmt keine Antworten an: Der Link führt zu den Notizen, installiert wird im Hinweis auf dem Dashboard oder unter
+Einstellungen › Erweitert › Updates ([Updates](Updates)).

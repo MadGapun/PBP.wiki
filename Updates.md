@@ -24,6 +24,23 @@ mache es selbst* oder *Später*. **Später** heißt: PBP fragt erst beim **näch
 
 PBP springt immer **direkt auf die neueste Version**; Zwischenstände werden nicht einzeln installiert.
 
+## Vorabversionen (Betas)
+
+Eine **Vorabversion** (zum Beispiel `1.8.0-beta.18`) ist zum Ausprobieren gedacht und kann noch Fehler haben. **PBP installiert sie nie von selbst, auch nicht
+mit der Stufe „Mit einem Klick“.** Das gilt für jede Stufe; einen „Jetzt installieren“-Knopf gibt es für eine Vorabversion nicht.
+
+Wer selbst eine Vorabversion nutzt und eine neuere erscheint, sieht das an drei Stellen (#1179):
+
+- **Seitenleiste:** „Neue Vorabversion verfügbar: v…“. Ein Klick führt zu Einstellungen › Erweitert › Updates.
+- **Einstellungen › Updates:** statt „Aktuell“ steht „Neue Vorabversion: v…“, darunter eine Karte mit dem Grund, drei Schritten und den Knöpfen
+  **ZIP herunterladen** und **Veröffentlichung ansehen**.
+- **Dashboard:** derselbe Hinweis oben, wenn nichts Dringenderes ansteht.
+
+So kommst du an sie: ZIP herunterladen und entpacken, im Ordner `INSTALLIEREN.bat` doppelklicken (einfach drüberinstallieren, deine Daten bleiben erhalten, vorher
+legt der Installer eine Sicherung an), danach PBP und Claude Desktop neu starten. „Jetzt prüfen“ fragt beide Auskünfte neu. Wartet die neue Vorabversion nach einer
+Installation von Hand nur noch auf den Neustart, steht dort „Neustart nötig“ und nicht „Neue Version“. Ist die lokale KI aktiv, nennt auch [Elwosa](Elwosa) eine neue
+Version, einmal je Version und mit einem Link zu den Veröffentlichungsnotizen.
+
 ## Was bei einem Update geschieht
 
 1. PBP lädt das Update-Paket von der offiziellen Veröffentlichungsseite auf GitHub. **Die Adresse ist fest im Programm eingebaut**; eine andere
