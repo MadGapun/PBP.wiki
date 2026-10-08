@@ -384,6 +384,22 @@ bitte als Issue melden — dann hat Google die Seite wieder umgebaut.
 Google laedt ausserdem nur die ersten Karten; weitere kommen beim
 Scrollen nach.
 
+## Google Jobs: Remote und Ort gelten erst mit dem Original (#1184)
+
+Eine Karte in Google Jobs zeigt Titel, Firma, Ort und manchmal ein Stichwort wie „Homeoffice“. Das ist eine Angabe **über** die Anzeige, nicht die Anzeige selbst — und Kopien auf anderen Seiten nennen oft einen anderen Ort oder ein anderes Arbeitsmodell. Ein Fall aus dem Alltag: Google nannte „Beliebiger Ort, Homeoffice“, die Originalanzeige einen Ort rund 570 km entfernt und nur „mobiles Arbeiten“. Als „remote“ angelegt, wäre die Stelle ohne Entfernungsabzug nach oben sortiert worden.
+
+Übernimmt Claude einen Treffer aus Google, gelten **Remote und Ort erst, wenn das Original vorliegt**: die Detail-Adresse des Arbeitgebers und der Anzeigentext. Bis dahin
+
+- steht das Arbeitsmodell auf **unbekannt**; sagt der Anzeigentext etwas dazu, gilt der Text;
+- wird die **Entfernung nicht** aus dem Ort der Karte gerechnet (der Ort bleibt als Text stehen);
+- sagt PBP, was zu tun ist: das Original beim Arbeitgeber suchen und nachtragen.
+
+Trägst du Adresse und Text des Originals nach (in Claude: „trag das Original nach“; im Dashboard: Stelle bearbeiten), holt PBP Arbeitsmodell und Entfernung nach. Eine von dir gesetzte Entfernung bleibt.
+
+## Aussortiertes beim Anlegen (#1184)
+
+Legt Claude eine Stelle an, die du schon einmal aussortiert hast, sagt PBP es dazu, mit dem Grund von damals. Gemeint sind: gleiche Firma und ähnlicher Titel, oder gleicher Titel am gleichen Ort unter anderem Firmennamen (zum Beispiel Muttermarke und Konzernunternehmen). Die Stelle wird trotzdem angelegt; du entscheidest, ob es dieselbe ist.
+
 ## Dieselben Worte fuer jede Browser-Quelle (v1.7.121, #1060)
 
 Nach v1.7.120 waren die Etiketten einheitlich, die Texte daneben nicht:
