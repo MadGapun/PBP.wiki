@@ -11,7 +11,7 @@ Browser-Oberflaeche fuer Visualisierung und Interaktion.
 │  Claude Desktop  │◄───────────────────►│   PBP MCP-Server │
 └──────────────────┘                      │   (FastMCP 3.x)  │
                                           │                  │
-┌──────────────────┐      HTTP/JSON       │   - 257 Tools    │
+┌──────────────────┐      HTTP/JSON       │   - 281 Tools    │
 │  Web-Dashboard   │◄────────────────────►│   - 26 Prompts   │
 │   (FastAPI +     │                      │   - Auto-Engine  │
 │    React/Vite)   │                      │   - Elwosa       │
@@ -35,7 +35,7 @@ Browser-Oberflaeche fuer Visualisierung und Interaktion.
 | **MCP-Server** | Python 3.11+, FastMCP 3.x (`>=3.0,<4`) |
 | **Web-Dashboard Backend** | FastAPI (im selben Process) |
 | **Web-Dashboard Frontend** | React 19 + Vite + Tailwind |
-| **Datenbank** | SQLite (WAL-Mode), Schema v48 (Stable) / v52 (Beta) |
+| **Datenbank** | SQLite (WAL-Mode), Schema v52 (1.7.x: v48) |
 | **Lokale AI** | Ollama (optional, modular per Task) |
 | **Scraper** | httpx (parallel) + Playwright (sequenziell) |
 | **CV/Doku-Parsing** | Mammoth (DOCX), pypdfium2 (PDF), Pillow (Bild) |
@@ -43,7 +43,7 @@ Browser-Oberflaeche fuer Visualisierung und Interaktion.
 | **Excel-Export** | openpyxl |
 | **MCP Bridge** | stdio Transport |
 
-## Daten-Modell (Schema v48)
+## Daten-Modell (Schema v52)
 
 Wichtigste Tabellen:
 
@@ -145,7 +145,7 @@ erstellt PBP automatisch ein Backup in `data/backups/`.
 ## Auto-Update (v1.8.0)
 
 Unter Windows liegt das Programm in `%LOCALAPPDATA%\BewerbungsAssistent\app\` mit `python\`, `boot\` und `versions\<Fassung>\`; `aktuell.txt` nennt
-die laufende Fassung. Claude Desktop startet `python -m bewerbungs_assistent_boot`: ein kleiner **Startbaustein** (nur Standardbibliothek,
+die Fassung, die der nächste Start benutzt. Claude Desktop startet `python -m bewerbungs_assistent_boot`: ein kleiner **Startbaustein** (nur Standardbibliothek,
 eingefroren) wählt die Fassung, setzt den Suchpfad und führt sie aus. Startet die neue Fassung nicht, fällt er auf die vorige zurück.
 
 Ein Update läuft so: feste GitHub-Quelle › Paket und `SHA256SUMS` laden › Prüfsumme (und Signatur) prüfen › sicher entpacken › Manifest prüfen ›

@@ -31,7 +31,7 @@ mit der Stufe „Mit einem Klick“.** Das gilt für jede Stufe; einen „Jetzt 
 
 Wer selbst eine Vorabversion nutzt und eine neuere erscheint, sieht das an drei Stellen (#1179):
 
-- **Seitenleiste:** „Neue Vorabversion verfügbar: v…“. Ein Klick führt zu Einstellungen › Erweitert › Updates.
+- **Seitenleiste:** „Neue Vorabversion verfügbar: v…“. Ein Klick führt zu Einstellungen › Erweitert › Updates; wo das Auto-Update nicht eingerichtet ist (macOS, Linux), öffnet er die Veröffentlichung auf GitHub.
 - **Einstellungen › Updates:** statt „Aktuell“ steht „Neue Vorabversion: v…“, darunter eine Karte mit dem Grund, drei Schritten und den Knöpfen
   **ZIP herunterladen** und **Veröffentlichung ansehen**.
 - **Dashboard:** derselbe Hinweis oben, wenn nichts Dringenderes ansteht.
@@ -48,9 +48,9 @@ Version, einmal je Version und mit einem Link zu den Veröffentlichungsnotizen.
 2. Das Paket wird geprüft: Die **Prüfsumme** (SHA-256) muss stimmen, und die **Signatur** muss stimmen: jedes Update ist vom Entwickler
    mit einem geheimen Schlüssel unterschrieben (Ed25519), und PBP kennt zwei fest eingebaute öffentliche Schlüssel dazu (Haupt- und Notfallschlüssel).
    Passt eines von beidem nicht, wird nichts installiert.
-3. Entpackt wird in einen **neuen Ordner neben der laufenden Version** (`versions\<Nummer>` im Programmordner). Die laufende Version wird
-   nicht angefasst.
-4. Die neue Version macht einen **Selbsttest**. Erst wenn er besteht, schaltet PBP um (ein einziger kleiner Schritt am Schluss).
+3. Entpackt wird in einen **Arbeitsordner neben der laufenden Version**. Die laufende Version wird nicht angefasst.
+4. Die neue Version macht dort einen **Selbsttest**. Erst wenn er besteht, kommt sie nach `versions\<Nummer>` im Programmordner, und PBP
+   schaltet um (ein einziger kleiner Schritt am Schluss).
 5. Die neue Version gilt **nach dem nächsten Neustart**. So geht er (die Updates-Seite zeigt dieselben drei Schritte):
    1. Schließe das schwarze Fenster „PBP Bewerbungs-Portal“, falls es offen ist. Das ist das Dashboard.
    2. Beende Claude Desktop ganz: Rechtsklick auf das Claude-Symbol unten rechts in der Taskleiste › *Beenden*. Das Fenster zu schließen reicht nicht.
@@ -68,7 +68,7 @@ legt PBP wie immer eine Sicherung an.
   läuft wieder mit Version Y“). Dieselbe Version wird nicht noch einmal automatisch installiert.
 - **Das Update bricht ab:** Die bisherige Version läuft unverändert weiter. Der Hinweis bietet „Erneut versuchen“ und die Anleitung für die
   Installation von Hand.
-- **Du willst zurück:** Unter *Frühere Versionen* steht, welche Versionen noch da sind. **Zurückschalten** wählt eine davon; PBP bleibt dann
+- **Du willst zurück:** Unter *Frühere Versionen* steht, welche Versionen noch da sind. Der Knopf **Beim nächsten Start nutzen** wählt eine davon; PBP bleibt dann
   bewusst dort und installiert nicht von selbst wieder die neuere.
 - **Die Datenbank ist neuer als das Programm** (nach einem Zurückschalten): Das ältere Programm **schreibt dann nichts mehr** und sagt es
   deutlich, statt Daten zu beschädigen.
@@ -84,8 +84,9 @@ legt PBP wie immer eine Sicherung an.
 ## Mit Claude
 
 Claude kennt vier Werkzeuge dazu: `update_status` (Stand und Hinweis), `update_einstellungen_setzen` (Stufe, Anzahl früherer Versionen),
-`update_jetzt_installieren` und `update_zurueckschalten`. Die beiden letzten **fragen erst nach** und installieren nur mit deiner Bestätigung
-(`bestaetigt=True`).
+`update_jetzt_installieren` und `update_zurueckschalten`. `update_jetzt_installieren` **fragt erst nach** und installiert nur mit deiner Bestätigung
+(`bestaetigt=True`); dasselbe gilt für `update_einstellungen_setzen`, wenn eine der automatischen Stufen gewählt wird. `update_zurueckschalten` stellt
+nur um, was noch auf der Platte liegt, und fragt nicht nach.
 
 ## Für Entwickler
 
@@ -93,5 +94,5 @@ Aufbau, Startbaustein und Rückfall, Sicherheitsprüfungen und die Gegenprobe (M
 und im Abschnitt „Auto-Update“ der `CLAUDE.md`. Das Update-Archiv baut `scripts/build_update_archive.py` beim Release; es hängt als
 `pbp-update-X.Y.Z.zip` samt `SHA256SUMS` und `SHA256SUMS.sig` an der Veröffentlichung. Signiert wird dabei automatisch mit
 dem Schlüssel des Release-Rechners (`scripts/update_schluessel.py`); das Release-Tor prüft vorher, dass er da ist, passt und gesichert ist.
-Anwender brauchen keinen Schlüssel. Fehlen die Dateien, meldet PBP „Update noch nicht bereit“ — kein Schaden,
+Anwender brauchen keinen Schlüssel. Fehlen die Dateien, meldet PBP „Das automatische Update dafür ist noch nicht bereit. Du kannst sie von Hand installieren.“ — kein Schaden,
 nur kein Auto-Update.

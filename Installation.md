@@ -251,9 +251,9 @@ Get-AppxPackage -Name "*Claude*" | Select-Object Name, PackageFamilyName, Instal
 
 Kommt dort nichts zurueck, ist es die Direktdownload-Variante — auch gut.
 
-**Ab 1.8.0:** Der Installer startet die Store-Fassung auch am Ende (vorher stand dort „Claude Desktop nicht gefunden“, obwohl es installiert war),
+**Ab 1.7.153:** Der Installer startet die Store-Fassung auch am Ende (vorher stand dort „Claude Desktop nicht gefunden“, obwohl es installiert war),
 und der Deinstaller entfernt den PBP-Eintrag aus **beiden** Konfigurationsdateien: der im Ordner `%APPDATA%\Claude` und der im Paketordner der
-Store-App (`%LOCALAPPDATA%\Packages\Claude_…\LocalCache\Roaming\Claude`). Bis 1.7.x blieb der Eintrag dort stehen, und Claude meldete danach bei
+Store-App (`%LOCALAPPDATA%\Packages\Claude_…\LocalCache\Roaming\Claude`). Bis 1.7.152 blieb der Eintrag dort stehen, und Claude meldete danach bei
 jedem Start einen Server, dessen Programm es nicht mehr gab; er lässt sich von Hand aus der Datei streichen.
 
 ## Claude Desktop konfigurieren

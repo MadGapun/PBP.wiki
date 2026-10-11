@@ -32,7 +32,7 @@ Wenn beides steht, oeffne das Dashboard (Desktop-Verknuepfung „PBP Bewerbungs-
 
 Der Einstieg auf dem Dashboard hat **einen** Weg: 1. Lebenslauf hochladen, 2. „Gespraech mit Claude starten“ — Claude ergaenzt, was im Lebenslauf fehlt. Wer keinen Lebenslauf hat, faengt mit Schritt 2 an. In Claude kannst du auch einfach tippen: **„Starte die Ersterfassung“**.
 
-**Ohne Profil** zeigen „Stellen“, „Bewerbungen“ und „Suche & Bewertung“ (ab 1.8.0) dieselbe Karte mit demselben Knopf, **„Lebenslauf hochladen“**; alles andere ist ohne Profil noch leer und bleibt ausgeblendet. Der Knopf öffnet den Dialog „Dein Profil anlegen“. Er fragt nur nach deinem Namen; danach folgt der Willkommens-Assistent mit dem Upload. Derselbe Knopf steht auf dem Dashboard — es gibt einen Weg, nicht vier.
+**Ohne Profil** zeigen „Stellen“, „Bewerbungen“ und „Suche & Bewertung“ (ab 1.8.0) dieselbe Karte mit demselben Knopf, **„Lebenslauf hochladen“**; alles andere ist ohne Profil noch leer und bleibt ausgeblendet. Der Knopf öffnet den Dialog „Dein Profil anlegen“. Er fragt nach deinem Namen (die E-Mail-Adresse ist freiwillig); danach folgt der Willkommens-Assistent mit dem Upload. Derselbe Knopf steht auf dem Dashboard — es gibt einen Weg, nicht vier.
 
 ---
 

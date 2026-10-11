@@ -10,10 +10,10 @@ dort belegt ist, **wer** sie angelegt hat und **was** darin steckt. Von dort aus
 |---|---|---|
 | **Deine Daten** | PBP | Datenbank, Sicherungen, Protokolle, erzeugte Dateien (Export) |
 | **Das Programm** | PBP | die laufende Version, frühere Versionen und der Arbeitsordner der Updates |
-| **Zusatzprogramme von PBP** | Komponenten | zum Beispiel Tesseract für die Texterkennung |
-| **Browser für die Jobsuche** | *fremd* (Playwright) | ein Chromium, den PBP für manche Quellen braucht |
-| **Lokale KI (Ollama)** | *fremd* (Ollama) | die heruntergeladenen Modelle |
-| **Installationsdateien im Downloads-Ordner** | du | PBP-ZIP-Dateien, die du für eine Installation geladen hast |
+| **Zusatzprogramme von PBP** | Von PBP eingerichtet | zum Beispiel Tesseract für die Texterkennung |
+| **Browser für die Jobsuche** | Ein anderes Programm (Playwright) | ein Chromium, den PBP für manche Quellen braucht |
+| **Lokale KI (Ollama)** | Ein anderes Programm (Ollama) | die heruntergeladenen Modelle |
+| **Installationsdateien im Downloads-Ordner** | Du | PBP-ZIP-Dateien, die du für eine Installation geladen hast |
 | **Deine eigenen Ordner** | du | der Ordner, in den PBP deine Lebensläufe, Anschreiben und Berichte legt, und der mit deinen Vorlagen — **hier änderst du sie** |
 
 Zu jedem Ort gehört **Ordner öffnen** (öffnet ihn im Datei-Explorer) und, bei den größeren, eine Liste der Einzelheiten.
@@ -41,7 +41,7 @@ PBP nie**.
 
 ## Was PBP aufräumen darf — und was nicht
 
-Aufgeräumt wird nur, was **PBP selbst angelegt hat** und was sich ersetzen lässt:
+Aufgeräumt wird nur, was **PBP selbst angelegt hat** und was sich ersetzen lässt — dazu, einzeln von dir ausgewählt, die PBP-Installationspakete in deinem Downloads-Ordner:
 
 | Aktion | Was weggeht | Was bleibt |
 |---|---|---|
@@ -65,7 +65,7 @@ deine eigenen Ordner.
 Gelöscht wird **nur innerhalb des jeweiligen Ordners**: Verweise und Verknüpfungen werden nicht verfolgt, und ein Name aus der Anfrage kann nie zu
 einem Pfad außerhalb führen. Eine **Datei, die ein anderes Programm festhält**, bleibt stehen und wird gemeldet.
 
-Aufgeräumt wird **nie, solange PBP arbeitet** (laufende Jobsuche, Import, Sicherung, Update, Installation einer Komponente): Der Knopf wartet, und
+Aufgeräumt wird **nie, solange PBP arbeitet** (laufende Jobsuche, Sicherung, Update, Installation einer Komponente, automatisches Lernen oder ein laufendes Claude-Werkzeug): Der Knopf wartet, und
 die Seite sagt, worauf.
 
 ## Mit Claude

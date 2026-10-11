@@ -26,8 +26,9 @@ kann es danach lesen. Deshalb gilt:
 2. **Eine harte Liste.** Gelesen werden nur Ordner, die du ausdrücklich freigibst. **Genau diese**: kein Platzhalter, keine Vererbung auf
    Unterordner (die brauchen eine eigene Freigabe). **Leere Liste = nichts wird gelesen**, auch bei eingeschaltetem Scan.
 3. **Der Posteingang als Ganzes** geht nur nach einer deutlichen Warnung — dort liegt alles, nicht nur Stellenangebote.
-4. **PBP öffnet nie ein Postfach.** Es gibt kein IMAP und kein POP in PBP; es nimmt nur entgegen, was ein gekoppeltes Add-on schickt, und prüft
-   vorher gegen deine Liste. Alles andere wird abgewiesen, **bevor irgendetwas gespeichert wird**. Auch ein „Thread“ (Vorgänger einer Mail) kommt
+4. **PBP öffnet nie ein Postfach.** Es gibt kein IMAP und kein POP in PBP; es nimmt nur entgegen, was ein gekoppeltes Add-on schickt. Meldet das Add-on eine Mail als Ordner-Scan, prüft PBP vorher gegen deine
+   Liste, und alles, was dort nicht steht, wird abgewiesen, **bevor irgendetwas gespeichert wird**. Mails, die du selbst markierst und schickst
+   (Push), brauchen keine Freigabe. Auch ein „Thread“ (Vorgänger einer Mail) kommt
    nur herein, wenn sein Ordner freigegeben ist.
 5. **Im Zweifel gilt „weniger“.** Lässt sich eine Einstellung nicht eindeutig lesen (zum Beispiel aus einer anderen Version), gilt der Scan als aus und
    die Liste als leer — und PBP sagt es. Ein in einer Beta eingeschalteter Scan gilt in einer stabilen Version erst nach erneuter Bestätigung.
@@ -36,11 +37,11 @@ kann es danach lesen. Deshalb gilt:
 
 **Einstellungen › Erweitert › Quellen im Detail › Mail-Ordner (Add-on)**
 
-1. **Einschalten:** PBP erklärt in zwei Sätzen, was das bedeutet, und fragt nach. Erst dein Ja schaltet ein.
+1. **Einschalten:** PBP erklärt in wenigen Sätzen, was das bedeutet, und fragt nach. Erst dein Ja schaltet ein.
 2. **Ordner freigeben:** Mail-Programm wählen (*Thunderbird*, *Outlook* oder *Anderes Mail-Programm*), den **Ordnernamen** eintragen (so, wie er im
    Mail-Programm heißt), bei mehreren Konten das Konto dazu. Mit *Freigeben* kommt er auf die Liste.
 3. **Kontrollieren:** Die Liste zeigt je Ordner **wann zuletzt gelesen wurde, wie viele Mails verarbeitet wurden und wie viele Stellen daraus
-   entstanden sind**. Jede Freigabe lässt sich mit einem Klick zurücknehmen — die Änderung gilt sofort.
+   entstanden sind**. Jede Freigabe lässt sich mit *Zurücknehmen* und einer Bestätigung zurücknehmen — die Änderung gilt sofort.
 4. **Ausschalten:** *Ausschalten* stoppt jeden weiteren Zugriff **sofort**. Bereits importierte Mails und Stellen bleiben, wo sie sind (löschen
    kannst du sie wie immer unter Dokumente und Stellen). *Alles zurücksetzen* schaltet aus und leert die Liste.
 

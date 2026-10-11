@@ -14,7 +14,7 @@ Schwellen-Regler und weitere Stellen zeigen nur noch Daten des aktiven
 Profils. Heatmap und Rückschau fragten dazu Spalten ab, die es nicht
 gab, und blieben still leer.
 
-## Die Suche oben (ab 1.8.0, #1177)
+## Die Suche oben (ab 1.7.155, #1177)
 
 Das Suchfeld oben findet Bewerbungen, Stellen, Dokumente, E-Mails, Termine und Skills des aktiven Profils. Ein **Klick auf einen Treffer öffnet das Objekt**:
 
@@ -228,8 +228,8 @@ Stellenliste zu blättern.
 
 **Rot ist nur das Überfällige** (1.8, #1174). Die Karte selbst bleibt ruhig,
 auch wenn etwas überfällig ist. Rot sind die Überschrift „Überfällig“ und das
-Datum der Zeilen darunter; „Heute“ und „Diese Woche“ sehen normal aus. (Bis
-1.7.154 färbte eine einzige überfällige Zeile die ganze Karte rot.)
+Datum der Zeilen darunter; „Heute“ und „Diese Woche“ sehen normal aus. (In der Stable-Linie bis
+1.7.157 färbt eine einzige überfällige Zeile die ganze Karte rot.)
 
 **Dieselbe Quelle wie der Aufgaben-Tab.** Der Block liest
 `aufgaben_uebersicht` — was du hier siehst, siehst du dort auch, und

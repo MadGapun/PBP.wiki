@@ -217,7 +217,7 @@ KI-Modelle), wird nur gezeigt. Mehr: [Speicher & Downloads](Speicher-und-Downloa
 ### Mein PDF ist ein Scan: kann PBP den Text lesen? (ab 1.8.0)
 
 Ja, mit der optionalen **Texterkennung (Tesseract)**. Sie wird nie ungefragt installiert: Unter **Einstellungen › Erweitert › Erweiterungen**
-siehst du Größe (rund 55 MB) und Lizenz und klickst selbst auf *Herunterladen & installieren*; jeder Download wird gegen eine Prüfsumme
+siehst du Größe (rund 55 MB) und Lizenz und klickst selbst auf *Herunterladen & installieren*; das Setup wird gegen eine Prüfsumme
 geprüft. Danach liest PBP gescannte PDFs beim Hochladen selbst ein und vermerkt im Text, dass er per Texterkennung entstand. Was bei einer
 Fehlermeldung hilft, steht unter [Einstellungen](Tab-Einstellungen) (Abschnitt Erweiterungen).
 

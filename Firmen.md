@@ -29,10 +29,11 @@ Oben steht, was die Firma ist (Name, Schreibweisen, Mutter- und Tochterfirmen, B
 | Bewerbungen | als Ziel, als **Vermittler** und als **Endkunde** — samt Status und Zahl der Termine |
 | Stellen | aktive Stellen (mit Hinweis „Schon beworben?“, wenn es einen Repost gibt) |
 | Kontakte | Personen dieser Firma — **aktuell und früher**, mit Rolle und Zeitraum |
-| Lebenslauf | früherer oder aktueller Arbeitgeber, Projektkunde (vertrauliche Projekte bleiben anonym) |
+| Stationen im Lebenslauf | früherer oder aktueller Arbeitgeber, Projektkunde (vertrauliche Projekte bleiben anonym) |
 | Dokumente | Anfragen, Korrespondenz, Absagen, Einladungen — **auch Dokumente an einer Bewerbung, in der die Firma vorkommt**, selbst wenn sie den Namen nicht nennt (zum Beispiel die Absage des Endkunden an die Bewerbung beim Vermittler) |
 | Recherchen | Notizen zur Firma und zu ihren Bewerbungen |
 | Blacklist | Eintrag mit Grund |
+| Erwähnungen in Notizen | Bewerbungen, in deren Notizen die Firma genannt wird, ohne dass sie dort als Firma eingetragen ist |
 
 **Aussortierte Stellen** stehen unten mit Zahl und Gründen. Der Grund gilt **je Stelle, nicht für die Firma**: Dieselbe Firma schreibt passende und
 unpassende Rollen aus. Er bleibt an der Stelle (Regel aus #889).
@@ -65,7 +66,7 @@ aufgelöst. Löschst du ihn, ist alles wie vorher.
 ## Kontakte: mehrere Firmen, mit Zeitraum
 
 Dieselbe Person kann bei mehreren Firmen gewesen sein. Unter *Bearbeiten › Kontakt dieser Firma zuordnen* gibst du Rolle und Zeitraum an
-(`2021`, `2021-03` oder `03.2021`; mit **Ende** gilt der Kontakt dort als „früher“). Der Kontakt zeigt seine Firmen im Dialog; die Firma zeigt ihre
+(`2021`, `2021-03` oder `03.2021`; mit einem Wert im Feld **Bis** gilt der Kontakt dort als „früher“). Der Kontakt zeigt seine Firmen im Dialog; die Firma zeigt ihre
 Kontakte in der Historie. Der Text „Firma“ am Kontakt bleibt unverändert. Ohne Zuordnung findet PBP einen Kontakt weiter über diesen Text.
 
 ## Doppelte und Reposts

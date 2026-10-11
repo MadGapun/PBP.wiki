@@ -1,4 +1,4 @@
-# MCP-Tools — Die 281 Werkzeuge von PBP (Stand main vor 1.8.0, verifiziert via `test_mcp_registry.py`; die Stable-Linie hat weniger)
+# MCP-Tools — Die 281 Werkzeuge von PBP (Stand 1.8.0, verifiziert via `test_mcp_registry.py`; die 1.7-Linie hat 257)
 
 ## Neu in v1.8.0
 
@@ -35,35 +35,38 @@ Erweitert wurden `firma_kontext` (liest über die Firmen-Einträge, nennt `dashb
 
 Das **Model Context Protocol (MCP)** ist ein offener Standard, der es
 KI-Assistenten wie Claude ermoeglicht, auf lokale Werkzeuge und
-Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **235
-spezialisierten Tools** auszustatten — von der Profilverwaltung ueber
+Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **281
+Werkzeugen** auszustatten — von der Profilverwaltung ueber
 die Jobsuche bis hin zum Bewerbungs-Tracking.
 
-Ergaenzt um **25 Prompts** (vorgefertigte Workflow-Starter wie
+Ergaenzt um **26 Prompts** (vorgefertigte Workflow-Starter wie
 `ersterfassung_starten`, `kennlerngespraech_abschliessen`).
 
 ## Tool-Module
 
-PBP teilt seine Tools in 12 Domain-Module auf (Stand v1.7.70 / v1.8.0-beta.15):
+PBP teilt seine Tools in 16 Domain-Module auf (Stand 1.8.0):
 
 | Modul | Tools | Schwerpunkt |
 |---|---|---|
-| **bewerbungen** | 38 | Lifecycle, Status, Notizen, Nachfass, TODOs, Firmen-Kontext |
-| **analyse** | 38 | Fit, Keyword, Gehalt, Stilarchiv, Patterns, Diagnose, Telemetrie |
-| **jobs** | 43 | Stellen-Verwaltung, Scoring, Refetch, Reaktivieren, Wiedergaenger, Bestands-Heilung |
-| **dokumente** | 28 | Upload, Auto-Klassifikation, Lifecycle, Routing, OCR, Newsletter-Ingest |
+| **bewerbungen** | 40 | Lifecycle, Status, Notizen, Nachfass, TODOs, Firmen-Kontext |
+| **analyse** | 44 | Fit, Keyword, Gehalt, Stilarchiv, Patterns, Diagnose, Telemetrie |
+| **jobs** | 50 | Stellen-Verwaltung, Scoring, Refetch, Reaktivieren, Wiedergaenger, Bestands-Heilung |
+| **dokumente** | 30 | Upload, Auto-Klassifikation, Lifecycle, Routing, OCR, Newsletter-Ingest |
 | **komponenten** | 4 | Erweiterungen: Komponenten-Status/Install (Zustimmungs-Pflicht)/Pfad + gekoppelte Plugins |
-| **profil** | 24 | Profil-Verwaltung, Skills mit Zeitraeumen, Cluster, Projekt-Volltext, Umlaut-Reparatur |
-| **kontakte** | 16 | Recruiter, Hiring Manager, Kategorien |
-| **suche** | 14 | Suchprofile, Suchkriterien (inkl. Minus-Keywords), Ablehnungsgruende, Blacklist |
+| **profil** | 30 | Profil-Verwaltung, Skills mit Zeitraeumen, Cluster, Projekt-Volltext, Umlaut-Reparatur |
+| **kontakte** | 21 | Recruiter, Hiring Manager, Kategorien |
+| **suche** | 18 | Suchprofile, Suchkriterien (inkl. Minus-Keywords), Ablehnungsgruende, Blacklist |
 | **export_tools** | 10 | PDF/DOCX/ZIP/Bericht-Export, ics-Kalender |
 | **elwosa** | 8 | Live-Statusanzeige der lokalen AI |
 | **tasks** | 8 | TODOs pro Bewerbung |
 | **workflows** | 4 | Workflow-Starter und Erfassung |
+| **update** | 4 | Auto-Update: Stand, Stufe, jetzt installieren, zurückschalten |
+| **speicher** | 2 | Speicher & Downloads: anzeigen und in zwei Schritten bereinigen |
+| **mail_quelle** | 2 | Ordner-Scan für Mails: Zustand und Einstellungen |
+| **firmen_stamm** | 3 | Firmen-Einträge: anzeigen, Vorschläge, bearbeiten |
 
-> Summe: **261** registrierte Tools auf der Beta-Linie, **248** auf
-> Stable (verifiziert via `test_mcp_registry.py`; die Zahlen je Modul
-> stammen aus einem aelteren Stand und sind nicht nachgezaehlt). Die Diagnose-/System-Tools (`pbp_capabilities`,
+> Summe: **278** Werkzeuge in den Modulen plus **3** Weiterleitungen alter Namen = **281** (verifiziert via `test_mcp_registry.py`; auf der
+> 1.7-Linie 257). Die Diagnose-/System-Tools (`pbp_capabilities`,
 > `pbp_diagnose`, `pbp_mcp_diagnose`, `pbp_grenze_melden`) sind im
 > `analyse`-Modul mitgezaehlt.
 
