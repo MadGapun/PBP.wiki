@@ -400,6 +400,26 @@ Trägst du Adresse und Text des Originals nach (in Claude: „trag das Original 
 
 Legt Claude eine Stelle an, die du schon einmal aussortiert hast, sagt PBP es dazu, mit dem Grund von damals. Gemeint sind: gleiche Firma und ähnlicher Titel, oder gleicher Titel am gleichen Ort unter anderem Firmennamen (zum Beispiel Muttermarke und Konzernunternehmen). Die Stelle wird trotzdem angelegt; du entscheidest, ob es dieselbe ist.
 
+## jobtic: IT-Projekte für Freiberufler, mit eigenem Konto (#1189)
+
+jobtic ist ein Marktplatz für IT-Projekte und Freelancer-Profile (jobtic GmbH). Die Quelle läuft wie XING und StepStone **nur über die Claude-Erweiterung in deinem eigenen Browser** — PBP kennt keine Zugangsdaten und ruft die Seite nie selbst ab.
+
+**Was du brauchst**
+
+- ein eigenes jobtic-Konto, im Browser angemeldet. Ohne Anmeldung siehst du die Projekte, aber keine Ansprechpartner — und die brauchst du zum Bewerben.
+- Claude in Chrome, wie bei den anderen Browser-Quellen.
+
+**Aktivieren:** Einstellungen › Quellen › jobtic. Der Dialog nennt das Konto und die Regeln der Seite; die Karte zeigt „Konto nötig“. jobtic wird dir nie von selbst empfohlen.
+
+**Regeln der Seite (AGB § 5.2 und § 5.3)** — jobtic untersagt automatisiertes Auslesen und die Aufnahme von Kontaktdaten in fremde Datenbanken. Deshalb:
+
+- Du startest die Quelle von Hand („Jobsuche mit Claude“). Claude liest je Suchbegriff höchstens zwei Ergebnisseiten, öffnet Detailseiten nur bei fachlichem Treffer und macht Pausen.
+- PBP ruft jobtic-Seiten nie selbst ab. „Beschreibung nachladen“ geht dort deshalb nicht: öffne die Anzeige im Browser und füge den Text ein, oder lass Claude sie in deinem Browser lesen.
+- Ansprechpartner werden nicht übernommen. Wenn du dich bewirbst, trägst du den Kontakt selbst ein.
+- Die Stelle bekommt die Stellenart „Freelance“. Ist der Auftraggeber nicht genannt, steht dort „Nicht angegeben“ (bei Vermittlern nennt die Seite sonst den Namen einer Person, nicht einer Firma).
+
+**Das Risiko liegt bei dir:** Die Folge eines Verstoßes gegen die Nutzungsbedingungen träfe dein jobtic-Konto und dein dortiges Profil, nicht PBP. Nutze die Quelle mit Maß.
+
 ## Dieselben Worte fuer jede Browser-Quelle (v1.7.121, #1060)
 
 Nach v1.7.120 waren die Etiketten einheitlich, die Texte daneben nicht:
