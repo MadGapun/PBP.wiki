@@ -362,12 +362,15 @@ echten Browser nicht lesbar sind. Darunter stehen die **gekoppelten Plugins** (s
 - **Nichts wird ohne deine Zustimmung heruntergeladen.** Größe und Lizenz stehen bei jedem Eintrag; geladen wird erst, wenn du auf *Herunterladen &
   installieren* klickst.
 - **Jeder Download wird gegen eine Prüfsumme geprüft** (SHA-256). Ist für eine Komponente keine hinterlegt, **lädt PBP gar nicht erst** und sagt es.
-- **Kein Administrator nötig.** Die Texterkennung wird in den PBP-Ordner `%LOCALAPPDATA%\BewerbungsAssistent\components` installiert; der Browser kommt
-  über den eigenen Installer von Playwright.
+- **Kein Administrator nötig.** PBP startet das Setup der Texterkennung ohne Abfrage; es installiert dann „nur für dich“ nach
+  `%LOCALAPPDATA%\Programs\Tesseract-OCR` (nicht nach `Program Files`). PBP merkt sich den Ort; die Größe steht unter
+  [Speicher & Downloads](Speicher-und-Downloads). Das deutsche Sprachpaket (rund 2 MB) kommt dabei mit. Der Browser kommt über den eigenen
+  Installer von Playwright.
 - **Schon installiert?** PBP erkennt Programme im Suchpfad und in den üblichen Ordnern selbst (Anzeige *Extern gefunden*) und fasst sie nie an. Liegt
   das Programm woanders, trägst du den Pfad unter *Pfad übernehmen* ein.
-- **Entfernen** löscht nur die Kopie, die PBP selbst installiert hat. Wo diese Dateien liegen und wie viel Platz sie belegen, zeigt
-  [Speicher & Downloads](Speicher-und-Downloads).
+- **Entfernen** löscht nur, was PBP selbst installiert hat: die Texterkennung mit dem eigenen Deinstallationsprogramm ihres Setups — im Dashboard
+  über *Entfernen* und im Deinstaller von PBP (er nennt sie in der Liste am Anfang). Eine Tesseract-Installation, die du selbst angelegt hast,
+  bleibt unangetastet. Wo die Dateien liegen und wie viel Platz sie belegen, zeigt [Speicher & Downloads](Speicher-und-Downloads).
 
 ### Wenn eine Installation nicht klappt
 
@@ -377,6 +380,7 @@ Abbruch. Unter *Letzter Versuch fehlgeschlagen* steht der Grund:
 | Meldung | Bedeutung | Was du tun kannst |
 |---|---|---|
 | *Für diese Komponente ist keine Prüfsumme hinterlegt …* | PBP lädt nichts, dessen Echtheit es nicht prüfen kann. | Melde es (Hilfe › Melden); bis dahin das Programm von Hand installieren und den Pfad eintragen. |
+| *Das Setup wollte Administratorrechte, und die gibt es hier nicht …* | Selten: eine Richtlinie deines Rechners lässt das Setup auch ohne Abfrage nicht zu. | Tesseract selbst installieren (oder von der Administratorin einrichten lassen) und den Pfad zur `tesseract.exe` unter *Pfad übernehmen* eintragen. |
 | *Checksum-Prüfung fehlgeschlagen — Download verworfen.* | Die Datei ist beschädigt oder verändert angekommen. PBP hat sie gelöscht und nicht benutzt. | Noch einmal versuchen. |
 | *Checksum-Prüfung fehlgeschlagen — der Download wird nicht verwendet. Die Datei ließ sich gerade nicht löschen …* | Wie oben, aber etwas hält die Datei fest (oft ein Virenscanner). | Nichts: PBP entfernt sie beim nächsten Versuch oder Start. |
 | *Download unvollständig (… von … Bytes)* | Die Verbindung ist mittendrin abgerissen. | Noch einmal versuchen. |
