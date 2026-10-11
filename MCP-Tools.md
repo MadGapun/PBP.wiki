@@ -95,6 +95,7 @@ Zwei idempotente Reparatur-Tools. Beide laufen per Default als **Vorschau**
 ### Profil
 
 - `profil_status`, `profil_zusammenfassung`, `profil_bearbeiten`
+  - `profil_zusammenfassung` nennt je Skill den **Stand von heute** (#1190): `level_aktuell`, `level_spitze`, `ruht`, `seit`, `bis`, `zuletzt_genutzt`. Ist ein Skill beendet und kein heutiges Niveau eingetragen, ist `level_aktuell` leer — dann nachfragen, nicht die Spitze nehmen. Das frühere Feld `level` (die Spitze) entfällt.
 - `positionen_anzeigen(nur_id='')` (v1.7.40, #994) — Berufserfahrung und
   Ausbildung im VOLLTEXT, jeweils mit ihrer `element_id`. Das ist der Weg
   zum Aendern: ohne die ID laesst sich `profil_bearbeiten` nicht aufrufen,

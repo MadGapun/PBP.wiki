@@ -279,6 +279,8 @@ Konfiguration der **Auto-Engine**:
 - `expire_eingangsbestaetigung_days` — kuerzere Frist fuer Inbox
 - `followup_default_days` — Tage bis automatischer Nachfass-Plan
 
+**Die Aufräum-Runde läuft nur auf Knopfdruck** (ab 1.8.0 steht das auch so in der Oberfläche, der Hilfe und im Hinweis nach der Jobsuche): „Jetzt prüfen“ legt Nachfass-Erinnerungen nach, schließt Bewerbungen ohne Antwort ab und lädt fehlende Anzeigentexte nach. Die erste Erinnerung zu einer Bewerbung entsteht schon beim Absenden. Ob die Runde künftig täglich von selbst laufen soll, ist als Frage an #1139 gestellt.
+
 Dazu: Status-Anzeige aller 9 Auto-Engine-Steps (Expire, Followup,
 Mail-Klassifikation, Doku-Klassifikation, Pattern-Analyse,
 Scraper-Probe, Contact-Extract, Refetch-Beschreibungen, Elwosa).
@@ -455,6 +457,8 @@ Seit **v1.7.85** zwei Karten statt vier: **Daten loeschen** und
 **PBP komplett deinstallieren**.
 
 ### Daten loeschen (v1.7.85, #1025/#1024)
+
+**Zahlen (ab 1.8.0, #1170 U9):** Die Vorschau zählt nur, was du angelegt oder verstellt hast. Was PBP selbst mitbringt (Kontaktkategorien, Ablehnungsgründe, Regler, Vermerke des Programms), steht als „ohne N mitgelieferte Vorgaben“ daneben und geht beim Leeren mit. Vorher zeigte eine frische Installation „Bewerbungen: 7 Datensätze“.
 
 Vorher standen hier drei Karten, von denen zwei sich fast gleich
 beschrieben und sehr Verschiedenes taten: „Alle Daten loeschen (DSGVO)"
