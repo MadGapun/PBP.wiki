@@ -415,8 +415,9 @@ jobtic ist ein Marktplatz für IT-Projekte und Freelancer-Profile (jobtic GmbH).
 
 - Du startest die Quelle von Hand („Jobsuche mit Claude“). Claude liest je Suchbegriff höchstens zwei Ergebnisseiten, öffnet Detailseiten nur bei fachlichem Treffer und macht Pausen.
 - PBP ruft jobtic-Seiten nie selbst ab. „Beschreibung nachladen“ geht dort deshalb nicht: öffne die Anzeige im Browser und füge den Text ein, oder lass Claude sie in deinem Browser lesen.
-- Ansprechpartner werden nicht übernommen. Wenn du dich bewirbst, trägst du den Kontakt selbst ein.
-- Die Stelle bekommt die Stellenart „Freelance“. Ist der Auftraggeber nicht genannt, steht dort „Nicht angegeben“ (bei Vermittlern nennt die Seite sonst den Namen einer Person, nicht einer Firma).
+- Ansprechpartner werden nicht übernommen. Wenn du dich bewirbst, trägst du den Kontakt selbst ein. Auch aus dem Beschreibungstext streicht PBP Mailadressen und Rufnummern (Tagessätze, Zeiträume und Projektnummern bleiben); Namen erkennt es nicht, deshalb soll der Text ohne den Abschnitt zum Ansprechpartner übergeben werden.
+- Nur auf deinen Wunsch: weder PBP noch Claude starten die Suche bei jobtic von selbst, auch nicht, wenn die Quelle aktiv ist und du „Jobsuche starten“ sagst. Das gilt auch für eine eigene Quelle (`custom_quelle_hinzufuegen`) auf einer jobtic-Adresse: sie wird nicht abgefragt und läuft mit denselben Regeln.
+- Die Stelle bekommt die Stellenart „Freelance“. Ist der Auftraggeber nicht genannt, steht dort „Nicht angegeben“ (bei Vermittlern nennt die Seite sonst den Namen einer Person, nicht einer Firma). Zwei Projekte mit gleichem Titel bleiben zwei: PBP trennt sie über die Adresse, ein Platzhalter gilt nie als „dieselbe Firma“.
 
 **Das Risiko liegt bei dir:** Die Folge eines Verstoßes gegen die Nutzungsbedingungen träfe dein jobtic-Konto und dein dortiges Profil, nicht PBP. Nutze die Quelle mit Maß.
 
