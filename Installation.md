@@ -49,6 +49,11 @@ was installiert ist.
 > **Windows fragt beim ersten Start nach:** Beim Doppelklick auf `INSTALLIEREN.bat` kann ein Fenster **„Der Herausgeber konnte nicht
 > verifiziert werden“** erscheinen. Das ist normal für Dateien aus dem Internet — PBP wird nicht mit einem bezahlten Zertifikat signiert.
 > Klicke **„Ausführen“**. Der Quelltext liegt offen auf [GitHub](https://github.com/MadGapun/PBP).
+> Meldet Windows stattdessen **„Der Computer wurde durch Windows geschützt“**, klicke **„Weitere Informationen“** und dann **„Trotzdem ausführen“**.
+
+> **Der Ordner darf kein Ausrufezeichen im Namen tragen (ab v1.8.0, #1149).** Unter Windows verschwindet das Zeichen aus jedem Pfad, den der Installer
+> bildet; er sagt das jetzt gleich am Anfang und nennt den Weg (den entpackten Ordner z. B. nach `C:\PBP` verschieben). Ein Apostroph, Klammern
+> (`PBP-1.8.0 (1)` — so legt der Browser eine zweite Kopie an) und Leerzeichen sind kein Problem.
 
 ### Was der Installer macht
 
@@ -156,6 +161,14 @@ Der Installer (`install.sh` v2.0) fuehrt 7 Schritte durch:
 
 - Claude Desktop **beenden** (Menueleiste > Claude > Beenden) und **neu starten**
 - In Claude eingeben: *"Starte die Ersterfassung"*
+
+### Update: das alte Dashboard (v1.8.0, #1149)
+
+Beim Drüberinstallieren läuft oft noch das Dashboard der alten Fassung und hält den Port 8200. Bis v1.7.157 sagte der Installer dann „Dashboard läuft“, und der
+Browser zeigte weiter die alte Fassung. Jetzt beendet der Installer vor dem Start ein laufendes `start_dashboard.py` (erst höflich, nach fünf Sekunden hart; nie den
+Prozess, den Claude Desktop gestartet hat, und nie ein fremdes Programm), fragt danach `/api/health` und vergleicht die Fassung. Antwortet noch eine andere, steht das da:
+„Auf dem Port läuft noch PBP x.y.z — installiert wurde …“, mit dem Weg (Claude Desktop komplett beenden und neu starten). Ein fremdes Programm, das nur HTTP 200
+liefert, gilt nicht mehr als „läuft“. Gilt für `INSTALLIEREN.command` und `installer/install.sh`.
 
 ### Dashboard starten
 
@@ -435,6 +448,10 @@ Löschen eine Warnung. Die Claude-Einstellungen schreibt er ohne das
 unsichtbare Zeichen am Dateianfang, das den nächsten Installerlauf bis
 v1.7.144 die Datei für „defekt“ halten ließ.
 
+**Ab v1.8.0 (#1149):** Das Desktop-Backup klappt auch bei einem Apostroph im Benutzernamen (vorher: Syntaxfehler, der als „kein Datenordner“ galt — kein
+Backup, keine Warnung). Und ruft man den Deinstaller über *Apps & Features* auf, räumt er nur noch den PBP-Ordner auf, in dem er liegt: er kopiert sich
+dabei nach `%TEMP%`, und vorher löschte er dort `python\`, `install_log.txt` und `python-*-embed-amd64.zip`.
+
 Nach der Deinstallation: Claude Desktop einmal komplett neu starten.
 
 ### macOS / Linux
@@ -458,6 +475,9 @@ Der Deinstaller fragt vor **jedem** Schritt:
 | 1/3 | MCP-Eintrag `bewerbungs-assistent` aus der Claude-Desktop-Config entfernen |
 | 2/3 | **Optional:** Datenverzeichnis `~/.bewerbungs-assistent` loeschen |
 | 3/3 | **Optional:** Chromium fuer Browser-Quellen (`~/Library/Caches/ms-playwright` bzw. `~/.cache/ms-playwright`) — Vorgabe ist **behalten**, weil andere Programme ihn nutzen koennen |
+
+> **Ist die Claude-Konfiguration kein gültiges JSON (ab v1.8.0, #1149),** sagt der Deinstaller das und rührt die Datei nicht an („nicht lesbar“ statt „war nicht
+> vorhanden“, wie es bis v1.7.157 hieß, während der Eintrag stehen blieb). Vor dem Schreiben legt er eine Kopie `claude_desktop_config.json.pbp-backup` an.
 
 > **Was bleibt:** der PBP-Ordner samt Quellcode und `.venv`. Den
 > loeschst du selbst, wenn du ihn nicht mehr brauchst — der Deinstaller

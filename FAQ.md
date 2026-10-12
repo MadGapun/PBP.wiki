@@ -435,6 +435,26 @@ die benutzte Option nicht). Betroffen war jede Fassung 3.13.x.
 
 Hält die Maus über dem Hinweis, steht dort der Grund und wann PBP wieder fragt.
 
+### Der Installer meldet „ZIP nicht entpackt“ oder nennt ein Ausrufezeichen, obwohl alles entpackt ist (v1.8.0, #1149)
+
+**Symptom:** `INSTALLIEREN.bat` meldet „ZIP wurde nicht richtig entpackt“ oder „Der Ordnername enthält ein Ausrufezeichen“, obwohl der Ordner vollständig ist;
+oder der Installer bricht beim Entpacken von Python mit „als Administrator ausführen“ ab.
+
+**Ursache:** Der Name des Ordners (oder des Benutzers) trug ein Zeichen, das Windows-Batch-Dateien bis v1.7.157 verschluckten oder falsch lasen: ein
+Ausrufezeichen verschwand aus dem Pfad, ein Apostroph machte aus dem Entpack-Befehl einen Syntaxfehler, eine Klammer wie in `PBP-1.8.0 (1)` beendete einen Block.
+
+**Lösung:** ab **v1.8.0** sind Apostroph, Klammern und Leerzeichen kein Problem; ein Ausrufezeichen lehnt der Installer sofort ab und nennt den Weg: den entpackten
+Ordner an einen Ort ohne Ausrufezeichen verschieben (z. B. `C:\PBP`) und `INSTALLIEREN.bat` dort noch einmal starten.
+
+### macOS und Linux: Nach dem Update zeigt das Dashboard noch die alte Fassung (v1.8.0, #1149)
+
+**Symptom:** Der Installer meldete „Dashboard läuft“, aber im Browser steht noch die alte Versionsnummer.
+
+**Ursache:** Das Dashboard der alten Fassung lief noch und hielt den Port 8200; der Health-Check fragte nur nach irgendeiner Antwort.
+
+**Lösung:** ab **v1.8.0** beendet der Installer ein laufendes Dashboard vor dem Start und vergleicht danach die Fassung. Steht dort „Auf dem Port läuft noch PBP …“,
+hält meist der Prozess, den Claude Desktop gestartet hat, den Port: Claude Desktop komplett beenden und neu starten.
+
 ### Wo liegt die Sicherung vor dem Update? (v1.7.149)
 
 Der Installer schreibt vor jedem Ueberinstallieren eine Sicherung nach `%LOCALAPPDATA%\BewerbungsAssistent\data\backups\`
