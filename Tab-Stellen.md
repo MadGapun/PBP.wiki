@@ -328,9 +328,22 @@ Seit v1.7.150 gilt:
 - **Die Top-Stellen auf dem Dashboard** behalten Rahmen- und Schwellenfilter;
   sie sind eine Auswahl der besten Treffer und nicht die Stellenliste.
 
-Noch offen: ein ausdrücklich gesetzter Standard (zum Beispiel „beim Öffnen
-sind diese Filter an“). Bis dahin gilt beim Öffnen der zuletzt eingestellte
-Zustand.
+### Eine Voreinstellung für das Öffnen (ab 1.8.0, #1158 Punkt 5)
+
+Wer immer mit denselben Filtern beginnen will (zum Beispiel „Beworbene ausblenden“ an,
+alles andere aus), stellt sie ein und klickt im Filterfeld auf **Als Voreinstellung
+speichern**. Die Filter und die Sortierung, die jetzt gelten, merkt PBP auf dem Server
+(je Profil, in jedem Browser).
+
+- Die Voreinstellung gilt bei **jedem Öffnen von PBP** (Neuladen, Neustart) — nicht beim
+  Wechsel zwischen den Seiten: wer innerhalb einer Sitzung einen Filter ändert und
+  zurückkommt, findet seinen Zustand vor.
+- **Ohne Voreinstellung** gilt wie bisher der zuletzt eingestellte Zustand.
+- **„Filter zurücksetzen“ bleibt, was es war:** es zeigt alle offenen Stellen und ändert
+  die Voreinstellung nicht. Der Knopf **Zur Voreinstellung** daneben führt zurück.
+- **Voreinstellung aufheben** löscht sie; danach gilt beim Öffnen wieder der gemerkte
+  Zustand.
+- Der Suchtext und die Ansicht (aktiv/aussortiert) gehören nie zur Voreinstellung.
 
 ### Orte mit Zusatz („Hamburg (hybrid), remote möglich“)
 
