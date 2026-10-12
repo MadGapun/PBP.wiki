@@ -760,6 +760,8 @@ Expertenmodus.
 
 - `dokument_typen_anzeigen` — alle bekannten Dokumenttypen mit dem
   Vorschlag, was damit zu tun ist.
+- `dokument_typ_setzen` — stellt den Typ **eines** Dokuments von Hand um
+  (#1162); nur die Einordnung wechselt, die Verknüpfung bleibt.
 - `dokument_regeln_pruefen` — prüft ein erzeugtes Dokument gegen die
   Versandregeln.
 

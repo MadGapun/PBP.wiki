@@ -86,7 +86,7 @@ möglich.
 
 Wenn die lokale AI laeuft, erkennt PBP beim Upload automatisch:
 
-- **Dokumenttyp** — CV, Anschreiben, Zeugnis, Zertifikat, Sonstiges
+- **Dokumenttyp** — CV, Anschreiben, Zeugnis, Zertifikat, Sonstiges (falsch erkannt? siehe „Typ ändern“ unten)
 - **Verknuepfung** — falls erkennbar zu welcher Bewerbung das Dokument gehoert
 - **Skills** — extrahiert aus CV-Inhalt, vorgeschlagen fuer Profil-Update
 - **Stationen** — Berufserfahrung mit Datum-Range fuers Profil
@@ -246,6 +246,16 @@ Drop-and-Drop ist jetzt deduplikations-sicher: Window-Level- und
 Page-Drop-Handler stolpern nicht mehr uebereinander, ein Drop fuehrt
 genau zu einem Upload (egal ob Drop auf Dashboard, Documents- oder
 Profile-Page).
+
+## Typ ändern (ab 1.8.0, #1162)
+
+Der Typ eines Dokuments entscheidet, wohin PBP es einordnet und ob es in der Historie einer Firma oder bei einer Bewerbung auftaucht. Wurde er falsch
+erkannt, klappst du die Karte des Dokuments auf und wählst in der Zeile **Typ** den richtigen: aus „Sonstiges“ wird zum Beispiel „Absage“. **Die
+Verknüpfung mit der Bewerbung bleibt, nur die Einordnung wechselt**; Text und Analysestand bleiben ebenfalls. Danach steht das Dokument in der Historie der
+Firma ([Firmen](Firmen)), wenn der neue Typ dorthin gehört (Absage, Einladung, Eingangsbestätigung, Stellenanzeige und die anderen Korrespondenz-Typen).
+
+Im Chat: `dokument_typ_setzen(dokument_id, typ)` — derselbe Dienst; die erlaubten Typen nennt `dokument_typen_anzeigen`. Mehrere Dokumente nach Regeln
+korrigiert weiter `dokument_typen_nachziehen` (Expertenmodus).
 
 ## Verknuepfungen
 
