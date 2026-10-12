@@ -100,6 +100,15 @@ zur Person.
 | in einer Firma | die Stelle oder die Person ansehen | „Stelle öffnen“ bzw. „Kontakt öffnen“ öffnen die Stelle bzw. die Person selbst (nicht nur die Liste) |
 | im Dashboard, „Top-Stellen“ | die Stelle ansehen | auf die Zeile — die Details öffnen sich |
 
+**Die Weg-Leiste (ab 1.8.0).** Timeline, Stelle, Person und Firma tragen oben dieselbe feste Leiste: links der Rückweg („‹ Zurück zu …“, dorthin, woher du
+kamst), in der Mitte die anderen Ansichten desselben Falls mit Zahl, rechts der nächste Schritt je Stand — bei einem Gespräch „Gespräch vorbereiten“, bei
+einer Absage „Aus der Absage lernen“, bei einem Angebot „Angebot prüfen“; ist die Bewerbung zu Ende, steht dort kein Schritt. Die Zurück-Taste der Maus
+(Alt + ←) schließt den obersten Dialog, statt die Seite zu verlassen. Alles dazu: [Wege durch PBP](Wege-durch-PBP).
+
+**Der Kopf der Liste.** Wie bei den Stellen beginnt die Liste mit einer Zeile („4 aktive Bewerbungen · 1 Nachfassung fällig“) mit dem einen Hinweis und
+seinem Knopf; ein Klick klappt die vier Kennzahlen auf. Die Karte „Offene Aktionen“ steht, wenn es etwas Offenes gibt, vor der Liste — sie ist die Arbeit
+des Tages.
+
 **Sprungleiste in der Timeline.** Der Dialog ist lang (Stelle, Dokumente,
 Personen, Aufgaben, Termine, Verlauf). Oben steht „Springe zu: Status ·
 Stelle · Dokumente · Personen · Aufgaben · Termine · Verlauf“. Die Leiste

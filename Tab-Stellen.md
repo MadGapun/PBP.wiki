@@ -5,6 +5,16 @@
 Der Stellen-Tab ist deine zentrale Uebersicht fuer alle gesammelten
 Stellenangebote — importiert, bewertet und organisiert.
 
+## Der Kopf der Liste (ab 1.8.0, #1171, #1170)
+
+Die Liste beginnt mit **einer Zeile**: „8 aktive Stellen · Ø 14 Punkte“, daneben der eine Hinweis mit seinem Knopf und der Suchstand („Aktualisiert
+heute“, „Jobsuche läuft (40 %)“, „Noch nie gesucht“). Ein Klick auf die Zeile klappt die vier Kennzahlen (aktive Stellen, Gehaltsdurchschnitt,
+Gehaltsbandbreite, Durchschnitt Punkte) und die Erklärung auf; PBP merkt sich die Wahl je Liste. „Zuletzt aktualisiert“ steht in der Filterkarte.
+Die erste Stelle samt ihren Knöpfen liegt bei 1366 × 768 und bei 1920 × 1080 **ohne Scrollen** im Bild. → [Wege durch PBP](Wege-durch-PBP)
+
+Die Karte „Diese Quellen laufen nur über den Browser“ steht nur noch, wenn du **Browser-Quellen gewählt** hast; die vier Kennzahlen stehen ab 1024 Pixeln in
+einer Zeile.
+
 ## Entfernung: gleitend, Luftlinie vorn, Fahrstrecke nur mit Haken (v1.7.140, #1036, #1037, #1090)
 
 - **Standort:** Ist kein eigener gesetzt, gilt der Wohnort aus dem

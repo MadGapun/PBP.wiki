@@ -60,7 +60,9 @@ Das gilt auch, wenn du schon auf der Zielseite bist. Bis v1.7.154 passierte beim
 - **Gehalt**: fehlt eine Angabe, steht „—“ mit dem Grund statt „0 EUR“.
 - **Zahlen in der Seitenleiste** stehen nur, wenn etwas deine
   Aufmerksamkeit braucht (bei Bewerbungen: fällige Nachfassungen), und
-  sagen beim Zeigen, was sie zählen.
+  tragen ab 1.8.0 ihr **Wort** — Profil „8 Lücken“, Stellen „143 aktiv“,
+  Bewerbungen „2 fällig“, Einstellungen „1 Hinweis“; beim Zeigen steht,
+  was genau sie zählen.
 
 ## Kopieren für Claude (v1.7.134, G72)
 
@@ -69,6 +71,11 @@ trägt dasselbe Symbol und endet auf **„mit Claude“** — „Lebenslauf mit
 Claude“, „Recherche mit Claude“, „Bewerten mit Claude“. So ist
 sichtbar, ob ein Klick etwas im Dashboard tut oder etwas für Claude
 bereitlegt.
+
+Ab 1.8.0 (#1170 U10) heißt der Knopf überall **„Mit Claude“**, und „Gespräch mit Claude starten“ kopiert den **Satz „Starte die Ersterfassung“**
+(den Claude Desktop kennt); die ausführliche Anleitung bleibt auf Wunsch als „Ausführliche Anleitung kopieren“ daneben. Updates, Speicher & Downloads,
+Firmen und die Quellenliste haben je einen „… erklären mit Claude“-Knopf; er legt einen Auftrag in die Zwischenablage, der nichts ändert, ohne dich zu
+fragen.
 
 Verweigert der Browser die Zwischenablage, erscheint der Text in einem
 Fenster **zum Selbstkopieren** (markieren, Strg+C) — vorher stand dort

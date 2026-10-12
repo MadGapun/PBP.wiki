@@ -19,6 +19,7 @@
 - [Einstellungen](Tab-Einstellungen)
 
 **Wie PBP arbeitet**
+- [Wege durch PBP](Wege-durch-PBP)
 - [Suchkriterien & Gewichtungen](Suchkriterien)
 - [Scoring — wie die Punkte entstehen](Scoring)
 - [Jobportale](Jobportale)

@@ -16,6 +16,10 @@ Ab **1.8.0** (#1080) gibt es unter **Kontakte › Firmen** die Ansicht zu einer 
 Firmennamen**: in der Stellenansicht, auf der Bewerbungskarte (auch bei Vermittler und Endkunde), in der Timeline und im Kontakt. Claude nennt den
 Link ebenfalls: `firma_kontext` liefert einen `dashboard_link`.
 
+Im festen Kopf von PBP — auch beim Scrollen der Historie — steht die **Weg-Leiste**: links „‹ Zurück zu Firmen“ (oder dorthin, woher du kamst, etwa zur
+Stelle), in der Mitte **Bewerbungen, Stellen, Kontakte und Dokumente** dieser Firma mit Zahl; ein Klick öffnet das Objekt, bei mehreren zeigt die Leiste eine
+Auswahl. Die Firma hat keinen „nächsten Schritt“: ihre Pflege steht im Kopf der Ansicht. → [Wege durch PBP](Wege-durch-PBP)
+
 Oben steht, was die Firma ist (Name, Schreibweisen, Mutter- und Tochterfirmen, Branche, Standorte, Notizen) und eine Zeile mit den Zahlen
 („2 Bewerbungen · 1 Stelle · 1 Kontakt · 1 Dokument …“). Darunter:
 

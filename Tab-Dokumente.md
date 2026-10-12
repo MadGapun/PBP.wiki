@@ -247,6 +247,12 @@ Page-Drop-Handler stolpern nicht mehr uebereinander, ein Drop fuehrt
 genau zu einem Upload (egal ob Drop auf Dashboard, Documents- oder
 Profile-Page).
 
+## Ein Scan ohne Text (ab 1.8.0, #1170 U12)
+
+Ein eingescanntes PDF ist nur ein Bild: PBP kann es speichern, aber nicht lesen. Lädst du eines hoch und die Texterkennung ist nicht eingerichtet, sagt
+PBP das **sofort**, mit dem Knopf **„Texterkennung einrichten“** (Einstellungen › Erweitert › Erweiterungen). Ist sie eingerichtet, liest PBP den Text
+und vermerkt im Text, dass er per Texterkennung entstand; scheitert sie, steht auch das da — ehrlich statt still.
+
 ## Typ ändern (ab 1.8.0, #1162)
 
 Der Typ eines Dokuments entscheidet, wohin PBP es einordnet und ob es in der Historie einer Firma oder bei einer Bewerbung auftaucht. Wurde er falsch

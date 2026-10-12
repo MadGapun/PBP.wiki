@@ -9,6 +9,14 @@ Zentrale Konfiguration, seit v1.7.136 in zwei Gruppen (#1087 G70):
 | **Grundlagen** — reicht für den Anfang | Quellen, Erscheinungsbild, Datenschutz, Ordner, Claude (Cloud) |
 | **Erweitert** — eingeklappt, klappt auf, wenn ein Link dorthin führt | **Updates** und **Speicher & Downloads** (ab 1.8.0), Quellen im Detail (mit dem **Mail-Ordner**), Lokale KI, Automatik, Ablehnungsgründe, Bewerbungsbericht, Erweiterungen, System, Logs, Gefahrenzone |
 
+**Eine Navigation (ab 1.8.0, #1170 U17).** Die Reiter der Seite sind der Weg durch die Einstellungen (Grundlagen vorn, Erweitert dahinter, der gewählte
+markiert); der Pfad oben nennt den Reiter. Die Seitenleiste führt nur „Einstellungen“ — dieselben Namen standen vorher zweimal da und schoben den
+Elwosa-Chat aus dem Bild.
+
+**Erklärtexte (ab 1.8.0, #1170 U11).** Lange Erklärabsätze (die Willkommenskarte, der Sicherheitsabsatz bei den Updates, die Fahrstrecke, die Einleitung
+von Speicher & Downloads) tragen eine Überschrift als Schalter; die Wahl wird je Text gemerkt. Unter **Erscheinungsbild › „Erklärtexte aufgeklappt
+zeigen“** klappst du alle ein oder aus (Vorgabe: an, wie bisher); das setzt die Einzelwahlen zurück.
+
 Der Reiter **Quellen** zeigt die Empfehlung für dein Profil mit einem
 Haken je Quelle und einem Satz, was man dort findet. Die ganze Liste mit
 Zustand, Zugangsschlüsseln und Fahrstrecke steht unter **Quellen im

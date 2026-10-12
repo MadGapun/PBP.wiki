@@ -32,7 +32,7 @@
 
 ## Wie PBP arbeitet
 
-[Suchkriterien](Suchkriterien) · [Scoring](Scoring) · [Jobportale](Jobportale) · [Profil aus Dokumenten](Profil-aus-Dokumenten) · [Workflows mit Claude](Workflows) · [Lokale KI](Lokale-KI) · [Elwosa](Elwosa) · [Firmen](Firmen) · [Mail-Ordner](Mail-Ordner) · [Speicher & Downloads](Speicher-und-Downloads) · [Lern-System](Lern-System)
+[Wege durch PBP](Wege-durch-PBP) · [Suchkriterien](Suchkriterien) · [Scoring](Scoring) · [Jobportale](Jobportale) · [Profil aus Dokumenten](Profil-aus-Dokumenten) · [Workflows mit Claude](Workflows) · [Lokale KI](Lokale-KI) · [Elwosa](Elwosa) · [Firmen](Firmen) · [Mail-Ordner](Mail-Ordner) · [Speicher & Downloads](Speicher-und-Downloads) · [Lern-System](Lern-System)
 
 ## Version und Neuigkeiten
 
