@@ -11,7 +11,7 @@ Browser-Oberflaeche fuer Visualisierung und Interaktion.
 │  Claude Desktop  │◄───────────────────►│   PBP MCP-Server │
 └──────────────────┘                      │   (FastMCP 3.x)  │
                                           │                  │
-┌──────────────────┐      HTTP/JSON       │   - 281 Tools    │
+┌──────────────────┐      HTTP/JSON       │   - 279 Tools    │
 │  Web-Dashboard   │◄────────────────────►│   - 26 Prompts   │
 │   (FastAPI +     │                      │   - Auto-Engine  │
 │    React/Vite)   │                      │   - Elwosa       │

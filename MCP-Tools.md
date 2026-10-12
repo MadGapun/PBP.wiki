@@ -1,4 +1,4 @@
-# MCP-Tools — Die 281 Werkzeuge von PBP (Stand 1.8.0, verifiziert via `test_mcp_registry.py`; die 1.7-Linie hat 257)
+# MCP-Tools — Die 279 Werkzeuge von PBP (Stand 1.8.0, verifiziert via `test_mcp_registry.py`; die 1.7-Linie hat 257)
 
 ## Neu in v1.8.0
 
@@ -20,6 +20,15 @@ Erweitert wurden `firma_kontext` (liest über die Firmen-Einträge, nennt `dashb
 `kontakt_anzeigen`, `bewerbung_details` und `fit_analyse` (je ein `firma_oeffnen`). Siehe [Updates](Updates), [Speicher & Downloads](Speicher-und-Downloads),
 [Mail-Ordner](Mail-Ordner) und [Firmen](Firmen).
 
+## Geändert in v1.8.0 (#1148)
+
+- **Entfallen:** `stelle_bewerten` (jetzt `stelle_einordnen`), `stelle_analyse_speichern` (jetzt `stelle_urteil_speichern`) und `jobtitel_vorschlagen`
+  (jetzt `jobtitel_speichern`). Die Parameter sind dieselben.
+- **Zwei Schreibweisen nimmt jedes Werkzeug an:** `firma`/`company`, `titel`/`title`, `dokument_id`/`document_id`, `job_hash`/`stellen_hash` und
+  `bewerbung_id`/`application_id`. Ein Name, den das Werkzeug nicht kennt, wird in den bekannten derselben Gruppe übersetzt.
+- **Die Zahlen stimmen:** `python scripts/werkzeug_inventar.py` zählt zur Laufzeit; die Liste unten (Abschnitt „Weitere Werkzeuge“) wird aus dem Programm
+  erzeugt und nennt jedes Werkzeug, das sonst auf dieser Seite nicht steht.
+
 ## Neu in v1.7.140
 
 - `sicherung_anlegen`, `sicherungen_anzeigen` — Datensicherung (#1098)
@@ -35,7 +44,7 @@ Erweitert wurden `firma_kontext` (liest über die Firmen-Einträge, nennt `dashb
 
 Das **Model Context Protocol (MCP)** ist ein offener Standard, der es
 KI-Assistenten wie Claude ermoeglicht, auf lokale Werkzeuge und
-Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **281
+Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **279
 Werkzeugen** auszustatten — von der Profilverwaltung ueber
 die Jobsuche bis hin zum Bewerbungs-Tracking.
 
@@ -51,7 +60,7 @@ PBP teilt seine Tools in 16 Domain-Module auf (Stand 1.8.0):
 | **bewerbungen** | 40 | Lifecycle, Status, Notizen, Nachfass, TODOs, Firmen-Kontext |
 | **analyse** | 44 | Fit, Keyword, Gehalt, Stilarchiv, Patterns, Diagnose, Telemetrie |
 | **jobs** | 50 | Stellen-Verwaltung, Scoring, Refetch, Reaktivieren, Wiedergaenger, Bestands-Heilung |
-| **dokumente** | 30 | Upload, Auto-Klassifikation, Lifecycle, Routing, OCR, Newsletter-Ingest |
+| **dokumente** | 31 | Upload, Auto-Klassifikation, Lifecycle, Routing, OCR, Newsletter-Ingest |
 | **komponenten** | 4 | Erweiterungen: Komponenten-Status/Install (Zustimmungs-Pflicht)/Pfad + gekoppelte Plugins |
 | **profil** | 30 | Profil-Verwaltung, Skills mit Zeitraeumen, Cluster, Projekt-Volltext, Umlaut-Reparatur |
 | **kontakte** | 21 | Recruiter, Hiring Manager, Kategorien |
@@ -65,8 +74,9 @@ PBP teilt seine Tools in 16 Domain-Module auf (Stand 1.8.0):
 | **mail_quelle** | 2 | Ordner-Scan für Mails: Zustand und Einstellungen |
 | **firmen_stamm** | 3 | Firmen-Einträge: anzeigen, Vorschläge, bearbeiten |
 
-> Summe: **278** Werkzeuge in den Modulen plus **3** Weiterleitungen alter Namen = **281** (verifiziert via `test_mcp_registry.py`; auf der
-> 1.7-Linie 257). Die Diagnose-/System-Tools (`pbp_capabilities`,
+> Summe: **279** Werkzeuge in 16 Modulen (zur Laufzeit gezählt, `python scripts/werkzeug_inventar.py`; verifiziert via
+> `test_mcp_registry.py`; auf der 1.7-Linie 257). Die drei alten Namen `stelle_bewerten`, `stelle_analyse_speichern` und
+> `jobtitel_vorschlagen` sind seit 1.8.0 entfallen (#1148). Die Diagnose-/System-Tools (`pbp_capabilities`,
 > `pbp_diagnose`, `pbp_mcp_diagnose`, `pbp_grenze_melden`) sind im
 > `analyse`-Modul mitgezaehlt.
 
@@ -773,3 +783,149 @@ Expertenmodus.
   dauerhaft ab, damit er nicht mehr wiederkehrt.
 - `daten_bereiche_anzeigen` — zeigt, was in welchem Datenbereich steht,
   ohne etwas zu ändern (die Vorschau vor dem Leeren eines Bereichs).
+
+<!-- inventar:start (aus dem Programm erzeugt, nicht von Hand aendern: scripts/werkzeug_inventar.py --wiki-ergaenzen) -->
+
+## Weitere Werkzeuge (Inventar, aus dem Programm erzeugt)
+
+Das Programm hat zur Laufzeit **279** Werkzeuge in 16 Modulen. Hier stehen die, die oben nicht einzeln erklaert sind, mit dem ersten Satz ihrer Beschreibung.
+
+### analyse (9)
+
+| Werkzeug | Wofuer |
+|---|---|
+| `erkenntnis_bestaetigen` | Kuratiert eine Erkenntnis: bestaetigen oder widersprechen. |
+| `erkenntnisse_ableiten` | Leitet Erkenntnisse aus dem eigenen Bewerbungsverhalten ab. |
+| `erkenntnisse_anzeigen` | Zeigt die abgeleiteten Erkenntnisse mit Evidenz und Status. |
+| `expertenmodus_setzen` | Blendet Wartungs- und Entwicklerwerkzeuge ein oder aus. |
+| `issue_text_pruefen` | PFLICHT vor jedem GitHub-Text: prüft gegen den eigenen Bestand. |
+| `ki_features_setzen` | Aktualisiert KI-Feature-Toggles. |
+| `ollama_autostart` | Soll Ollama automatisch mit PBP starten? |
+| `ollama_beenden` | Ollama beenden — jetzt, beim Beenden von PBP oder per Desktop-Link. |
+| `ollama_kontext` | Wie gross ist das Kontextfenster der lokalen KI? |
+
+### bewerbungen (4)
+
+| Werkzeug | Wofuer |
+|---|---|
+| `bewerbung_notiz_drift` | Wo laufen Notizfeld und Timeline auseinander? |
+| `bewerbung_notizen_zusammenfuehren` | Führt abweichende Notiz-Fassungen zusammen. |
+| `firmen_bestand_pruefen` | Wo Firmennamen im Bestand auseinanderlaufen — nur lesend. |
+| `recherche_notizen_zusammenfuehren` | Bringt den Altbestand der Firmen-Recherche an einen Ort. |
+
+### dokumente (7)
+
+| Werkzeug | Wofuer |
+|---|---|
+| `dokument_lesen` | Liest den Text eines Dokuments — z.B. |
+| `dokument_ocr_ausfuehren` | Führt OCR für ein gescanntes PDF aus. |
+| `dokument_text_setzen` | Setzt den extrahierten Text eines Dokuments nachträglich. |
+| `dokument_typen_nachziehen` | Klassifiziert Dokumente mit Altlast-Typ neu. |
+| `dokumente_text_nachziehen` | Liest gespeicherte Dokumente erneut aus — nach einem besseren Leser. |
+| `newsletter_quelle_markieren` | Markiert eine Mail EINMAL als Job-Newsletter-Quelle. |
+| `newsletter_verarbeiten` | Extrahiert Stellen aus einer Newsletter-Mail in den Pool. |
+
+### elwosa (2)
+
+| Werkzeug | Wofuer |
+|---|---|
+| `elwosa_fragen` | Stellt der lokalen Elwosa-KI eine Frage — Claude ist der Vermittler. |
+| `elwosa_prompt_kopieren` | Zeigt den vollständigen Prompt, den Elwosa bekäme — OHNE ihn auszuführen. |
+
+### export_tools (2)
+
+| Werkzeug | Wofuer |
+|---|---|
+| `ablage_ordner` | Wohin PBP schreibt und woher es die Vorlage nimmt. |
+| `termine_ics_exportieren` | Exportiert alle geplanten Bewerbungstermine als .ics-Kalenderdatei. |
+
+### firmen_stamm (2)
+
+| Werkzeug | Wofuer |
+|---|---|
+| `firmen_stamm_anzeigen` | Zeigt den Firmen-Stammsatz: Schreibweisen, Mutterfirma, Tochterfirmen. |
+| `firmen_stamm_bearbeiten` | Legt Firmen an und pflegt Schreibweisen, Mutterfirma, Notizen und Kontakte. |
+
+### jobs (21)
+
+| Werkzeug | Wofuer |
+|---|---|
+| `ats_firmen_verwalten` | Welche Firmen fragen Personio und Greenhouse ab? |
+| `automatik_uebertragungen_pruefen` | Findet Stellen, die über ein FREMDES Titel-Muster aussortiert wurden. |
+| `beschreibungen_nachladen_bestand` | Lädt fehlende oder abgeschnittene Anzeigentexte nach. |
+| `bewerbungs_stellen_abgleichen` | Seitdem lief beides auseinander — die UI liest `applications.job_hash`, `bewerbung_stellen_anzeigen` liest die Junction. |
+| `custom_quelle_hinzufuegen` | Eigene Karriereseiten-URL als Handoff-Quelle anlegen. |
+| `custom_quelle_loeschen` | Entfernt eine Custom-Quelle. |
+| `custom_quellen_anzeigen` | Zeigt eigene Karriereseiten-Quellen inkl. |
+| `gehaelter_neu_auswerten` | Wertet gespeicherte Gehälter mit der heutigen Erkennung neu aus. |
+| `kalibrierung_backtest` | Backtest der Suchkriterien gegen die eigene Bewerbungshistorie. |
+| `linkedin_lauf_plan` | Der erprobte LinkedIn-Weg als ausführbarer Plan. |
+| `linkedin_treffer_uebernehmen` | Übernimmt die geernteten LinkedIn-Stellen nach PBP. |
+| `quelle_handoff` | Browser-Handoff für blockierte/SPA-tote Quellen. |
+| `quellen_aus_urls_korrigieren` | Geht durch alle Stellen mit source='manuell' (egal ob aktiv oder aussortiert) und prüft die URL. |
+| `quellen_langzeit_auswertung` | Langzeit-Auswertung der Job-Quellen. |
+| `stelle_reaktivieren` | Reaktiviert eine zuvor aussortierte Stelle. |
+| `stelle_wiedergaenger_pruefen` | Prüft ob eine Stelle ein "Wiedergaenger" ist. |
+| `stellen_dubletten_pruefen` | Findet Stellen, die mehrfach im Bestand liegen. |
+| `stellen_merkmale_nachziehen` | Trägt Anstellungsform und Umfang im Altbestand nach. |
+| `stellen_qualitaet_pruefen` | Prüft URL-Health + Beschreibungs-Vollständigkeit aktiver Stellen. |
+| `suchperformance_auswerten` | Welche Quelle führt tatsächlich zu Bewerbungen? |
+| `verwaiste_stellenrefs_bereinigen` | Bewerbungen können einen `job_hash` referenzieren, dessen Stelle nicht (mehr) in der `jobs`-Tabelle existiert. |
+
+### komponenten (4)
+
+| Werkzeug | Wofuer |
+|---|---|
+| `komponente_installieren` | Installiert eine optionale Komponente — NUR mit User-Zustimmung. |
+| `komponente_pfad_setzen` | Registriert eine extern installierte Komponente per Pfad. |
+| `komponenten_status` | Zeigt alle optionalen Komponenten und ihren Zustand. |
+| `plugins_anzeigen` | Zeigt gekoppelte Plugins und die Ingest-API v1. |
+
+### kontakte (2)
+
+| Werkzeug | Wofuer |
+|---|---|
+| `kontakt_historie` | Historie zu einer Person: wer hat schon mal angefragt, wie lief es? |
+| `vermittler_historie` | Aggregierte Historie eines Vermittlers/Personaldienstleisters. |
+
+### mail_quelle (1)
+
+| Werkzeug | Wofuer |
+|---|---|
+| `mail_quelle_einstellen` | Schaltet den Ordner-Scan ein oder aus und verwaltet die Liste der freigegebenen Mail-Ordner. |
+
+### profil (2)
+
+| Werkzeug | Wofuer |
+|---|---|
+| `positionen_anzeigen` | Berufserfahrung und Ausbildung im VOLLTEXT — mit ihren IDs. |
+| `profil_erstellen` | Legt das Profil an oder ergänzt es (Name, Kontakt, Kurzprofil, Praeferenzen). |
+
+### speicher (1)
+
+| Werkzeug | Wofuer |
+|---|---|
+| `speicher_bereinigen` | Bereinigt einen Ort aus `speicher_anzeigen` in zwei Schritten: erst Vorschau, dann Bestätigung. |
+
+### suche (1)
+
+| Werkzeug | Wofuer |
+|---|---|
+| `blacklist_wirkung` | Was wirft deine Blacklist gerade weg — und ist das noch richtig? |
+
+### tasks (3)
+
+| Werkzeug | Wofuer |
+|---|---|
+| `todo_erledigen` | Markiert einen Todo als erledigt. |
+| `todo_reaktivieren` | Setzt einen erledigten/hinfälligen Todo wieder auf offen. |
+| `todos_anzeigen` | Listet Todos. |
+
+### update (2)
+
+| Werkzeug | Wofuer |
+|---|---|
+| `update_jetzt_installieren` | Installiert die neue Version von PBP jetzt. |
+| `update_zurueckschalten` | Lässt PBP beim nächsten Start auf eine ältere, noch installierte Version zurückgehen. |
+
+<!-- inventar:ende -->
