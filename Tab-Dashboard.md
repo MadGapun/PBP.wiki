@@ -246,6 +246,25 @@ der frueher eigenstaendige Block "Was hat sich getan" ueberfluessig
 geworden. Als Besuch zaehlt erst eine Pause von vier Stunden — sonst
 waere nach jedem Seitenwechsel nichts mehr neu.
 
+## Stellen zu prüfen (1.8, #1187)
+
+Nach einem Suchlauf — vor allem nach einem Lauf über die Browser-Quellen —
+ist der nächste Schritt in PBP, nicht im Chat. Die Karte unter „Offen“
+nennt, was auf dich wartet:
+
+- **N neue Stellen warten auf dein Urteil** (Stellen der letzten 14 Tage,
+  dahinter in Klammern alle ungeprüften). *Stellen prüfen* öffnet die
+  Liste mit dem Filter „Prüfstand: nur ungeprüfte“. Dieselbe Regel wie
+  der Filter: ohne laufende Bewerbungen, ohne Firmen auf der Blacklist,
+  ohne Stellen, die schon beurteilt oder angesehen wurden.
+- **N Stellen hat Claude nach dem Lesen aussortiert — stimmt das?**
+  *Ansehen* klappt die neuesten Einträge auf, je Zeile mit Titel, Firma
+  und Grund und einem Knopf *Zurückholen*. Die Stelle ist danach wieder
+  aktiv und wartet auf dein Urteil. *In der Liste öffnen* zeigt alle unter
+  Stellen › Ausgeblendet (Herkunft „von Claude gelesen und aussortiert“).
+
+Wartet nichts, gibt es die Karte nicht.
+
 ## Naechster sinnvoller Schritt (Workspace-Card)
 
 Ein Status-Badge, eine Aussage, ein Knopf. Beispiele:

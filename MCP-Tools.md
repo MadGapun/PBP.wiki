@@ -1,4 +1,4 @@
-# MCP-Tools — Die 279 Werkzeuge von PBP (Stand 1.8.0, verifiziert via `test_mcp_registry.py`; die 1.7-Linie hat 257)
+# MCP-Tools — Die 281 Werkzeuge von PBP (Stand 1.8.0, verifiziert via `test_mcp_registry.py`; die 1.7-Linie hat 257)
 
 ## Neu in v1.8.0
 
@@ -15,10 +15,12 @@
 | `firmen_stamm_anzeigen(firma)` | Firmen-Einträge: Schreibweisen, Mutter- und Tochterfirmen, Kontakte (#1080) |
 | `firmen_vorschlaege_anzeigen` | welche Namen im Bestand vermutlich dieselbe Firma sind — ändert nichts |
 | `firmen_stamm_bearbeiten(aktion, …)` | anlegen, Schreibweisen, Mutterfirma, zusammenführen, löschen, **Kontakt zuordnen** — Vorschläge anwenden, Zusammenführen und Löschen nur mit `bestaetigung=True` |
+| `browser_treffer_uebernehmen(quelle, treffer, dry_run, …)` | die Ernte einer Browser-Quelle in einem Zug nach PBP — Vorschau ist die Vorgabe, der Lauf wird verbucht (#1187) |
+| `stellen_hinweise_verwalten(aktion, …)` | Hinweise aus Google-Benachrichtigungen: Treffer, die noch keine Stelle sind — ansehen, Original suchen, verwerfen (#1184) |
 
 Erweitert wurden `firma_kontext` (liest über die Firmen-Einträge, nennt `dashboard_link`), `kontakt_verknuepfen(ziel_typ='firma', …, von, bis)`,
 `kontakt_anzeigen`, `bewerbung_details` und `fit_analyse` (je ein `firma_oeffnen`). Siehe [Updates](Updates), [Speicher & Downloads](Speicher-und-Downloads),
-[Mail-Ordner](Mail-Ordner) und [Firmen](Firmen).
+[Mail-Ordner](Mail-Ordner), [Firmen](Firmen) und [Jobportale](Jobportale) (Browser-Quellen, Google Jobs).
 
 ## Geändert in v1.8.0 (#1148)
 
@@ -44,7 +46,7 @@ Erweitert wurden `firma_kontext` (liest über die Firmen-Einträge, nennt `dashb
 
 Das **Model Context Protocol (MCP)** ist ein offener Standard, der es
 KI-Assistenten wie Claude ermoeglicht, auf lokale Werkzeuge und
-Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **279
+Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **281
 Werkzeugen** auszustatten — von der Profilverwaltung ueber
 die Jobsuche bis hin zum Bewerbungs-Tracking.
 
@@ -74,7 +76,7 @@ PBP teilt seine Tools in 16 Domain-Module auf (Stand 1.8.0):
 | **mail_quelle** | 2 | Ordner-Scan für Mails: Zustand und Einstellungen |
 | **firmen_stamm** | 3 | Firmen-Einträge: anzeigen, Vorschläge, bearbeiten |
 
-> Summe: **279** Werkzeuge in 16 Modulen (zur Laufzeit gezählt, `python scripts/werkzeug_inventar.py`; verifiziert via
+> Summe: **281** Werkzeuge in 16 Modulen (zur Laufzeit gezählt, `python scripts/werkzeug_inventar.py`; verifiziert via
 > `test_mcp_registry.py`; auf der 1.7-Linie 257). Die drei alten Namen `stelle_bewerten`, `stelle_analyse_speichern` und
 > `jobtitel_vorschlagen` sind seit 1.8.0 entfallen (#1148). Die Diagnose-/System-Tools (`pbp_capabilities`,
 > `pbp_diagnose`, `pbp_mcp_diagnose`, `pbp_grenze_melden`) sind im
@@ -291,6 +293,15 @@ REST-Pendant: `GET/POST /api/applications/{id}/tasks`,
   — LinkedIn ueber die Voyager-API im eingeloggten Chrome: Plan mit
   Suchbegriffen und Browser-Skripten, dann die Ernte nach PBP. Ohne
   Volltext keine Anlage; der Lauf weist seinen Trichter aus
+- `browser_treffer_uebernehmen(quelle, treffer, dry_run=True, rohtreffer,
+  volltexte_gelesen, login_fehlt)` (1.8, #1187) — die Ernte jeder
+  Browser-Quelle in einem Zug: StepStone, XING, Indeed, Google Jobs, Heise,
+  eigene Quellen. Derselbe Anlageweg wie `stelle_manuell_anlegen`; die
+  Vorschau ist die Vorgabe und schreibt nichts; eine Karte ohne Volltext
+  wird trotzdem angelegt; ein Urteil nur mit gelesenem Volltext;
+  `aussortieren_grund` sortiert nach dem Lesen aus (Herkunft „von
+  Claude“, zurückholbar). Der Lauf steht in der Langzeit-Auswertung, auch
+  ohne Anlage
 - `blacklist_anwenden`, `blacklist_verwalten`
 - `blacklist_wirkung(limit=30, nur_auffaellige=False)` (v1.7.41, #992)
   — was der Filter tatsaechlich wegwirft: protokollierte Blockaden
@@ -788,7 +799,7 @@ Expertenmodus.
 
 ## Weitere Werkzeuge (Inventar, aus dem Programm erzeugt)
 
-Das Programm hat zur Laufzeit **279** Werkzeuge in 16 Modulen. Hier stehen die, die oben nicht einzeln erklaert sind, mit dem ersten Satz ihrer Beschreibung.
+Das Programm hat zur Laufzeit **281** Werkzeuge in 16 Modulen. Hier stehen die, die oben nicht einzeln erklaert sind, mit dem ersten Satz ihrer Beschreibung.
 
 ### analyse (9)
 
@@ -846,7 +857,7 @@ Das Programm hat zur Laufzeit **279** Werkzeuge in 16 Modulen. Hier stehen die, 
 | `firmen_stamm_anzeigen` | Zeigt den Firmen-Stammsatz: Schreibweisen, Mutterfirma, Tochterfirmen. |
 | `firmen_stamm_bearbeiten` | Legt Firmen an und pflegt Schreibweisen, Mutterfirma, Notizen und Kontakte. |
 
-### jobs (21)
+### jobs (23)
 
 | Werkzeug | Wofuer |
 |---|---|
@@ -854,6 +865,7 @@ Das Programm hat zur Laufzeit **279** Werkzeuge in 16 Modulen. Hier stehen die, 
 | `automatik_uebertragungen_pruefen` | Findet Stellen, die über ein FREMDES Titel-Muster aussortiert wurden. |
 | `beschreibungen_nachladen_bestand` | Lädt fehlende oder abgeschnittene Anzeigentexte nach. |
 | `bewerbungs_stellen_abgleichen` | Seitdem lief beides auseinander — die UI liest `applications.job_hash`, `bewerbung_stellen_anzeigen` liest die Junction. |
+| `browser_treffer_uebernehmen` | Übernimmt die Ernte eines Browserlaufs (StepStone, XING, Indeed, Google Jobs, Heise, eigene Quellen) in einem Zug nach PBP, mit denselben Prüfungen… |
 | `custom_quelle_hinzufuegen` | Eigene Karriereseiten-URL als Handoff-Quelle anlegen. |
 | `custom_quelle_loeschen` | Entfernt eine Custom-Quelle. |
 | `custom_quellen_anzeigen` | Zeigt eigene Karriereseiten-Quellen inkl. |
@@ -867,6 +879,7 @@ Das Programm hat zur Laufzeit **279** Werkzeuge in 16 Modulen. Hier stehen die, 
 | `stelle_reaktivieren` | Reaktiviert eine zuvor aussortierte Stelle. |
 | `stelle_wiedergaenger_pruefen` | Prüft ob eine Stelle ein "Wiedergaenger" ist. |
 | `stellen_dubletten_pruefen` | Findet Stellen, die mehrfach im Bestand liegen. |
+| `stellen_hinweise_verwalten` | Hinweise aus Google-Benachrichtigungen: Treffer, die noch KEINE Stelle sind. |
 | `stellen_merkmale_nachziehen` | Trägt Anstellungsform und Umfang im Altbestand nach. |
 | `stellen_qualitaet_pruefen` | Prüft URL-Health + Beschreibungs-Vollständigkeit aktiver Stellen. |
 | `suchperformance_auswerten` | Welche Quelle führt tatsächlich zu Bewerbungen? |

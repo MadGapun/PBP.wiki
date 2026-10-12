@@ -871,6 +871,43 @@ dabei. Die Lauf-Bilanz nach der internen Suche nennt die uebersprungenen
 Quellen getrennt, etwa *„14 Quellen ok, 6 übersprungen, nur über den
 Browser erreichbar"*.
 
+### Was nach dem Browserlauf in PBP steht (1.8, #1187)
+
+Vor 1.8 blieb die Ernte eines Browserlaufs oft im Chat: Claude wählte aus,
+was „passt“, und meldete den Rest als Bericht — in PBP stand danach keine
+Stelle, und der Lauf hinterließ nirgends eine Spur. Jetzt gilt:
+
+- **Im Zweifel hinein.** Eine Stelle zu viel in der Liste ist besser als eine
+  zu wenig; ob sie taugt, entscheidest du in PBP. Das steht in jeder
+  Anleitung an Claude gleichlautend.
+- **Ein Weg für alle Browser-Quellen:** Claude übergibt die Ernte mit
+  `browser_treffer_uebernehmen` in einem Zug (LinkedIn hat daneben
+  `linkedin_treffer_uebernehmen`). Es gelten dieselben Prüfungen wie beim
+  Anlegen von Hand: Blacklist, Dubletten (auch gegen Bewerbungen und schon
+  Aussortiertes), Anker, Auflagen der Quelle, Scoring. Die **Vorschau** ist
+  die Vorgabe und schreibt nichts.
+- **Eine Karte ohne Volltext ist trotzdem eine Stelle.** Sie wird angelegt
+  und gilt als „ohne Volltext“; `stellenbeschreibung_nachladen` holt den Text
+  nach. Ausnahme Google: ohne Detail-Adresse des Arbeitgebers **und** ohne
+  Text wird nichts angelegt — die Antwort nennt die vorbereitete Suche nach
+  dem Original (siehe oben).
+- **Ein Urteil nur nach dem Lesen.** Claude kann eine Einschätzung
+  (empfohlen, bedingt, nicht empfohlen) mit Begründung an die Stelle
+  schreiben — aber nur, wenn der Volltext gelesen wurde. Ohne Text bleibt
+  es bei „noch nicht beurteilt“.
+- **Aussortiert wird nur Offensichtliches, mit Grund und zurückholbar.**
+  Was Claude nach dem Lesen aussortiert, trägt die Herkunft *„von Claude
+  gelesen und aussortiert“*, steht unter Stellen › Ausgeblendet und lässt
+  sich mit einem Klick zurückholen. Der nächste Lauf legt es nicht noch
+  einmal an.
+- **Der Lauf wird verbucht.** Jeder Browserlauf schreibt eine Zeile in die
+  Langzeit-Auswertung der Quellen (`quellen_langzeit_auswertung`):
+  Rohtreffer, angelegt, Trichter — auch wenn nichts angelegt wurde. Den
+  Gesundheitszustand der Quelle ändert das nicht: „0 neu“ aus dem Browser
+  schaltet keine Quelle ab, und ein fehlender Login ist ein eigener Befund.
+- **Danach wartet die Ernte im Dashboard** unter *Stellen zu prüfen*
+  (siehe [Tab-Dashboard](Tab-Dashboard)).
+
 ## Mit Claude
 
 > *„Jobsuche mit Claude"* (Karte im Schnellzugriff — sucht auch in den
