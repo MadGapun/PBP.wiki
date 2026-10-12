@@ -356,8 +356,12 @@ Zeitbudget bleibt).
   Quelle gescheitert und kam keine Stelle, endet die Quelle mit einem Fehler
   (Gesundheitsanzeige, automatischer Rückzug).
 - **Google Jobs über JobSpy liefert nichts mehr** („Google returned no job
-  data“; Google braucht jetzt JavaScript). Die Quelle `jobspy_google` meldet
-  das als Fehler. Der Weg über den Browser (`google_jobs_url`) bleibt.
+  data“; Google braucht jetzt JavaScript; gemessen am 02. und 12.10.2026).
+  Die Quelle `jobspy_google` ist deshalb als **defekt** gekennzeichnet
+  (Einstellungen › Quellen › „Defekte Quellen“, mit Grund und Weg): sie fällt
+  aus der gespeicherten Auswahl, wird beim Speichern abgelehnt und läuft in
+  keinem Suchlauf mit. Der Weg über den Browser (die Quelle „Google Jobs (im
+  Browser)“, `google_jobs_url`) bleibt (ab v1.8.0, #1159).
 - **Gehälter von Indeed Deutschland** kommen jetzt an. PBP rechnet sie nach
   dem Zeitraum auf ein Jahr (stündlich ×2080, täglich ×260, wöchentlich ×52,
   monatlich ×12) und nur in Euro; ein unbekannter Zeitraum oder eine fremde
@@ -429,9 +433,11 @@ LinkedIn, XING und Google Jobs beschrieben den Weg jeweils anders, und
 gemeinsame Satz an einer Stelle und gilt fuer jede Quelle mit Browser-Zugang.
 Auf der Karte steht nur zusaetzlich, was eine Quelle besonders macht.
 
-**Dasselbe Portal zweimal:** Indeed, LinkedIn und Google gibt es als
+**Dasselbe Portal zweimal:** Indeed und LinkedIn gibt es als
 automatische Quelle (ueber JobSpy) und als Browser-Quelle. Beide Karten
 sagen es jetzt. Wer beide aktiviert, fragt dasselbe Portal zweimal ab.
+Google gibt es seit v1.8.0 nur noch als Browser-Quelle: die automatische
+(ueber JobSpy) ist defekt und steht unter „Defekte Quellen“.
 
 ## Google-Jobs-Benachrichtigungen per Mail (#1068)
 
