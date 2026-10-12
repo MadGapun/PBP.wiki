@@ -361,8 +361,10 @@ echten Browser nicht lesbar sind. Darunter stehen die **gekoppelten Plugins** (s
 
 - **Nichts wird ohne deine Zustimmung heruntergeladen.** Größe und Lizenz stehen bei jedem Eintrag; geladen wird erst, wenn du auf *Herunterladen &
   installieren* klickst.
-- **Jeder Installer wird gegen eine Prüfsumme geprüft** (SHA-256). Ist für ihn keine hinterlegt, **lädt PBP gar nicht erst** und sagt es. Das
-  deutsche Sprachpaket der Texterkennung wird nur auf Vollständigkeit geprüft (#1165), der Browser kommt über den eigenen Installer von Playwright.
+- **Jeder Installer wird gegen eine Prüfsumme geprüft** (SHA-256). Ist für ihn keine hinterlegt, **lädt PBP gar nicht erst** und sagt es. Dasselbe
+  gilt für die Sprachdaten der Texterkennung (`deu`, `eng`, `osd`): sie kommen aus einer festen Fassung (einem Commit, nicht aus einem wandernden Zweig),
+  jede Datei wird vor dem Ablegen geprüft, und eine Datei, deren Summe nicht stimmt, wird verworfen und nicht benutzt (#1165). Der Browser kommt über den
+  eigenen Installer von Playwright.
 - **Kein Administrator nötig.** PBP startet das Setup der Texterkennung ohne Abfrage; es installiert dann „nur für dich“ nach
   `%LOCALAPPDATA%\Programs\Tesseract-OCR` (nicht nach `Program Files`). PBP merkt sich den Ort; die Größe steht unter
   [Speicher & Downloads](Speicher-und-Downloads). Das deutsche Sprachpaket (rund 2 MB) kommt dabei mit. Der Browser kommt über den eigenen
