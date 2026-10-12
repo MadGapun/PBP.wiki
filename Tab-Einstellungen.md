@@ -279,7 +279,28 @@ Konfiguration der **Auto-Engine**:
 - `expire_eingangsbestaetigung_days` — kuerzere Frist fuer Inbox
 - `followup_default_days` — Tage bis automatischer Nachfass-Plan
 
-**Die Aufräum-Runde läuft nur auf Knopfdruck** (ab 1.8.0 steht das auch so in der Oberfläche, der Hilfe und im Hinweis nach der Jobsuche): „Jetzt prüfen“ legt Nachfass-Erinnerungen nach, schließt Bewerbungen ohne Antwort ab und lädt fehlende Anzeigentexte nach. Die erste Erinnerung zu einer Bewerbung entsteht schon beim Absenden. Ob die Runde künftig täglich von selbst laufen soll, ist als Frage an #1139 gestellt.
+### Die Aufräum-Runde läuft einmal am Tag von selbst (v1.8.0, #1139)
+
+Bis v1.7.157 lief die Runde nur auf Knopfdruck, obwohl die Oberfläche anderes versprach. Ab 1.8.0 stößt der Planer sie einmal am Tag an (90 Sekunden nach dem Start fällig,
+solange Claude Desktop oder das Dashboard läuft). Die erste Erinnerung zu einer Bewerbung entsteht weiter schon beim Absenden.
+
+| Schritt | Von selbst? |
+|---|---|
+| Nachfass-Erinnerungen nachlegen, überholte schließen | ja |
+| Fehlende Anzeigentexte nachladen (bis 16 je Lauf, feste Reihenfolge) | ja |
+| Prüfen, ob Anzeigen noch bestehen (bis 25 je Lauf) | ja |
+| Mails und Dokumente einordnen, Muster lernen | ja, mit den Schranken der lokalen KI und des Lernens |
+| **Bewerbungen ohne Antwort auf „abgelaufen“ setzen** | **nur mit dem Schalter** „Beim täglichen Lauf von selbst abschließen“ (Vorgabe **aus**) |
+
+- **Intervall:** Täglich (Vorgabe), alle 3 Tage, wöchentlich, alle 2 Wochen, monatlich oder Aus.
+- **„Jetzt prüfen“** läuft sofort und schließt immer ab. „Letzter Lauf“ nennt, ob er von selbst oder per Knopf kam.
+- **Eine Runde zur Zeit:** Knopf und Planer teilen eine Sperre; läuft schon eine, sagt der Knopf das.
+- **Spur:** jeder automatische Lauf steht als Hintergrundlauf „aufraeumen“ mit Ergebnis (oder Fehlertext) in der Datenbank.
+- **In Claude:** `automatik_status` zeigt Intervall, letzten und nächsten Lauf und den Schalter; `automatik_setzen(aufraeumen_intervall_tage=…, bewerbungen_abschliessen=…)` stellt sie.
+
+**Nachladen und Prüfen in fester Reihenfolge:** nie versuchte Stellen zuerst, dann die am längsten wartende; der Fehlzähler (drei Fehlversuche = Pause) verfällt nach 14 Tagen. Ein
+Netzfehler zählt nicht gegen die Stelle; drei in Folge beenden den Lauf. Bis v1.7.157 nahm das Nachladen die ersten 24 Stellen nach Zeilennummer: standen die im Backoff, kamen die
+übrigen nie dran.
 
 Dazu: Status-Anzeige aller 9 Auto-Engine-Steps (Expire, Followup,
 Mail-Klassifikation, Doku-Klassifikation, Pattern-Analyse,
@@ -305,7 +326,8 @@ Monatlich). Je Task: Anzeige „letzter / naechster Lauf" + ein **Jetzt-Button**
 > naechsten Start nach.
 
 Ueber Claude steuerbar: `automatik_status`, `automatik_setzen(jobsuche_
-intervall_tage=..., lernen_intervall_tage=...)`.
+intervall_tage=..., lernen_intervall_tage=..., aufraeumen_intervall_tage=...,
+bewerbungen_abschliessen=...)`.
 
 ### Zwei PBP-Fenster teilen sich das Dashboard nicht (v1.7.148, #1155)
 
