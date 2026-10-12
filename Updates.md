@@ -27,7 +27,7 @@ PBP springt immer **direkt auf die neueste Version**; Zwischenstände werden nic
 ## Vorabversionen (Betas)
 
 Eine **Vorabversion** (zum Beispiel `1.8.0-beta.18`) ist zum Ausprobieren gedacht und kann noch Fehler haben. **PBP installiert sie nie von selbst, auch nicht
-mit der Stufe „Mit einem Klick“.** Das gilt für jede Stufe; einen „Jetzt installieren“-Knopf gibt es für eine Vorabversion nicht.
+mit der Stufe „Mit einem Klick“.** Das gilt für jede Stufe. Einen Installieren-Knopf gibt es für eine Vorabversion nur mit dem **Schalter für Tester** (siehe unten).
 
 Wer selbst eine Vorabversion nutzt und eine neuere erscheint, sieht das an drei Stellen (#1179):
 
@@ -41,10 +41,23 @@ legt der Installer eine Sicherung an), danach PBP und Claude Desktop neu starten
 Installation von Hand nur noch auf den Neustart, steht dort „Neustart nötig“ und nicht „Neue Version“. Ist die lokale KI aktiv, nennt auch [Elwosa](Elwosa) eine neue
 Version, einmal je Version und mit einem Link zu den Veröffentlichungsnotizen.
 
+### Für Tester: der Schalter „Vorabversionen anbieten“ (ab 1.8.0, #1179)
+
+Unter *Einstellungen › Erweitert › Updates › Für Tester: Vorabversionen* steht ein Schalter, **Vorgabe aus**. Beim Einschalten fragt PBP einmal nach. Eingeschaltet:
+
+- nennt PBP neuere Vorabversionen **der eigenen Linie** (nie einer höheren, nie eine ältere),
+- zeigt die Update-Seite eine Karte mit dem Knopf **Vorabversion installieren**, sobald die Veröffentlichung ein Update-Paket trägt (sonst bleibt es beim ZIP-Weg),
+- steht derselbe Hinweis auf dem Dashboard, wenn nichts Dringenderes ansteht.
+
+Der Klick fragt noch einmal nach; danach läuft es wie bei jeder Version: laden, **Prüfsumme und Signatur prüfen**, Selbsttest, die bisherige Version bleibt zum
+Zurückschalten liegen, die neue gilt nach dem nächsten Neustart. **Von selbst installiert PBP eine Vorabversion auch mit dem Schalter nie**, in keiner Stufe.
+Eine fertige neue Version geht vor; die Vorabversion steht dann daneben. Im Chat: `update_einstellungen_setzen(vorabversionen="ja", bestaetigt=True)`, nachdem
+du es gesagt hast; `update_jetzt_installieren` wählt ohne genannte Nummer nie eine Vorabversion.
+
 ## Was bei einem Update geschieht
 
 1. PBP lädt das Update-Paket von der offiziellen Veröffentlichungsseite auf GitHub. **Die Adresse ist fest im Programm eingebaut**; eine andere
-   Quelle nimmt PBP nicht an. Es kommen nur **stabile** Versionen der eigenen Linie in Frage, keine Vorabversionen.
+   Quelle nimmt PBP nicht an. Es kommen nur **stabile** Versionen der eigenen Linie in Frage; eine Vorabversion nur mit dem Schalter für Tester und deinem Klick.
 2. Das Paket wird geprüft: Die **Prüfsumme** (SHA-256) muss stimmen, und die **Signatur** muss stimmen: jedes Update ist vom Entwickler
    mit einem geheimen Schlüssel unterschrieben (Ed25519), und PBP kennt zwei fest eingebaute öffentliche Schlüssel dazu (Haupt- und Notfallschlüssel).
    Passt eines von beidem nicht, wird nichts installiert.
