@@ -400,6 +400,19 @@ Eine Karte in Google Jobs zeigt Titel, Firma, Ort und manchmal ein Stichwort wie
 
 Trägst du Adresse und Text des Originals nach (in Claude: „trag das Original nach“; im Dashboard: Stelle bearbeiten), holt PBP Arbeitsmodell und Entfernung nach. Eine von dir gesetzte Entfernung bleibt.
 
+### Ohne Original wird nichts angelegt (ab v1.8.0, #1184 a, e)
+
+Ein Treffer aus Google, zu dem es **weder** die Detail-Adresse des Arbeitgebers **noch** einen Anzeigentext gibt, ist nur eine Karte. Vier von fünf Stellen eines Browserlaufs waren so
+angelegt worden: „Volltext nicht abrufbar“, kein Anker, kein Weg zur Bewerbung. Ab 1.8.0 legt PBP so eine Stelle **nicht** an. Statt dessen bekommt Claude den Auftrag, das Original zu suchen,
+und PBP bereitet die Suche vor:
+
+- die **Karriereseite des Arbeitgebers** (Websuche mit Firma und Titel in Anführungszeichen), dazu StepStone, XING, LinkedIn und Indeed mit Titel, Firma und Ort;
+- eine **Prüfliste**: Stimmen Titel und Firma (Muttermarke gegen Konzernunternehmen)? Der Ort steht im Original, nicht in der Karte; das Arbeitsmodell steht im Text;
+- den **Folgeaufruf**: `stelle_manuell_anlegen` mit Detail-Adresse und ganzem Anzeigentext.
+
+Eine Kopie auf einer Sammelseite (Learn4Good, JobTeaser und andere) ist kein Original. Hat die Karte **eine** der beiden Angaben (Adresse oder Text), wird sie wie bisher angelegt, mit dem Vorbehalt
+oben. `force=True` legt auch eine nackte Karte an — dann ohne Anker und mit „Remote unbekannt“.
+
 ## Aussortiertes beim Anlegen (#1184)
 
 Legt Claude eine Stelle an, die du schon einmal aussortiert hast, sagt PBP es dazu, mit dem Grund von damals. Gemeint sind: gleiche Firma und ähnlicher Titel, oder gleicher Titel am gleichen Ort unter anderem Firmennamen (zum Beispiel Muttermarke und Konzernunternehmen). Die Stelle wird trotzdem angelegt; du entscheidest, ob es dieselbe ist.
@@ -458,6 +471,12 @@ Einrichtung, und der Absender bleibt unveraendert.
 Eine Weiterleitung aus Gmail an deine Hauptadresse funktioniert
 ebenfalls, aendert aber den Absender — und an dem erkennt der
 Newsletter-Ingest die Quelle.
+
+**Seit 1.8.0 entsteht daraus eine Liste von Hinweisen, keine Stelle (#1184 d).** Die Mail nennt nur Titel, Firma, Ort und Portal; ihre Links führen alle auf eine Google-Suche,
+und derselbe Treffer kommt in mehreren Mails mit verschiedenen Orten (Mail: Hamburg, Anzeige: Köln). Eine Stelle, die allein aus so einer Mail entsteht, ist eine Behauptung ohne Beleg und
+stand bisher bewertet mitten in der Liste. Jetzt erscheint der Treffer als **Hinweis**: Stellen › „Hinweise aus Google-Benachrichtigungen“ (eingeklappt, mit „Original suchen“ und
+„Verwerfen“), und für Claude als `stellen_hinweise_verwalten`. Derselbe Treffer in mehreren Mails bleibt ein Hinweis, die Orte stehen nebeneinander. Legst du die Stelle später mit dem
+Original an, ist der Hinweis erledigt; was schon eine Stelle ist, steht gleich als „angelegt“ da.
 
 **Was PBP aus der Mail liest** (ab v1.8, siehe unten): Titel, Firma,
 Ort, das **Ursprungsportal** ("ueber XING") und das

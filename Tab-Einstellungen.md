@@ -271,6 +271,11 @@ Bereich nichts an Claude weiter; das Werkzeug sagt das und nennt, wo es
 geht, einen Weg ohne KI. Bis v1.7.134 standen die Schalter unter
 „Lokale KI“, und die Dokumentenauswertung lief an ihnen vorbei.
 
+**Was ein Schalter sperrt (ab v1.8.0, #1147):** die Funktionen, mit denen Claude etwas auslöst (Jobsuche starten, Dokumente analysieren, Stelle bewerten, Anschreiben erzeugen …) —
+und bei „Dokumentenanalyse“ auch die Werkzeuge, die Dokument- und Mailtexte liefern: `dokument_lesen`, `emails_anzeigen`, `dokumente_zur_analyse`. Sie sagen das und nennen den Weg.
+**Bewusst frei** bleiben Profil, Bewerbungen und Stellen (`profil_zusammenfassung`, `bewerbung_details`, `interview_reflexion_lesen`): ohne sie arbeitet fast nichts mehr. Wer gar nichts
+weitergeben will, trennt PBP in Claude Desktop.
+
 ## 3. Automatik
 
 Konfiguration der **Auto-Engine**:
