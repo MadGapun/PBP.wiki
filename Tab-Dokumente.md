@@ -269,6 +269,24 @@ Dokumente koennen zu **Bewerbungen** ODER **Profilen** verknuepft sein.
 Ein generisches CV haengt am Profil, ein angepasstes Anschreiben an einer
 Bewerbung. Die UI zeigt das in beiden Richtungen.
 
+## Ein Dokument mit Claude analysieren (ab 1.8.0, #1200)
+
+Der Knopf an einem einzelnen Dokument legt einen Auftrag passend zur Art des Dokuments in die Zwischenablage. Ab 1.8.0 **trägt Claude das Ergebnis
+in PBP ein**, statt es nur zu beschreiben:
+
+| Dokument | Was Claude einträgt |
+|---|---|
+| Absage | Status „abgelehnt“ mit dem Grund in den Worten der Firma (nennt sie keinen, bleibt das Feld leer); ein Angebot wie Talentpool als Notiz |
+| Eingangsbestätigung | Status „Eingang bestätigt“, Kennzeichen und Fristen als Notiz, die Nachfrage zum genannten Zeitpunkt |
+| Einladung, Gesprächsnotiz | Termin, Status „Interview“, Zusagen und nächste Schritte als Notiz, Nachfrage zum zugesagten Datum |
+| Angebot, Vertrag | Status „Angebot“ und die Eckdaten als Notiz; annehmen oder ablehnen entscheidest du |
+| Stellenanzeige | Notiz an der Bewerbung oder — nach deinem Ja — eine neue Stelle |
+| Lebenslauf, Zeugnis | wie bisher: die Angaben gehen ins Profil |
+
+Gehört das Dokument noch zu keiner Bewerbung, sucht Claude sie und fragt bei mehreren Treffern nach. Am Ende setzt es das Dokument auf
+„angewendet“ (oder „verworfen“, wenn es zu nichts gehört) — es taucht dann nicht mehr als offen auf. Hat PBP die Art schon erkannt (etwa
+„Absage“), nimmt der Auftrag die passende Vorlage; bis 1.8.0 bekam ein solches Dokument die allgemeine.
+
 ## Mit Claude
 
 > *„Welche CVs habe ich?"*

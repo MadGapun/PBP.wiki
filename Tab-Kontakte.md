@@ -168,6 +168,20 @@ gespeichert — die Antwort nennt die erlaubten.
 Rollen-Beispiele: `recruiter`, `hiring_manager`, `interviewer`, `hr`,
 `kollege`, `mentor`. Sie steuern den Filter („Alle Rollen") und die Anzeige.
 
+## LinkedIn-Daten holen (ab 1.8.0, #1200)
+
+Steht im Kontakt-Dialog eine LinkedIn-Profiladresse (`linkedin.com/in/...`), erscheint daneben **Daten holen**. Der Knopf legt einen kurzen
+Auftrag in die Zwischenablage; du fügst ihn in Claude ein. Claude öffnet das Profil in deinem Chrome-Tab, in dem du bei LinkedIn angemeldet bist
+(Claude in Chrome), liest Position, Firma, Standort und die ersten Sätze des Profiltexts und **trägt sie selbst in PBP ein**:
+
+- **Gespeicherter Kontakt:** leere Felder füllt Claude direkt; steht dort schon etwas anderes, fragt es vorher. Standort und Kurzprofil werden an
+  die Notizen angehängt, nichts wird überschrieben.
+- **Neuer Kontakt** (Dialog noch nicht gespeichert): Claude legt den Kontakt mit den LinkedIn-Angaben an. Schließ den Dialog danach **ohne
+  Speichern**, sonst gibt es ihn zweimal. Gibt es die Person schon, ergänzt Claude den vorhandenen Kontakt.
+
+Zum Schluss sagt Claude in einem Satz, was es geändert hat. Kann es das Profil nicht lesen (nicht angemeldet, Seite leer), ändert es nichts.
+LinkedIn lässt keine Abrufe vom Server zu — deshalb der Weg über deinen eigenen Browser.
+
 ## Mit Claude
 
 > *„Leg mir die Recruiterin von der TechStart GmbH als Kontakt an, Tel. 040-123, und verknuepf sie mit meiner Bewerbung dort."*

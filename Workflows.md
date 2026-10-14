@@ -140,6 +140,21 @@ Dashboard-Text und jede Zeichenkette der Werkzeugmodule: jedes
 Werkzeugname darf einen Umlaut tragen. Beim ersten Lauf fand er sechs
 weitere falsche Aufrufe in Werkzeugantworten.
 
+### Erweitert: alle Quellen, unbekannte Werkzeuge, Pflichtangaben (ab 1.8.0, #1200 A12)
+
+Der Wächter las bis 1.8.0 nur `tools/*.py` und `prompts.py` und übersprang Namen, die es nicht gibt. Jetzt liest er **jede Stelle, an der ein
+Auftrag für Claude entsteht** — auch `dashboard.py`, die Dokument-Vorlagen, `services/*` und die Texte im Frontend — und meldet drei Fehler:
+einen Parameter, den es nicht gibt; ein **Werkzeug, das es nicht gibt**; eine **fehlende Pflichtangabe** (`stilarchiv_speichern(kind="cv")`
+ohne Text lief bei jedem Lebenslauf ins Leere). Eine Kurzform, die nur das zu ändernde Feld nennt (`bewerbung_bearbeiten(applied_at=...)`),
+bleibt erlaubt: die Bewerbung ergibt sich aus dem Gespräch. Beim ersten Lauf fand er sechs Aufrufe, die so nicht funktionierten.
+
+## Eine Fassung für „Bewerbung erstellen“ (ab 1.8.0, #1200 A2)
+
+„Bewerbung vorbereiten“, „Schnell bewerben“ und Schritt 5 der Jobsuche hatten je eigene Anweisungen für Lebenslauf und Anschreiben — mit PDF
+statt Word-Datei, Export vor der Bewertung oder einer neuen Bewerbung ohne Prüfung. Jetzt verweisen alle drei auf den Ablauf
+`bewerbung_schreiben`: erst prüfen, dann als DOCX exportieren, keine zweite Bewerbung anlegen. Was die drei zusätzlich tun (Fit-Analyse,
+Lücken, Status), steht weiter in ihnen.
+
 ## Bewerbungsunterlagen (v1.7.32, #981)
 
 Der Workflow `bewerbung_schreiben` erstellt **Lebenslauf und/oder

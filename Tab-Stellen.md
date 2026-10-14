@@ -12,6 +12,9 @@ heute“, „Jobsuche läuft (40 %)“, „Noch nie gesucht“). Ein Klick auf d
 Gehaltsbandbreite, Durchschnitt Punkte) und die Erklärung auf; PBP merkt sich die Wahl je Liste. „Zuletzt aktualisiert“ steht in der Filterkarte.
 Die erste Stelle samt ihren Knöpfen liegt bei 1366 × 768 und bei 1920 × 1080 **ohne Scrollen** im Bild. → [Wege durch PBP](Wege-durch-PBP)
 
+Nennt keine Stelle ein Gehalt, steht in beiden Gehaltskacheln **„Keine Angabe“** — bis 1.8.0 stand auf dieser Seite „0 EUR“ bzw. „0 – 0 EUR“
+(#1200 B1). Stellen-Seite und Dashboard rechnen die Kacheln mit derselben Funktion.
+
 Die Karte „Diese Quellen laufen nur über den Browser“ steht nur noch, wenn du **Browser-Quellen gewählt** hast; die vier Kennzahlen stehen ab 1024 Pixeln in
 einer Zeile.
 

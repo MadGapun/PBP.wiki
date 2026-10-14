@@ -547,6 +547,10 @@ Die alten Namen leiten einen Release lang weiter. Außerdem:
 `notizen_ersetzen=True`), und `neues_profil_erstellen` legt ein zweites
 Profil erst nach `bestaetigung=True` an.
 
+`bewerbung_bearbeiten(bewerbung_id, ablehnungsgrund=...)` trägt ab 1.8.0 den Absagegrund einer **schon abgelehnten** Bewerbung nach
+(#1200 A3) — dieses Feld liest „Aus Absagen lernen“; an einer offenen Bewerbung weist das Werkzeug den Grund ab und nennt
+`bewerbung_status_aendern`.
+
 ## Links ins Dashboard (v1.7.135, H31)
 
 `stellen_anzeigen`, `bewerbungen_anzeigen`, `bewerbung_details`,
