@@ -102,3 +102,4 @@ Positionen aus der Bewertung aus Bewerbersicht; Details, Belege und Akzeptanzkri
 | G88 | Globale Suche: ein Klick auf einen Treffer öffnet das Objekt (statt nichts zu tun) | #1177 | 🟨 |
 | G89 | Update-Hinweis für Vorabversionen: ein Weg statt „Aktuell“ und kein Knopf | #1179 | 🟨 |
 | G90 | Auto-Update auch für Vorabversionen (opt-in `auto_update_vorab`): eine installierte Vorab zieht die nächste Vorab derselben Linie; stabile Installation nie, Signatur/Selbsttest Pflicht (v1.8.0-rc.3) | #1199 | ✅ |
+| G98 | Oberfläche aus dem zweiten Anwender-Review (B1 in 1.8.0) | #1200 | ⬜ |
