@@ -33,13 +33,15 @@ Eine **Vorabversion** (zum Beispiel `1.8.0-rc.3`) ist zum Ausprobieren gedacht u
   Eingeschaltet holt die Automatik die jeweils **nächste Vorabversion derselben Linie** (rc.3 → rc.4), mit denselben Prüfungen wie bei jedem Update:
   Prüfsumme, Signatur, Selbsttest; umgeschaltet wird erst danach, die bisherige Version bleibt zum Zurückschalten liegen. Einen Linienwechsel
   (1.8 → 1.9) gibt es nie von selbst, und eine stabile Installation wird nie auf eine Vorabversion gezogen. Im Chat:
-  `update_einstellungen_setzen(vorab=1)` — setze es erst, nachdem du es gesagt hast.
+  `update_einstellungen_setzen(vorab=1)` — setze es erst, nachdem du es gesagt hast. **Das Umschalten fragt die Quelle gleich neu** (#1226):
+  nach dem Einschalten steht die Antwort da, ohne dass du „Jetzt prüfen“ klicken musst; nach dem Ausschalten verschwindet „Jetzt installieren“ für eine Vorabversion.
 
 Wer eine Vorabversion nutzt und eine neuere erscheint, sieht das an drei Stellen (#1179, #1221):
 
 - **Seitenleiste:** „Neue Vorabversion verfügbar: v…“. Ein Klick führt zu Einstellungen › Erweitert › Updates; wo das Auto-Update nicht eingerichtet ist (macOS, Linux), öffnet er die Veröffentlichung auf GitHub.
 - **Einstellungen › Updates:** statt „Aktuell“ steht „Neue Vorabversion: v…“, darunter eine Karte mit dem Grund (ohne Schalter: „PBP installiert eine Vorabversion nur, wenn du es einschaltest“;
-  mit Schalter und anderer Linie: „PBP wechselt die Versionslinie nie von selbst“), drei Schritten und den Knöpfen **ZIP herunterladen** und **Veröffentlichung ansehen**.
+  mit Schalter und anderer Linie: „PBP wechselt die Versionslinie nie von selbst“; mit Schalter, aber ohne eine Prüfung, die ihn kennt:
+  „steht erst nach der nächsten Prüfung fest — klicke auf „Jetzt prüfen““), drei Schritten und den Knöpfen **ZIP herunterladen** und **Veröffentlichung ansehen**.
 - **Dashboard:** derselbe Hinweis oben, wenn nichts Dringenderes ansteht.
 
 So kommst du von Hand an sie: ZIP herunterladen und entpacken, im Ordner `INSTALLIEREN.bat` doppelklicken (einfach drüberinstallieren, deine Daten bleiben erhalten, vorher
@@ -75,7 +77,11 @@ legt PBP wie immer eine Sicherung an.
 - **Das Update bricht ab:** Die bisherige Version läuft unverändert weiter. Der Hinweis bietet „Erneut versuchen“ und die Anleitung für die
   Installation von Hand.
 - **Du willst zurück:** Unter *Frühere Versionen* steht, welche Versionen noch da sind. Der Knopf **Beim nächsten Start nutzen** wählt eine davon; PBP bleibt dann
-  bewusst dort und installiert nicht von selbst wieder die neuere.
+  bewusst dort und installiert nicht von selbst wieder die neuere. Der Knopf bietet jede installierte Fassung an, auch eine **neuere** als die vorgemerkte
+  (wer zurückgegangen ist und doch wieder nach vorn will): im Verlauf steht dann „Umgeschaltet“ statt „Zurückgeschaltet“, die Rückfrage sagt die Richtung
+  (#1229), und die gewählte Fassung gilt nicht mehr als zurückgenommen.
+- **Windows „Apps & Features“:** den Eintrag legt der Installer an; nach einem Auto-Update gleicht PBP ihn **beim Start** mit der laufenden Fassung ab (#1228), damit
+  dort nicht dauerhaft die Fassung der Erstinstallation steht. Es wird nur ein vorhandener Eintrag geändert und nur die Anzeige der Fassung.
 - **Die Datenbank ist neuer als das Programm** (nach einem Zurückschalten): Das ältere Programm **schreibt dann nichts mehr** und sagt es
   deutlich, statt Daten zu beschädigen.
 
