@@ -72,7 +72,7 @@ Symbolknoepfe ohne Text (z.B. Einklappen und Erklaerung auf den Dashboard-Karten
 
 ## Fragen zur Bedienung: Hilfe & Support › Frag mich (ab 1.8.0, #1233)
 
-Der Knopf mit dem Fragezeichen neben dem Profilwechsler öffnet **Hilfe & Support**. Der Reiter **Frag mich** nimmt eine Frage in deinen Worten („Wo stelle ich ein, dass sich PBP selbst aktualisiert?“, „Wie hole ich einen früheren Stand meiner Daten zurück?“) und zeigt Karten mit Titel, Kurztext und Quelle. Zu einer Karte gibt es bis zu drei Wege weiter:
+Der Knopf mit dem Fragezeichen neben dem Profilwechsler öffnet **Hilfe & Support**. Der Reiter **Frag mich** nimmt eine Frage in deinen Worten („Wo stelle ich ein, dass sich PBP selbst aktualisiert?“, „Wie hole ich einen früheren Stand meiner Daten zurück?“) und zeigt Karten mit Titel, Kurztext und Quelle. Solange noch nichts gefragt wurde, stehen vier Beispielfragen zum Anklicken da. Zu einer Karte gibt es bis zu drei Wege weiter:
 
 | Weg | Wohin |
 |---|---|
