@@ -292,7 +292,9 @@ ihrem Grund da: sie zeigt, welche Rollen die Firma ausschreibt.
 dieser Firma, steht die Warnung ganz oben: eine direkte Bewerbung oder
 ein zweiter Vermittler waere eine Doppelvorstellung. Nennen nur die
 Notizen die Firma, kommt ein Pruefhinweis — trag den Endkunden dann in
-der Bewerbung nach, damit PBP ihn kennt.
+der Bewerbung nach, damit PBP ihn kennt. Ist ein Endkunde eingetragen,
+gilt nur er; eine andere Firma in den Notizen warnt nicht mehr
+(v1.7.158, #1198).
 
 **Schreibweisen.** Rechtsform, Umlaut, Bindestrich und Grossschreibung
 spielen keine Rolle; ein Namensteil findet die ganze Firma, aber nur

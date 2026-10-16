@@ -91,14 +91,22 @@ meldest:
 - der **Status** wechselt, weil die Firma geantwortet hat
   (Eingangsbestätigung, Interview, Zweitgespräch, Angebot),
 - ein **Termin** wird vereinbart oder verschoben,
-- du legst eine **Gesprächsnotiz** an (Telefonat, Rückmeldung),
+- du meldest eine **Notiz als Kontakt** (Telefonat, Rückmeldung; Claude setzt dafür `art="kontakt"`),
 - eine **E-Mail** wird der Bewerbung zugeordnet.
 
 Die Erinnerung wird nicht gelöscht, sondern auf `hinfällig` gesetzt; an
 der Bewerbung steht ein Verlaufseintrag „Nachfrage erledigt (…)“.
 
-Zwei Grenzen, die dabei gelten:
+Drei Grenzen, die dabei gelten:
 
+- **Eine interne Notiz ist kein Kontakt (seit v1.7.158, #1232).** Recherche, Vorbereitung,
+  eine Abgrenzung zu anderen Stellen oder die eigene Einschätzung lassen die Erinnerung
+  stehen. Bis v1.7.157 schloss jede Notiz die Erinnerung: wer eine Bewerbung anlegte und
+  gleich danach eine Notiz ergänzte, verlor den automatischen Nachfass nach Minuten. Claude
+  wählt die Art der Notiz: `intern` (Vorgabe), `kontakt` (Gespräch, Telefonat, Antwort des
+  Arbeitgebers: die Erinnerung wird hinfällig) oder `nachfrage` (du hast selbst nachgefragt:
+  die Erinnerung gilt als erledigt). Die Antwort nennt, was gespeichert wurde, und wie du
+  eine Erinnerung zurückholst: mit „Nachfass planen“ legst du eine neue an.
 - **Was du selbst danach einplanst, bleibt.** Wer nach dem Gespräch
   bewusst „in zwei Wochen nachfragen“ einplant, behält genau diese
   Erinnerung.
