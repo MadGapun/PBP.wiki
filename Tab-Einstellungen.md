@@ -267,6 +267,15 @@ linken Sidebar:
 
 Mehr Details: [Elwosa](Elwosa).
 
+### Fragen zur Bedienung: Kurzantwort (Beta, ab 1.8.0, #1233)
+
+Die Hilfe ([Dashboard](Dashboard), Hilfe & Support › Frag mich) zeigt zu jeder Frage Karten mit Quelle. Wenn du magst, formuliert die lokale KI darüber eine **kurze Antwort**. Der Schalter **„Kurzantwort von der lokalen KI formulieren lassen“** steht unter Einstellungen › Lokale KI, trägt das Kennzeichen *Beta* und ist **aus**, solange du ihn nicht einschaltest. Darunter steht ein Satz zum Zustand der lokalen KI („Die lokale KI ist bereit.“, „Die lokale KI ist pausiert.“).
+
+- Die KI darf nur umformulieren, was in den drei besten Abschnitten steht. Die Antwort muss eine der Quellen nennen und darf keine Adresse, keinen Befehl und keinen Menüpfad erfinden, sonst bleibt es bei den Karten.
+- Zu einem unsicheren Treffer wird nie formuliert.
+- Frage und Text bleiben auf deinem Rechner, und nichts wird gespeichert.
+- Aus ist die Vorgabe, weil die Suche auf neue Fragen in Alltagssprache den richtigen Abschnitt nur in rund drei von vier Fällen unter die ersten drei bringt: ein Modell, das aus einem falschen Abschnitt eine glatte Antwort baut, wäre schlimmer als eine Karte, die ihre Quelle nennt.
+
 ## 2a. Claude (Cloud) (v1.7.135, H25)
 
 Gespeichert wird lokal auf deinem Rechner; was du mit Claude bearbeitest,

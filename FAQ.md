@@ -164,6 +164,14 @@ PBP gibt dir Perspektive, Struktur und ehrliches Feedback. Die Entscheidungen tr
 
 ---
 
+### Wie finde ich eine Einstellung oder eine Antwort, ohne zu suchen? (ab 1.8.0, #1233)
+
+Frag die Hilfe. Der Knopf mit dem Fragezeichen neben dem Profilwechsler öffnet **Hilfe & Support**, und der Reiter **Frag mich** nimmt eine Frage in deinen Worten, etwa „Wo stelle ich ein, dass sich PBP selbst aktualisiert?“. PBP zeigt Karten mit Titel, Kurztext und Quelle und, wo es passt, den Sprung in die richtige Einstellung („Öffnen: Einstellungen › Updates“), die Wiki-Seite und einen Prompt zum Kopieren für Claude. Das braucht weder Claude noch die lokale KI, läuft auf deinem Rechner, und **deine Frage wird nicht gespeichert**.
+
+Passt nichts, sagt die Hilfe das („Dazu steht nichts in der Hilfe“) und legt einen fertigen Satz für Claude bereit, den du nur einfügen musst. Fragen zum Inhalt deiner Bewerbungen gehören ohnehin zu Claude. Mehr: [Dashboard](Dashboard).
+
+---
+
 ### Wie aktualisiere ich PBP?
 
 **Ab 1.8.0 kann PBP das selbst** — wenn du es willst: **Einstellungen › Erweitert › Updates** (vier Stufen: nur Hinweis, mit einem Klick, automatisch mit

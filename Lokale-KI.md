@@ -233,6 +233,12 @@ Auto-Entscheidungen.
 - KI-Master-Switch ausstellen (siehe oben), **oder**
 - `user_state` auf `paused`/`off`
 
+## Die Hilfe kann eine Kurzantwort formulieren (Beta, ab 1.8.0, #1233)
+
+Die interaktive Hilfe (Hilfe & Support › Frag mich, [Dashboard](Dashboard)) sucht in Hilfe, häufigen Fragen, Wiki und Prompt-Katalog und zeigt Karten mit Quelle; dafür braucht sie **keine** KI. Läuft die lokale KI, steht die Eingabe auch unter dem Elwosa-Strom ([Elwosa](Elwosa)), und ein Schalter unter Einstellungen › Lokale KI lässt die KI über den Karten eine **kurze Antwort** formulieren ([Tab-Einstellungen](Tab-Einstellungen)).
+
+Die KI ist dabei nur Umformulierer: sie sieht die besten drei Abschnitte und die Frage, darf nichts hinzufügen und muss eine Quelle nennen. Nennt sie keine, erfindet sie eine Adresse, einen Befehl oder einen Menüpfad, oder ist der Treffer unsicher, erscheint keine Kurzantwort, und die Karten stehen allein da. **Aus** ist die Vorgabe. Frage und Text verlassen den Rechner nicht, nichts wird gespeichert. Ein Versuch, der KI die Zuordnung der Frage zu überlassen, traf auf neue Fragen schlechter als die Suche allein und ist nicht eingebaut.
+
 ## Wann nutzt PBP welche Schicht?
 
 Vereinfacht:
@@ -247,6 +253,7 @@ Vereinfacht:
 | Fit-Analyse | gemischt (lokal als Vorfilter, Claude fuer Detail) |
 | Interview-Sim | Claude |
 | Profil-Ersterfassung | Claude |
+| Fragen zur Bedienung: Kurzantwort über den Karten der Hilfe (Beta, standardmäßig aus) | Lokal |
 
 Die Routing-Table in Settings macht das pro Task einstellbar.
 

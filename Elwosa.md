@@ -180,3 +180,9 @@ Schalter „holt PBP sie selbst, wenn sie zur Linie passt“, #1221). Ist die Ve
 Der Kanal ist regelbasiert (ohne Sprachmodell) und geht durch dieselben Regeln wie jede Linie: Sprach-DNA, Tonfall „aus“, Pause, Cooldown, Sperrfristen. Eine Frage
 stellt Elwosa dabei nicht, denn sie nimmt keine Antworten an: Der Link führt zu den Notizen, installiert wird im Hinweis auf dem Dashboard oder unter
 Einstellungen › Erweitert › Updates ([Updates](Updates)).
+
+## Die Eingabe unter dem Strom ist nicht Elwosa (ab 1.8.0, #1233)
+
+Läuft die lokale KI, steht unter dem Elwosa-Strom in der Seitenleiste ein Feld „Frag zur Bedienung …“. Es ist die **Hilfe**, nicht Elwosa: dieselbe Eingabe wie unter Hilfe & Support › Frag mich ([Dashboard](Dashboard)). Sie sucht die Antwort in der eingebauten Hilfe, den häufigen Fragen, dem Wiki und dem Prompt-Katalog und zeigt Karten mit Quelle, Sprung, Wiki-Link und Prompt zum Kopieren, kompakt (erst der beste Treffer, die weiteren auf Klick).
+
+Elwosa selbst antwortet dort nicht, spricht dort nicht und bekommt die Frage nicht zu sehen; Sprach-DNA, Tonfall, Pause und Cooldown bleiben unberührt. Ein freies Chatfenster gibt es weiterhin nicht: ein 7B/8B-Modell antwortet plausibel auch dort, wo es falsch liegt (Entscheidung aus #771 und #774). Fragen werden nicht gespeichert, auch nicht als Elwosa-Nachricht. Eine Kurzantwort der lokalen KI über den Karten ist eine Beta und steht unter Einstellungen › Lokale KI, standardmäßig aus ([Tab-Einstellungen](Tab-Einstellungen)).
