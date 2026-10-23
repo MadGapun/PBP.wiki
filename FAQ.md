@@ -505,7 +505,7 @@ noch nicht: Die Prüfungen gegen die Bibliothek schlugen mit ihr fehl, und wie s
 frische Installation diese Fassung. Ab 1.8.0 bleibt PBP bei 1.2 oder 1.3, und ein Installer-Lauf setzt eine schon geholte 1.4.0 auf 1.3 zurück.
 
 Hast du seit dem 19.10. installiert, führe den Installer von 1.8.0 einmal aus. Von Hand geht es auch, in der Eingabeaufforderung:
-`"%LOCALAPPDATA%\BewerbungsAssistent\app\python\python.exe" -m pip install "python-jobspy<1.4"` (macOS und Linux: `~/.bewerbungs-assistent/venv/bin/python -m pip install "python-jobspy<1.4"`).
+`"%LOCALAPPDATA%\BewerbungsAssistent\app\python\python.exe" -m pip install "python-jobspy<1.4"` (macOS und Linux, im PBP-Ordner: `.venv/bin/python -m pip install "python-jobspy<1.4"`).
 
 ### Claude zeigt keine PBP-Tools
 
