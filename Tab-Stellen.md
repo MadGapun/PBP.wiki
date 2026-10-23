@@ -34,6 +34,15 @@ einer Zeile.
   Luftlinie. Wer vor v1.7.140 schon einen Schlüssel hatte, bekam den
   Haken einmal gesetzt.
 
+### Orte, die es mehrfach gibt (v1.7.159, #1235)
+
+Heißt ein Ort in Deutschland mehrfach gleich („Rosengarten“, „Neustadt“, „Lichtenau“), **rät PBP nicht mehr**, welcher gemeint ist:
+
+- **Keine Entfernung statt einer geratenen.** Liegt ein zweiter Ort desselben Namens mehr als 50 km entfernt und wiegt fast so viel, steht die Entfernung der Stelle auf „unbekannt“. `herkunft.entfernung` nennt den Grund und die Orte, die der Name meint. Frankfurt, Halle oder Offenbach haben einen klaren Spitzenreiter und bleiben aufgelöst.
+- **PLZ oder Bundesland klären es.** Nennt die Anzeige direkt hinter dem Namen eine PLZ („74538 Rosengarten“) oder ein Bundesland („Rosengarten, Baden-Württemberg“), fragt PBP damit noch einmal: im Suchlauf, bei der Anlage von Hand, beim Nachladen des Anzeigentexts, bei „Ort ändern“ und bei der Reparatur der Karten. Fehlt die Angabe, trage die PLZ im Ort der Stelle ein (`stelle_bearbeiten`) oder setze die Entfernung von Hand.
+- **Dein Wohnort kann mehrdeutig sein.** Dann nennt die Karte „Standort“ die Orte, die der Name meint, und den Ausweg: die PLZ davor.
+- **Alte Zahlen werden geprüft.** Nach jeder Suche fragt PBP bis zu 40 Orte ohne PLZ neu; von dir gesetzte Entfernungen bleiben. Bis ein Ort an der Reihe war, steht an seinen Stellen noch die alte Zahl.
+
 ## Aussortieren und Bearbeiten wirken wie über Claude (v1.7.140, #1095)
 
 Aussortieren im Dashboard zählt jetzt für die Statistik und den
@@ -1067,6 +1076,15 @@ Tool: `stelle_wiedergaenger_pruefen(job_hash, firma, titel,
 schwellwert=2, auto_aussortieren=False)`. Mit `auto_aussortieren=True`
 wird ein klarer Wiedergaenger gleich wieder aussortiert. (Ebene 1 mit
 Ollama-Bewertung ist bewusst noch nicht aktiv — siehe Master-Plan.)
+
+### Was als Beleg zählt (v1.7.159, #1234)
+
+Aus Aussortierungen folgert PBP nur, was ein **Urteil über die Passung** ist. `bewerbung_erstellt` (du hast dich beworben), `bereits_beworben`, `duplikat` und `veraltet_url` zählen **nie** als Beleg - weder für den Wiedergänger-Erkenner noch für die Firmen-Historie noch für die Automatik. Vorher machten zwei Fassungen derselben früheren Bewerbung eine gelesene, empfohlene Stelle zu NICHT_EMPFOHLEN.
+
+- **Ein k.o. entsteht nur aus einem fachlichen Grund** (falsches Fachgebiet, zu junior, zu senior, kein Hochschulabschluss, unpassendes Arbeitsmodell) und mindestens zwei Belegen - in der Stellenliste wie in der Analyse (dieselbe Funktion). Jedes andere Muster steht als Hinweis `wiedergaenger_hinweis` an der Stelle, nicht als Urteil.
+- **Ein gelesenes Urteil bleibt neben dem k.o. sichtbar** (`empfehlung.gelesene_analyse`). Das k.o. schlägt es weiterhin.
+- **„Head“, „Chief“, „Director“** sind Ebenen wie „Leiter“, kein Fachgebiet: zwei Head-of-Stellen derselben Firma sind keine Wiedergänger.
+- Eine von der Automatik aussortierte Stelle mit dem Grund `auto:bewerbung_erstellt:wiedergaenger` steht im Aussortier-Protokoll und kommt mit `stelle_reaktivieren` zurück.
 
 ### Was nicht als Fachgebiet und nicht als Firma zählt (v1.7.92, #1028)
 

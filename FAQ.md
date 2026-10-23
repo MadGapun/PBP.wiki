@@ -11,6 +11,14 @@ Kontaktdaten.
 
 ## Haeufige Fragen
 
+### Bei einer Stelle fehlt die Entfernung, obwohl ein Ort dasteht (v1.7.159, #1235)
+
+Den Ort gibt es in Deutschland mehrfach („Rosengarten“, „Neustadt“), und PBP rät nicht, welcher gemeint ist. Früher nahm PBP den ersten Treffer des Kartendienstes - eine Stelle in Baden-Württemberg konnte so mit 24 statt 500 km als „nah“ in der Liste stehen. Jetzt steht die Entfernung auf „unbekannt“, und die Herkunft der Zahl nennt die möglichen Orte. So kommst du zu einer Zahl: Steht in der Anzeige eine PLZ oder ein Bundesland hinter dem Ort, nimmt PBP sie beim nächsten Nachladen von selbst. Sonst trage die PLZ im Ort der Stelle ein („74538 Rosengarten“) oder setze die Entfernung von Hand. Gilt das für deinen Wohnort, steht es in der Karte „Standort“ mit den möglichen Orten: ergänze dort die PLZ.
+
+### Eine empfohlene Stelle stand plötzlich ganz unten oder fehlte bei „nur empfohlen“ (behoben in v1.7.159, #1234)
+
+PBP hatte Stellen, die aus der Liste gegangen waren, weil du dich beworben hattest (oder weil es sie doppelt gab), als „schon aussortiert“ gezählt. Zwei davon machten eine neue Stelle derselben Firma zum Wiedergänger mit k.o. Das zählt jetzt nicht mehr: nur ein Urteil über die Passung ist ein Beleg. Hat die Automatik in den letzten Wochen eine Stelle mit dem Grund `auto:bewerbung_erstellt:wiedergaenger` aussortiert, findest du sie im Aussortier-Protokoll; „Stelle zurückholen“ (`stelle_reaktivieren`) bringt sie zurück.
+
 ### Die Seitenleiste zeigt „PBP antwortet nicht“ (v1.7.148, #1144)
 
 Die Seite bekommt keine Antwort mehr von PBP. Meist wurde das PBP-Fenster
@@ -502,9 +510,9 @@ Verzeichnisse abzusuchen und findet die Store-Version damit zuverlaessig.
 
 Die Bibliothek `python-jobspy`, über die PBP einige Jobbörsen abfragt, erschien am 19.10.2026 als Fassung 1.4.0 in umgebauter Form. PBP kennt sie
 noch nicht: Die Prüfungen gegen die Bibliothek schlugen mit ihr fehl, und wie sie sich in der Suche verhält, ist nicht geprüft. Bis 1.7.158 holte jede
-frische Installation diese Fassung. Ab 1.8.0 bleibt PBP bei 1.2 oder 1.3, und ein Installer-Lauf setzt eine schon geholte 1.4.0 auf 1.3 zurück.
+frische Installation diese Fassung. Ab 1.7.159 bleibt PBP bei 1.2 oder 1.3, und ein Installer-Lauf setzt eine schon geholte 1.4.0 auf 1.3 zurück.
 
-Hast du seit dem 19.10. installiert, führe den Installer von 1.8.0 einmal aus. Von Hand geht es auch, in der Eingabeaufforderung:
+Hast du seit dem 19.10. installiert, führe den Installer (ab 1.7.159) einmal aus. Von Hand geht es auch, in der Eingabeaufforderung:
 `"%LOCALAPPDATA%\BewerbungsAssistent\app\python\python.exe" -m pip install "python-jobspy<1.4"` (macOS und Linux, im PBP-Ordner: `.venv/bin/python -m pip install "python-jobspy<1.4"`).
 
 ### Claude zeigt keine PBP-Tools
@@ -518,9 +526,11 @@ Hast du seit dem 19.10. installiert, führe den Installer von 1.8.0 einmal aus. 
    | Plattform | Config-Pfad |
    |-----------|-------------|
    | Windows | `%APPDATA%\Claude\claude_desktop_config.json` |
-   | Windows, Store-Fassung (ab Paketversion 2.42304) | `%LOCALAPPDATA%\Claude-Data\claude_<Kennung>\claude_desktop_config.json` |
+   | Windows, Claude aus dem Microsoft Store (ab Version 2.4) | `%LOCALAPPDATA%\Claude-Data\claude_<Kennung>\claude_desktop_config.json` |
    | macOS | `~/Library/Application Support/Claude/claude_desktop_config.json` |
    | Linux | `~/.config/Claude/claude_desktop_config.json` |
+
+   Bei Claude aus dem Microsoft Store liest Claude die Konfiguration seit Version 2.4 aus dem Ordner `Claude-Data` (Zeile „Microsoft Store“ oben); ältere PBP-Installer trugen dort nichts ein. Führe `INSTALLIEREN.bat` (ab Version 1.7.159, #1245) noch einmal aus, beende Claude danach ganz und starte es neu.
 
    > **Achtung:** Vergleiche nur, ob der Eintrag `bewerbungs-assistent` existiert — die Werte NICHT von Hand aendern. Bei kaputter Config einfach `INSTALLIEREN.bat` erneut ausfuehren.
 
@@ -530,12 +540,8 @@ Hast du seit dem 19.10. installiert, führe den Installer von 1.8.0 einmal aus. 
    MCP-Server nicht verschwinden; einen verlegten Datenordner (`BA_DATA_DIR`)
    und einen eigenen Port behält er bei. Eine bereits beschädigte
    Konfiguration stellt er allerdings nicht wieder her — dafür ist die Kopie da.
-   Seit 1.8.0 behalten **alle** Installationswege (auch das Setup mit Fenster) das, was unter `env` des Eintrags
+   Seit 1.7.159 behalten **alle** Installationswege (auch das Setup mit Fenster) das, was unter `env` des Eintrags
    `bewerbungs-assistent` steht, etwa einen verlegten Datenordner, einen Port oder den Schlüssel des API-Wegs (#1238).
-
-   Nutzt du Claude aus dem Microsoft Store und zeigt Claude PBP trotz „fertig“ nicht, liest deine Fassung wahrscheinlich
-   die Datei unter `Claude-Data` (Zeile in der Tabelle oben). Der Installer ab 1.8.0 findet sie selbst (#1245, siehe
-   [Installation](Installation#claude-desktop-aus-dem-microsoft-store-v1737)).
 
    Die Datei muss einen Eintrag wie diesen haben:
    ```json

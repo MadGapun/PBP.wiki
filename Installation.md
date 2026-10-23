@@ -269,11 +269,11 @@ und der Deinstaller entfernt den PBP-Eintrag aus **beiden** Konfigurationsdateie
 Store-App (`%LOCALAPPDATA%\Packages\Claude_…\LocalCache\Roaming\Claude`). Bis 1.7.152 blieb der Eintrag dort stehen, und Claude meldete danach bei
 jedem Start einen Server, dessen Programm es nicht mehr gab; er lässt sich von Hand aus der Datei streichen.
 
-**Ab 1.8.0 (#1245):** Die aktuelle Store-Fassung von Claude (Paketversion 2.42304) liest ihre Konfiguration an einem **dritten** Ort:
+**Seit 1.7.159 (#1245):** Die aktuelle Store-Fassung von Claude (ab Version 2.4) liest ihre Konfiguration an einem **dritten** Ort:
 `%LOCALAPPDATA%\Claude-Data\claude_<Kennung>\claude_desktop_config.json`. Ältere Installer schrieben PBP nur in die beiden anderen Dateien
 und meldeten „fertig“, obwohl Claude PBP danach nicht zeigte. Jetzt findet der Installer auch diesen Ort, trägt PBP dort ein, liest jede
 geschriebene Datei zurück und meldet erst danach „geschrieben und geprüft“; der Deinstaller räumt dort ebenfalls auf. Zeigt Claude PBP bisher
-nicht: den Installer von 1.8.0 einmal ausführen und Claude danach **komplett beenden** (Rechtsklick auf das Symbol in der Taskleiste › Beenden)
+nicht: den Installer (ab 1.7.159) einmal ausführen und Claude danach **komplett beenden** (Rechtsklick auf das Symbol in der Taskleiste › Beenden)
 und neu starten.
 
 ## Claude Desktop konfigurieren
@@ -285,9 +285,11 @@ Die Installer (`INSTALLIEREN.bat` bzw. `install.sh`) konfigurieren Claude Deskto
 | Plattform | Config-Datei |
 |-----------|-------------|
 | Windows | `%APPDATA%\Claude\claude_desktop_config.json` |
-| Windows, Store-Fassung (ab Paketversion 2.42304) | `%LOCALAPPDATA%\Claude-Data\claude_<Kennung>\claude_desktop_config.json` |
+| Windows, Claude aus dem Microsoft Store (ab Version 2.4) | `%LOCALAPPDATA%\Claude-Data\claude_<Kennung>\claude_desktop_config.json` |
 | macOS | `~/Library/Application Support/Claude/claude_desktop_config.json` |
 | Linux | `~/.config/Claude/claude_desktop_config.json` |
+
+Den Ordner `Claude-Data` kennt der Installer seit v1.7.159 (#1245, siehe oben). Claude öffnet die Datei selbst: Einstellungen › Entwickler › „Konfiguration bearbeiten“.
 
 ### JSON-Konfiguration
 
@@ -368,7 +370,7 @@ Seit v1.7.145 (#1136) bleibt dieser Eintrag beim Update erhalten: Der
 Installer aktualisiert nur den Programmpfad (`PYTHONPATH`) und lässt deinen
 Datenordner, einen eigenen Port und alle anderen Einstellungen des Eintrags
 stehen. Bis v1.7.144 baute er den Eintrag bei jedem Lauf neu, und wer seine
-Daten verlegt hatte, startete danach mit leerem Profil.
+Daten verlegt hatte, startete danach mit leerem Profil. Seit v1.7.159 (#1238) gilt das für alle Installer, auch für das Setup mit Fenster: was du unter `env` des Eintrags selbst ergänzt hast (ein Port, ein Schlüssel), bleibt beim Überinstallieren stehen.
 
 ### Das Dashboard unter einem anderen Namen erreichen (v1.7.145, #1135)
 
