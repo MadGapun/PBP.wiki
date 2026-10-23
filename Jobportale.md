@@ -905,7 +905,7 @@ Stelle, und der Lauf hinterließ nirgends eine Spur. Jetzt gilt:
   es bei „noch nicht beurteilt“.
 - **Aussortiert wird nur Offensichtliches, mit Grund und zurückholbar.**
   Was Claude nach dem Lesen aussortiert, trägt die Herkunft *„von Claude
-  gelesen und aussortiert“*, steht unter Stellen › Ausgeblendet und lässt
+  gelesen und aussortiert“*, steht unter Stellen › Aussortiert und lässt
   sich mit einem Klick zurückholen. Der nächste Lauf legt es nicht noch
   einmal an.
 - **Der Lauf wird verbucht.** Jeder Browserlauf schreibt eine Zeile in die

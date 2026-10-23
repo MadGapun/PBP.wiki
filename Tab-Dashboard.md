@@ -283,7 +283,7 @@ nennt, was auf dich wartet:
   *Ansehen* klappt die neuesten Einträge auf, je Zeile mit Titel, Firma
   und Grund und einem Knopf *Zurückholen*. Die Stelle ist danach wieder
   aktiv und wartet auf dein Urteil. *In der Liste öffnen* zeigt alle unter
-  Stellen › Ausgeblendet (Herkunft „von Claude gelesen und aussortiert“).
+  Stellen › Aussortiert (Herkunft „von Claude gelesen und aussortiert“).
 
 Wartet nichts, gibt es die Karte nicht.
 

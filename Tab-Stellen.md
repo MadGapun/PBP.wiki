@@ -381,7 +381,7 @@ leere Liste — die 59 passenden Stellen standen erst ab Platz 24.
 Seit v1.7.93 gilt:
 
 - **Jeder Filter und jede Sortierung wirkt auf alle Stellen der Ansicht**,
-  in „Aktive" wie in „Ausgeblendet". Die Seiten blättern im gefilterten
+  in „Aktive" wie in „Aussortiert". Die Seiten blättern im gefilterten
   und sortierten Ergebnis.
 - **Die Zahl neben dem Suchfeld** nennt „Treffer / Stellen in der
   Ansicht" — über den ganzen Bestand, nicht über die geladene Seite.
@@ -423,16 +423,16 @@ Innerhalb jeder Sortierung gilt weiter, in dieser Reihenfolge:
    „Umgang mit Unbekanntem" (#989)
 4. das gewählte Kriterium
 
-### Ausgeblendet: zuletzt aussortiert zuerst
+### Aussortiert: zuletzt aussortiert zuerst
 
-Wechselst du zu „Ausgeblendet", stellt sich die Sortierung auf **„Zuletzt
+Wechselst du zu „Aussortiert", stellt sich die Sortierung auf **„Zuletzt
 aussortiert"**. Bis v1.7.92 war das Protokoll zwar danach vorsortiert,
 wurde anschließend aber noch einmal nach dem Score sortiert — die
 Reihenfolge hielt nur bei gleichem Score.
 
 ## Aussortier-Protokoll (v1.7.64, #1010)
 
-Die Ansicht **„Ausgeblendet"** ist der Rueckholweg fuer einen
+Der Reiter **„Aussortiert"** ist der Rueckholweg fuer einen
 Verklicker. Zurueckholen ging schon immer; was fehlte, war das
 **Wiederfinden**:
 
@@ -723,7 +723,7 @@ als `teilzeit`**.
 Das ist die Liste, die in den Suchkriterien unter `stellentypen` waehlbar
 ist — und die **einzige** der beiden Dimensionen, die ueber aktiv oder
 ausgeblendet entscheidet. Wer eine Form nicht gewaehlt hat, bekommt
-passende Stellen unter *Ausgeblendet* mit dem Grund
+passende Stellen unter *Aussortiert* mit dem Grund
 `unpassendes_arbeitsmodell`.
 
 `ausbildung` und `zeitarbeit` sind neu. `ausbildung` kam ueber die
