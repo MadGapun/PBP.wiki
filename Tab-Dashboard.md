@@ -7,6 +7,21 @@ was hier steht** — welche Bereiche erscheinen, in welcher Reihenfolge
 und ob offen oder eingeklappt. Voreinstellung sind **Offen** (was zu
 tun ist) und **Schnellzugriff**.
 
+## Die Suche oben (ab v1.7.155, #1177)
+
+Das Suchfeld oben findet Bewerbungen, Stellen, Dokumente, E-Mails, Termine und Skills des aktiven Profils. Ein **Klick auf einen Treffer öffnet das Objekt**:
+
+| Treffer | Was aufgeht |
+|---|---|
+| Bewerbung | die Timeline der Bewerbung |
+| Stelle | die Details der Stelle (auch eine aussortierte) |
+| Dokument | die Dokumente-Seite; das Dokument ist aufgeklappt, sein Name steht im Suchfeld der Seite (das × daneben zeigt wieder alle Dokumente) |
+| E-Mail | das Fenster der Mail auf der Dokumente-Seite (Absender, Text, „Bewerbung zuordnen“) — auch wenn sie noch zu keiner Bewerbung gehört |
+| Termin | gehört er zu einer Bewerbung: deren Timeline; sonst der Kalender mit dem geöffneten Termin |
+| Skill | das Profil, die Skills-Liste auf den Namen gefiltert (ab sieben Skills) |
+
+Das gilt auch, wenn du schon auf der Zielseite bist. Bis v1.7.154 passierte beim Klick nichts.
+
 ## Nur das aktive Profil (v1.7.140, #1106)
 
 Heatmap, Rückschau, Suche, Datenauskunft, Stil-Auswertung,

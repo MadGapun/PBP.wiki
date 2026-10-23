@@ -210,4 +210,5 @@ Positionen aus der Bewertung aus Bewerbersicht; Details, Belege und Akzeptanzkri
 | H31 | Der Weg zurueck ins Dashboard | #1087 | ✅ |
 | H32 | Sackgassen auf der Claude-Seite | #1087 | ✅ |
 | H33 | Echte Umlaute in den Texten fuer Claude | #1089 | ✅ |
-| H34 | CLAUDE.md verschlanken, ohne Wissen zu verlieren | — | ⬜ |
+| H34 | CLAUDE.md verschlanken, ohne Wissen zu verlieren | — | ✅ |
+| H40 | Rückführung aus Claude: Ergebnisse der Prompts kommen in PBP an (A1-A4, A12 in 1.8.0) | #1200 | ⬜ |

@@ -740,7 +740,9 @@ fragen.
   Stelle, wenn er dokumentiert ist.
 - **„Läuft über &lt;Vermittler&gt;“:** Eine laufende Bewerbung über einen
   Vermittler nennt diese Firma als Endkunden. Prüfen, ob es dieselbe
-  Stelle ist.
+  Stelle ist. Steht die Firma nur in den Notizen der Bewerbung, sagt
+  der Hinweis ausdrücklich, dass es eine Vermutung ist: „ob es der
+  Endkunde ist, bleibt offen“ (seit v1.7.158, #1198).
 
 **PBP ändert dabei nichts.** Die Stelle bleibt in der Liste, nichts wird
 aussortiert.

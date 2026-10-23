@@ -97,3 +97,9 @@ Positionen aus der Bewertung aus Bewerbersicht; Details, Belege und Akzeptanzkri
 | G73 | Echte Umlaute auch in den Server-Texten | #1088 | ✅ |
 | G74 | Eine eingetragene 0 wird still zu einem anderen Wert | #1091 | ⬜ |
 | G85 | Wege durch PBP: jeder nächste Schritt einen Klick entfernt, überall gleich angeordnet, ohne Scrollen zum Klicken | #1171 | 🟨 |
+| G86 | Speicher & Downloads: den eigenen Ordner für Lebensläufe und Anschreiben dort ändern können | #1173 | 🟨 |
+| G87 | Dashboard › Offen: nur das Überfällige rot hervorheben, der Rest normal | #1174 | 🟨 |
+| G88 | Globale Suche: ein Klick auf einen Treffer öffnet das Objekt (statt nichts zu tun) | #1177 | 🟨 |
+| G89 | Update-Hinweis für Vorabversionen: ein Weg statt „Aktuell“ und kein Knopf | #1179 | 🟨 |
+| G90 | Auto-Update auch für Vorabversionen (opt-in `auto_update_vorab`): eine installierte Vorab zieht die nächste Vorab derselben Linie; stabile Installation nie, Signatur/Selbsttest Pflicht (v1.8.0-rc.3) | #1199 | ✅ |
+| G98 | Oberfläche aus dem zweiten Anwender-Review (B1 in 1.8.0) | #1200 | ⬜ |

@@ -1276,7 +1276,7 @@ nächsten Schritt daneben: **Zur Bewerbung** öffnet sie.
 | **Schon beworben am 07.09.2026 — die Bewerbung läuft noch** (gelb) | Dieselbe Anzeige: die Adresse (URL) stimmt mit einer Bewerbung überein. | Nicht noch einmal bewerben. Bei der laufenden Bewerbung nachfassen. |
 | **Schon beworben? Bewerbung vom 07.09.2026 — läuft noch** (gelb) | Firma und Titel passen zu einer laufenden Bewerbung, die Adresse ist eine andere — oft eine Kopie der Anzeige auf einem anderen Portal. | Kurz vergleichen. Ist es dieselbe Stelle: nicht noch einmal bewerben. |
 | **Schon beworben am 12.05.2026 — Abgelehnt** (grau) | Auf diese Anzeige gab es eine Bewerbung, sie ist abgeschlossen. Im Detail steht der dokumentierte Absagegrund, wenn es einen gibt. | Eine Neuausschreibung kann eine zweite Chance sein — aber nur, wenn sich seit dem Grund etwas geändert hat. |
-| **Schon beworben? Läuft über &lt;Vermittler&gt;** (gelb) | Eine laufende Bewerbung über einen Vermittler nennt diese Firma als Endkunden. | Prüfen, ob es dieselbe Stelle ist — sonst bewirbst du dich am Vermittler vorbei ein zweites Mal beim selben Arbeitgeber. |
+| **Schon beworben? Läuft über &lt;Vermittler&gt;** (gelb) | Eine laufende Bewerbung über einen Vermittler nennt diese Firma als Endkunden — oder, wenn sie nur in den Notizen vorkommt, steht dabei „ob es der Endkunde ist, bleibt offen“. | Prüfen, ob es dieselbe Stelle ist — sonst bewirbst du dich am Vermittler vorbei ein zweites Mal beim selben Arbeitgeber. |
 
 **Woran PBP das erkennt:** zuerst an der Anzeigen-Adresse — gleiche Adresse
 heißt dieselbe Anzeige, auch wenn Titel und Firmenschreibweise abweichen.
@@ -1285,7 +1285,11 @@ Akzente im Firmennamen nicht („Société Beispiel“ und „Societe Beispiel
 Deutschland GmbH“ sind dieselbe Firma). Eine Suchergebnisseite gilt nie
 als Beleg, weil dort viele verschiedene Stellen dieselbe Adresse haben.
 Beim Vermittler zählt das Feld **Endkunde** der Bewerbung — trage ihn dort
-ein, wenn du dich über einen Vermittler beworben hast.
+ein, wenn du dich über einen Vermittler beworben hast. Steht dort eine
+Firma, gilt nur sie (seit v1.7.158, #1198): eine andere Firma im Notiztext
+löst keine Warnung mehr aus. Ohne Eintrag sucht PBP in Firmenangabe und
+Notizen und nennt einen Treffer dort eine Vermutung. Trägst du den
+Endkunden nach, folgt die Warnung sofort.
 
 **Was PBP nicht tut:** Es ändert nichts. Die Stelle bleibt in der Liste,
 nichts wird aussortiert; der Hinweis ist eine Auskunft, keine Entscheidung.

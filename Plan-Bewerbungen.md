@@ -147,3 +147,4 @@ Positionen aus der Bewertung aus Bewerbersicht; Details, Belege und Akzeptanzkri
 | Nr | Funktion | Issue | Status |
 |---|---|---|---|
 | D49 | Nur archivierte Bewerbungen sind nicht „keine“ | #1087 | ✅ |
+| D63 | Hilfen für Stellensuchende in Deutschland (Nachweis Eigenbemühungen, Bewerbungsschluss, ...) | #1200 | ⬜ |

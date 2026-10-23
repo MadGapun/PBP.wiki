@@ -861,9 +861,17 @@ Karte *„Diese Quellen laufen nur über den Browser"* mit dem Knopf
   dort ein Hinweis statt erfundener Begriffe,
 - fuer LinkedIn `linkedin_lauf_plan()`, fuer StepStone und Google Jobs
   `google_jobs_url()`,
-- die Pflicht, jede Anzeige im **Volltext** zu lesen, bevor sie
-  uebernommen wird,
-- die Rueckmeldung je Quelle: Rohtreffer, uebernommen, verworfen mit Grund.
+- die Pflicht, jede Anzeige im **Volltext** zu lesen, bevor Claude sein
+  Urteil schreibt,
+- die Regel **„Im Zweifel eintragen“** (v1.7.157, #1187): Claude legt jede
+  Stelle an, die fachlich passt, moeglich ist oder nahezu interessant sein
+  koennte. Eine Stelle zu viel in PBP ist besser als eine zu wenig, und ob
+  sie taugt, entscheidest du in PBP, nicht Claude im Chat. Urteil und
+  Zweifelsgrund stehen danach an der Stelle, dazu ob die Anzeige noch
+  offen ist; ist eine Stelle schon aussortiert und passt fachlich, holt
+  Claude sie zurueck. Aussortiert wird nur Offensichtliches, mit Grund,
+- die Rueckmeldung je Quelle: Rohtreffer, in PBP angelegt, schon bekannt,
+  aussortiert mit Grund. Der Bericht im Chat ersetzt die Eintraege nicht.
 
 Als defekt gefuehrte Quellen, die im Browser liefern (Heise Jobs,
 meinestadt.de, Workday-DAX-Cluster), stehen als optionale Ergaenzung
@@ -907,6 +915,11 @@ Stelle, und der Lauf hinterließ nirgends eine Spur. Jetzt gilt:
   schaltet keine Quelle ab, und ein fehlender Login ist ein eigener Befund.
 - **Danach wartet die Ernte im Dashboard** unter *Stellen zu prüfen*
   (siehe [Tab-Dashboard](Tab-Dashboard)).
+Die Vorschau der LinkedIn-Uebernahme (`linkedin_treffer_uebernehmen`, Vorgabe
+`dry_run=True`) stellt dieselben Fragen wie die echte Anlage — Blacklist,
+Dubletten im Bestand, laufende Bewerbungen, schon Aussortiertes — und
+schreibt nichts: kein Speichern, kein Kontakt, kein Blacklist-Protokoll. Zwei
+aehnliche, nicht gleiche Stellen im selben Aufruf erkennt erst der echte Lauf.
 
 ## Mit Claude
 
