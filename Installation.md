@@ -269,6 +269,13 @@ und der Deinstaller entfernt den PBP-Eintrag aus **beiden** Konfigurationsdateie
 Store-App (`%LOCALAPPDATA%\Packages\Claude_…\LocalCache\Roaming\Claude`). Bis 1.7.152 blieb der Eintrag dort stehen, und Claude meldete danach bei
 jedem Start einen Server, dessen Programm es nicht mehr gab; er lässt sich von Hand aus der Datei streichen.
 
+**Ab 1.8.0 (#1245):** Die aktuelle Store-Fassung von Claude (Paketversion 2.42304) liest ihre Konfiguration an einem **dritten** Ort:
+`%LOCALAPPDATA%\Claude-Data\claude_<Kennung>\claude_desktop_config.json`. Ältere Installer schrieben PBP nur in die beiden anderen Dateien
+und meldeten „fertig“, obwohl Claude PBP danach nicht zeigte. Jetzt findet der Installer auch diesen Ort, trägt PBP dort ein, liest jede
+geschriebene Datei zurück und meldet erst danach „geschrieben und geprüft“; der Deinstaller räumt dort ebenfalls auf. Zeigt Claude PBP bisher
+nicht: den Installer von 1.8.0 einmal ausführen und Claude danach **komplett beenden** (Rechtsklick auf das Symbol in der Taskleiste › Beenden)
+und neu starten.
+
 ## Claude Desktop konfigurieren
 
 Die Installer (`INSTALLIEREN.bat` bzw. `install.sh`) konfigurieren Claude Desktop **automatisch**. Dieser Abschnitt ist nur fuer manuelle Konfiguration relevant.
@@ -278,6 +285,7 @@ Die Installer (`INSTALLIEREN.bat` bzw. `install.sh`) konfigurieren Claude Deskto
 | Plattform | Config-Datei |
 |-----------|-------------|
 | Windows | `%APPDATA%\Claude\claude_desktop_config.json` |
+| Windows, Store-Fassung (ab Paketversion 2.42304) | `%LOCALAPPDATA%\Claude-Data\claude_<Kennung>\claude_desktop_config.json` |
 | macOS | `~/Library/Application Support/Claude/claude_desktop_config.json` |
 | Linux | `~/.config/Claude/claude_desktop_config.json` |
 

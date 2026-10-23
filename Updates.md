@@ -76,6 +76,8 @@ legt PBP wie immer eine Sicherung an.
   läuft wieder mit Version Y“). Dieselbe Version wird nicht noch einmal automatisch installiert.
 - **Das Update bricht ab:** Die bisherige Version läuft unverändert weiter. Der Hinweis bietet „Erneut versuchen“ und die Anleitung für die
   Installation von Hand.
+- **Ein Knopf der Update-Seite wird abgelehnt:** Der Hinweis nennt den Grund im Wortlaut, etwa „Ein Update läuft gerade.“ oder warum eine
+  Vorabversion nicht installiert wird (#1243; bis rc.4 stand dort nur „HTTP 400“).
 - **Du willst zurück:** Unter *Frühere Versionen* steht, welche Versionen noch da sind. Der Knopf **Beim nächsten Start nutzen** wählt eine davon; PBP bleibt dann
   bewusst dort und installiert nicht von selbst wieder die neuere. Der Knopf bietet jede installierte Fassung an, auch eine **neuere** als die vorgemerkte
   (wer zurückgegangen ist und doch wieder nach vorn will): im Verlauf steht dann „Umgeschaltet“ statt „Zurückgeschaltet“, die Rückfrage sagt die Richtung

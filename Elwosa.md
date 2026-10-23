@@ -185,4 +185,9 @@ Einstellungen › Erweitert › Updates ([Updates](Updates)).
 
 Läuft die lokale KI, steht unter dem Elwosa-Strom in der Seitenleiste ein Feld „Frag zur Bedienung …“. Es ist die **Hilfe**, nicht Elwosa: dieselbe Eingabe wie unter Hilfe & Support › Frag mich ([Dashboard](Dashboard)). Sie sucht die Antwort in der eingebauten Hilfe, den häufigen Fragen, dem Wiki und dem Prompt-Katalog und zeigt Karten mit Quelle, Sprung, Wiki-Link und Prompt zum Kopieren, kompakt (erst der beste Treffer, die weiteren auf Klick).
 
+Elwosas Nachrichten und die Antworten der Hilfe stehen in **einem** Bereich zum Scrollen, nach der Zeit geordnet, das Neueste unten (#1254); das Feld
+bleibt fest darunter. Vor jeder Reihe von Antworten steht die Zeile „Fragen zur Bedienung“, und nach einer Frage springt der Bereich an den Anfang der
+Antwort. Hast du nach oben gescrollt und es kommen Nachrichten dazu, zeigt eine Marke unten „N neu“; ein Klick darauf führt ans Ende (#1256). Stehst du
+am Ende, bleibt die letzte Nachricht sichtbar, auch wenn der Bereich niedriger wird.
+
 Elwosa selbst antwortet dort nicht, spricht dort nicht und bekommt die Frage nicht zu sehen; Sprach-DNA, Tonfall, Pause und Cooldown bleiben unberührt. Ein freies Chatfenster gibt es weiterhin nicht: ein 7B/8B-Modell antwortet plausibel auch dort, wo es falsch liegt (Entscheidung aus #771 und #774). Fragen werden nicht gespeichert, auch nicht als Elwosa-Nachricht. Eine Kurzantwort der lokalen KI über den Karten ist eine Beta und steht unter Einstellungen › Lokale KI, standardmäßig aus ([Tab-Einstellungen](Tab-Einstellungen)).

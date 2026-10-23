@@ -498,6 +498,15 @@ nicht im Suchpfad, weil Store-Apps anders gestartet werden.
 **Loesung:** ab v1.7.37 fragt der Installer das Windows-Paketsystem statt
 Verzeichnisse abzusuchen und findet die Store-Version damit zuverlaessig.
 
+### PBP seit dem 19.10.2026 neu installiert: muss ich wegen JobSpy etwas tun? (#1252)
+
+Die Bibliothek `python-jobspy`, über die PBP einige Jobbörsen abfragt, erschien am 19.10.2026 als Fassung 1.4.0 in umgebauter Form. PBP kennt sie
+noch nicht: Die Prüfungen gegen die Bibliothek schlugen mit ihr fehl, und wie sie sich in der Suche verhält, ist nicht geprüft. Bis 1.7.158 holte jede
+frische Installation diese Fassung. Ab 1.8.0 bleibt PBP bei 1.2 oder 1.3, und ein Installer-Lauf setzt eine schon geholte 1.4.0 auf 1.3 zurück.
+
+Hast du seit dem 19.10. installiert, führe den Installer von 1.8.0 einmal aus. Von Hand geht es auch, in der Eingabeaufforderung:
+`"%LOCALAPPDATA%\BewerbungsAssistent\app\python\python.exe" -m pip install "python-jobspy<1.4"` (macOS und Linux: `~/.bewerbungs-assistent/venv/bin/python -m pip install "python-jobspy<1.4"`).
+
 ### Claude zeigt keine PBP-Tools
 
 **Symptom:** Claude Desktop ist geoeffnet, aber die PBP-Tools (wie `profil_status`, `stellen_suchen` etc.) erscheinen nicht.
@@ -509,6 +518,7 @@ Verzeichnisse abzusuchen und findet die Store-Version damit zuverlaessig.
    | Plattform | Config-Pfad |
    |-----------|-------------|
    | Windows | `%APPDATA%\Claude\claude_desktop_config.json` |
+   | Windows, Store-Fassung (ab Paketversion 2.42304) | `%LOCALAPPDATA%\Claude-Data\claude_<Kennung>\claude_desktop_config.json` |
    | macOS | `~/Library/Application Support/Claude/claude_desktop_config.json` |
    | Linux | `~/.config/Claude/claude_desktop_config.json` |
 
@@ -520,6 +530,12 @@ Verzeichnisse abzusuchen und findet die Store-Version damit zuverlaessig.
    MCP-Server nicht verschwinden; einen verlegten Datenordner (`BA_DATA_DIR`)
    und einen eigenen Port behält er bei. Eine bereits beschädigte
    Konfiguration stellt er allerdings nicht wieder her — dafür ist die Kopie da.
+   Seit 1.8.0 behalten **alle** Installationswege (auch das Setup mit Fenster) das, was unter `env` des Eintrags
+   `bewerbungs-assistent` steht, etwa einen verlegten Datenordner, einen Port oder den Schlüssel des API-Wegs (#1238).
+
+   Nutzt du Claude aus dem Microsoft Store und zeigt Claude PBP trotz „fertig“ nicht, liest deine Fassung wahrscheinlich
+   die Datei unter `Claude-Data` (Zeile in der Tabelle oben). Der Installer ab 1.8.0 findet sie selbst (#1245, siehe
+   [Installation](Installation#claude-desktop-aus-dem-microsoft-store-v1737)).
 
    Die Datei muss einen Eintrag wie diesen haben:
    ```json

@@ -209,9 +209,14 @@ unterscheidbar von manuellen Entscheidungen.
 
 ### Few-Shot-Lernschleife aus deinen Bewertungen
 
-Jedes Mal wenn du eine Stelle manuell aussortierst (`stelle_bewerten('passt_nicht', grund=...)`),
+Jedes Mal wenn du eine Stelle manuell aussortierst (`stelle_einordnen('passt_nicht', grund=...)`),
 wird das ein Trainings-Beispiel. Beim naechsten LLM-Bewertungslauf
 sieht das Modell die letzten 5 Beispiele direkt im Prompt:
+
+> **Ab 1.8.0 (#1239):** Als Beispiel und im Block „GELERNT“ zählt **nur, was du selbst aussortiert hast**, mit einem Grund, der ein Urteil
+> über die Stelle ist. Urteile der Automatik und Systemgründe wie „Bewerbung erstellt“ zählen nicht mehr; vorher konnten alle fünf Beispiele
+> von der Automatik stammen, die KI lernte dann aus sich selbst. Ältere Aussortierungen ohne gespeicherte Herkunft (vor 1.7.64) zählen nicht
+> mit. Die Statistik bleibt, wie sie war.
 
 ```
 BEISPIELE — diese Stellen hat der Bewerber zuletzt selbst abgelehnt:
