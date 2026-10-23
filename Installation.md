@@ -259,8 +259,11 @@ Die Installer (`INSTALLIEREN.bat` bzw. `install.sh`) konfigurieren Claude Deskto
 | Plattform | Config-Datei |
 |-----------|-------------|
 | Windows | `%APPDATA%\Claude\claude_desktop_config.json` |
+| Windows, Claude aus dem Microsoft Store (ab Version 2.4) | `%LOCALAPPDATA%\Claude-Data\claude_<Kennung>\claude_desktop_config.json` |
 | macOS | `~/Library/Application Support/Claude/claude_desktop_config.json` |
 | Linux | `~/.config/Claude/claude_desktop_config.json` |
+
+Seit v1.7.159 (#1245) kennt der Installer auch den Ordner `Claude-Data` der neueren Store-Fassung, schreibt den Eintrag in jede gefundene Datei und liest ihn danach zurück. Claude öffnet die Datei selbst: Einstellungen › Entwickler › „Konfiguration bearbeiten“.
 
 ### JSON-Konfiguration
 
@@ -341,7 +344,7 @@ Seit v1.7.145 (#1136) bleibt dieser Eintrag beim Update erhalten: Der
 Installer aktualisiert nur den Programmpfad (`PYTHONPATH`) und lässt deinen
 Datenordner, einen eigenen Port und alle anderen Einstellungen des Eintrags
 stehen. Bis v1.7.144 baute er den Eintrag bei jedem Lauf neu, und wer seine
-Daten verlegt hatte, startete danach mit leerem Profil.
+Daten verlegt hatte, startete danach mit leerem Profil. Seit v1.7.159 (#1238) gilt das für alle Installer, auch für das Setup mit Fenster: was du unter `env` des Eintrags selbst ergänzt hast (ein Port, ein Schlüssel), bleibt beim Überinstallieren stehen.
 
 ### Das Dashboard unter einem anderen Namen erreichen (v1.7.145, #1135)
 
