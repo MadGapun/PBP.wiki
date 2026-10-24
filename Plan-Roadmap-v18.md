@@ -5,7 +5,7 @@
 > J1 auf das Externe-Prozesse-Modell praezisiert, Beta-Fahrplan beta.0–beta.3,
 > Komponenten-Framework (I10/E19) als beta.0-Schnitt verlinkt. Davor: 2026-06-13 (J8 aufgenommen).
 >
-> **Neuzuschnitt vom 02.10.2026:** Version 1.8 ist jetzt das **Auto-Update-Release** (#1093), die ELWOSA-Linie heißt **Version 2.0**. Dieser Plan beschreibt die Plugin-Plattform und die Integrationen, die in den 1.8.0-Betas geliefert wurden (J1, J2, J4.1, J5, I10, E19, Quellen-Welle) — das bleibt 1.8, ebenso J13 (#947). Die noch offenen Punkte dieses Plans (J3, J4.2/J4.3, J6, J7, J8, J9) liegen jetzt in **v2.0**. Gültige Zuordnung: Abschnitt „Neuzuschnitt 1.8 / 2.0“ im [Master-Plan](Master-Plan).
+> **Neuzuschnitt vom 02.10.2026:** Version 1.8 ist jetzt das **Auto-Update-Release** (#1093), die ELWOSA-Linie heißt **Version 2.0**. Dieser Plan beschreibt die Plugin-Plattform und die Integrationen, die in den 1.8.0-Betas geliefert wurden (J1, J2, J4.1, J5, I10, E19, Quellen-Welle) — das bleibt 1.8, ebenso J13 (#1275). Die noch offenen Punkte dieses Plans (J3, J4.2/J4.3, J6, J7, J8, J9) liegen jetzt in **v2.0**. Gültige Zuordnung: Abschnitt „Neuzuschnitt 1.8 / 2.0“ im [Master-Plan](Master-Plan).
 >
 > **Explizit User-Vorgabe (in CLAUDE.md):** Diese Features sollen als **Plug-Ins** kommen, nicht als Kern-Code. Erst muss die Plugin-Plattform stehen (J1), dann werden die einzelnen Integrationen drauf gebaut.
 

@@ -10,7 +10,7 @@
 | `update_zurueckschalten(version)` | schaltet auf eine noch vorhandene frühere Version zurück |
 | `speicher_anzeigen` | wohin PBP schreibt und lädt, wie viel dort liegt (#1131) |
 | `speicher_bereinigen(aktion, auswahl, bestaetigung)` | räumt in zwei Schritten auf: erst Vorschau, dann mit Bestätigung |
-| `mail_quelle_anzeigen` | Zustand des Ordner-Scans und die Liste der freigegebenen Ordner (#947) |
+| `mail_quelle_anzeigen` | Zustand des Ordner-Scans und die Liste der freigegebenen Ordner (#1275) |
 | `mail_quelle_einstellen(aktion, …)` | ein-/ausschalten, Ordner freigeben oder zurücknehmen — Einschalten und Posteingang nur mit Bestätigung |
 | `firmen_stamm_anzeigen(firma)` | Firmen-Einträge: Schreibweisen, Mutter- und Tochterfirmen, Kontakte (#1080) |
 | `firmen_vorschlaege_anzeigen` | welche Namen im Bestand vermutlich dieselbe Firma sind — ändert nichts |

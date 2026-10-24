@@ -196,7 +196,7 @@ Er blendet nur Stellen aus, deren Rahmenbedingungen BELEGT nicht passen —
 zu weit entfernt, unter dem Gehaltsminimum, unerwuenschte Vertragsform.
 Ungeprueftes bleibt stehen. Er nennt die Zahl der ausgeblendeten Stellen
 und ist mit einem Klick an oder aus. **Seit v1.7.150 ist er beim Öffnen aus**
-(vorher an; #1158) — wer ihn will, schaltet ihn ein, und die Einstellung
+(vorher an; #1274) — wer ihn will, schaltet ihn ein, und die Einstellung
 bleibt erhalten.
 
 ## Entfernung und Remote einstellen (v1.7.48, #1000)
@@ -298,7 +298,7 @@ Zwei Dinge sind daraus geworden:
 * **Ueber der Liste steht, wie viele Eintraege verborgen sind**, welche
   Filter das bewirken und wie viele Stellen jeder allein verbirgt
   („Punkte ab 15 (2) · beworbene ausgeblendet (1)“) und ein Knopf
-  **„Filter zurücksetzen"** daneben (seit v1.7.150, #1158).
+  **„Filter zurücksetzen"** daneben (seit v1.7.150, #1274).
 * **Die Kennzahl-Karte benennt, was sie zeigt.** Steht dort die Zahl der
   angezeigten Stellen, heisst die Ueberschrift „Angezeigte Stellen" —
   nicht mehr „Aktive Stellen".
@@ -318,7 +318,7 @@ unter der Anzeige-Schwelle, meldet das Werkzeug das samt Zahl — statt
 "Keine Stellen gefunden. Starte eine Jobsuche", was die falsche Ursache
 und den falschen naechsten Schritt nannte.
 
-## Alle offenen Stellen sehen (v1.7.150, #1158)
+## Alle offenen Stellen sehen (v1.7.150, #1274)
 
 Am 02.10.2026 zeigte der Tab zwei von vier aktiven Stellen, obwohl kein
 Filter eingeschaltet war. Die beiden fehlenden hatten einen **negativen
@@ -350,7 +350,7 @@ Seit v1.7.150 gilt:
 - **Die Top-Stellen auf dem Dashboard** behalten Rahmen- und Schwellenfilter;
   sie sind eine Auswahl der besten Treffer und nicht die Stellenliste.
 
-### Eine Voreinstellung für das Öffnen (ab 1.8.0, #1158 Punkt 5)
+### Eine Voreinstellung für das Öffnen (ab 1.8.0, #1274 Punkt 5)
 
 Wer immer mit denselben Filtern beginnen will (zum Beispiel „Beworbene ausblenden“ an,
 alles andere aus), stellt sie ein und klickt im Filterfeld auf **Als Voreinstellung

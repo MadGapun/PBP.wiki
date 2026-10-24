@@ -2,7 +2,7 @@
 
 Viele Stellen erreichen dich nicht über die Suche, sondern per **Mail**: der StepStone-Jobagent, die Job-Benachrichtigungen von LinkedIn und XING,
 Empfehlungen von JobLeads, Alerts der Arbeitsagentur. PBP kann solche Mails verarbeiten (Stellen erkennen, Bewerbungen zuordnen, Termine
-übernehmen). Dieses Kapitel erklärt, **wie du das einrichtest, ohne dass PBP mehr von deiner Post sieht, als du willst** (#947, ab 1.8.0).
+übernehmen). Dieses Kapitel erklärt, **wie du das einrichtest, ohne dass PBP mehr von deiner Post sieht, als du willst** (#1275, ab 1.8.0).
 
 > **Kurz:** Lege einen eigenen Ordner nur für Jobmails an, lass dein Mail-Programm sie dorthin sortieren, und gib **nur diesen Ordner** in PBP frei.
 > Ohne deine Freigabe liest PBP nie einen Ordner.

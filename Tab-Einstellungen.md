@@ -32,7 +32,7 @@ stehen nicht hier, sondern unter [Suche & Bewertung](Tab-Profil#suche--bewertung
   mit Rückfall auf die vorige Version, wenn eine neue nicht startet. Ohne deine Wahl installiert PBP nichts. → [Updates](Updates)
 - **Speicher & Downloads** (Erweitert › Speicher & Downloads, #1131): wohin PBP schreibt und lädt, wie viel dort liegt, und Aufräumen in zwei
   Schritten, nie ohne dein Ja. → [Speicher & Downloads](Speicher-und-Downloads)
-- **Mail-Ordner (Add-on)** (Erweitert › Quellen im Detail, #947): ein Ordner-Scan für Jobmails, **standardmäßig aus**, nur freigegebene Ordner. →
+- **Mail-Ordner (Add-on)** (Erweitert › Quellen im Detail, #1275): ein Ordner-Scan für Jobmails, **standardmäßig aus**, nur freigegebene Ordner. →
   [Mail-Ordner](Mail-Ordner)
 
 ## Datensicherung und ein früherer Stand (v1.7.140, #1098)
