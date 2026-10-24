@@ -739,6 +739,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | G107 | **Wege durch PBP, Rest** (#1262, aus #1171, nach 1.8.0). Weg-Leiste und Ein-Klick-Wege für Dokument, Termin, Aufgabe und Mail; Rückweg über mehrere Schritte. | #1262 | — | ⬜ |
 | G108 | **Stelle ohne Quelle über Claude ablehnen** (#1263, Erweiterung aus #1184 vom 15.10.2026, nach 1.8.0). Ohne URL, Kontakt oder Dokument legt Claude keine Stelle an; im Dashboard bleibt es möglich. | #1263 | — | ⬜ |
 | G109 | **Skill-Stand überall** (#1264, Rest aus #1190, nach 1.8.0). Lebenslauf-Bewertung, angepasster Lebenslauf, Begriffs-Vorschläge und `skill_zeitraeume_anzeigen` nehmen den heutigen Stand statt der Spitze. | #1264 | — | ⬜ |
+| G110 | **Verdacht: Erstauswahl der Quellen erscheint nach „Passt so“ kurz wieder** (#1280, 24.10.2026, nicht belegt). Erst messen (Antwort verzögern, Neuladen ins Fenster legen); nur bei Befund beheben. | #1280 | — | ⬜ |
 
 ## Teil H — MCP-Layer & Diagnose
 
