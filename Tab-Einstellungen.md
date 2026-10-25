@@ -627,7 +627,7 @@ Findet PBP kein Terminal zum Oeffnen, zeigt es den fertigen Befehl zum
 Kopieren statt einer Absage. Alternativ liegt im PBP-Ordner
 `DEINSTALLIEREN.bat` bzw. `DEINSTALLIEREN.command` zum Doppelklicken.
 
-Siehe [Installation](Installation#deinstallation).
+Siehe [Installation](Installation#pbp-wieder-entfernen).
 
 ## Woher PBP von neuen Versionen erfaehrt (v1.7.122, #1069)
 
