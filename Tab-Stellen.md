@@ -1,6 +1,6 @@
 # Stellen
 
-![Stellen](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/03_stellen.png?v=175)
+![Stellen](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/03_stellen.png?v=181)
 
 Der Stellen-Tab ist deine zentrale Uebersicht fuer alle gesammelten
 Stellenangebote — importiert, bewertet und organisiert.

@@ -38,7 +38,7 @@ Der Einstieg auf dem Dashboard hat **einen** Weg: 1. Lebenslauf hochladen, 2. �
 
 ## Schritt 1: Profil erstellen
 
-![So sieht PBP aus, wenn du noch kein Profil hast](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/00_willkommen.png?v=175)
+![So sieht PBP aus, wenn du noch kein Profil hast](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/00_willkommen.png?v=181)
 
 > **✍️ Wichtigster Tipp gleich vorab:** Wenn du bereits einen
 > Lebenslauf, Anschreiben oder Zeugnisse hast — lade sie zuerst hoch.
@@ -83,7 +83,7 @@ wird:
 
 ### Nach Variante A oder B: Dashboard zeigt offene Punkte
 
-![Dashboard zeigt, welche Profil-Bereiche noch unvollstaendig sind](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/00b_profil_unvollstaendig.png?v=175)
+![Dashboard zeigt, welche Profil-Bereiche noch unvollstaendig sind](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/00b_profil_unvollstaendig.png?v=181)
 
 ---
 
@@ -145,7 +145,7 @@ Beide Dokumente bekommst du als DOCX, damit du den Feinschliff selbst machen kan
 
 ## Schritt 5: Nachverfolgen
 
-![So sieht dein Dashboard aus wenn alles laeuft — Bewerbungen, Termine, Follow-ups](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/00c_dashboard_vollstaendig.png?v=175)
+![So sieht dein Dashboard aus wenn alles laeuft — Bewerbungen, Termine, Follow-ups](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/00c_dashboard_vollstaendig.png?v=181)
 
 Bewerbung abgeschickt? Damit sie nicht in Vergessenheit geraet:
 

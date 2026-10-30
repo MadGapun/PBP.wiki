@@ -2,7 +2,7 @@
 
 **PBP ist ein Bewerbungs-Helfer für den deutschsprachigen Raum.** Er verwaltet deine Bewerbungen, durchsucht Jobbörsen, bewertet Stellen gegen deine Suchbegriffe und bereitet mit Claude Lebenslauf, Anschreiben und Gespräche vor — kostenlos und quelloffen. Gespeichert wird lokal auf deinem Rechner; was du mit Claude bearbeitest, geht an Anthropic ([was genau wohin geht](FAQ#wo-werden-meine-daten-gespeichert)).
 
-![PBP Dashboard](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/00c_dashboard_vollstaendig.png?v=175)
+![PBP Dashboard](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/00c_dashboard_vollstaendig.png?v=181)
 
 ---
 

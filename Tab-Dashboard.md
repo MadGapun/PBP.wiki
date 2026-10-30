@@ -1,6 +1,6 @@
 # Dashboard
 
-![Dashboard](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/01_dashboard.png?v=175)
+![Dashboard](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/01_dashboard.png?v=181)
 
 Erste Anlaufstelle nach dem Start. **Seit v1.7.35 bestimmst du selbst,
 was hier steht** — welche Bereiche erscheinen, in welcher Reihenfolge

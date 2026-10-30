@@ -1,6 +1,6 @@
 # Einstellungen
 
-![Einstellungen](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/08_einstellungen.png?v=175)
+![Einstellungen](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/08_einstellungen.png?v=181)
 
 Zentrale Konfiguration, seit v1.7.136 in zwei Gruppen (#1087 G70):
 
@@ -476,7 +476,7 @@ erlaubt — du kannst z.B. "Modern Blau" waehlen und dann nur den
 
 ## 7. Datenschutz
 
-![Datenschutz](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/08b_datenschutz.png?v=175)
+![Datenschutz](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/08b_datenschutz.png?v=181)
 
 Volle Transparenz ueber den Umgang mit deinen Daten:
 

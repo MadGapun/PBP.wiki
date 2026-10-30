@@ -1,6 +1,6 @@
 # Profil
 
-![Profil](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/02_profil.png?v=175)
+![Profil](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/02_profil.png?v=181)
 
 Dein Profil ist das Herzstuck von PBP. Alle Scoring-Berechnungen,
 Fit-Analysen und Empfehlungen basieren auf den Daten, die du hier

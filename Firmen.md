@@ -1,6 +1,6 @@
 # Firmen — alles zu einer Firma an einem Ort
 
-![Firmen-Ansicht](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/04d_firmen.png?v=180)
+![Firmen-Ansicht](https://raw.githubusercontent.com/MadGapun/PBP/main/docs/screenshots/04d_firmen.png?v=181)
 
 Eine Firma kommt in PBP an vielen Stellen vor: als Ziel einer Bewerbung, als **Vermittler** oder als **Endkunde hinter einem Vermittler**, als früherer
 Arbeitgeber in deinem Lebenslauf, als Kunde eines Projekts, bei den Kontakten, in Anfragen und Korrespondenz, auf der Blacklist — und in Stellen,
