@@ -74,14 +74,17 @@ legt PBP wie immer eine Sicherung an.
 
 - **Die neue Version startet nicht:** PBP schaltet **von selbst auf die vorige zurück** und sagt es („Version X ließ sich nicht starten – PBP
   läuft wieder mit Version Y“). Dieselbe Version wird nicht noch einmal automatisch installiert.
+- **PBP lief plötzlich auf einer älteren Version, obwohl du nichts getan hast:** Bis 1.8.0 konnte ein altes, hängendes PBP den Anschluss
+  8200 festhalten; zwei Starts daran zählte PBP als Fehlstart und schaltete zurück. Ab 1.8.1 passiert das nicht mehr. Die gewünschte Version wählst du
+  unter *Frühere Versionen* mit **Beim nächsten Start nutzen** oder installierst sie wie unten von Hand.
 - **Das Update bricht ab:** Die bisherige Version läuft unverändert weiter. Der Hinweis bietet „Erneut versuchen“ und die Anleitung für die
   Installation von Hand.
 - **„Die neue Version hat ihren Funktionstest nicht bestanden“:** Bevor PBP umschaltet, startet es die neue Version einmal zur Probe. Kommt
   diese Probe nicht rechtzeitig zurück, installiert PBP nichts, deine bisherige Version läuft weiter, und dieselbe Version wird nicht noch
   einmal von selbst versucht. **Weg:** die Version von Hand installieren. Auf der Update-Seite „Veröffentlichung ansehen“, dort das ZIP
   laden, entpacken und `INSTALLIEREN.bat` doppelklicken (einfach drüberinstallieren, deine Daten bleiben erhalten, vorher entsteht ein
-  Backup). Danach PBP und Claude Desktop einmal komplett beenden und neu starten. Gesehen beim Wechsel von 1.8.0-rc.4 auf 1.8.0 (#1281);
-  die Ursache wird gesucht.
+  Backup). Danach PBP und Claude Desktop einmal komplett beenden und neu starten. Seit 1.8.1 beendet sich die Probe von selbst, und die
+  Meldung nennt diesen Weg; scheitert sie trotzdem, schreibt PBP ins Protokoll, was die Probe bis dahin ausgab.
 - **Ein Knopf der Update-Seite wird abgelehnt:** Der Hinweis nennt den Grund im Wortlaut, etwa „Ein Update läuft gerade.“ oder warum eine
   Vorabversion nicht installiert wird (#1243; bis rc.4 stand dort nur „HTTP 400“).
 - **Du willst zurück:** Unter *Frühere Versionen* steht, welche Versionen noch da sind. Der Knopf **Beim nächsten Start nutzen** wählt eine davon; PBP bleibt dann

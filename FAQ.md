@@ -567,7 +567,7 @@ Hast du seit dem 19.10. installiert, führe den Installer (ab 1.7.159) einmal au
 
 **Loesung:**
 
-1. **Port 8200 bereits belegt?** Ein anderer Prozess oder eine alte PBP-Instanz koennte den Port blockieren. Seit v1.7.149 unterscheidet PBP beides: haelt ein *anderes Programm* den Port, steht im Startfenster „Port 8200 wird von einem ANDEREN Programm benutzt“ mit dem naechsten Schritt, und `pbp_diagnose` in Claude nennt es (vorher hiess es „PBP laeuft bereits“).
+1. **Port 8200 bereits belegt?** Ein anderer Prozess oder eine alte PBP-Instanz koennte den Port blockieren. Seit v1.7.149 unterscheidet PBP beides: haelt ein *anderes Programm* den Port, steht im Startfenster „Port 8200 wird von einem ANDEREN Programm benutzt“ mit dem naechsten Schritt, und `pbp_diagnose` in Claude nennt es (vorher hiess es „PBP laeuft bereits“). Seit 1.8.1 gilt zusaetzlich: Antwortet ein altes PBP am Port nicht mehr (es „haengt“), sagt PBP das ehrlich, nennt Kennung und Startzeit und beendet es selbst, wenn Claude Desktop es nicht gestartet hat. Laeuft es unter Claude Desktop, fragt PBP vorher nach (Vorgabe „Nein“); sonst steht der genaue Befehl in der Meldung. Fremde Programme beendet PBP nie.
 
    **Windows:**
    ```
