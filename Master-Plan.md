@@ -473,6 +473,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | C116 | **Anstellungsform, Umfang und Remote einer Stelle nachträglich ändern** (#1299, eigener Fund 05.11.2026). `stelle_aendern.FELDER` kennt sie nicht, weder MCP noch Dashboard; Handkorrektur muss Suchläufe überleben, Rahmen neu rechnen. Für 1.8.2. PR #1312. | #1299 | B86 | 🟨 |
 | C117 | **Eigene Filter speichern (Ansicht oder Regel)** (#1307, Meldung eines Nutzers aus 1.8.1). Bedingungen wie `stellen_bulk_bewerten`, benannt, als Ansicht oder als Regel für neue Treffer. Konzept, Abgleich mit Ausschluss-Begriffen, Blacklist und Suchprofilen offen. PR #1313. | #1307 | — | 🟨 |
 | C118 | **Sprache einer Anzeige erkennen und danach aussortieren** (#1308, Meldung eines Nutzers aus 1.8.1). Feld `sprache` (de/en/gemischt/andere/unbekannt), Filter und Regler; unbekannt bei kurzem Text. Konzept offen. PR #1313. | #1308 | — | 🟨 |
+| C119 | **Wiedergänger-Automatik lernt Ortsnamen und Eigenschaftswörter als Fachgebiet** (#1310, Meldung eines Nutzers aus 1.8.1). `_domain_tokens` behält Ortsnamen, `kaufmännischer`, `voll`; für `falsches_fachgebiet` fehlt ein Veto wie bei der Entfernung (#1020) – Stellen mit eigenen MUSS-Begriffen werden still aussortiert. Veto über das MUSS-Tor, Ortsfeld-Wörter raus, Stoppwörter ergänzen. Für 1.8.2. | #1310 | — | 🟨 |
 
 ## Teil D — Bewerbungs-Lifecycle
 
