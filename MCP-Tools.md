@@ -1,4 +1,4 @@
-# MCP-Tools — Die 281 Werkzeuge von PBP (Stand 1.8.0, verifiziert via `test_mcp_registry.py`; die 1.7-Linie hat 257)
+# MCP-Tools — Die 282 Werkzeuge von PBP (Stand 1.8.2, verifiziert via `test_mcp_registry.py`; die 1.7-Linie hat 257)
 
 ## Neu in v1.8.0
 
@@ -46,7 +46,7 @@ Erweitert wurden `firma_kontext` (liest über die Firmen-Einträge, nennt `dashb
 
 Das **Model Context Protocol (MCP)** ist ein offener Standard, der es
 KI-Assistenten wie Claude ermoeglicht, auf lokale Werkzeuge und
-Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **281
+Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **282
 Werkzeugen** auszustatten — von der Profilverwaltung ueber
 die Jobsuche bis hin zum Bewerbungs-Tracking.
 
@@ -55,7 +55,7 @@ Ergaenzt um **26 Prompts** (vorgefertigte Workflow-Starter wie
 
 ## Tool-Module
 
-PBP teilt seine Tools in 16 Domain-Module auf (Stand 1.8.0):
+PBP teilt seine Tools in 16 Domain-Module auf (Stand 1.8.2):
 
 | Modul | Tools | Schwerpunkt |
 |---|---|---|
@@ -66,7 +66,7 @@ PBP teilt seine Tools in 16 Domain-Module auf (Stand 1.8.0):
 | **komponenten** | 4 | Erweiterungen: Komponenten-Status/Install (Zustimmungs-Pflicht)/Pfad + gekoppelte Plugins |
 | **profil** | 30 | Profil-Verwaltung, Skills mit Zeitraeumen, Cluster, Projekt-Volltext, Umlaut-Reparatur |
 | **kontakte** | 21 | Recruiter, Hiring Manager, Kategorien |
-| **suche** | 18 | Suchprofile, Suchkriterien (inkl. Minus-Keywords), Ablehnungsgruende, Blacklist |
+| **suche** | 19 | Suchprofile, Suchkriterien (inkl. Minus-Keywords), Ablehnungsgruende, Blacklist, eigene Filter und Regeln |
 | **export_tools** | 10 | PDF/DOCX/ZIP/Bericht-Export, ics-Kalender |
 | **elwosa** | 8 | Live-Statusanzeige der lokalen AI |
 | **tasks** | 8 | TODOs pro Bewerbung |
@@ -76,7 +76,7 @@ PBP teilt seine Tools in 16 Domain-Module auf (Stand 1.8.0):
 | **mail_quelle** | 2 | Ordner-Scan für Mails: Zustand und Einstellungen |
 | **firmen_stamm** | 3 | Firmen-Einträge: anzeigen, Vorschläge, bearbeiten |
 
-> Summe: **281** Werkzeuge in 16 Modulen (zur Laufzeit gezählt, `python scripts/werkzeug_inventar.py`; verifiziert via
+> Summe: **282** Werkzeuge in 16 Modulen (zur Laufzeit gezählt, `python scripts/werkzeug_inventar.py`; verifiziert via
 > `test_mcp_registry.py`; auf der 1.7-Linie 257). Die drei alten Namen `stelle_bewerten`, `stelle_analyse_speichern` und
 > `jobtitel_vorschlagen` sind seit 1.8.0 entfallen (#1148). Die Diagnose-/System-Tools (`pbp_capabilities`,
 > `pbp_diagnose`, `pbp_mcp_diagnose`, `pbp_grenze_melden`) sind im
@@ -134,6 +134,9 @@ Zwei idempotente Reparatur-Tools. Beide laufen per Default als **Vorschau**
 ### Stellen
 
 - `stellen_anzeigen`, `stelle_bearbeiten`, `stelle_manuell_anlegen`
+  - **1.8.2:** `stelle_bearbeiten(anstellungsart=, umfang=, remote=)` korrigiert Anstellungsform, Umfang und Remote; eine solche
+    Handkorrektur überschreibt kein Suchlauf. `stellen_anzeigen(sprache=[...], ansicht='Name')` filtert nach der Sprache der
+    Anzeige (`de`, `en`, `gemischt`, `andere`, `unbekannt`) und nach einer gespeicherten Ansicht.
   - **beta.71 (#645):** `stelle_bearbeiten` akzeptiert jetzt `url=...` —
     setzt `is_search_url` automatisch via `is_search_result_url()`.
   - **v1.7.126 (#1077):** `stelle_bearbeiten(entfernung_km=...)` setzt die
@@ -159,6 +162,11 @@ Zwei idempotente Reparatur-Tools. Beide laufen per Default als **Vorschau**
 - `stellen_entfernen_nach_quelle` — **v1.7.126 (#1075):** Stellen einer
   abgewaehlten Quelle endgueltig loeschen, Vorschau als Vorgabe.
 - `stelle_bewerten` (Score), `stellen_bulk_bewerten`
+  - **1.8.2:** dieselbe Filterprüfung wie gespeicherte Ansichten und Regeln; neu `beschreibung_enthaelt` und `sprache`.
+- `stellen_filter_verwalten` (`aktion`, `name`, `art`, …) — **1.8.2:** eigene Filter als **Ansicht** (nur filtern) oder **Regel** (neue
+  Treffer nach jeder Suche und Browser-Übernahme aussortieren, Grund aus der Liste). Aktionen `anzeigen`, `anlegen`, `testen`,
+  `anwenden` (Bestand, erst Vorschau, dann `dry_run=False`), `aktivieren`, `deaktivieren`, `loeschen`. Zurückgeholte Stellen,
+  gelesene Urteile und Bewerbungen bleiben stehen. Siehe [Stellen](Tab-Stellen).
   - **beta.74 (#646):** `stellen_bulk_bewerten` hat ein 90s-Wall-Clock-
     Budget mit `status='timeout'` statt stillem Haengen.
 - `stellen_auto_aussortieren` (Profil-Match)
@@ -258,6 +266,7 @@ REST-Pendant: `GET/POST /api/applications/{id}/tasks`,
 
 - `kontakt_anlegen`, `kontakt_bearbeiten`, `kontakt_loeschen`
 - `kontakte_auflisten`, `kontakt_anzeigen`
+  - **1.8.2:** `kontakte_auflisten(nur_platzhalter=True)` zeigt Kontakte ohne echten Namen (z. B. `---` aus einem Import).
 - `kontakt_verknuepfen`, `kontakt_entknuepfen`, `kontakte_zu_bewerbung`
   - Kennungen mit Vorsilbe (`APP-…`, `JOB-…`, `SKL-…`, `DOC-…`, `APT-…`, `EML-…` und die
     übrigen) nimmt seit v1.7.150 **jedes** Werkzeug an (#1148 Punkt 9); eine
@@ -803,7 +812,7 @@ Expertenmodus.
 
 ## Weitere Werkzeuge (Inventar, aus dem Programm erzeugt)
 
-Das Programm hat zur Laufzeit **281** Werkzeuge in 16 Modulen. Hier stehen die, die oben nicht einzeln erklaert sind, mit dem ersten Satz ihrer Beschreibung.
+Das Programm hat zur Laufzeit **282** Werkzeuge in 16 Modulen. Hier stehen die, die oben nicht einzeln erklaert sind, mit dem ersten Satz ihrer Beschreibung.
 
 ### analyse (9)
 

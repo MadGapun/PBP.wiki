@@ -18,6 +18,40 @@ Nennt keine Stelle ein Gehalt, steht in beiden Gehaltskacheln **„Keine Angabe�
 Die Karte „Diese Quellen laufen nur über den Browser“ steht nur noch, wenn du **Browser-Quellen gewählt** hast; die vier Kennzahlen stehen ab 1024 Pixeln in
 einer Zeile.
 
+## Eigene Ansichten und Regeln (ab 1.8.2)
+
+Du kannst einen Filter mit Namen speichern, damit du ihn nicht jedes Mal neu zusammenstellst.
+
+- **Ansicht:** zeigt nur die passenden Stellen, aussortiert wird nichts. Gespeicherte Ansichten wählst du oben in der Liste unter **„Ansicht“**. Zum Anlegen sag Claude zum Beispiel: „Speichere mir eine Ansicht ‚Nur Remote‘, die nur Stellen mit remote im Titel zeigt.“
+- **Regel:** sortiert passende **neue** Stellen nach jeder Suche und nach jeder Übernahme aus dem Browser von selbst aus, mit dem Grund, den du wählst. Beim Anlegen wird noch nichts aussortiert. Du siehst erst, welche vorhandenen Stellen die Regel treffen würde.
+- **Was eine Regel nie aussortiert:** Stellen, die du selbst zurückgeholt hast, Stellen mit einem gelesenen Urteil („empfohlen“, „bedingt“) und Stellen, auf die du dich beworben hast.
+- **Wo du Regeln findest:** unter **Einstellungen › Automatik › Eigene Regeln für neue Treffer**. Dort schaltest du sie an und aus, löschst sie oder wendest sie auf die vorhandenen Stellen an. Bevor etwas aussortiert wird, zeigt PBP, wie viele Stellen es trifft. Im Aussortier-Protokoll steht bei jeder Stelle, welche Regel sie aussortiert hat. Unter **Stellen › Aussortiert** holst du jede Stelle zurück.
+
+Eine Regel ändern geht noch nicht. Lösch sie und leg sie neu an.
+
+## Sprache der Anzeige (ab 1.8.2)
+
+PBP erkennt, ob eine Anzeige deutsch, englisch, gemischt oder in einer anderen Sprache geschrieben ist. Oben in der Liste wählst du unter **„Sprache“**:
+
+- **Ohne rein englische:** blendet rein englische Anzeigen aus und behält alle anderen, auch die ohne erkennbare Sprache.
+- **Nur Deutsch**, **Nur Englisch** oder **Sprache unbekannt**.
+
+Englische Anzeigen tragen ein kleines Abzeichen. Verlangt eine englische Anzeige Deutschkenntnisse, steht **„verlangt Deutsch“** dabei.
+
+**Sprache unbekannt** heißt: Die Anzeige hat keinen oder nur einen sehr kurzen Text. Manche Portale liefern nur ein paar Zeilen. Solche Stellen trifft kein Sprachfilter und keine Regel. Sie werden also nie aussortiert, nur weil PBP die Sprache nicht erkennen konnte.
+
+**Englische Anzeigen dauerhaft aussortieren:** unter **Einstellungen › Automatik** eine **„Neue Regel nach der Sprache der Anzeige“** anlegen. Passt keiner der Gründe, lege unter Einstellungen › Ablehnungsgründe einen eigenen an, zum Beispiel „englischsprachig“.
+
+## Anstellungsform und Remote korrigieren (ab 1.8.2)
+
+Steht bei einer Stelle die falsche Anstellungsform (Festanstellung statt Freelance) oder die falsche Remote-Angabe, öffne die Stelle und klick auf **„Bearbeiten“**. Dort wählst du **Anstellungsform**, **Umfang** und **Remote**.
+
+- Die Anstellungsform bestimmt die Entfernungsgrenze und den Gehaltsvergleich. Für Freelance gilt zum Beispiel eine viel größere Entfernung als für eine Festanstellung.
+- **„Remote“** hebt die Entfernungsgrenze auf.
+- Was du von Hand einstellst, bleibt: Keine spätere Suche überschreibt es. Die Punkte werden sofort neu gerechnet.
+
+Mit Claude geht das genauso: „Die Stelle ist ein Freelance-Projekt und voll remote, bitte korrigieren.“
+
 ## Entfernung: gleitend, Luftlinie vorn, Fahrstrecke nur mit Haken (v1.7.140, #1036, #1037, #1090)
 
 - **Standort:** Ist kein eigener gesetzt, gilt der Wohnort aus dem
@@ -379,6 +413,8 @@ neu (höchstens 40 Orte je Lauf; von Hand gesetzte Entfernungen bleiben;
 eine Fahrstrecke zum falschen Ort wird verworfen; danach werden die Punkte
 neu gerechnet). Findet der Kartendienst den Ort nicht oder ist er nicht
 erreichbar, bleibt die gespeicherte Zahl stehen.
+
+Ab 1.8.2 versteht PBP auch Angaben wie „Hamburg u.a.“, „Deutschland (remote)“ oder mehrere Orte nacheinander. Bei mehreren Orten zählt der nächste, und in der Liste steht dieselbe Zahl wie in der Bewertung. Ein Land allein ist keine Adresse, die Entfernung bleibt dann unbekannt. Liefert der Kartendienst einen Ort weit außerhalb von Deutschland, Österreich und der Schweiz, obwohl ein deutscher Ortsname gemeint ist, gilt die Entfernung ebenfalls als unbekannt statt als riesige Zahl.
 
 ## Filter und Sortierung gelten für den ganzen Bestand (v1.7.93, #1030, #1032)
 
