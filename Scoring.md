@@ -225,8 +225,8 @@ nennt beide unter `deckel_erklaert`.
 Wie stark ein Pflicht-, Wunsch- oder Ausschlussbegriff zählt, stellst du
 für die ganze Kategorie ein. Im Dashboard: **Profil › Suchbegriffe**,
 aufklappen **„Feinabstimmung: wie stark einzelne Faktoren zählen“**
-(Regler von 0 bis 10). Mit Claude geht das ab der Version
-nach 1.8.1, zum Beispiel:
+(Regler von 0 bis 10). Mit Claude geht das seit 1.8.2,
+zum Beispiel:
 
 ```
 suchkriterien_bearbeiten(kategorie='scoring', aktion='gewichten',
