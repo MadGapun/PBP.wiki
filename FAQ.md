@@ -156,6 +156,14 @@ So kannst du dein Profil zwischen mehreren Rechnern mitnehmen.
 
 ---
 
+### Kann ich PBP auf Englisch benutzen?
+
+Nein. Das Dashboard und alle Texte von PBP gibt es nur auf Deutsch. PBP ist für die Stellensuche im deutschsprachigen Raum gebaut.
+
+Englische **Stellenanzeigen** erkennt PBP aber: Im Stellen-Tab kannst du sie unter „Sprache“ ausblenden oder mit einer Regel aussortieren lassen, siehe [Stellen](Tab-Stellen).
+
+---
+
 ### Brauche ich Accounts bei den Jobportalen?
 
 **Meistens nein.** PBP durchsucht oeffentlich zugaengliche Stellenanzeigen; bei den allermeisten Portalen ist kein Account noetig, um Stellen zu finden. **Ausnahme:** LinkedIn und XING suchen nur mit deiner Anmeldung im eigenen Browser (siehe [Jobportale](Jobportale)).
