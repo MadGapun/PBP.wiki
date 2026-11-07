@@ -220,6 +220,29 @@ suchkriterien_bearbeiten(kategorie='scoring', aktion='deckel',
 ein hoher Wert hebt die Grenze auf. `scoring_konfigurieren('anzeigen')`
 nennt beide unter `deckel_erklaert`.
 
+## Gewicht einer ganzen Kategorie
+
+Wie stark ein Pflicht-, Wunsch- oder Ausschlussbegriff zählt, stellst du
+für die ganze Kategorie ein. Im Dashboard: **Profil › Suchbegriffe**,
+aufklappen **„Feinabstimmung: wie stark einzelne Faktoren zählen“**
+(Regler von 0 bis 10). Mit Claude geht das ab der Version
+nach 1.8.1, zum Beispiel:
+
+```
+suchkriterien_bearbeiten(kategorie='scoring', aktion='gewichten',
+                         werte=['plus'], gewicht=3)
+```
+
+Möglich sind `muss`, `plus`, `minus`, `remote`, `naehe`, `fern_malus`
+und `gehalt`. Ein solches Gewicht gilt auch für Begriffe, die du später
+hinzufügst. Ein Gewicht für einen einzelnen Begriff geht ihm vor. Die
+Antwort nennt solche Begriffe.
+
+**Achtung bei PLUS:** Wunschbegriffe stoßen schnell an den Deckel
+**Rahmen** (siehe oben). Soll PLUS stärker sortieren, hebe auch den
+Deckel an. Danach `kalibrierung_backtest()` ansehen und
+`scores_neu_berechnen()` laufen lassen.
+
 ## Zwei Ebenen
 
 | Ebene | Was sie macht | Wo du sie einstellst |
