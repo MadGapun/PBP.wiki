@@ -52,6 +52,35 @@ Steht bei einer Stelle die falsche Anstellungsform (Festanstellung statt Freelan
 
 Mit Claude geht das genauso: „Die Stelle ist ein Freelance-Projekt und voll remote, bitte korrigieren.“
 
+## Deine Notizen zur Stelle (ab 1.8.3)
+
+Öffne eine Stelle: unter **„Deine Notizen zur Stelle“** hältst du fest, was du dir zu ihr überlegst — eine Rechnung, offene Fragen, was dir ein
+Bekannter über die Firma erzählt hat. Das geht auch, bevor du dich bewirbst.
+
+- Jede Notiz zeigt, wann sie entstand und ob sie von dir oder von Claude stammt. Du kannst sie ändern und löschen.
+- Claude kann auch selbst etwas notieren: „Notier an der Stelle, dass der Tagessatz verhandelbar ist.“
+- Notizen gehören nicht zur Anzeige: Sie zählen nie in die Punkte, und wenn PBP den Anzeigentext neu lädt, bleiben sie stehen.
+- Legst du aus der Stelle eine Bewerbung an, stehen die Notizen in deren Verlauf.
+
+Hast du früher Notizen hinter eine Zeile „---“ in die Beschreibung geschrieben, zeigt die Stelle einen Hinweis mit dem Knopf
+**„In die Notizen verschieben“**. Erst dein Klick verschiebt den Teil, vorher siehst du, was verschoben wird.
+
+## Eine Farbe je Anstellungsform (ab 1.8.3)
+
+Jede Anstellungsform hat überall dieselbe Farbe — auf der Stellenkarte, in den Details, auf der Bewerbungskarte:
+
+| Farbe | Anstellungsform |
+|---|---|
+| Blau | Festanstellung |
+| Grün | Freelance |
+| Violett | Zeitarbeit |
+| Orange | Praktikum |
+| Gelb | Werkstudent |
+| Braun | Ausbildung |
+| Grau | unbekannt |
+
+Auf jeder Karte steht die Form zusätzlich beim Namen, du musst dir die Farben also nicht merken. Stimmt die Form nicht, korrigierst du sie wie oben beschrieben.
+
 ## Entfernung: gleitend, Luftlinie vorn, Fahrstrecke nur mit Haken (v1.7.140, #1036, #1037, #1090)
 
 - **Standort:** Ist kein eigener gesetzt, gilt der Wohnort aus dem
@@ -191,7 +220,7 @@ Beide Bereiche sind getrennt sortier- und filterbar.
 
 ## Punkte (Fachwert und Rahmen)
 
-Die Punkte zeigen, wie gut eine Anzeige deine Suchbegriffe trifft (Pflicht- und Wunschbegriffe, abzüglich Ausschlussbegriffe). Mehr ist besser. Sie sind kein Urteil darüber, ob du passt — dein Lebenslauf geht nicht ein, und Ort, Gehalt und Arbeitsmodell stehen getrennt daneben. Es gibt keine Prozentangabe und keine feste Skala; wo ein Höchstwert erreichbar ist, steht er dabei. Ob eine Stelle zu dir passt, entsteht erst, wenn Anzeige und Profil gelesen und verglichen sind (die **Fit-Analyse**, siehe [Scoring](Scoring)).
+Was bedeutet die Zahl an jeder Stelle? Das sind ihre Punkte. Die Punkte zeigen, wie gut eine Anzeige deine Suchbegriffe trifft (Pflicht- und Wunschbegriffe, abzüglich Ausschlussbegriffe). Mehr ist besser. Sie sind kein Urteil darüber, ob du passt — dein Lebenslauf geht nicht ein, und Ort, Gehalt und Arbeitsmodell stehen getrennt daneben. Es gibt keine Prozentangabe und keine feste Skala; wo ein Höchstwert erreichbar ist, steht er dabei. Ob eine Stelle zu dir passt, entsteht erst, wenn Anzeige und Profil gelesen und verglichen sind (die **Fit-Analyse**, siehe [Scoring](Scoring)).
 
 **Der Gesamtscore ist KEIN Prozentwert** (korrigiert in v1.7.49,
 #999). Er ist eine Punktsumme, und ihre Obergrenze folgt aus deinen

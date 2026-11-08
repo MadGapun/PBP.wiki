@@ -11,6 +11,18 @@ Kontaktdaten.
 
 ## Haeufige Fragen
 
+### Beim Start von PBP blitzen schwarze Fenster auf (behoben in 1.8.3)
+
+Das waren Hilfsprogramme der lokalen KI (Ollama), die PBP beim Start mitstartet: die Erkennung der Grafikkarte und das Laden eines Modells.
+Jedes öffnete kurz ein eigenes Konsolenfenster. Ab 1.8.3 laufen sie unsichtbar. Das eine Fenster des Dashboards selbst bleibt, solange das
+Dashboard läuft.
+
+### Eine Stelle hat Punkte für einen Pflichtbegriff, der so gar nicht in der Anzeige steht (behoben in 1.8.3)
+
+Ein Pflichtbegriff aus mehreren Wörtern („Data Office“) zählte, wenn die Wörter nur einzeln irgendwo in der Anzeige standen. Ab 1.8.3 zählt er
+nur als zusammenhängende Phrase; gebeugte und gegenderte Formen zählen mit („Projektleiterin“ für „Projektleiter“). Sag Claude nach dem Update
+einmal „Berechne die Punkte neu“, damit die Liste den neuen Stand zeigt.
+
 ### Bei einer Stelle fehlt die Entfernung, obwohl ein Ort dasteht (v1.7.159, #1235)
 
 Den Ort gibt es in Deutschland mehrfach („Rosengarten“, „Neustadt“), und PBP rät nicht, welcher gemeint ist. Früher nahm PBP den ersten Treffer des Kartendienstes - eine Stelle in Baden-Württemberg konnte so mit 24 statt 500 km als „nah“ in der Liste stehen. Jetzt steht die Entfernung auf „unbekannt“, und die Herkunft der Zahl nennt die möglichen Orte. So kommst du zu einer Zahl: Steht in der Anzeige eine PLZ oder ein Bundesland hinter dem Ort, nimmt PBP sie beim nächsten Nachladen von selbst. Sonst trage die PLZ im Ort der Stelle ein („74538 Rosengarten“) oder setze die Entfernung von Hand. Gilt das für deinen Wohnort, steht es in der Karte „Standort“ mit den möglichen Orten: ergänze dort die PLZ.

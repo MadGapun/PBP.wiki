@@ -174,7 +174,7 @@ Stand der Quellen aus `scraper_diagnose`:
 | `jobspy_indeed` | ✅ aktiv | 2026-05-30 | 80% |
 | `stellenanzeigen_de` | ✅ aktiv | 2026-09-13 | 25 Karten je Suchbegriff, jede mit Firma und Ort — seit v1.7.101 aus der Reihenfolge der Karte statt aus Klassennamen, und fuer JEDEN Begriff statt nur den ersten (#1040). Die Region laesst sich nicht einschraenken (gemessen); gleichnamige Anzeigen teilen sich noch eine Kennung (B50) |
 | `ferchau` | ✅ aktiv | 2026-08-18 | 25 Stellen/Abruf, alle mit Detail-URL und echter Gehaltsspanne (#925) |
-| `freelancermap` | ✅ aktiv | 2026-08-18 | 45–87 Projekte, alle mit Link und Volltext — Adapter war intakt, nur der URL-Fallback kaputt (#926) |
+| `freelancermap` | ✅ aktiv | 2026-11-08 | Liest seit 1.8.3 die Ergebnisliste direkt von der Suchseite (drei Suchbegriffe in rund 4 s statt über 30, Volltextsuche); vorher brach der Lauf nach 90 s ab und verwarf alles (#1302). Fällt die Quelle aus, nennt der Health-Check den Grund, und sie steht im Auftrag für die Browser-Suche. Projekte sind immer Freelance |
 | `gulp` | ✅ aktiv | 2026-09-14 | 100 Projekte bei zwei Suchbegriffen, 97 mit Ort — ueber die offene Projektsuche statt drei geratener Adressen (v1.7.106, B53) |
 | `freelance_de` | ✅ aktiv | 2026-09-14 | 120 Projekte bei zwei Suchbegriffen, alle mit Firma und Datum — ueber die Stichwort-Seiten statt Kategorieseiten mit zwei Karten (v1.7.107, B53) |
 | `praktikum_de` | ✅ aktiv | 2026-09-14 | Alle 24 Angebote der Boerse, die ersten zehn mit Firma und Anzeigentext — ueber das Suchformular, der RSS-Feed ist entfernt (v1.7.107, B53) |

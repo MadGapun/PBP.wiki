@@ -260,6 +260,11 @@ MUSS-Begriffe sind kein Bonus, sondern eine Bedingung: **trifft keiner,
 ist der Score 0.** Damit fallen fachfremde Stellen aus der Liste, statt
 sie mit vielen kleinen PLUS-Treffern zu fuellen.
 
+**Ab 1.8.3 zählt ein Pflichtbegriff aus mehreren Wörtern nur als ganze Phrase** — „Data Office“ trifft nicht, wenn „Data“ und „Office“ nur
+getrennt in der Anzeige stehen. Gebeugte und gegenderte Formen zählen mit („Projektleiterin“, „Ingenieure“ für „Projektleiter“,
+„Ingenieur“). Die Liste der Pflichttreffer in der Fit-Analyse, die Punkte und das Tor zählen dieselben Treffer.
+
+
 Zwei Ausnahmen halten das Tor davon ab, zu viel abzuschneiden:
 
 * Steht ein Teilwort eines MUSS-Begriffs im **Titel** und fehlt die

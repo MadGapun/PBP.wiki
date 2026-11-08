@@ -134,6 +134,9 @@ Zwei idempotente Reparatur-Tools. Beide laufen per Default als **Vorschau**
 ### Stellen
 
 - `stellen_anzeigen`, `stelle_bearbeiten`, `stelle_manuell_anlegen`
+  - **1.8.3:** `stelle_bearbeiten(notiz='...')` hängt eine Notiz an die Stelle (Herkunft „Claude“, zählt nie in die Punkte);
+    `stelle_bearbeiten(notiz_aus_beschreibung=True)` verschiebt einen Notizteil hinter „---“ aus der Beschreibung — nur auf Bitte des Menschen, je Stelle.
+    `fit_analyse` liefert die Notizen im Feld `notizen`. Die Anstellungsform kommt in `stellen_anzeigen` mit Farbe und Namen.
   - **1.8.2:** `stelle_bearbeiten(anstellungsart=, umfang=, remote=)` korrigiert Anstellungsform, Umfang und Remote; eine solche
     Handkorrektur überschreibt kein Suchlauf. `stellen_anzeigen(sprache=[...], ansicht='Name')` filtert nach der Sprache der
     Anzeige (`de`, `en`, `gemischt`, `andere`, `unbekannt`) und nach einer gespeicherten Ansicht.
@@ -298,6 +301,9 @@ REST-Pendant: `GET/POST /api/applications/{id}/tasks`,
   `ablehnungsgrund_umbenennen`, `ablehnungsgrund_aktivieren_setzen`
   (Editor, #663) — plus `ablehnungsgrund_loeschen` mit
   Pflicht-Neuzuordnung (beta.92)
+  - **1.8.3 (#1297):** `ablehnungsgrund_aktivieren_setzen` und `ablehnungsgrund_loeschen` gelten auch für Standardgründe (Löschen heißt
+    dort Abschalten; `sonstiges` bleibt immer an). `stelle_einordnen` und `stellen_bulk_bewerten` lehnen einen unbekannten oder
+    abgeschalteten Grund ab und nennen die eingeschalteten; es wird kein Grund mehr still angelegt oder zu `sonstiges` umgedeutet.
 - `linkedin_lauf_plan()` / `linkedin_treffer_uebernehmen(...)` (v1.7.42, #919)
   — LinkedIn ueber die Voyager-API im eingeloggten Chrome: Plan mit
   Suchbegriffen und Browser-Skripten, dann die Ernte nach PBP. Ohne
