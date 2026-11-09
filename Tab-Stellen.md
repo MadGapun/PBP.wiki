@@ -1142,6 +1142,9 @@ schwellwert=2, auto_aussortieren=False)`. Mit `auto_aussortieren=True`
 wird ein klarer Wiedergaenger gleich wieder aussortiert. (Ebene 1 mit
 Ollama-Bewertung ist bewusst noch nicht aktiv — siehe Master-Plan.)
 
+Ab 1.8.4 trägt eine so aussortierte Stelle den fachlichen Grund der früheren Stellen (etwa „Falsches Fachgebiet“) und die Notiz
+„Wiedergänger-Prüfung“. Bis 1.8.3 stand dort „Sonstiges“; solche Stellen bekommen ihren Grund beim ersten Start von 1.8.4 zurück.
+
 ### Was als Beleg zählt (v1.7.159, #1234)
 
 Aus Aussortierungen folgert PBP nur, was ein **Urteil über die Passung** ist. `bewerbung_erstellt` (du hast dich beworben), `bereits_beworben`, `duplikat` und `veraltet_url` zählen **nie** als Beleg - weder für den Wiedergänger-Erkenner noch für die Firmen-Historie noch für die Automatik. Vorher machten zwei Fassungen derselben früheren Bewerbung eine gelesene, empfohlene Stelle zu NICHT_EMPFOHLEN.

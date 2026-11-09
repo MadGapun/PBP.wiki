@@ -1,4 +1,4 @@
-# MCP-Tools — Die 282 Werkzeuge von PBP (Stand 1.8.2, verifiziert via `test_mcp_registry.py`; die 1.7-Linie hat 257)
+# MCP-Tools — Die 283 Werkzeuge von PBP (Stand 1.8.4, verifiziert via `test_mcp_registry.py`; die 1.7-Linie hat 257)
 
 ## Neu in v1.8.0
 
@@ -46,7 +46,7 @@ Erweitert wurden `firma_kontext` (liest über die Firmen-Einträge, nennt `dashb
 
 Das **Model Context Protocol (MCP)** ist ein offener Standard, der es
 KI-Assistenten wie Claude ermoeglicht, auf lokale Werkzeuge und
-Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **282
+Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **283
 Werkzeugen** auszustatten — von der Profilverwaltung ueber
 die Jobsuche bis hin zum Bewerbungs-Tracking.
 
@@ -66,7 +66,7 @@ PBP teilt seine Tools in 16 Domain-Module auf (Stand 1.8.2):
 | **komponenten** | 4 | Erweiterungen: Komponenten-Status/Install (Zustimmungs-Pflicht)/Pfad + gekoppelte Plugins |
 | **profil** | 30 | Profil-Verwaltung, Skills mit Zeitraeumen, Cluster, Projekt-Volltext, Umlaut-Reparatur |
 | **kontakte** | 21 | Recruiter, Hiring Manager, Kategorien |
-| **suche** | 19 | Suchprofile, Suchkriterien (inkl. Minus-Keywords), Ablehnungsgruende, Blacklist, eigene Filter und Regeln |
+| **suche** | 20 | Suchprofile, Suchkriterien (inkl. Minus-Keywords), Ablehnungsgruende, Blacklist, eigene Filter und Regeln |
 | **export_tools** | 10 | PDF/DOCX/ZIP/Bericht-Export, ics-Kalender |
 | **elwosa** | 8 | Live-Statusanzeige der lokalen AI |
 | **tasks** | 8 | TODOs pro Bewerbung |
@@ -76,7 +76,7 @@ PBP teilt seine Tools in 16 Domain-Module auf (Stand 1.8.2):
 | **mail_quelle** | 2 | Ordner-Scan für Mails: Zustand und Einstellungen |
 | **firmen_stamm** | 3 | Firmen-Einträge: anzeigen, Vorschläge, bearbeiten |
 
-> Summe: **282** Werkzeuge in 16 Modulen (zur Laufzeit gezählt, `python scripts/werkzeug_inventar.py`; verifiziert via
+> Summe: **283** Werkzeuge in 16 Modulen (zur Laufzeit gezählt, `python scripts/werkzeug_inventar.py`; verifiziert via
 > `test_mcp_registry.py`; auf der 1.7-Linie 257). Die drei alten Namen `stelle_bewerten`, `stelle_analyse_speichern` und
 > `jobtitel_vorschlagen` sind seit 1.8.0 entfallen (#1148). Die Diagnose-/System-Tools (`pbp_capabilities`,
 > `pbp_diagnose`, `pbp_mcp_diagnose`, `pbp_grenze_melden`) sind im
@@ -304,6 +304,9 @@ REST-Pendant: `GET/POST /api/applications/{id}/tasks`,
   - **1.8.3 (#1297):** `ablehnungsgrund_aktivieren_setzen` und `ablehnungsgrund_loeschen` gelten auch für Standardgründe (Löschen heißt
     dort Abschalten; `sonstiges` bleibt immer an). `stelle_einordnen` und `stellen_bulk_bewerten` lehnen einen unbekannten oder
     abgeschalteten Grund ab und nennen die eingeschalteten; es wird kein Grund mehr still angelegt oder zu `sonstiges` umgedeutet.
+  - **1.8.4 (#1323):** `ablehnungsgruende_wiederherstellen` holt alle Standardgründe zurück: fehlende
+    werden angelegt, abgeschaltete eingeschaltet. Ohne `bestaetigung` nur die Vorschau; eigene Gründe bleiben unverändert, und ein
+    Grund, der schon in anderer Schreibweise da ist, wird nicht doppelt angelegt. Derselbe Weg steht im Dashboard als Knopf.
 - `linkedin_lauf_plan()` / `linkedin_treffer_uebernehmen(...)` (v1.7.42, #919)
   — LinkedIn ueber die Voyager-API im eingeloggten Chrome: Plan mit
   Suchbegriffen und Browser-Skripten, dann die Ernte nach PBP. Ohne
@@ -818,7 +821,7 @@ Expertenmodus.
 
 ## Weitere Werkzeuge (Inventar, aus dem Programm erzeugt)
 
-Das Programm hat zur Laufzeit **282** Werkzeuge in 16 Modulen. Hier stehen die, die oben nicht einzeln erklaert sind, mit dem ersten Satz ihrer Beschreibung.
+Das Programm hat zur Laufzeit **283** Werkzeuge in 16 Modulen. Hier stehen die, die oben nicht einzeln erklaert sind, mit dem ersten Satz ihrer Beschreibung.
 
 ### analyse (9)
 

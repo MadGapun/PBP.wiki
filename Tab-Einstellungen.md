@@ -372,6 +372,11 @@ der Liste steht, wird nichts aussortiert, und Claude bekommt die gültige Liste.
 Stellen damit aussortiert, steht er nach dem Update abgeschaltet da. Ein Standardgrund, den du nie hattest, steht eingeschaltet da: schalte
 ihn ab, wenn er für dich nie ein Grund ist.
 
+**Ab 1.8.4: alle Standardgründe auf einmal zurückholen.** Unter der Liste steht **„Standardgründe wiederherstellen“**. Der Knopf zeigt
+zuerst, was zurückkommt und was wieder eingeschaltet wird; geändert wird erst, wenn du **„Wiederherstellen“** klickst. Deine eigenen
+Gründe bleiben, wie sie sind, und ein Grund, den du schon in anderer Schreibweise hast, kommt nicht doppelt. Du kannst auch Claude
+bitten: *„Hol die Standard-Ablehnungsgründe zurück.“*
+
 
 Hier verwaltest du, mit welchen Gruenden Stellen als „passt nicht"
 aussortiert werden. Standardmaessig gibt es eine feste Whitelist
