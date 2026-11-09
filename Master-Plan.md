@@ -479,6 +479,9 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | C121 | **Stellen: eigenes Notizfeld für Mensch und KI** (#1316, 08.11.2026). Heute nur die Konvention „Notiz hinter `---` in der Beschreibung“: Original und eigene Gedanken vermischt, Nachladen überschreibt, Scoring liest die Notiz als Anzeigentext. Notizen als eigene Einträge mit Zeitpunkt und Herkunft, gehen beim Anlegen der Bewerbung mit. | #1316 | — | ✅ (v1.8.3, 09.11.2026) |
 | C122 | **Punkte nach einem Update automatisch neu berechnen** (#1320, 09.11.2026). Neuberechnung geht nur über Claude; nach einer Änderung der Bewertungslogik (z. B. #1287) bleiben Punkte ohne Claude veraltet. Marke für den Stand der Bewertung, einmalige Neuberechnung im Hintergrund beim Start, Meldung mit Zahl der geänderten Stellen. Entscheidung des Nutzers: automatisch statt Knopf. | #1320 | — | ⬜ |
 | C123 | **Wiedergänger-Aussortierung verliert beim Neustart ihren Grund** (#1321, 09.11.2026). Die Bestandsheilung hält `wiedergaenger:<grund>` für nicht konform und macht `sonstiges` daraus; Vorsilbe wie `auto:` behandeln. | #1321 | — | ⬜ |
+| C124 | **Ablehnungsgründe: alle Standardgründe auf einmal wiederherstellen** (#1323, 09.11.2026, Rest aus #1297). Gelöschte oder abgeschaltete Standardgründe kommen nur einzeln zurück; Knopf mit Vorschau und Bestätigung, eigene Gründe unberührt, Werkzeug für Claude. | #1323 | — | ⬜ |
+| C125 | **Stellen-Notizen: Sammel-Übernahme der alten `---`-Notizen, Übernahme beim Verknüpfen** (#1324, 09.11.2026, Rest aus #1316). Verschieben geht nur je Stelle; `bewerbung_stelle_verknuepfen` bringt die Notizen der Stelle nicht in den Verlauf. | #1324 | — | ⬜ |
+| C126 | **Punkte: PLUS unscharf bei Mehrwortbegriffen, MINUS ohne Beugung** (#1325, 09.11.2026, Rest aus #1287). `_fuzzy_keyword_match` für PLUS, `_strict_keyword_match` für MINUS; Änderung nur nach Messung auf einer Kopie und mit #1320 (C122). | #1325 | C122 | ⬜ |
 
 ## Teil D — Bewerbungs-Lifecycle
 
@@ -760,6 +763,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | G112 | **Statistik: Ausstiegsstufe je Bewerbung, Begründungsstufe und Stellenmerkmale für Zusammenhänge** (#1283, 24.10.2026). Heute nur Endstatus und freier Grund; die Phase des Ausscheidens (Unterlagen, nach Runde 1, 2 …) wird nirgends gespeichert. Erst Konzept und Beleg am Bestand, dann Schema (additiv). | #1283 | — | ⬜ |
 | G113 | **Statistik: Zeitverlauf als Trichter mit mehreren Skalen** (#1284, 24.10.2026). „Neue Stellen“ (bis 1000 je Monat) drückt die Bewerbungen (5 bis 25) an die Nulllinie; verarbeitet, angezeigt, geprüft, beworben auf passenden Skalen zeigen. | #1284 | — | ⬜ |
 | G114 | **Anstellungsform-Farben: eine Farbtabelle für alle Ansichten** (#1301, 05.11.2026, Nachfolge #111). Vier Ansichten, vier Farbschemata; Festanstellung auf der Stellenkarte gar nicht markiert, Freelance mal grün, mal violett. | #1301 | — | ✅ (v1.8.3, 09.11.2026) |
+| G115 | **Bewerbungsseite: Filter „Stellenart“ mit allen Anstellungsformen** (#1326, 09.11.2026, Rest aus #1301). Nur Festanstellung/Freelance, „Freelance“ zeigt alles außer Festanstellung; Filter aus `ANSTELLUNGSFORM_TEXT`, „Nicht angegeben“ als eigener Eintrag. | #1326 | — | ⬜ |
 
 ## Teil H — MCP-Layer & Diagnose
 
