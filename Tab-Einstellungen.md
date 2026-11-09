@@ -368,8 +368,9 @@ sobald der Port frei ist. `pbp_diagnose` nennt, wer das Dashboard hält.
 Auswahl mehr: nicht beim Aussortieren, nicht für Claude, nicht für die Automatik und nicht für eigene Regeln. Stellen, die schon so aussortiert
 sind, bleiben, wie sie sind; PBP sagt dir beim Abschalten, wie viele es sind. **„Wieder einschalten“** holt den Grund zurück. Nur
 **„Sonstiges“** bleibt immer an — für alles, was in keinen anderen Grund passt. Nennt Claude einen Grund, der abgeschaltet ist oder nicht in
-der Liste steht, wird nichts aussortiert, und Claude bekommt die gültige Liste. Hattest du früher einen Standardgrund gelöscht, steht er nach
-dem Update wieder da: schalte ihn einmal ab, dann bleibt er aus.
+der Liste steht, wird nichts aussortiert, und Claude bekommt die gültige Liste. Hattest du früher einen Standardgrund gelöscht und sind noch
+Stellen damit aussortiert, steht er nach dem Update abgeschaltet da. Ein Standardgrund, den du nie hattest, steht eingeschaltet da: schalte
+ihn ab, wenn er für dich nie ein Grund ist.
 
 
 Hier verwaltest du, mit welchen Gruenden Stellen als „passt nicht"
