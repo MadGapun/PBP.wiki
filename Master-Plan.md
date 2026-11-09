@@ -763,7 +763,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | G112 | **Statistik: Ausstiegsstufe je Bewerbung, Begründungsstufe und Stellenmerkmale für Zusammenhänge** (#1283, 24.10.2026). Heute nur Endstatus und freier Grund; die Phase des Ausscheidens (Unterlagen, nach Runde 1, 2 …) wird nirgends gespeichert. Erst Konzept und Beleg am Bestand, dann Schema (additiv). | #1283 | — | ⬜ |
 | G113 | **Statistik: Zeitverlauf als Trichter mit mehreren Skalen** (#1284, 24.10.2026). „Neue Stellen“ (bis 1000 je Monat) drückt die Bewerbungen (5 bis 25) an die Nulllinie; verarbeitet, angezeigt, geprüft, beworben auf passenden Skalen zeigen. | #1284 | — | ⬜ |
 | G114 | **Anstellungsform-Farben: eine Farbtabelle für alle Ansichten** (#1301, 05.11.2026, Nachfolge #111). Vier Ansichten, vier Farbschemata; Festanstellung auf der Stellenkarte gar nicht markiert, Freelance mal grün, mal violett. | #1301 | — | ✅ (v1.8.3, 09.11.2026) |
-| G115 | **Bewerbungsseite: Filter „Stellenart“ mit allen Anstellungsformen** (#1326, 09.11.2026, Rest aus #1301). Nur Festanstellung/Freelance, „Freelance“ zeigt alles außer Festanstellung; Filter aus `ANSTELLUNGSFORM_TEXT`, „Nicht angegeben“ als eigener Eintrag. | #1326 | — | ⬜ |
+| G115 | **Bewerbungsseite: Filter „Stellenart“ mit allen Anstellungsformen** (#1326, 09.11.2026, Rest aus #1301). Nur Festanstellung/Freelance, „Freelance“ zeigt alles außer Festanstellung; Filter aus `ANSTELLUNGSFORM_TEXT`, „Nicht angegeben“ als eigener Eintrag. | #1326 | — | 🟨 (Branch `fix/stellenart-filter-1326`, 09.11.2026) |
 
 ## Teil H — MCP-Layer & Diagnose
 
