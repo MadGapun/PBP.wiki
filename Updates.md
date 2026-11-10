@@ -109,7 +109,7 @@ legt PBP wie immer eine Sicherung an.
 Claude kennt vier Werkzeuge dazu: `update_status` (Stand und Hinweis), `update_einstellungen_setzen` (Stufe, Anzahl früherer Versionen),
 `update_jetzt_installieren` und `update_zurueckschalten`. `update_jetzt_installieren` **fragt erst nach** und installiert nur mit deiner Bestätigung
 (`bestaetigt=True`); dasselbe gilt für `update_einstellungen_setzen`, wenn eine der automatischen Stufen gewählt wird. `update_zurueckschalten` stellt
-nur um, was noch auf der Platte liegt, und **fragt ebenfalls nach**: ohne deine Bestätigung (`bestaetigt=True`) ändert es nichts.
+nur um, was noch auf der Platte liegt, und fragt nicht nach.
 
 ## Für Entwickler
 
