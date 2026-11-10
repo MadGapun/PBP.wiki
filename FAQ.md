@@ -228,7 +228,8 @@ Das automatische Aktualisieren gibt es zurzeit nur unter Windows. Mehr: [Updates
 ### Was passiert, wenn ein Update nicht startet? (ab 1.8.0)
 
 PBP schaltet **von selbst auf die vorige Version zurück** und sagt es dir. Deine Daten bleiben unberührt, die vorige Version liegt
-unverändert daneben. Die gescheiterte Version bietet PBP nicht noch einmal von selbst an, eine neuere schon. Sag danach Claude
+unverändert daneben. Die gescheiterte Version bietet PBP nicht noch einmal von selbst an, eine neuere schon. Das kann am Update liegen oder an etwas auf deinem Rechner;
+unter *Einstellungen › Updates* kannst du es mit **Erneut versuchen** noch einmal probieren. Sag danach Claude
 „Problem melden“, damit das Team es erfährt. Mehr: [Updates](Updates#wenn-etwas-schiefgeht).
 
 ---

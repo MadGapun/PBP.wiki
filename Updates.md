@@ -73,7 +73,8 @@ legt PBP wie immer eine Sicherung an.
 ## Wenn etwas schiefgeht
 
 - **Die neue Version startet nicht:** PBP schaltet **von selbst auf die vorige zurück** und sagt es („Version X ließ sich nicht starten – PBP
-  läuft wieder mit Version Y“). Dieselbe Version wird nicht noch einmal automatisch installiert.
+  läuft wieder mit Version Y“). Das kann am Update liegen oder an etwas auf deinem Rechner (zum Beispiel einer gesperrten Datenbank). PBP versucht dieselbe Version nicht von selbst
+  noch einmal; unter *Einstellungen › Updates* steht **Erneut versuchen** bereit, nach einer Rückfrage.
 - **PBP lief plötzlich auf einer älteren Version, obwohl du nichts getan hast:** Bis 1.8.0 konnte ein altes, hängendes PBP den Anschluss
   8200 festhalten; zwei Starts daran zählte PBP als Fehlstart und schaltete zurück. Ab 1.8.1 passiert das nicht mehr. Die gewünschte Version wählst du
   unter *Frühere Versionen* mit **Beim nächsten Start nutzen** oder installierst sie wie unten von Hand.
@@ -109,7 +110,8 @@ legt PBP wie immer eine Sicherung an.
 Claude kennt vier Werkzeuge dazu: `update_status` (Stand und Hinweis), `update_einstellungen_setzen` (Stufe, Anzahl früherer Versionen),
 `update_jetzt_installieren` und `update_zurueckschalten`. `update_jetzt_installieren` **fragt erst nach** und installiert nur mit deiner Bestätigung
 (`bestaetigt=True`); dasselbe gilt für `update_einstellungen_setzen`, wenn eine der automatischen Stufen gewählt wird. `update_zurueckschalten` stellt
-nur um, was noch auf der Platte liegt, und fragt nicht nach.
+nur um, was noch auf der Platte liegt, und **fragt ebenfalls nach**: ohne deine Bestätigung (`bestaetigt=True`) ändert es nichts.
+Ist eine Version schon einmal nicht gestartet, nennt `update_jetzt_installieren` den Grund und versucht sie erst nach deinem Ja erneut.
 
 ## Für Entwickler
 

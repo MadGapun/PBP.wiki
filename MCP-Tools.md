@@ -7,7 +7,7 @@
 | `update_status` | Welche Version läuft, ob es eine neuere gibt, die gewählte Stufe (#1093) |
 | `update_einstellungen_setzen` | Stufe (aus, Hinweis, automatisch mit/ohne Meldung) und Zahl der behaltenen früheren Versionen |
 | `update_jetzt_installieren(version, bestaetigt)` | installiert die neue Version — **fragt vorher nach** (ohne `bestaetigt=True` nur die Vorschau) |
-| `update_zurueckschalten(version)` | schaltet auf eine noch vorhandene frühere Version zurück |
+| `update_zurueckschalten(version, bestaetigt)` | schaltet auf eine noch vorhandene frühere Version zurück — **fragt vorher nach** (ohne `bestaetigt=True` ändert sich nichts) |
 | `speicher_anzeigen` | wohin PBP schreibt und lädt, wie viel dort liegt (#1131) |
 | `speicher_bereinigen(aktion, auswahl, bestaetigung)` | räumt in zwei Schritten auf: erst Vorschau, dann mit Bestätigung |
 | `mail_quelle_anzeigen` | Zustand des Ordner-Scans und die Liste der freigegebenen Ordner (#1275) |
