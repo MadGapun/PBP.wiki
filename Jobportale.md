@@ -847,7 +847,7 @@ Stellen-Seite manuell, ein Klick zieht die Stelle in PBP.
 
 ### Browser-Quellen an Claude uebergeben (v1.7.114, #1049)
 
-Der Knopf **„Interne Jobsuche starten"** laeuft nur ueber die Quellen,
+Der Knopf **„Jobsuche in PBP starten"** laeuft nur ueber die Quellen,
 die PBP selbst abfragen kann. Quellen, die ein eingeloggtes Konto im
 Browser brauchen (LinkedIn, XING, StepStone, Indeed, Google Jobs), ueberspringt er bewusst — sonst liefen sie in stumme Timeouts.
 
