@@ -797,15 +797,15 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | G132 | **„Zu Claude wechseln“ holt Claude Desktop (Store-Fassung) nicht nach vorn** (#1377, 11.11.2026, Praxisfall 1.8.5, Windows, Edge). Der Wechsel endet ohne sichtbare Wirkung | #1377 | — | ⬜ |
 | G133 | **Lebenslauf-Upload im Einrichtungsdialog trägt das Etikett „Vorlage“** (#1378, 11.11.2026, Praxisfall 1.8.5). Die Datei erscheint mit einem Typ, der nicht zur Handlung passt | #1378 | — | ⬜ |
 | G134 | **Lebenslauf-Import setzt alle Fähigkeiten auf Stufe 3 von 5, ohne Hinweis auf die Schätzung** (#1379, 11.11.2026, Praxisfall 1.8.5). Geschätzt ist ein eigener Zustand und gehört benannt (Lehre 2) | #1379 | — | ⬜ |
-| G135 | **Von Claude erzeugte Unterlagen erscheinen nicht unter „Dokumente“ und fehlen im ZIP** (#1382, 11.11.2026, Praxisfall 1.8.5). Eine Registrierfunktion, Altbestand additiv nachziehen | #1382 | — | ⬜ |
-| G136 | **Dokumenttyp aus dem Dateinamen ohne Wortgrenzen („Mustermann“ wird Vorlage)** (#1383, Praxisfall 1.8.5; Ursache von #1378/G133) | #1383 | — | ⬜ |
-| G137 | **fit_analyse nennt zwei Punktzahlen unter demselben Etikett** (#1388, Praxisfall 1.8.5). Eine Zahl, dieselbe wie Liste und Karte | #1388 | — | ⬜ |
-| G138 | **Nächste Schritte einer Bewerbung kennen den Stand nicht** (#1387): Bewertung, Unterlagen, Nachfass-Erinnerung; eine Funktion für Erstellen, Details, Statuswechsel | #1387 | — | ⬜ |
-| G139 | **skill_gap_analyse meldet vorhandene Fähigkeiten als fehlend** (#1390): Profil-Vokabular aus der Quelle von fit_analyse, Abkürzungen in beide Richtungen | #1390 | — | ⬜ |
-| G140 | **lebenslauf_bewerten widerspricht sich** (#1385): messbare Ergebnisse über Stationen und Projekte, Führung auch aus Aufgaben, Stoppwörter und Firmenname raus | #1385 | — | ⬜ |
-| G141 | **Angepasster Lebenslauf: Stationen nach Treffern statt nach Zeit, Etikett „Fuehrung“** (#1384) | #1384 | — | ⬜ |
-| G142 | **Verlauf der Bewerbung: gemischte Zeitstempel (UTC mit Zone / Ortszeit ohne Zone)** (#1386): eine Funktion für „jetzt“, Leser normalisieren den Altbestand | #1386 | — | ⬜ |
-| G143 | **skill_zeitraum_hinzufuegen markiert gespeicherte Bewertung nicht als veraltet** (#1389): Registrierungstest über alle Profil-Schreibwerkzeuge | #1389 | — | ⬜ |
+| G135 | **Von Claude erzeugte Unterlagen erscheinen nicht unter „Dokumente“ und fehlen im ZIP** (#1382, 11.11.2026, Praxisfall 1.8.5). Eine Registrierfunktion, Altbestand additiv nachziehen **Codestand 12.11.2026:** umgesetzt und getestet im PR #1392 (main); ✅ nach Release und Wiki-Eintrag. | #1382 | — | 🟨 |
+| G136 | **Dokumenttyp aus dem Dateinamen ohne Wortgrenzen („Mustermann“ wird Vorlage)** (#1383, Praxisfall 1.8.5; Ursache von #1378/G133) **Codestand 12.11.2026:** umgesetzt und getestet im PR #1392 (main); ✅ nach Release und Wiki-Eintrag. | #1383 | — | 🟨 |
+| G137 | **fit_analyse nennt zwei Punktzahlen unter demselben Etikett** (#1388, Praxisfall 1.8.5). Eine Zahl, dieselbe wie Liste und Karte **Codestand 12.11.2026:** umgesetzt und getestet im PR #1392 (main); ✅ nach Release und Wiki-Eintrag. | #1388 | — | 🟨 |
+| G138 | **Nächste Schritte einer Bewerbung kennen den Stand nicht** (#1387): Bewertung, Unterlagen, Nachfass-Erinnerung; eine Funktion für Erstellen, Details, Statuswechsel **Codestand 12.11.2026:** umgesetzt und getestet im PR #1392 (main); ✅ nach Release und Wiki-Eintrag. | #1387 | — | 🟨 |
+| G139 | **skill_gap_analyse meldet vorhandene Fähigkeiten als fehlend** (#1390): Profil-Vokabular aus der Quelle von fit_analyse, Abkürzungen in beide Richtungen **Codestand 12.11.2026:** umgesetzt und getestet im PR #1392 (main); ✅ nach Release und Wiki-Eintrag. | #1390 | — | 🟨 |
+| G140 | **lebenslauf_bewerten widerspricht sich** (#1385): messbare Ergebnisse über Stationen und Projekte, Führung auch aus Aufgaben, Stoppwörter und Firmenname raus **Codestand 12.11.2026:** umgesetzt und getestet im PR #1392 (main); ✅ nach Release und Wiki-Eintrag. | #1385 | — | 🟨 |
+| G141 | **Angepasster Lebenslauf: Stationen nach Treffern statt nach Zeit, Etikett „Fuehrung“** (#1384) **Codestand 12.11.2026:** umgesetzt und getestet im PR #1392 (main); ✅ nach Release und Wiki-Eintrag. | #1384 | — | 🟨 |
+| G142 | **Verlauf der Bewerbung: gemischte Zeitstempel (UTC mit Zone / Ortszeit ohne Zone)** (#1386): eine Funktion für „jetzt“, Leser normalisieren den Altbestand **Codestand 12.11.2026:** umgesetzt und getestet im PR #1392 (main); ✅ nach Release und Wiki-Eintrag. | #1386 | — | 🟨 |
+| G143 | **skill_zeitraum_hinzufuegen markiert gespeicherte Bewertung nicht als veraltet** (#1389): Registrierungstest über alle Profil-Schreibwerkzeuge **Codestand 12.11.2026:** umgesetzt und getestet im PR #1392 (main); ✅ nach Release und Wiki-Eintrag. | #1389 | — | 🟨 |
 | G144 | **Begriffe: Claudes Ergebnis heißt „Bewertung“, „Urteil“ nur für die Entscheidung des Menschen** (#1391); Werkzeug- und Feldnamen bleiben | #1391 | — | ⬜ |
 
 ## Teil H — MCP-Layer & Diagnose
