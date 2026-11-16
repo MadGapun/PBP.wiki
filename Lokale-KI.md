@@ -71,6 +71,8 @@ Du kannst Toggles auch im Chat schalten:
 
 Tools: `ki_features_lesen`, `ki_features_setzen`.
 
+> „Wie gut ist die lokale KI?“ — dafür gibt es `ki_lernstand` (nur lesend).
+
 ## Lokale-AI-Section in den Settings
 
 Direkt darunter folgt die klassische Verwaltung der lokalen AI:
@@ -207,30 +209,19 @@ sind nach 2 Min schon weg, mit Begruendung."
 Auto-Aussortierungen sind in der DB mit Praefix `auto:` getaggt — so
 unterscheidbar von manuellen Entscheidungen.
 
-### Few-Shot-Lernschleife aus deinen Bewertungen
+### Die lokale KI lernt aus deinen Entscheidungen und denen von Claude
 
-Jedes Mal wenn du eine Stelle manuell aussortierst (`stelle_einordnen('passt_nicht', grund=...)`),
-wird das ein Trainings-Beispiel. Beim naechsten LLM-Bewertungslauf
-sieht das Modell die letzten 5 Beispiele direkt im Prompt:
+Dafür musst du nichts einstellen. Sobald die lokale KI eingeschaltet ist, lernt sie von selbst; mit dem KI-Schalter (siehe unten) hört es auf.
 
-> **Ab 1.8.0 (#1239):** Als Beispiel und im Block „GELERNT“ zählt **nur, was du selbst aussortiert hast**, mit einem Grund, der ein Urteil
-> über die Stelle ist. Urteile der Automatik und Systemgründe wie „Bewerbung erstellt“ zählen nicht mehr; vorher konnten alle fünf Beispiele
-> von der Automatik stammen, die KI lernte dann aus sich selbst. Ältere Aussortierungen ohne gespeicherte Herkunft (vor 1.7.64) zählen nicht
-> mit. Die Statistik bleibt, wie sie war.
+**Was PBP sich je Stelle merkt:** wer entschieden hat (du, Claude, die lokale KI oder eine Regel), ob Claude die Anzeige gelesen hat und was die lokale KI zu dieser Stelle gesagt hat. Das gilt auch für Stellen, die schon vor dem Update da waren: PBP leitet es beim ersten Start aus den vorhandenen Angaben ab. Was sich nicht sicher ableiten lässt, steht als „unbekannt“ da und wird nicht geraten.
 
-```
-BEISPIELE — diese Stellen hat der Bewerber zuletzt selbst abgelehnt:
-  - 'Junior Frontend Developer' bei 'Startup XY' → PASST_NICHT
-    (Grund: falsches_seniority_level)
-  - 'Sales Manager' bei 'Big Corp' → PASST_NICHT
-    (Grund: falsches_fachgebiet)
-```
+**Beispiele nach Ähnlichkeit:** Bevor die KI eine Stelle bewertet, zeigt PBP ihr bis zu acht Stellen, die dieser am ähnlichsten sind und über die du oder Claude entschieden habt: ein Teil „passt“, ein Teil „passt nicht“, jeweils mit den wichtigsten Anforderungen, deinem Grund und, wenn Claude gelesen hat, seiner Begründung. Entscheidungen der Automatik sind nie Beispiele; die KI soll nicht von sich selbst lernen. Hat die KI früher bei einer ähnlichen Stelle danebengelegen, steht dieses Beispiel zuerst.
 
-Auto-Dismissals werden bewusst rausgefiltert — sonst Echokammer (das
-Modell wuerde von sich selbst lernen statt von dir).
+**Wenn du ihr widersprichst:** Holst du eine automatisch aussortierte Stelle zurück oder urteilt Claude nach dem Lesen anders, merkt sich PBP das als Gegenbeispiel. Das ist die ganze Bedienung: eine Stelle zurückholen genügt.
 
-**Was du merkst:** je laenger du dabei bist, desto besser werden die
-Auto-Entscheidungen.
+**„KI lernt nach“:** Wenn gerade nichts anderes läuft, lässt PBP die KI Stellen bewerten, über die du oder Claude längst entschieden habt, ohne ihr die Entscheidung zu verraten. Stimmt das Ergebnis nicht, wird die Stelle ein Gegenbeispiel. Das geschieht in kleinen Portionen im Hintergrund und bremst den Start nicht. Ist die KI aus, passiert nichts davon, und es gibt keine Wartezeit.
+
+**Wie gut ist die KI?** Unter Einstellungen › Lokale KI steht die Karte „Wie gut urteilt die lokale KI?“: wie viele Stellen sie beurteilt hat, wie oft sie mit deiner Entscheidung übereinstimmte, wo sie danebenlag. Eine Quote nennt PBP erst ab fünf Vergleichen. Claude kann dieselbe Auskunft geben („Wie gut ist die lokale KI?“).
 
 ### Abschalten
 
