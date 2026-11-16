@@ -807,6 +807,11 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | G142 | **Verlauf der Bewerbung: gemischte Zeitstempel (UTC mit Zone / Ortszeit ohne Zone)** (#1386): eine Funktion für „jetzt“, Leser normalisieren den Altbestand **Codestand 12.11.2026:** umgesetzt und getestet im PR #1392 (main); ✅ nach Release und Wiki-Eintrag. | #1386 | — | 🟨 |
 | G143 | **skill_zeitraum_hinzufuegen markiert gespeicherte Bewertung nicht als veraltet** (#1389): Registrierungstest über alle Profil-Schreibwerkzeuge **Codestand 12.11.2026:** umgesetzt und getestet im PR #1392 (main); ✅ nach Release und Wiki-Eintrag. | #1389 | — | 🟨 |
 | G144 | **Begriffe: Claudes Ergebnis heißt „Bewertung“, „Urteil“ nur für die Entscheidung des Menschen** (#1391); Werkzeug- und Feldnamen bleiben | #1391 | — | ⬜ |
+| G145 | **Quellen ohne eigene Suche liefern Fachfremdes: Teilwortvergleich (ECO in economy)** (#1394): ein gemeinsamer Abgleich mit Wortgrenzen für Filter und Scoring, kurze Begriffe nur als Großschreibung/Titel, Laufergebnis je Quelle geliefert/gefiltert/Pflichttreffer; Hotfix 1.8.7 | #1394 | — | ⬜ |
+| G146 | **Start dauert minutenlang ohne Anzeige** (#1393): Startschritte mit Dauer im Log, Dokumentpfad-Prüfung nicht bei jedem Start, „gestartet“ erst nach /api/health, Verknüpfung endet nicht stumm; große Startanzeige als eigene Story; Hotfix 1.8.7 | #1393 | — | ⬜ |
+| G147 | **Automatik: automatische Entscheidungen zählen nicht als Beleg, kein Aussortieren ohne Anzeigentext, eine Regel für Firmen-k.o. bei Personaldienstleistern** (#1395, nur belegte Fehler); Hotfix 1.8.7 | #1395 | — | ⬜ |
+| G148 | **Lokale KI als Vorsortierer (Etikett statt Aussortieren, Prompt mit Suchkriterien und positiven Beispielen, Berufsjahre ohne Überlappung, Trefferquote)** (#1395 Redesign-Teil): nächste Linie, nicht 1.8.7 | #1395 | — | ⬜ |
+| G149 | **Lokale KI lernt aus dem Bestand: Bearbeitungsmarker je Stelle, Nachlernen im Leerlauf, Beispiele nach Ähnlichkeit, Werkzeug ki_lernstand** (#1396): nächste Linie | #1396 | — | ⬜ |
 
 ## Teil H — MCP-Layer & Diagnose
 
