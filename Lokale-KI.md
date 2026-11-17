@@ -217,11 +217,11 @@ Dafür musst du nichts einstellen. Sobald die lokale KI eingeschaltet ist, lernt
 
 **Beispiele nach Ähnlichkeit:** Bevor die KI eine Stelle bewertet, zeigt PBP ihr bis zu acht Stellen, die dieser am ähnlichsten sind und über die du oder Claude entschieden habt: ein Teil „passt“, ein Teil „passt nicht“, jeweils mit den wichtigsten Anforderungen, deinem Grund und, wenn Claude gelesen hat, seiner Begründung. Entscheidungen der Automatik sind nie Beispiele; die KI soll nicht von sich selbst lernen. Hat die KI früher bei einer ähnlichen Stelle danebengelegen, steht dieses Beispiel zuerst.
 
-**Wenn du ihr widersprichst:** Holst du eine automatisch aussortierte Stelle zurück oder urteilt Claude nach dem Lesen anders, merkt sich PBP das als Gegenbeispiel. Das ist die ganze Bedienung: eine Stelle zurückholen genügt.
+**Wenn du ihr widersprichst:** Holst du eine automatisch aussortierte Stelle zurück oder bewertet Claude nach dem Lesen anders, merkt sich PBP das als Gegenbeispiel. Das ist die ganze Bedienung: eine Stelle zurückholen genügt.
 
 **„KI lernt nach“:** Wenn gerade nichts anderes läuft, lässt PBP die KI Stellen bewerten, über die du oder Claude längst entschieden habt, ohne ihr die Entscheidung zu verraten. Stimmt das Ergebnis nicht, wird die Stelle ein Gegenbeispiel. Das geschieht in kleinen Portionen im Hintergrund und bremst den Start nicht. Ist die KI aus, passiert nichts davon, und es gibt keine Wartezeit.
 
-**Wie gut ist die KI?** Unter Einstellungen › Lokale KI steht die Karte „Wie gut urteilt die lokale KI?“: wie viele Stellen sie beurteilt hat, wie oft sie mit deiner Entscheidung übereinstimmte, wo sie danebenlag. Eine Quote nennt PBP erst ab fünf Vergleichen. Claude kann dieselbe Auskunft geben („Wie gut ist die lokale KI?“).
+**Wie gut ist die KI?** Unter Einstellungen › Lokale KI steht die Karte „Wie gut bewertet die lokale KI?“: wie viele Stellen sie beurteilt hat, wie oft sie mit deiner Entscheidung übereinstimmte, wo sie danebenlag. Eine Quote nennt PBP erst ab fünf Vergleichen. Claude kann dieselbe Auskunft geben („Wie gut ist die lokale KI?“).
 
 ### Abschalten
 

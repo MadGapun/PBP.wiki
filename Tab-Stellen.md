@@ -24,7 +24,7 @@ Du kannst einen Filter mit Namen speichern, damit du ihn nicht jedes Mal neu zus
 
 - **Ansicht:** zeigt nur die passenden Stellen, aussortiert wird nichts. Gespeicherte Ansichten wählst du oben in der Liste unter **„Ansicht“**. Zum Anlegen sag Claude zum Beispiel: „Speichere mir eine Ansicht ‚Nur Remote‘, die nur Stellen mit remote im Titel zeigt.“
 - **Regel:** sortiert passende **neue** Stellen nach jeder Suche und nach jeder Übernahme aus dem Browser von selbst aus, mit dem Grund, den du wählst. Beim Anlegen wird noch nichts aussortiert. Du siehst erst, welche vorhandenen Stellen die Regel treffen würde.
-- **Was eine Regel nie aussortiert:** Stellen, die du selbst zurückgeholt hast, Stellen mit einem gelesenen Urteil („empfohlen“, „bedingt“) und Stellen, auf die du dich beworben hast.
+- **Was eine Regel nie aussortiert:** Stellen, die du selbst zurückgeholt hast, Stellen mit einer gelesenen Bewertung („empfohlen“, „bedingt“) und Stellen, auf die du dich beworben hast.
 - **Wo du Regeln findest:** unter **Einstellungen › Automatik › Eigene Regeln für neue Treffer**. Dort schaltest du sie an und aus, löschst sie oder wendest sie auf die vorhandenen Stellen an. Bevor etwas aussortiert wird, zeigt PBP, wie viele Stellen es trifft. Im Aussortier-Protokoll steht bei jeder Stelle, welche Regel sie aussortiert hat. Unter **Stellen › Aussortiert** holst du jede Stelle zurück.
 
 Eine Regel ändern geht noch nicht. Lösch sie und leg sie neu an.
@@ -131,8 +131,8 @@ nicht wie ein belegter.
 ## Eine Karte, eine Aussage (v1.7.134, G62)
 
 Jede Stellenkarte sagt oben **eine** Sache: wie gut die Stelle fachlich
-passt. Liegt ein gelesenes Urteil vor (Bewerten mit Claude), steht
-das Urteil da — „Empfohlen“, „Bedingt“, „Nicht empfohlen“, mit „⚠ überholt“,
+passt. Liegt eine gelesene Bewertung vor (Bewerten mit Claude), steht
+die Bewertung da — „Empfohlen“, „Bedingt“, „Nicht empfohlen“, mit „⚠ überholt“,
 wenn sich Profil oder Anzeige seither geändert haben; ein Klick zeigt die
 Begründung. Sonst steht der fachliche Daumen aus deinem eigenen Bestand da.
 
@@ -156,7 +156,7 @@ prüfen“, und das Menü wurde von der nächsten Karte verdeckt.
 | Knopf | Was passiert |
 |---|---|
 | **Punkte ansehen** | PBP rechnet die Punkte hier auf dem Rechner nach und zeigt, woher sie kommen („Woher die Punkte kommen“). |
-| **Bewerten mit Claude** (bzw. **Neu bewerten mit Claude**) | Legt den Prompt für Claude bereit: Anzeige und Profil lesen, Urteil an der Stelle speichern. |
+| **Bewerten mit Claude** (bzw. **Neu bewerten mit Claude**) | Legt den Prompt für Claude bereit: Anzeige und Profil lesen, Bewertung an der Stelle speichern. |
 
 Der Detail-Dialog der Stelle trägt dieselben zwei Knöpfe, der Dialog
 „Woher die Punkte kommen“ den Claude-Weg in der Fußzeile. Das Menü „Für
@@ -218,9 +218,18 @@ Die Stellenliste ist in zwei Bereiche unterteilt:
 
 Beide Bereiche sind getrennt sortier- und filterbar.
 
+## Bewertung und dein Urteil
+
+PBP trennt zwei Dinge, die im Alltag leicht verschwimmen:
+
+- **Bewertung** ist, was Claude über eine Stelle sagt: „Empfohlen“, „Bedingt“, „Nicht empfohlen“ oder „Nicht beurteilbar“, mit Begründung. Sie entsteht erst, wenn Anzeige und Profil gelesen wurden, und sie ist eine Einschätzung, keine Entscheidung.
+- **Dein Urteil** ist die Entscheidung, die es nur einmal gibt: ob du dich bewirbst oder nicht. Darauf warten die Stellen auf dem Dashboard („N neue Stellen warten auf dein Urteil“).
+
+Die Punkte (nächster Abschnitt) sind weder das eine noch das andere: Sie zeigen nur, wie gut eine Anzeige deine Suchbegriffe trifft.
+
 ## Punkte (Fachwert und Rahmen)
 
-Was bedeutet die Zahl an jeder Stelle? Das sind ihre Punkte. Die Punkte zeigen, wie gut eine Anzeige deine Suchbegriffe trifft (Pflicht- und Wunschbegriffe, abzüglich Ausschlussbegriffe). Mehr ist besser. Sie sind kein Urteil darüber, ob du passt — dein Lebenslauf geht nicht ein, und Ort, Gehalt und Arbeitsmodell stehen getrennt daneben. Es gibt keine Prozentangabe und keine feste Skala; wo ein Höchstwert erreichbar ist, steht er dabei. Ob eine Stelle zu dir passt, entsteht erst, wenn Anzeige und Profil gelesen und verglichen sind (die **Fit-Analyse**, siehe [Scoring](Scoring)).
+Was bedeutet die Zahl an jeder Stelle? Das sind ihre Punkte. Die Punkte zeigen, wie gut eine Anzeige deine Suchbegriffe trifft (Pflicht- und Wunschbegriffe, abzüglich Ausschlussbegriffe). Mehr ist besser. Sie sind keine Bewertung darüber, ob du passt — dein Lebenslauf geht nicht ein, und Ort, Gehalt und Arbeitsmodell stehen getrennt daneben. Es gibt keine Prozentangabe und keine feste Skala; wo ein Höchstwert erreichbar ist, steht er dabei. Ob eine Stelle zu dir passt, entsteht erst, wenn Anzeige und Profil gelesen und verglichen sind (die **Fit-Analyse**, siehe [Scoring](Scoring)).
 
 **Der Gesamtscore ist KEIN Prozentwert** (korrigiert in v1.7.49,
 #999). Er ist eine Punktsumme, und ihre Obergrenze folgt aus deinen
@@ -385,7 +394,7 @@ und den falschen naechsten Schritt nannte.
 
 Am 02.10.2026 zeigte der Tab zwei von vier aktiven Stellen, obwohl kein
 Filter eingeschaltet war. Die beiden fehlenden hatten einen **negativen
-Punktestand** (ein Abzug für Entfernung oder Gehalt, kein Urteil über die
+Punktestand** (ein Abzug für Entfernung oder Gehalt, keine Bewertung über die
 Passung), und eine eingebaute Untergrenze „Punkte ≥ 0“ verbarg sie, ohne
 dass es jemand sagte. Dazu kamen: das Feld „Punkte ≥“ nahm keine negativen
 Werte an, der Streifen nannte den wirksamen Filter nicht, „Filter
@@ -512,8 +521,8 @@ Verklicker. Zurueckholen ging schon immer; was fehlte, war das
 
 * **Zeitfenster** — heute, 7 Tage, 30 Tage, alle. Ueber 2.000 Eintraege
   ohne Einstieg sind ein Archiv.
-* **Herkunft je Zeile** — *von mir* oder *Automatik*. Ein eigenes Urteil
-  sieht man anders an als eines der Automatik.
+* **Herkunft je Zeile** — *von mir* oder *Automatik*. Eine eigene Entscheidung
+  sieht man anders an als eine der Automatik.
 * **Zeitpunkt der Aussortierung**, und danach wird sortiert. Vorher lief
   die Sortierung ueber `updated_at` — die Spalte fasst jede
   Score-Neuberechnung an, und nach einem Suchlauf stand die eben
@@ -715,8 +724,8 @@ Ergebnis, ohne Umweg ueber die Detailansicht.
 | Zustand | Was es heisst | Abzeichen |
 |---|---|---|
 | **Ungeprueft** | Noch nie vertieft angesehen | keins |
-| **Angesehen** | Die Fit-Analyse lief, aber niemand hat ein Urteil hinterlegt | „Angesehen" |
-| **Beurteilt** | Ein gelesenes Urteil haengt an der Stelle | „Empfohlen" / „Bedingt" / „Nicht empfohlen" |
+| **Angesehen** | Die Fit-Analyse lief, aber niemand hat eine Bewertung hinterlegt | „Angesehen" |
+| **Beurteilt** | Eine gelesene Bewertung haengt an der Stelle | „Empfohlen" / „Bedingt" / „Nicht empfohlen" |
 
 **„Angesehen" ist bewusst nicht „beurteilt".** Dass ein Werkzeug
 gelaufen ist, sagt nichts darueber, ob jemand das Ergebnis gelesen und
@@ -734,23 +743,23 @@ Geprueft werden seit v1.7.112 **die drei Eingaben einer Pruefung**:
 | Grundlage | Wann gilt sie als geaendert |
 |---|---|
 | **Profil** | Kompetenzen oder Stationen kamen dazu, oder das Profil wurde bearbeitet. Der Fingerabdruck ist bewusst grob — ein Hinweis, der bei jeder Kleinigkeit anschlaegt, wird ignoriert. |
-| **Anzeigentext** | Der Text hat sich inhaltlich geaendert, etwa weil die volle Anzeige nachgeladen wurde. Reine Formatierung zaehlt nicht, ein weggebrochener Text ebenfalls nicht — das Urteil hat gelesen, was damals dastand. |
+| **Anzeigentext** | Der Text hat sich inhaltlich geaendert, etwa weil die volle Anzeige nachgeladen wurde. Reine Formatierung zaehlt nicht, ein weggebrochener Text ebenfalls nicht — die Bewertung hat gelesen, was damals dastand. |
 | **Suchkriterien** | Suchbegriffe oder Rahmen wurden geaendert. Nicht mitgezaehlt werden Werte, die PBP selbst anreichert (etwa die Titel beworbener Stellen), und die Nennwerte fuers Gespraech. |
 
 **Der Score gehoert nicht dazu.** Bis v1.7.111 wurde am Score geprueft —
 und dabei der gespeicherte Wert ohne Scoring-Regler mit dem Wert der
 Liste verglichen, in dem die Regler schon stecken. Bei jeder Stelle, an
-der ein Regler greift, war ein Urteil damit im Moment seiner Entstehung
+der ein Regler greift, war eine Bewertung damit im Moment seiner Entstehung
 „ueberholt" (#1051). Der Score ist nur ein Anhaltspunkt, und eine
 Detailanalyse liest ihn nicht.
 
-Urteile von vor v1.7.112 kennen nur ihren Profil-Stand und werden nur
+Bewertungen von vor v1.7.112 kennen nur ihren Profil-Stand und werden nur
 daran gemessen.
 
 ### Filter „Pruefstand"
 
 Ein Auswahlfeld mit vier Werten: *alle*, *nur ungeprüfte*, *nur
-angesehene ohne Urteil*, *nur beurteilte*. Vorgabe ist **alle** — ein
+angesehene ohne Bewertung*, *nur beurteilte*. Vorgabe ist **alle** — ein
 Filter, den niemand gesetzt hat, war der ganze Befund von #1008.
 
 *Nur ungeprüfte* ist der Wert fuers Sichten: da weitermachen, wo man
@@ -774,9 +783,9 @@ Dialogs — man musste an Score, Faktoren, Treffern, Risiken und Recherche
 vorbeiscrollen, um den teuersten Schritt zu finden.
 
 Beide Knoepfe kopieren **denselben Prompt**: Titel, Firma und Kennung der
-Stelle, und die ausdrueckliche Anweisung, das Urteil mit
+Stelle, und die ausdrueckliche Anweisung, die Bewertung mit
 `stelle_analyse_speichern` abzulegen. Bis v1.7.114 verlangte der Prompt im
-Fit-Dialog das Speichern nicht — das Urteil blieb dann im Chat, und die
+Fit-Dialog das Speichern nicht — die Bewertung blieb dann im Chat, und die
 Stelle stand weiter als *nicht beurteilt* in der Liste.
 
 ## Anstellungsform und Umfang (v1.7.84, #1023)
@@ -1147,10 +1156,10 @@ Ab 1.8.4 trägt eine so aussortierte Stelle den fachlichen Grund der früheren S
 
 ### Was als Beleg zählt (v1.7.159, #1234)
 
-Aus Aussortierungen folgert PBP nur, was ein **Urteil über die Passung** ist. `bewerbung_erstellt` (du hast dich beworben), `bereits_beworben`, `duplikat` und `veraltet_url` zählen **nie** als Beleg - weder für den Wiedergänger-Erkenner noch für die Firmen-Historie noch für die Automatik. Vorher machten zwei Fassungen derselben früheren Bewerbung eine gelesene, empfohlene Stelle zu NICHT_EMPFOHLEN.
+Aus Aussortierungen folgert PBP nur, was eine **Entscheidung über die Passung** ist. `bewerbung_erstellt` (du hast dich beworben), `bereits_beworben`, `duplikat` und `veraltet_url` zählen **nie** als Beleg - weder für den Wiedergänger-Erkenner noch für die Firmen-Historie noch für die Automatik. Vorher machten zwei Fassungen derselben früheren Bewerbung eine gelesene, empfohlene Stelle zu NICHT_EMPFOHLEN.
 
-- **Ein k.o. entsteht nur aus einem fachlichen Grund** (falsches Fachgebiet, zu junior, zu senior, kein Hochschulabschluss, unpassendes Arbeitsmodell) und mindestens zwei Belegen - in der Stellenliste wie in der Analyse (dieselbe Funktion). Jedes andere Muster steht als Hinweis `wiedergaenger_hinweis` an der Stelle, nicht als Urteil.
-- **Ein gelesenes Urteil bleibt neben dem k.o. sichtbar** (`empfehlung.gelesene_analyse`). Das k.o. schlägt es weiterhin.
+- **Ein k.o. entsteht nur aus einem fachlichen Grund** (falsches Fachgebiet, zu junior, zu senior, kein Hochschulabschluss, unpassendes Arbeitsmodell) und mindestens zwei Belegen - in der Stellenliste wie in der Analyse (dieselbe Funktion). Jedes andere Muster steht als Hinweis `wiedergaenger_hinweis` an der Stelle, nicht als Beleg.
+- **Eine gelesene Bewertung bleibt neben dem k.o. sichtbar** (`empfehlung.gelesene_analyse`). Das k.o. schlägt es weiterhin.
 - **„Head“, „Chief“, „Director“** sind Ebenen wie „Leiter“, kein Fachgebiet: zwei Head-of-Stellen derselben Firma sind keine Wiedergänger.
 - Eine von der Automatik aussortierte Stelle mit dem Grund `auto:bewerbung_erstellt:wiedergaenger` steht im Aussortier-Protokoll und kommt mit `stelle_reaktivieren` zurück.
 
@@ -1195,11 +1204,11 @@ fünftes, echtes Fachwort gestanden haben.
 
 „Zu weit entfernt" ist eine Eigenschaft des **Ortes** einer Anzeige,
 nicht der Firma und nicht des Titels. Bis v1.7.98 übertrug die Automatik
-das Urteil trotzdem über Firma und Titelwörter: wurde die Stelle einer
+die Aussortierung trotzdem über Firma und Titelwörter: wurde die Stelle einer
 Filialkette an entfernten Standorten aussortiert, verschwand dieselbe
 Stelle auch am nahen Standort — beim Suchlauf sogar ohne jede Spur.
 
-Jetzt gilt ein reines Entfernungs-Urteil nicht für eine Anzeige an einem
+Jetzt gilt eine reine Entfernungs-Aussortierung nicht für eine Anzeige an einem
 **anderen, bekannten** Ort. Verglichen wird über denselben Normalisierer
 wie beim Geocoding, „Karlsruhe (Hybrid)" und „Karlsruhe" sind also
 derselbe Ort.
@@ -1209,9 +1218,9 @@ derselbe Ort.
   fehlenden Entfernung (#1020).
 - **Fachliche Gründe** („falsches Fachgebiet" und Co.) wandern weiter
   ortsunabhängig: sie sagen etwas über die Art der Stelle.
-- Entfernungs-Urteile anderer Orte zählen auch nicht mit, wenn die
-  Automatik den häufigsten Grund bestimmt. Sonst könnten sie ein echtes
-  fachliches Urteil verdrängen.
+- Entfernungs-Aussortierungen anderer Orte zählen auch nicht mit, wenn die
+  Automatik den häufigsten Grund bestimmt. Sonst könnten sie ein echte
+  fachliche Aussortierung verdrängen.
 
 ## Stelle reaktivieren (#664, beta.82)
 
@@ -1224,7 +1233,7 @@ wuerde).
 
 ## Bewerten lassen, ohne das Fenster zu schließen (v1.8, #1171)
 
-Du liest eine Stelle und lässt Claude sie bewerten („Bewerten“ legt die Anweisung für Claude in die Zwischenablage). Speichert Claude sein Urteil,
+Du liest eine Stelle und lässt Claude sie bewerten („Bewerten“ legt die Anweisung für Claude in die Zwischenablage). Speichert Claude seine Bewertung,
 erscheint es nach ein bis drei Sekunden **im offenen Fenster**: der Knopf wechselt zu „Neu bewerten“. Du musst das Fenster weder schließen noch neu
 öffnen, die Leseposition bleibt, nichts flackert. Der nächste Schritt liegt im selben Fenster: **Bewerbung anlegen**; nach „Bewerbung speichern“
 öffnet sich die neue Bewerbung gleich, mit den Knöpfen für Lebenslauf und Anschreiben.
@@ -1311,8 +1320,8 @@ Gruppe ueberschreiben (`ziele={"falschessystem": "falsches_system"}`).
 
 ## Die Detailanalyse liest die ganze Anzeige (v1.7.122, #1064)
 
-`fit_analyse` ist seit v1.7.61 die Grundlage fuer ein gespeichertes
-Urteil an einer Stelle. Bis v1.7.121 lieferte sie den Anzeigentext nur
+`fit_analyse` ist seit v1.7.61 die Grundlage fuer eine gespeicherte
+Bewertung an einer Stelle. Bis v1.7.121 lieferte sie den Anzeigentext nur
 bis Zeichen 2.000 — mitten im Wort abgeschnitten, und in derselben
 Antwort stand „Beschreibung vollstaendig".
 
@@ -1320,7 +1329,7 @@ Das ist teuer, weil Stellenanzeigen fast immer gleich aufgebaut sind:
 Unternehmensvorstellung, Aufgaben, **Anforderungen**, Benefits. Der
 Anforderungsteil steht hinten. Gemessen ueber den eigenen Bestand
 beginnt er bei **29,5 %** der langen Anzeigen erst hinter der alten
-Grenze. Das Urteil entstand also oft ueber die Aufgaben statt ueber die
+Grenze. Die Bewertung entstand also oft ueber die Aufgaben statt ueber die
 Anforderungen.
 
 Seit v1.7.122:

@@ -169,7 +169,7 @@ Zwei idempotente Reparatur-Tools. Beide laufen per Default als **Vorschau**
 - `stellen_filter_verwalten` (`aktion`, `name`, `art`, …) — **1.8.2:** eigene Filter als **Ansicht** (nur filtern) oder **Regel** (neue
   Treffer nach jeder Suche und Browser-Übernahme aussortieren, Grund aus der Liste). Aktionen `anzeigen`, `anlegen`, `testen`,
   `anwenden` (Bestand, erst Vorschau, dann `dry_run=False`), `aktivieren`, `deaktivieren`, `loeschen`. Zurückgeholte Stellen,
-  gelesene Urteile und Bewerbungen bleiben stehen. Siehe [Stellen](Tab-Stellen).
+  gelesene Bewertungen und Bewerbungen bleiben stehen. Siehe [Stellen](Tab-Stellen).
   - **beta.74 (#646):** `stellen_bulk_bewerten` hat ein 90s-Wall-Clock-
     Budget mit `status='timeout'` statt stillem Haengen.
 - `stellen_auto_aussortieren` (Profil-Match)
@@ -316,7 +316,7 @@ REST-Pendant: `GET/POST /api/applications/{id}/tasks`,
   Browser-Quelle in einem Zug: StepStone, XING, Indeed, Google Jobs, Heise,
   eigene Quellen. Derselbe Anlageweg wie `stelle_manuell_anlegen`; die
   Vorschau ist die Vorgabe und schreibt nichts; eine Karte ohne Volltext
-  wird trotzdem angelegt; ein Urteil nur mit gelesenem Volltext;
+  wird trotzdem angelegt; eine Bewertung nur mit gelesenem Volltext;
   `aussortieren_grund` sortiert nach dem Lesen aus (Herkunft „von
   Claude“, zurückholbar). Der Lauf steht in der Langzeit-Auswertung, auch
   ohne Anlage
@@ -557,7 +557,7 @@ jede andere Umschrift.
 | alter Name | neuer Name | warum |
 |---|---|---|
 | `stelle_bewerten` | `stelle_einordnen` | es sortiert aus oder behält, es bewertet nicht |
-| `stelle_analyse_speichern` | `stelle_urteil_speichern` | es speichert ein gelesenes Urteil |
+| `stelle_analyse_speichern` | `stelle_urteil_speichern` | es speichert eine gelesene Bewertung |
 | `jobtitel_vorschlagen` | `jobtitel_speichern` | es speichert Titel |
 
 Die alten Namen leiten einen Release lang weiter. Außerdem:

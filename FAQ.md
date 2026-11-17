@@ -29,7 +29,7 @@ Den Ort gibt es in Deutschland mehrfach („Rosengarten“, „Neustadt“), und
 
 ### Eine empfohlene Stelle stand plötzlich ganz unten oder fehlte bei „nur empfohlen“ (behoben in v1.7.159, #1234)
 
-PBP hatte Stellen, die aus der Liste gegangen waren, weil du dich beworben hattest (oder weil es sie doppelt gab), als „schon aussortiert“ gezählt. Zwei davon machten eine neue Stelle derselben Firma zum Wiedergänger mit k.o. Das zählt jetzt nicht mehr: nur ein Urteil über die Passung ist ein Beleg. Hat die Automatik in den letzten Wochen eine Stelle mit dem Grund `auto:bewerbung_erstellt:wiedergaenger` aussortiert, findest du sie im Aussortier-Protokoll; „Stelle zurückholen“ (`stelle_reaktivieren`) bringt sie zurück.
+PBP hatte Stellen, die aus der Liste gegangen waren, weil du dich beworben hattest (oder weil es sie doppelt gab), als „schon aussortiert“ gezählt. Zwei davon machten eine neue Stelle derselben Firma zum Wiedergänger mit k.o. Das zählt jetzt nicht mehr: nur eine Entscheidung über die Passung ist ein Beleg. Hat die Automatik in den letzten Wochen eine Stelle mit dem Grund `auto:bewerbung_erstellt:wiedergaenger` aussortiert, findest du sie im Aussortier-Protokoll; „Stelle zurückholen“ (`stelle_reaktivieren`) bringt sie zurück.
 
 ### Die Seitenleiste zeigt „PBP antwortet nicht“ (v1.7.148, #1144)
 

@@ -14,7 +14,7 @@ Claude, im Fit-Dialog und im Profil-Tab:
 
 > Die Punkte zeigen, wie gut eine Anzeige deine Suchbegriffe trifft
 > (Pflicht- und Wunschbegriffe, abzüglich Ausschlussbegriffe). Mehr ist
-> besser. Sie sind kein Urteil darüber, ob du passt — dein Lebenslauf
+> besser. Sie sind keine Bewertung darüber, ob du passt — dein Lebenslauf
 > geht nicht ein, und Ort, Gehalt und Arbeitsmodell stehen getrennt
 > daneben. Es gibt keine Prozentangabe und keine feste Skala; wo ein
 > Höchstwert erreichbar ist, steht er dabei.
@@ -498,13 +498,13 @@ erfundene Bonus, nur mit anderem Vorzeichen.
 ### Aussortierungen aus Anzeigen-Rumpfen zaehlen nicht mehr
 
 Der [Wiedergaenger-Befund](Stellen-Qualitaet) meldet, wenn dieselbe
-Firma mehrfach aus demselben Grund aussortiert wurde. Urteile, die an
+Firma mehrfach aus demselben Grund aussortiert wurde. Aussortierungen, die an
 einer Anzeige von unter 50 Zeichen getroffen wurden, zaehlen dabei jetzt
 **gar nicht** mehr — vorher zaehlten sie halb.
 
 Der Grund ist ein Kreis, der sich sonst schliesst: Stellen ohne Text
 werden aussortiert, und diese Aussortierungen begruenden spaeter neue.
-Ein Urteil ueber das Fachgebiet, das an 23 Zeichen getroffen wurde, ist
+Eine Aussortierung wegen des Fachgebiets, die an 23 Zeichen getroffen wurde, ist
 keine Aussage ueber die Stelle, sondern eine ueber die Datenlage. Eine
 geschaetzte Gehaltszahl bleibt dagegen ein schwacher Beleg und zaehlt
 weiter halb — sie zeigt immerhin in eine Richtung.
@@ -631,7 +631,7 @@ und laesst den Vorgaengerwert stehen.
 
 ## Eine Anzeige ohne Text ist unbekannt, nicht abgelehnt (v1.7.147, #1146)
 
-Bis v1.7.146 urteilte `fit_analyse` „NICHT_EMPFOHLEN“, wenn die
+Bis v1.7.146 bewertete `fit_analyse` „NICHT_EMPFOHLEN“, wenn die
 Stellenbeschreibung fehlte oder nur eine Kurznotiz war (typisch nach
 `stelle_manuell_anlegen`). Bei einem Kurztext stand darunter sogar
 „ausdrücklich keine fachliche Absage“. Eine gute Stelle mit kurzem
@@ -639,7 +639,7 @@ Anzeigentext wurde so abgeraten und vielleicht aussortiert.
 
 Jetzt gilt: **Was nicht gelesen werden kann, wird nicht beurteilt.**
 
-- Fehlt die Beschreibung oder ist sie nur ein Kurztext, lautet das Urteil
+- Fehlt die Beschreibung oder ist sie nur ein Kurztext, lautet die Bewertung
   `NICHT_BEURTEILBAR`. Der Befund trägt einen `datenlage_hinweis`: den
   Anzeigen-Volltext nachladen (`stellenbeschreibung_nachladen`), dann
   neu bewerten.
@@ -649,7 +649,7 @@ Jetzt gilt: **Was nicht gelesen werden kann, wird nicht beurteilt.**
 - Echte k.o.-Gründe bleiben: der Wiedergänger-Fall (dieselbe Firma mehrfach
   aus fachlichem Grund aussortiert) gilt auch ohne Beschreibung, dann mit
   dem Hinweis auf die Datenlage daneben.
-- Ein gespeichertes, wirklich gelesenes Urteil (`stelle_analyse_speichern`)
+- Ein gespeichertes, wirklich gelesene Bewertung (`stelle_analyse_speichern`)
   behält Vorrang.
 
 ## Warum der Score reproduzierbar sein muss

@@ -861,12 +861,12 @@ Karte *„Diese Quellen laufen nur über den Browser"* mit dem Knopf
   dort ein Hinweis statt erfundener Begriffe,
 - fuer LinkedIn `linkedin_lauf_plan()`, fuer StepStone und Google Jobs
   `google_jobs_url()`,
-- die Pflicht, jede Anzeige im **Volltext** zu lesen, bevor Claude sein
-  Urteil schreibt,
+- die Pflicht, jede Anzeige im **Volltext** zu lesen, bevor Claude seine
+  Bewertung schreibt,
 - die Regel **„Im Zweifel eintragen“** (v1.7.157, #1187): Claude legt jede
   Stelle an, die fachlich passt, moeglich ist oder nahezu interessant sein
   koennte. Eine Stelle zu viel in PBP ist besser als eine zu wenig, und ob
-  sie taugt, entscheidest du in PBP, nicht Claude im Chat. Urteil und
+  sie taugt, entscheidest du in PBP, nicht Claude im Chat. Bewertung und
   Zweifelsgrund stehen danach an der Stelle, dazu ob die Anzeige noch
   offen ist; ist eine Stelle schon aussortiert und passt fachlich, holt
   Claude sie zurueck. Aussortiert wird nur Offensichtliches, mit Grund,
@@ -899,7 +899,7 @@ Stelle, und der Lauf hinterließ nirgends eine Spur. Jetzt gilt:
   nach. Ausnahme Google: ohne Detail-Adresse des Arbeitgebers **und** ohne
   Text wird nichts angelegt — die Antwort nennt die vorbereitete Suche nach
   dem Original (siehe oben).
-- **Ein Urteil nur nach dem Lesen.** Claude kann eine Einschätzung
+- **Eine Bewertung nur nach dem Lesen.** Claude kann eine Einschätzung
   (empfohlen, bedingt, nicht empfohlen) mit Begründung an die Stelle
   schreiben — aber nur, wenn der Volltext gelesen wurde. Ohne Text bleibt
   es bei „noch nicht beurteilt“.
