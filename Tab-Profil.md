@@ -125,6 +125,7 @@ Mehr Details: [Profile-Cluster](Profile-Cluster).
 ## Berufserfahrung & Stationen
 
 - Pro Station: Firma, Position, Zeitraum, Branche, Beschreibung
+- Die Art einer Station darfst du frei wählen: Festanstellung, Freelance, Praktikum, Werkstudent und auch Ehrenamt, Elternzeit, Pflegezeit, Weiterbildung oder Auszeit. Sie erscheinen im Dashboard und im Lebenslauf lesbar; eine Art, die PBP nicht kennt, bleibt erhalten und Claude weist darauf hin.
 - Auto-uebernehmbar aus Bewerbungen (`position_aus_bewerbung_uebernehmen`)
 
 ## Ausbildung & Projekte

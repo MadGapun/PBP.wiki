@@ -75,6 +75,8 @@ dort aus kannst du
 - die Mail einer **Bewerbung zuordnen** (Auswahl aller Bewerbungen),
 - eine **Bewerbung aus dieser Mail anlegen**, wenn noch keine passt.
 
+**Was PBP aus einer Mail macht:** Ein Termin aus einer Einladung bleibt erhalten, auch wenn du die Mail erst später einer Bewerbung zuordnest. Stehen Stellentitel und Firma im Betreff, schlägt PBP die passende Bewerbung vor; passen mehrere, stehen sie mit „Passt“ oben in der Auswahl, PBP wählt nie selbst. Beim Hochladen nennt die Meldung, was erkannt wurde (Termin, Absage, Interview). Der Status ändert sich erst, wenn du auf „übernehmen“ klickst. Ist der Inhalt unklar, bekommt die Mail den Typ „Sonstiges“ statt eines geratenen.
+
 Bis v1.7.130 stürzte dieser Bereich beim Öffnen einer Mail ab
 („buildReplyMailto is not defined“) — Zuordnen war damit nur über Claude
 möglich.
