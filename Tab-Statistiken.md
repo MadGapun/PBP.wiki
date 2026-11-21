@@ -59,7 +59,7 @@ Datum dafür (Vorgabe: heute); ohne Datum lassen sich Kosten keinem
 Zeitraum zuordnen. Die Reisekosten zu Terminen stehen dabei.
 
 **Punkte:** Der Bericht nennt die Zahl „Punkte“ und sagt dazu, was sie
-bedeutet: wie gut eine Anzeige deine Suchbegriffe trifft, kein Urteil
+bedeutet: wie gut eine Anzeige deine Suchbegriffe trifft, keine Bewertung
 darüber, ob du passt.
 
 **Kosten prüfen:** Unter dem Zeitraum-Feld gibt es den Block „Kosten für den
