@@ -820,6 +820,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | G154 | **Kosten ohne Bewerbung im Dashboard erfassen und ansehen** (#1422, 21.11.2026, aus #1420 B4.5): heute nur über Claude; gehört zur Statistik-Seite des Neuentwurfs (D61, Stufe 4). | #1422 | [Tab-Statistiken](Tab-Statistiken) | ✅ |
 | G155 | **Statistik: Vorauswahl bleibt bei manuellem Zeitraum markiert** (#1423, 21.11.2026, aus #1420 B7.2): kleine Korrektur in `StatsPage.jsx`, sonst Teil der neuen Zeitraum-Wahl (D61, Stufe 4). | #1423 | [Tab-Statistiken](Tab-Statistiken) | ✅ |
 | G156 | **Installer: Entpacken des Python-Pakets scheitert, wenn er aus PowerShell 7 startet** (#1425, 21.11.2026, Windows-Probe rot): die Windows-PowerShell erbt vermutlich den Modulpfad von PowerShell 7 und lädt das falsche Archiv-Modul. | #1425 | — | ⬜ |
+| G157 | **Seitenleiste: Antwort der Hilfe verschwindet, wenn das Profil beim Start spät eintrifft** (#1428, 21.11.2026): der Chat baute sich beim ersten Bekanntwerden der Profilkennung neu auf; zugleich die Ursache eines wackelnden Browser-Tests. | #1428 | — | ⬜ |
 
 ## Teil H — MCP-Layer & Diagnose
 
