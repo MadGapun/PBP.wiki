@@ -12,15 +12,20 @@ liefert den vollstaendigen **Bewerbungsbericht** als PDF/XLSX.
 - **Bewerbungsbericht:** Dashboard und Claude nutzen einen Weg — mit
   Tätigkeitsbericht-Modus und Beginn der PBP-Nutzung auf beiden.
 
-## Charts (Chart.js, interaktiv)
+## Diagramme lesen (ab v1.8.12)
 
-- **Bewerbungs-Funnel** — beworben → eingangsbest. → interview → angenommen
-- **Wochen-Trend** — Bewerbungen pro ISO-Woche, mit aktueller Periode
-- **Quellen-Heatmap** — woher kommen Bewerbungen, woher Antworten
-- **Status-Verteilung** — Donut-Chart aller aktiven Bewerbungen
-- **Reaktionszeit** — wie lange bis erste Antwort, pro Quelle aufgeschluesselt
+- **Jedes Diagramm sagt, worauf es sich bezieht:** etwa „deine Bewerbungen
+  im gewählten Zeitraum“ oder „alle gefundenen Stellen“. So widersprechen
+  sich Zahlen auf derselben Seite nicht mehr.
+- **Ranglisten statt Kreise:** Verteilungen stehen als sortierte Balken,
+  das Größte oben. Jede Bedeutung hat immer dieselbe Farbe.
+- **Als Tabelle anzeigen:** Unter jedem Diagramm lässt sich dieselbe
+  Auswertung als Tabelle aufklappen, zum Nachlesen oder Abschreiben.
+- **Der Zeitverlauf folgt deinem Zeitraum:** Wählst du oben einen Zeitraum,
+  zeigen auch die Verläufe genau diese Monate. Monate, in denen nur Stellen
+  gefunden wurden, erscheinen mit.
 
-Hover fuer Details, Klick um Datenserien ein-/auszublenden.
+Fährst du mit der Maus über einen Balken, siehst du die genaue Zahl.
 
 ## Bewerbungsbericht-Export
 

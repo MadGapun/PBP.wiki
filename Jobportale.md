@@ -10,6 +10,31 @@ LinkedIn und XING (Cookie-basiert) sowie einige Workday-Tenants
 > (24h/48h/72h/168h). So weisst du wo der Chrome-Extension-Workaround
 > noch gebraucht wird.
 
+## Wenn eine Quelle nur noch Fehlerseiten bekommt (ab v1.8.12)
+
+Manche Jobportale ändern ihre Adressen oder sperren automatische Abrufe.
+Früher sah PBP davon nichts: Die Quelle lieferte einfach keine Treffer und
+wurde nach fünf solchen Läufen still abgeschaltet. Jetzt gilt:
+
+- **Fehlerseiten sind Fehler.** Bekommt eine Quelle bei jedem Abruf nur eine
+  Fehlerseite (etwa „Seite nicht gefunden“ oder „Zugriff verweigert“), steht
+  das in der Quellen-Diagnose, mit der Art des Fehlers. Eine einzige
+  brauchbare Antwort genügt, damit nichts als Fehler zählt.
+- **Abgeschaltete Quellen bekommen eine neue Chance.** Hat PBP eine Quelle
+  wegen einer Fehlerserie abgeschaltet, versucht es sie einmal je Woche
+  erneut. Liefert sie wieder, ist sie zurück. Quellen, die **du** abgeschaltet
+  hast, bleiben aus.
+- **Quellen nur für den Browser laufen nicht automatisch.** SOLCOM sperrt
+  automatische Abrufe, Kimeta verbietet sie. Beide nutzt du im Browser
+  (Claude öffnet dir die Suche dort); die Suche zählt sie nicht als still.
+- **Adzuna braucht einen Zugangsschlüssel.** Ohne Schlüssel steht dort
+  „nicht eingerichtet“ statt „keine Treffer“.
+
+Was du tun kannst: Auf der Karte jeder Quelle zeigt ein Etikett den
+Zustand, etwa „Fehler“ oder „Geblockt“; fährst du mit der Maus darüber,
+siehst du den Grund. Steht dort längere Zeit ein Fehler, sag Claude
+„Prüf meine Jobquellen“.
+
 ## Wenn die Suche auf „läuft“ stehen bleibt (v1.7.141, #1118)
 
 Ein Suchlauf, der länger als sein Zeitlimit keine Rückmeldung gibt und
