@@ -822,6 +822,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | G156 | **Installer: Entpacken des Python-Pakets scheitert, wenn er aus PowerShell 7 startet** (#1425, 21.11.2026, Windows-Probe rot): die Windows-PowerShell erbt vermutlich den Modulpfad von PowerShell 7 und lädt das falsche Archiv-Modul. **Behoben in v1.8.10.** | #1425 | — | ✅ |
 | G157 | **Seitenleiste: Antwort der Hilfe verschwindet, wenn das Profil beim Start spät eintrifft** (#1428, 21.11.2026): der Chat baute sich beim ersten Bekanntwerden der Profilkennung neu auf; zugleich die Ursache eines wackelnden Browser-Tests. **Behoben in v1.8.10.** | #1428 | — | ✅ |
 | G158 | **Generalprobe Videofolge 10: Antwortzeit zählt nur Antworten der Firma, Nachweis trennt Termine und Einladungen, Musterprofil mit stimmigem Ablauf, deutsches Datumsfeld auf der Statistik-Seite** (#1432, 22.11.2026, Hotfix 1.8.11) | #1432 | Tab-Statistiken (Beschreibung gilt unverändert) | ✅ |
+| G159 | **Quellen prüfen und reparieren: HTTP-Fehler zählen nicht mehr als stiller Lauf, jede abgeschaltete Quelle neu vermessen** (#1435, 24.11.2026): SOLCOM fragte eine 404-Adresse ab, der Fehler wurde als „ok ohne Treffer“ gezählt und schaltete die Quelle nach fünf Läufen ab; dasselbe Bild bei adzuna, kimeta, jobspy_google, gulp, freelance_de, workable. | #1435 | — | ⬜ |
 
 ## Teil H — MCP-Layer & Diagnose
 
