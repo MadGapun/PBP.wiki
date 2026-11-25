@@ -823,6 +823,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | G157 | **Seitenleiste: Antwort der Hilfe verschwindet, wenn das Profil beim Start spät eintrifft** (#1428, 21.11.2026): der Chat baute sich beim ersten Bekanntwerden der Profilkennung neu auf; zugleich die Ursache eines wackelnden Browser-Tests. **Behoben in v1.8.10.** | #1428 | — | ✅ |
 | G158 | **Generalprobe Videofolge 10: Antwortzeit zählt nur Antworten der Firma, Nachweis trennt Termine und Einladungen, Musterprofil mit stimmigem Ablauf, deutsches Datumsfeld auf der Statistik-Seite** (#1432, 22.11.2026, Hotfix 1.8.11) | #1432 | Tab-Statistiken (Beschreibung gilt unverändert) | ✅ |
 | G159 | **Quellen prüfen und reparieren: HTTP-Fehler zählen nicht mehr als stiller Lauf, jede abgeschaltete Quelle neu vermessen** (#1435, 24.11.2026): SOLCOM fragte eine 404-Adresse ab, der Fehler wurde als „ok ohne Treffer“ gezählt und schaltete die Quelle nach fünf Läufen ab; dasselbe Bild bei adzuna, kimeta, jobspy_google, gulp, freelance_de, workable. | #1435 | — | ✅ (v1.8.12, 24.11.2026: HTTP-Befund je Quelle, wöchentlicher Rückweg, abgekündigte Quellen laufen nicht; PR #1437; Wiki Jobportale) |
+| G160 | **Schmale Ansicht (390 px): Kopf und Karten bleiben im Bild** (#1441, 25.11.2026): Fund bei der Abnahme von #1345; Kopf mit Profilknopf, Listenzeilen der Startseite und Karten von Stellen und Bewerbungen laufen rechts heraus und sind nicht erreichbar. Zuerst klären, ob PBP auf 390 px bedienbar sein soll. | #1441 | — | ⬜ |
 
 ## Teil H — MCP-Layer & Diagnose
 
