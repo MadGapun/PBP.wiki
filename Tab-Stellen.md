@@ -18,6 +18,10 @@ Nennt keine Stelle ein Gehalt, steht in beiden Gehaltskacheln **„Keine Angabe�
 Die Karte „Diese Quellen laufen nur über den Browser“ steht nur noch, wenn du **Browser-Quellen gewählt** hast; die vier Kennzahlen stehen ab 1024 Pixeln in
 einer Zeile.
 
+Ab 1.8.13 ist diese Karte **eingeklappt**; ein Klick auf die Kopfzeile klappt sie auf, PBP merkt sich deine Wahl. Aufgeklappt steht bei
+jeder Quelle **„Begriffe pflegen“**, darunter **„Suchbegriffe pflegen“** (öffnet die Einstellungen) und **„Suche pflegen mit Claude“** (kopiert
+einen fertigen Auftrag für Claude). Nutzt eine Quelle keine eigenen Begriffe, steht dort nur, wie viele Begriffe aus deinen Suchkriterien sie bekommt.
+
 ## Eigene Ansichten und Regeln (ab 1.8.2)
 
 Du kannst einen Filter mit Namen speichern, damit du ihn nicht jedes Mal neu zusammenstellst.

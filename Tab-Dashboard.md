@@ -9,11 +9,12 @@ tun ist) und **Schnellzugriff**.
 
 ## Die Suche oben (ab v1.7.155, #1177)
 
-Das Suchfeld oben findet Bewerbungen, Stellen, Dokumente, E-Mails, Termine und Skills des aktiven Profils. Ein **Klick auf einen Treffer öffnet das Objekt**:
+Das Suchfeld oben findet Bewerbungen, Kontakte, Stellen, Dokumente, E-Mails, Termine und Skills des aktiven Profils. Kontakte findest du über Name, Firma, Position, Mailadresse oder Notiz (ab 1.8.13). Ein **Klick auf einen Treffer öffnet das Objekt**:
 
 | Treffer | Was aufgeht |
 |---|---|
 | Bewerbung | die Timeline der Bewerbung |
+| Kontakt | die Kontakte-Seite mit der geöffneten Person |
 | Stelle | die Details der Stelle (auch eine aussortierte) |
 | Dokument | die Dokumente-Seite; das Dokument ist aufgeklappt, sein Name steht im Suchfeld der Seite (das × daneben zeigt wieder alle Dokumente) |
 | E-Mail | das Fenster der Mail auf der Dokumente-Seite (Absender, Text, „Bewerbung zuordnen“) — auch wenn sie noch zu keiner Bewerbung gehört |
@@ -31,11 +32,12 @@ gab, und blieben still leer.
 
 ## Die Suche oben (ab 1.7.155, #1177)
 
-Das Suchfeld oben findet Bewerbungen, Stellen, Dokumente, E-Mails, Termine und Skills des aktiven Profils. Ein **Klick auf einen Treffer öffnet das Objekt**:
+Das Suchfeld oben findet Bewerbungen, Kontakte, Stellen, Dokumente, E-Mails, Termine und Skills des aktiven Profils. Kontakte findest du über Name, Firma, Position, Mailadresse oder Notiz (ab 1.8.13). Ein **Klick auf einen Treffer öffnet das Objekt**:
 
 | Treffer | Was aufgeht |
 |---|---|
 | Bewerbung | die Timeline der Bewerbung |
+| Kontakt | die Kontakte-Seite mit der geöffneten Person |
 | Stelle | die Details der Stelle |
 | Dokument | die Dokumente-Seite; das Dokument ist aufgeklappt, sein Name steht im Suchfeld der Seite (das × daneben zeigt wieder alle Dokumente) |
 | E-Mail | das Fenster der Mail auf der Dokumente-Seite (Absender, Text, „Bewerbung zuordnen“) — auch wenn sie noch zu keiner Bewerbung gehört |

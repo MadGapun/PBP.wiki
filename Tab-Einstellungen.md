@@ -32,6 +32,8 @@ stehen nicht hier, sondern unter [Suche & Bewertung](Tab-Profil#suche--bewertung
   mit Rückfall auf die vorige Version, wenn eine neue nicht startet. Ohne deine Wahl installiert PBP nichts. → [Updates](Updates)
 - **Speicher & Downloads** (Erweitert › Speicher & Downloads, #1131): wohin PBP schreibt und lädt, wie viel dort liegt, und Aufräumen in zwei
   Schritten, nie ohne dein Ja. → [Speicher & Downloads](Speicher-und-Downloads)
+- **Suchbegriffe je Quelle** (Erweitert › Quellen im Detail, ab 1.8.13): für jede Quelle, die eigene Begriffe nutzt, „Zuerst suchen“,
+  „Danach suchen“ und „Nicht verwenden“. Speichern gilt ab dem nächsten Suchlauf; dabei steht, welcher Suchweg die Begriffe nutzt. Ohne Claude.
 - **Mail-Ordner (Add-on)** (Erweitert › Quellen im Detail, #1275): ein Ordner-Scan für Jobmails, **standardmäßig aus**, nur freigegebene Ordner. →
   [Mail-Ordner](Mail-Ordner)
 
@@ -67,6 +69,8 @@ sind.
   Dann **PBP und Claude Desktop ganz beenden** und neu starten; der Stand
   wird beim Start eingespielt, bevor die Datenbank geöffnet wird. Läuft
   Claude Desktop noch, wartet die Vormerkung bis zum nächsten Start.
+  Läufe, die beim Entstehen der Sicherung gerade liefen, gelten danach als abgeschlossen. Ab 1.8.13 steht deshalb keine falsche
+  Meldung „Die letzte Sicherung ist fehlgeschlagen“ mehr in der Karte.
 
 Über Claude: `sicherungen_anzeigen`, `sicherung_anlegen`.
 
