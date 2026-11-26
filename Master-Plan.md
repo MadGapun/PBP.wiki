@@ -827,6 +827,7 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | G161 | **Browser-Quellen-Karte einklappbar, Suchbegriffe je Quelle in den Einstellungen pflegbar (von Hand und mit Claude)** (#1436, 24.11.2026): die Karte auf der Stellenseite war rund 20 Zeilen hoch, Quellen ohne Suchprofil zeigten alle MUSS-Begriffe; Suchprofile ließen sich nur über Claude pflegen. | #1436 | — | 🟨 (in Arbeit 25.11.2026) |
 | G162 | **Elwosa: lokale KI meldet, was sie tut und was sie gelernt hat; jede Meldung mit Bezug trägt einen Link** (#1443, 25.11.2026): Status- und Arbeitsmeldungen haben nur zufällig einen Link (eingebettet in einzelne Varianten), einzelne Varianten nennen keinen Namen, ein Anlass „gelernt“ fehlt. Bezug #794, #669. | #1443 | — | ⬜ |
 | G163 | **Suche oben findet auch Kontakte** (#1445, 26.11.2026): Gruppe „Kontakte“ im Suchendpunkt (Name, Firma, Position, E-Mail, Notizen), Klick öffnet den Kontakt über `zuKontakt`. | #1445 | — | 🟨 (in Arbeit 26.11.2026) |
+| G164 | **Sicherung einspielen: keine falsche Meldung „fehlgeschlagen“** (#1447, 26.11.2026): die Sicherung nahm ihren eigenen Lauf als `running` mit; nach dem Einspielen machte die Startup-Bereinigung daraus einen Fehler. Mitgebrachte Läufe werden beim Einspielen als abgeschlossen gekennzeichnet. Hotfix 1.8.13. | #1447 | — | 🟨 (in Arbeit 26.11.2026) |
 
 ## Teil H — MCP-Layer & Diagnose
 
