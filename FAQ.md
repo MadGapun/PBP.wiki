@@ -11,6 +11,26 @@ Kontaktdaten.
 
 ## Haeufige Fragen
 
+### Linux/macOS: Mein Profil ist weg, PBP meldet „ein zweiter PBP-Bestand“ (behoben in 1.8.14)
+
+Bis 1.8.13 hat `Dashboard starten.command` unter Linux und macOS einen eigenen Datenordner angelegt:
+`~/BewerbungsAssistent/data` statt `~/.bewerbungs-assistent`. Bei einem Start von Hand im Terminal war es
+`~/.bewerbungs_assistent`. Ab 1.8.14 nehmen alle Startwege `~/.bewerbungs-assistent`. Liegt noch ein zweiter Bestand
+in einem der alten Ordner, nennt PBP ihn beim Start, lässt ihn aber unverändert.
+
+So holst du Einträge von dort zurück:
+
+1. PBP und Claude Desktop ganz beenden.
+2. Den Ordner `~/.bewerbungs-assistent` einmal komplett kopieren, als Sicherung.
+3. **Stehen deine Daten nur im zweiten Bestand** (der Hauptordner ist leer oder veraltet): Kopiere aus dem
+   zweiten Ordner die Datei `pbp.db` und den Ordner `dokumente` nach `~/.bewerbungs-assistent` und ersetze die
+   vorhandenen. Danach PBP neu starten.
+4. **Stehen in beiden Ordnern Einträge:** Zusammenführen kann PBP die beiden Datenbanken nicht. Behalte den
+   Hauptordner und sieh dir den zweiten Bestand im Terminal an (im PBP-Ordner):
+   `BA_DATA_DIR=~/BewerbungsAssistent/data .venv/bin/python start_dashboard.py`.
+   Trage fehlende Bewerbungen danach im normalen Start nach.
+5. Wenn alles übernommen ist, kannst du den zweiten Ordner löschen. Dann verschwindet auch der Hinweis.
+
 ### Beim Start von PBP blitzen schwarze Fenster auf (behoben in 1.8.3)
 
 Das waren Hilfsprogramme der lokalen KI (Ollama), die PBP beim Start mitstartet: die Erkennung der Grafikkarte und das Laden eines Modells.
