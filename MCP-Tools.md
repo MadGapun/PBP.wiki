@@ -1,4 +1,4 @@
-# MCP-Tools — Die 283 Werkzeuge von PBP (Stand 1.8.4, verifiziert via `test_mcp_registry.py`; die 1.7-Linie hat 257)
+# MCP-Tools — Die 284 Werkzeuge von PBP (Stand 1.8.4, verifiziert via `test_mcp_registry.py`; die 1.7-Linie hat 257)
 
 ## Neu in v1.8.0
 
@@ -46,12 +46,27 @@ Erweitert wurden `firma_kontext` (liest über die Firmen-Einträge, nennt `dashb
 
 Das **Model Context Protocol (MCP)** ist ein offener Standard, der es
 KI-Assistenten wie Claude ermoeglicht, auf lokale Werkzeuge und
-Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **283
+Datenquellen zuzugreifen. PBP nutzt MCP um Claude Desktop mit **284
 Werkzeugen** auszustatten — von der Profilverwaltung ueber
 die Jobsuche bis hin zum Bewerbungs-Tracking.
 
 Ergaenzt um **26 Prompts** (vorgefertigte Workflow-Starter wie
 `ersterfassung_starten`, `kennlerngespraech_abschliessen`).
+
+<!-- grundlast:start (aus dem Programm erzeugt, nicht von Hand aendern: scripts/werkzeug_inventar.py --wiki-ergaenzen) -->
+
+## Wie viel PBP bei jeder Nachricht an Claude schickt (Grundlast)
+
+Bei jeder Nachricht geht die Liste der sichtbaren Werkzeuge mit: Name, Beschreibung und die Felder, die ein Werkzeug erwartet. Das passiert, bevor du etwas gefragt hast, und kostet bei jeder Nachricht dasselbe. Gemessen wird in Zeichen, so wie die Liste an das Programm geht. Ob ein Programm die Liste vollständig mitschickt oder Werkzeuge erst bei Bedarf nachlädt, hängt vom Programm ab.
+
+| Zustand | Werkzeuge | Zeichen |
+|---|---:|---:|
+| Normalbetrieb | 261 | 242.090 |
+| Expertenmodus | 284 | 263.768 |
+
+Davon im Normalbetrieb: Beschreibungen 80.647, Eingabefelder 113.537 (darin Feldtexte 47.737), Antwortformate 11.745, Kennzeichen 3.120, Rest (Namen, Rahmen) 33.041. Grob geschätzt sind das 60.522 bis 80.696 Tokens; die genaue Zahl hängt vom KI-Anbieter ab.
+
+<!-- grundlast:ende -->
 
 ## Tool-Module
 
@@ -76,7 +91,7 @@ PBP teilt seine Tools in 16 Domain-Module auf (Stand 1.8.2):
 | **mail_quelle** | 2 | Ordner-Scan für Mails: Zustand und Einstellungen |
 | **firmen_stamm** | 3 | Firmen-Einträge: anzeigen, Vorschläge, bearbeiten |
 
-> Summe: **283** Werkzeuge in 16 Modulen (zur Laufzeit gezählt, `python scripts/werkzeug_inventar.py`; verifiziert via
+> Summe: **284** Werkzeuge in 16 Modulen (zur Laufzeit gezählt, `python scripts/werkzeug_inventar.py`; verifiziert via
 > `test_mcp_registry.py`; auf der 1.7-Linie 257). Die drei alten Namen `stelle_bewerten`, `stelle_analyse_speichern` und
 > `jobtitel_vorschlagen` sind seit 1.8.0 entfallen (#1148). Die Diagnose-/System-Tools (`pbp_capabilities`,
 > `pbp_diagnose`, `pbp_mcp_diagnose`, `pbp_grenze_melden`) sind im
@@ -821,9 +836,9 @@ Expertenmodus.
 
 ## Weitere Werkzeuge (Inventar, aus dem Programm erzeugt)
 
-Das Programm hat zur Laufzeit **283** Werkzeuge in 16 Modulen. Hier stehen die, die oben nicht einzeln erklaert sind, mit dem ersten Satz ihrer Beschreibung.
+Das Programm hat zur Laufzeit **284** Werkzeuge in 16 Modulen. Hier stehen die, die oben nicht einzeln erklaert sind, mit dem ersten Satz ihrer Beschreibung.
 
-### analyse (9)
+### analyse (10)
 
 | Werkzeug | Wofuer |
 |---|---|
@@ -833,6 +848,7 @@ Das Programm hat zur Laufzeit **283** Werkzeuge in 16 Modulen. Hier stehen die, 
 | `expertenmodus_setzen` | Blendet Wartungs- und Entwicklerwerkzeuge ein oder aus. |
 | `issue_text_pruefen` | PFLICHT vor jedem GitHub-Text: prüft gegen den eigenen Bestand. |
 | `ki_features_setzen` | Aktualisiert KI-Feature-Toggles. |
+| `ki_lernstand` | Zeigt, wie oft die lokale KI mit ihrer Bewertung richtig lag (Quote, Verlauf, häufigste Fehler, größte Abweichungen). |
 | `ollama_autostart` | Soll Ollama automatisch mit PBP starten? |
 | `ollama_beenden` | Ollama beenden — jetzt, beim Beenden von PBP oder per Desktop-Link. |
 | `ollama_kontext` | Wie gross ist das Kontextfenster der lokalen KI? |
@@ -961,6 +977,6 @@ Das Programm hat zur Laufzeit **283** Werkzeuge in 16 Modulen. Hier stehen die, 
 | Werkzeug | Wofuer |
 |---|---|
 | `update_jetzt_installieren` | Installiert die neue Version von PBP jetzt. |
-| `update_zurueckschalten` | Lässt PBP beim nächsten Start auf eine ältere, noch installierte Version zurückgehen. |
+| `update_zurueckschalten` | Lässt PBP beim nächsten Start auf eine andere, noch installierte Version laufen. |
 
 <!-- inventar:ende -->
