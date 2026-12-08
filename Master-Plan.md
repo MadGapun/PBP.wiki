@@ -157,7 +157,7 @@ Was an diesen Issues schon geliefert ist (in 1.7.x oder in einer 1.8.0-Beta), bl
 | 3 | G168 | #1458 | Pakete passend zum Schritt | H50, #1364 |
 | 3 | G169 | #1459 | Ablagezone der Startseite führt weiter | — |
 
-**Betas je Welle** als Vorabversionen (`1.9.0-beta.N`, Meilenstein `v1.9.0`, Label `v1.9`); Beta 1 = Welle 0. Das Auto-Update installiert Vorabversionen nie. Release-Tor 1.9 (Messzahlen vorher/nachher, Update-Probe von 1.8.14, Neuinstallation, Praxisprobe #1457, Gegenprobe-Katalog `pakete`) steht in #1463. Offen beim Nutzer: ob der Strang Benutzerführung aus #1363 (#1371, #1364, #1366, #1367, #1365, #1368, #1369, #1370) mit in 1.9 geht; #1364 braucht G168 in jedem Fall. Ins 2.0 gehören F61 (#1460), J14 (#1461), I51 (#1462).
+**Betas je Welle** als Vorabversionen (`1.9.0-beta.N`, Meilenstein `v1.9.0`, Label `v1.9`); Beta 1 = Welle 0. Das Auto-Update installiert Vorabversionen nie. Release-Tor 1.9 (Messzahlen vorher/nachher, Update-Probe von 1.8.14, Neuinstallation, Praxisprobe #1457, Gegenprobe-Katalog `pakete`) steht in #1463. **Entscheidung 08.12.2026:** der Strang Benutzerführung aus #1363 (#1371, #1364, #1366, #1367, #1365, #1368, #1369, #1370) geht in 1.9; dazu kommt in Beta 1 alles Offene, das ohne Entscheidung umsetzbar ist (Sortierung vom 08.12., Positionen bis G177). Ins 2.0 gehören F61 (#1460), J14 (#1461), I51 (#1462).
 
 ---
 
@@ -849,6 +849,14 @@ Foundation: Schema, Multi-Profil, Skills mit Zeitraeumen, Suchkriterien. Alles A
 | G164 | **Sicherung einspielen: keine falsche Meldung „fehlgeschlagen“** (#1447, 26.11.2026): die Sicherung nahm ihren eigenen Lauf als `running` mit; nach dem Einspielen machte die Startup-Bereinigung daraus einen Fehler. Mitgebrachte Läufe werden beim Einspielen als abgeschlossen gekennzeichnet. Hotfix 1.8.13. | #1447 | [Tab-Einstellungen](Tab-Einstellungen) | ✅ (v1.8.13, 26.11.2026; Wiki Tab-Einstellungen, Abschnitt Datensicherung) |
 | G165 | **Ein Datenordner für alle Startwege (Linux/macOS)** (#1450, 29.11.2026, externe Meldung): `start_dashboard.py` nahm unter Linux/macOS `~/BewerbungsAssistent/data`, der Rückfall in `logging_config` `~/.bewerbungs_assistent`, alle anderen `~/.bewerbungs-assistent`. Standard an einer Stelle, Test je Betriebssystem, Hinweis bei gefülltem Nebenordner. Hotfix 1.8.14. | #1450 | [FAQ](FAQ) | ✅ (v1.8.14, 29.11.2026; Wiki FAQ „Linux/macOS: Mein Profil ist weg“) |
 | G166 | **`issue_text_pruefen`: Produktnamen (Claude Desktop, Claude Code) lösen keinen Personen-Treffer aus** (#1452, 29.11.2026): ein Personeneintrag im Bestand gleicht dem Produktnamen, jeder Text mit „Claude Desktop“ hieß „NICHT veröffentlichen“. Kontextregel wie bei den Quellennamen. | #1452 | — | ⬜ |
+| G170 | **`stellen_anzeigen` zeigt ohne Wunsch keine Schwelle** (#1360): Vorgabe ohne Ausblenden unter der Schwelle, nur auf ausdrücklichen Wunsch. Für 1.9.0-beta.1. | #1360 | — | ⬜ |
+| G171 | **Aussortieren mit nachvollziehbarem Grund** (#1362): Freitext-Begründung, Herkunft `claude`, Begründung im Dublettenhinweis. Für 1.9.0-beta.1. | #1362 | — | ⬜ |
+| G172 | **Kein Entfernungsabzug bei voll remote, „ignorieren“ greift** (#1421, Punkte 1 und 4). Für 1.9.0-beta.1; harte km-Grenze und neue Filter später. | #1421 | — | ⬜ |
+| G173 | **Praxisprobe Folge 8: T1 bis T6** (#1417): deutsche Datumsfelder in Aufgaben, Druckseite der Zeitleiste, Tippfehler im Prompt, Profiltext, Lückenanalyse, Elwosa-Linien. Für 1.9.0-beta.1. | #1417 | — | ⬜ |
+| G174 | **Suche oben findet Kennungen** (#1416, Rest): Kennungs-Präfix über alle Objektarten. Für 1.9.0-beta.1. | #1416 | — | ⬜ |
+| G175 | **Zeitstempel mit Zone in den übrigen zwölf Dateien** (#1399, Folge von G142). Für 1.9.0-beta.1. | #1399 | — | ⬜ |
+| G176 | **Reisebereitschaft fließt in die Bewertung ein** (#1434): als Rahmenangabe in Fit-Analyse und Abgleich, Eingabefeld. Für 1.9.0-beta.1. | #1434 | — | ⬜ |
+| G177 | **Dasselbe Projekt über mehrere Vermittler erkennen** (#1444): Inhaltsvergleich über Firmen hinweg, Warnung beim Speichern, Schwelle auf Kopie kalibriert. Für 1.9.0-beta.1. | #1444 | — | ⬜ |
 | G167 | **Einstellungen: Karte „Wie viel Claude sehen soll“** (#1456, 04.12.2026, Welle 2 von 1.9): Voreinstellungen mit ehrlichem Kostensatz aus der gemessenen Grundlast (H48), getrennt von den Datenschutz-Schaltern. | #1456 | [Tab-Einstellungen](Tab-Einstellungen) | ⬜ |
 | G168 | **Pakete passend zum Schritt** (#1458, 04.12.2026, Welle 3 von 1.9): PBP richtet den Werkzeugumfang nach den offenen Schritten aus; liest die eine Rechnung des nächsten Schritts (#1364). | #1458 | — | ⬜ |
 | G169 | **Ablagezone der Startseite führt weiter** (#1459, 04.12.2026, Welle 3 von 1.9): Typ erkennen, bestätigen, nächster Schritt; eine Mail geht über den Mail-Weg. | #1459 | [Tab-Dashboard](Tab-Dashboard) | ⬜ |
