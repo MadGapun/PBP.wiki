@@ -61,10 +61,10 @@ Bei jeder Nachricht geht die Liste der sichtbaren Werkzeuge mit: Name, Beschreib
 
 | Zustand | Werkzeuge | Zeichen |
 |---|---:|---:|
-| Normalbetrieb | 261 | 242.090 |
-| Expertenmodus | 284 | 263.768 |
+| Normalbetrieb | 261 | 242.519 |
+| Expertenmodus | 284 | 264.315 |
 
-Davon im Normalbetrieb: Beschreibungen 80.647, Eingabefelder 113.537 (darin Feldtexte 47.737), Antwortformate 11.745, Kennzeichen 3.120, Rest (Namen, Rahmen) 33.041. Grob geschätzt sind das 60.522 bis 80.696 Tokens; die genaue Zahl hängt vom KI-Anbieter ab.
+Davon im Normalbetrieb: Beschreibungen 80.977, Eingabefelder 113.638 (darin Feldtexte 47.395), Antwortformate 11.745, Kennzeichen 3.120, Rest (Namen, Rahmen) 33.039. Grob geschätzt sind das 60.629 bis 80.839 Tokens; die genaue Zahl hängt vom KI-Anbieter ab.
 
 <!-- grundlast:ende -->
 
@@ -902,7 +902,7 @@ Das Programm hat zur Laufzeit **284** Werkzeuge in 16 Modulen. Hier stehen die, 
 | `ats_firmen_verwalten` | Welche Firmen fragen Personio und Greenhouse ab? |
 | `automatik_uebertragungen_pruefen` | Findet Stellen, die über ein FREMDES Titel-Muster aussortiert wurden. |
 | `beschreibungen_nachladen_bestand` | Lädt fehlende oder abgeschnittene Anzeigentexte nach. |
-| `bewerbungs_stellen_abgleichen` | Seitdem lief beides auseinander — die UI liest `applications.job_hash`, `bewerbung_stellen_anzeigen` liest die Junction. |
+| `bewerbungs_stellen_abgleichen` | Gleicht `applications.job_hash` und `application_jobs` ab. |
 | `browser_treffer_uebernehmen` | Übernimmt die Ernte eines Browserlaufs (StepStone, XING, Indeed, Google Jobs, Heise, eigene Quellen) in einem Zug nach PBP, mit denselben Prüfungen… |
 | `custom_quelle_hinzufuegen` | Eigene Karriereseiten-URL als Handoff-Quelle anlegen. |
 | `custom_quelle_loeschen` | Entfernt eine Custom-Quelle. |
@@ -912,7 +912,7 @@ Das Programm hat zur Laufzeit **284** Werkzeuge in 16 Modulen. Hier stehen die, 
 | `linkedin_lauf_plan` | Der erprobte LinkedIn-Weg als ausführbarer Plan. |
 | `linkedin_treffer_uebernehmen` | Übernimmt die geernteten LinkedIn-Stellen nach PBP. |
 | `quelle_handoff` | Browser-Handoff für blockierte/SPA-tote Quellen. |
-| `quellen_aus_urls_korrigieren` | Geht durch alle Stellen mit source='manuell' (egal ob aktiv oder aussortiert) und prüft die URL. |
+| `quellen_aus_urls_korrigieren` | Korrigiert source='manuell' anhand der job-URL. |
 | `quellen_langzeit_auswertung` | Langzeit-Auswertung der Job-Quellen. |
 | `stelle_reaktivieren` | Reaktiviert eine zuvor aussortierte Stelle. |
 | `stelle_wiedergaenger_pruefen` | Prüft ob eine Stelle ein "Wiedergaenger" ist. |
@@ -921,7 +921,7 @@ Das Programm hat zur Laufzeit **284** Werkzeuge in 16 Modulen. Hier stehen die, 
 | `stellen_merkmale_nachziehen` | Trägt Anstellungsform und Umfang im Altbestand nach. |
 | `stellen_qualitaet_pruefen` | Prüft URL-Health + Beschreibungs-Vollständigkeit aktiver Stellen. |
 | `suchperformance_auswerten` | Welche Quelle führt tatsächlich zu Bewerbungen? |
-| `verwaiste_stellenrefs_bereinigen` | Bewerbungen können einen `job_hash` referenzieren, dessen Stelle nicht (mehr) in der `jobs`-Tabelle existiert. |
+| `verwaiste_stellenrefs_bereinigen` | Findet/bereinigt verwaiste job_hash-Refs in Bewerbungen. |
 
 ### komponenten (4)
 
