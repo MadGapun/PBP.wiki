@@ -5,7 +5,7 @@
 Verwaltung aller bewerbungsrelevanten Dokumente. Mit lokaler AI laeuft
 viel Arbeit von alleine.
 
-## Dateien gehören genau einem Eintrag (v1.7.140, #1099, #1101)
+## Dateien gehören genau einem Eintrag
 
 - PBP löscht nur Dateien in seinem Datenordner, auf die kein anderer
   Eintrag zeigt. Dein Original außerhalb von PBP oder die Datei eines
@@ -13,14 +13,14 @@ viel Arbeit von alleine.
 - Exportnamen sind dateisicher (Sonderzeichen im Firmennamen brechen
   nichts mehr), und ein zweiter Export überschreibt den ersten nicht.
 
-## Welche Formate gelesen werden (v1.7.35, #833)
+## Welche Formate gelesen werden
 
 PBP liest den Text aus:
 
 | Format | Was ankommt |
 |---|---|
-| PDF | Textebene; gescannte Seiten brauchen OCR (v1.8) |
-| DOCX | Absaetze, **Tabellen**, Kopf-/Fusszeilen und Textfelder (v1.7.47) |
+| PDF | Textebene; gescannte Seiten brauchen OCR |
+| DOCX | Absaetze, **Tabellen**, Kopf-/Fusszeilen und Textfelder |
 | PPTX / ODP | Folien in ihrer Reihenfolge, Sprechernotizen markiert |
 | XLSX / XLSM / ODS | Zellinhalte je Blatt |
 | ODT | Absaetze |
@@ -40,7 +40,7 @@ Jetzt sagt PBP, was los ist:
 * **Eine Praesentation ohne Textrahmen** — alles als Bild gesetzt —
   sagt genau das, statt als leer zu gelten.
 
-### Word im Tabellenlayout (v1.7.47, #998)
+### Word im Tabellenlayout
 
 Bis v1.7.46 las PBP aus einer `.docx` nur die Absätze im Hauptteil.
 Damit fehlte alles, was in einer **Tabelle** stand — und
@@ -67,7 +67,7 @@ sind zum Nachschlagen und Zuordnen da, und das ist Dokumentenarbeit.
 Wer sie doch auf dem Dashboard haben will, kann den Bereich dort
 wieder einschalten — siehe [Dashboard](Tab-Dashboard).
 
-**Eine Mail öffnen** (seit v1.7.131, G57): Klick auf die Mail zeigt
+**Eine Mail öffnen**: Klick auf die Mail zeigt
 Absender, Empfänger, Datum, Inhalt, erkannten Status und Anhänge. Von
 dort aus kannst du
 
@@ -84,7 +84,7 @@ möglich.
 **Sprung zur Bewerbung:** Der Link unter einem verknüpften Dokument
 öffnet direkt die Timeline dieser Bewerbung.
 
-## Auto-Klassifikation (lokale AI, v1.7.0-beta.25)
+## Auto-Klassifikation (lokale AI)
 
 Wenn die lokale AI laeuft, erkennt PBP beim Upload automatisch:
 
@@ -113,7 +113,7 @@ Per `dokument_profil_extrahieren` analysiert die lokale AI ein CV und
 schlaegt Profil-Felder vor. Du gehst die Vorschlaege dann durch und
 uebernimmst was passt — keine automatische Speicherung.
 
-## Dokument-Lifecycle: aktiv / archiviert / veraltet (#657/#658, beta.79/80)
+## Dokument-Lifecycle: aktiv / archiviert / veraltet (#657/#658)
 
 Jedes Dokument hat einen **Lebenszyklus** — unabhaengig vom
 Extraktions-Status (klassifiziert / unverarbeitet):
@@ -138,7 +138,7 @@ etwas geloescht wird. Die Read-Tools (`dokumente_zur_analyse`,
 > Wichtig: Lifecycle aendert **nur DB-Flags**, nie die physische Datei.
 > Archivieren oder Veralten loescht nichts auf der Festplatte.
 
-## Dokument-Routing-Plan (#643, beta.80)
+## Dokument-Routing-Plan
 
 Statt jedes Dokument einzeln durchzugehen, schlaegt
 `dokumente_routing_plan_erstellen` pro Dokument die sinnvollste **eine**
@@ -155,7 +155,7 @@ Aktion vor:
 Benachrichtigungs-Mails gesammelt weg. Eine Rauschen-Heuristik
 (`is_pure_notification`) erkennt Mails ohne Handlungsbedarf.
 
-### Termin-Angaben kommen aus dem Nachrichtentext (v1.7.86, #1019)
+### Termin-Angaben kommen aus dem Nachrichtentext
 
 Fuer eine Interview-Einladung schlaegt der Plan `termin_anlegen` vor
 und liefert dazu `moegliches_datum`, `moegliche_uhrzeit` und
@@ -211,10 +211,10 @@ dasselbe Dokument das **Sendedatum** als Termindatum geliefert.
 
 - **`dokumente_batch_analysieren`** — alle Docs in einem Rutsch
 - **`dokumente_bulk_markieren`** — Status setzen (z.B. „verschickt")
-- **`dokumente_bulk_archivieren`** — viele Docs ins Archiv (#657)
+- **`dokumente_bulk_archivieren`** — viele Docs ins Archiv
 - **`dokumente_zur_analyse`** — Liste aller noch unklassifizierten
 
-## Verarbeitungs-Banner (seit beta.58 / #634)
+## Verarbeitungs-Banner
 
 Im Documents-Tab erscheint ein violetter Banner *„X Dokumente koennen
 verarbeitet werden"* wenn unverarbeitete Dokumente vorliegen. Button
@@ -232,7 +232,7 @@ Claude klassifiziert jedes Dokument in eine der vier Kategorien:
 Mehrfach-Klassifikation ist erlaubt — eine Interview-Einladung ist
 typisch Mail + Termin gleichzeitig.
 
-Seit beta.101 (#686) prueft der Analyse-Plan
+Seit beta.101 prueft der Analyse-Plan
 (`analyse_plan_erstellen`) zusaetzlich, ob ein Dokument zu einer
 bestehenden Bewerbung gehoert — der Firmenname wird auch im
 Dokument-INHALT gesucht, nicht nur im Dateinamen — und liefert
@@ -242,20 +242,20 @@ keine doppelten Bewerbungen.
 Wer nur Profil-Daten extrahieren will: `/profil_erweiterung` ist der
 schmale Pfad. Mehr unter [Profil aus Dokumenten](Profil-aus-Dokumenten).
 
-### Doppel-Upload-Schutz (Bug-Fix beta.57 / #628)
+### Doppel-Upload-Schutz
 
 Drop-and-Drop ist jetzt deduplikations-sicher: Window-Level- und
 Page-Drop-Handler stolpern nicht mehr uebereinander, ein Drop fuehrt
 genau zu einem Upload (egal ob Drop auf Dashboard, Documents- oder
 Profile-Page).
 
-## Ein Scan ohne Text (ab 1.8.0, #1170 U12)
+## Ein Scan ohne Text
 
 Ein eingescanntes PDF ist nur ein Bild: PBP kann es speichern, aber nicht lesen. Lädst du eines hoch und die Texterkennung ist nicht eingerichtet, sagt
 PBP das **sofort**, mit dem Knopf **„Texterkennung einrichten“** (Einstellungen › Erweitert › Erweiterungen). Ist sie eingerichtet, liest PBP den Text
 und vermerkt im Text, dass er per Texterkennung entstand; scheitert sie, steht auch das da — ehrlich statt still.
 
-## Typ ändern (ab 1.8.0, #1162)
+## Typ ändern
 
 Der Typ eines Dokuments entscheidet, wohin PBP es einordnet und ob es in der Historie einer Firma oder bei einer Bewerbung auftaucht. Wurde er falsch
 erkannt, klappst du die Karte des Dokuments auf und wählst in der Zeile **Typ** den richtigen: aus „Sonstiges“ wird zum Beispiel „Absage“. **Die
@@ -271,7 +271,7 @@ Dokumente koennen zu **Bewerbungen** ODER **Profilen** verknuepft sein.
 Ein generisches CV haengt am Profil, ein angepasstes Anschreiben an einer
 Bewerbung. Die UI zeigt das in beiden Richtungen.
 
-## Ein Dokument mit Claude analysieren (ab 1.8.0, #1200)
+## Ein Dokument mit Claude analysieren
 
 Der Knopf an einem einzelnen Dokument legt einen Auftrag passend zur Art des Dokuments in die Zwischenablage. Ab 1.8.0 **trägt Claude das Ergebnis
 in PBP ein**, statt es nur zu beschreiben:
@@ -296,7 +296,7 @@ Gehört das Dokument noch zu keiner Bewerbung, sucht Claude sie und fragt bei me
 > *„Skills aus CV-Hauptversion extrahieren"*
 > *„Erstell mir einen Routing-Plan fuer die unverarbeiteten Dokumente"*
 > *„Archiviere die erledigten Eingangsbestaetigungen"*
-## Der Knopf "Dokumente verarbeiten" (v1.7.120)
+## Der Knopf "Dokumente verarbeiten"
 
 Der Knopf kopiert eine fertige Anleitung in die Zwischenablage — du fuegst
 sie in Claude Desktop ein, und Claude klassifiziert jedes offene Dokument

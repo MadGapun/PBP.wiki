@@ -5,7 +5,7 @@
 Zentrale Verwaltung deiner Bewerbungen. Lifecycle, Follow-ups,
 Anhaenge — alles an einem Ort.
 
-## Ein Weg für Dashboard und Claude (v1.7.140, #1094, #1100, #1103)
+## Ein Weg für Dashboard und Claude
 
 - **Anlegen und Status ändern** laufen im Dashboard durch dieselben Regeln
   wie über Claude: Bewerbungsdatum, Aussortieren der Stelle,
@@ -17,7 +17,7 @@ Anhaenge — alles an einem Ort.
   Kopfzeile, Mail- und Dokumentzuordnung, Auswertung. Der Hinweis
   „Seit N Tagen keine Aktivität“ nimmt das jüngste Datum.
 
-## Rückweg und Löschen (v1.7.136, G67)
+## Rückweg und Löschen
 
 - **Status ändern** speichert sofort; der Hinweis unten bietet
   „Rückgängig“. Wandert die Bewerbung dabei ins Archiv (abgelehnt,
@@ -59,7 +59,7 @@ Pro Bewerbung siehst du:
 - Verlinkte Dokumente (CV, Anschreiben, Zeugnisse, Mails)
 - Notizen + Kontakte + Termine
 
-## Bewerbung anlegen (v1.7.131, G58)
+## Bewerbung anlegen
 
 Der Knopf heißt überall **„Bewerbung anlegen“** — im Bewerbungen-Tab,
 auf der Stellenkarte, im Stellendetail und im Leerzustand. Das Formular
@@ -83,7 +83,7 @@ Aufgaben und aus Elwosa-Hinweisen öffnet sich direkt die Timeline der
 Bewerbung. Termine lassen sich dort löschen und verschwinden sofort aus
 der Ansicht.
 
-## Ein Klick zum Nächsten (v1.8, #1171)
+## Ein Klick zum Nächsten
 
 Jeder Schritt einer Bewerbung ist einen Klick vom nächsten entfernt: von
 der Stelle zur Bewerbung, vom Nachfassen zur Timeline, von der Timeline
@@ -100,7 +100,7 @@ zur Person.
 | in einer Firma | die Stelle oder die Person ansehen | „Stelle öffnen“ bzw. „Kontakt öffnen“ öffnen die Stelle bzw. die Person selbst (nicht nur die Liste) |
 | im Dashboard, „Top-Stellen“ | die Stelle ansehen | auf die Zeile — die Details öffnen sich |
 
-**Die Weg-Leiste (ab 1.8.0).** Timeline, Stelle, Person und Firma tragen oben dieselbe feste Leiste: links der Rückweg („‹ Zurück zu …“, dorthin, woher du
+**Die Weg-Leiste.** Timeline, Stelle, Person und Firma tragen oben dieselbe feste Leiste: links der Rückweg („‹ Zurück zu …“, dorthin, woher du
 kamst), in der Mitte die anderen Ansichten desselben Falls mit Zahl, rechts der nächste Schritt je Stand — bei einem Gespräch „Gespräch vorbereiten“, bei
 einer Absage „Aus der Absage lernen“, bei einem Angebot „Angebot prüfen“; ist die Bewerbung zu Ende, steht dort kein Schritt. Die Zurück-Taste der Maus
 (Alt + ←) schließt den obersten Dialog, statt die Seite zu verlassen. Alles dazu: [Wege durch PBP](Wege-durch-PBP).
@@ -129,12 +129,12 @@ dieselben Wege, die dir die Klicks oben gehen.
 Du kannst pro Bewerbung eine Fit-Analyse fahren. Hilft beim Anschreiben:
 welche Argumente bringen, wo Schwaechen ueberbruecken.
 
-## Datums-Editing in der Timeline (seit beta.60 / #631)
+## Datums-Editing in der Timeline
 
 Bewerbungen haben zwei Arten von Datumsangaben:
 
 - **`applied_at`** = Bewerbungsdatum — schon laenger editierbar via
-  Inline-Klick auf der Bewerbungs-Karte (#529)
+  Inline-Klick auf der Bewerbungs-Karte
 - **Event-Datum** in der Status-Wechsel-Timeline (`abgelehnt am`,
   `interview am`, `angebot am` ...) — seit beta.60 ebenfalls editierbar
 
@@ -161,11 +161,11 @@ Default 7 Tagen ohne Antwort einen Nachfass — erscheint im
 - **Erledigt** abhaken (Nachfass gesendet)
 - **Hinfaellig** markieren (Antwort kam doch)
 
-**Direkt-Abhaken (#665, beta.85):** Follow-ups lassen sich jetzt
+**Direkt-Abhaken:** Follow-ups lassen sich jetzt
 direkt in der Bewerbungs-/Timeline-Liste mit einem Haken-Button
 erledigen — kein Umweg ueber den Kalender mehr noetig.
 
-**Dubletten-Schutz (#665, beta.83):** `nachfass_planen` legt keinen
+**Dubletten-Schutz:** `nachfass_planen` legt keinen
 zweiten Termin fuer dieselbe Bewerbung am selben Tag an. Ein versehentlich
 doppelt ausgeloester Nachfass wird still uebersprungen statt zu
 duplizieren.
@@ -186,14 +186,14 @@ Im Bewerbungs-Detail-Dialog gibt es eine eigene **Aufgaben-Sektion**:
 neue Aufgabe anlegen, abhaken, wieder oeffnen, loeschen. Per MCP:
 `todo_anlegen`, `todos_anzeigen`, `todo_erledigen`, `todo_reaktivieren`.
 
-**Faelligkeit (seit beta.100, #683):** Beim Anlegen gibt es ein
+**Faelligkeit:** Beim Anlegen gibt es ein
 „Erledigt bis"-Datumsfeld. Ueberfaellige Aufgaben werden in der
 Aufgaben-Liste rot markiert („ueberfaellig: ...") — und das Dashboard
 zeigt zusaetzlich eine Warnkarte, sobald offene Aufgaben ihr
 Faelligkeitsdatum ueberschritten haben (siehe
 [Tab-Dashboard](Tab-Dashboard)).
 
-## Recherchen pro Bewerbung (beta.98, #673/#674)
+## Recherchen pro Bewerbung
 
 Firmen-Recherche, Branchen-Trends und Skill-Gap-Analysen werden
 strukturiert gespeichert (eigene Tabelle `research_notes`) und im
@@ -206,7 +206,7 @@ Speichern geht direkt im Tool-Aufruf: `firmen_recherche`,
 richtigen Stelle ab — kein separater `recherche_speichern`-Schritt
 mehr noetig.
 
-### Reihenfolge im Dialog (v1.7.57, #958)
+### Reihenfolge im Dialog
 
 Die **gespeicherten Recherchen stehen oben**, das Eingabefeld darunter und
 zugeklappt ("Eigene Notiz hinzufuegen"). Vorher war es umgekehrt: ein leeres,
@@ -237,13 +237,13 @@ tatsaechlich antrittst.
 
 **Achtung, das löscht die Bewerbung:** samt Verlauf, Terminen, Aufgaben und
 Reflexionen. Von ihr bleibt nur ein Notiztext (Status, Notizen, Absagegrund,
-höchstens 500 Zeichen) an der aussortierten Stelle. Seit v1.7.147 (#1145)
+höchstens 500 Zeichen) an der aussortierten Stelle. Seit v1.7.147
 zeigt der erste Aufruf nur die Vorschau mit Zahlen; erst
 `bestaetigung=True` wandelt um, und die Bewerbung wird nur gelöscht, wenn
 die Stelle vorher sicher aussortiert ist. Soll die Bewerbung bleiben, ist
 `bewerbung_status_aendern(…, 'zurueckgezogen')` der richtige Weg.
 
-### Nach Status fragen (v1.7.147, #1146)
+### Nach Status fragen
 
 `bewerbungen_anzeigen(status_filter=…)` nimmt die Status-Wörter von
 `bewerbung_status_aendern`. Groß- und Kleinschreibung, Umlaute
@@ -255,7 +255,7 @@ gültiger Filter ohne Treffer sagt „Keine Bewerbung für diesen Filter. Du
 hast N insgesamt“ statt „Noch keine Bewerbungen erfasst“ (das würde zum
 Anlegen doppelter Einträge einladen).
 
-## Welcher Link fuehrt zur Anzeige? (v1.7.9, #765/#764)
+## Welcher Link fuehrt zur Anzeige?
 
 In der Bewerbungs-Timeline standen frueher **zwei Buttons mit derselben
 Beschriftung** „Stellenanzeige oeffnen" — einer im Bewerbungsblock, einer im
@@ -276,7 +276,7 @@ Seit v1.7.9 gilt:
 
 ### Warum die beiden Links auseinanderliefen
 
-Dahinter steckte ein echter Datenfehler (#764): PBP fuehrt Bewerbung↔Stelle in
+Dahinter steckte ein echter Datenfehler: PBP fuehrt Bewerbung↔Stelle in
 einer Verknuepfungstabelle, hielt aber zusaetzlich eine alte Einzelspalte. Wer
 eine Bewerbung auf einen Repost **umhaengte**, aktualisierte nur die Tabelle —
 die Oberflaeche las die alte Spalte und zeigte weiter die veraltete Stelle mit
@@ -293,7 +293,7 @@ und verwaiste Eintraege. Passt die Vorschau, mit `dry_run=False` anwenden.
 Danach zeigen Oberflaeche und `bewerbung_stellen_anzeigen()` garantiert
 dieselbe Stelle.
 
-## Netzwerk-Bewerbungen und Arbeitgeber-Ausfall (v1.7.10, #779)
+## Netzwerk-Bewerbungen und Arbeitgeber-Ausfall
 
 Wer ueber einen persoenlichen Kontakt in einen Prozess kommt, ueberspringt
 oft den Status „beworben" — frueher fiel so eine Bewerbung komplett aus der
@@ -309,7 +309,7 @@ Statistik (kein `applied_at`). Seit v1.7.10:
   und ein vorher vorliegendes Angebot bleibt in der Angebots-Quote.
   Der Prozess endete ohne dein Zutun — die Statistik sagt das jetzt auch.
 
-## Was weiss PBP ueber eine Firma? (v1.7.130, #1080)
+## Was weiss PBP ueber eine Firma?
 
 Frag Claude "kenne ich die Firma X?" — Claude ruft `firma_kontext` auf
 und antwortet nur aus deinem Bestand. Gefunden wird die Firma in jeder
@@ -334,8 +334,7 @@ dieser Firma, steht die Warnung ganz oben: eine direkte Bewerbung oder
 ein zweiter Vermittler waere eine Doppelvorstellung. Nennen nur die
 Notizen die Firma, kommt ein Pruefhinweis — trag den Endkunden dann in
 der Bewerbung nach, damit PBP ihn kennt. Ist ein Endkunde eingetragen,
-gilt nur er; eine andere Firma in den Notizen warnt nicht mehr
-(v1.7.158, #1198).
+gilt nur er; eine andere Firma in den Notizen warnt nicht mehr.
 
 **Schreibweisen.** Rechtsform, Umlaut, Bindestrich und Grossschreibung
 spielen keine Rolle; ein Namensteil findet die ganze Firma, aber nur
@@ -347,7 +346,7 @@ genannt ist. Es aendert nichts.
 
 Pro Bewerbung kannst du Recruiter, Hiring Manager, Inhouse-Empfehler
 verknuepfen. Die Kontakte haben eigene Kategorien (Farbcodiert) und
-sind im Kontakte-Tab zentral verwaltet (#607).
+sind im Kontakte-Tab zentral verwaltet.
 
 ## ZIP-Export
 
@@ -373,7 +372,7 @@ Komplett-Export pro Bewerbung als ZIP-Archiv:
 > *„Bewerbungsbericht exportieren fuer A-0042 als PDF"*
 
 
-## Unterlagen erstellen (v1.7.32, #981)
+## Unterlagen erstellen
 
 Bewerbungen im Status **In Vorbereitung** tragen zwei Knoepfe:
 **Lebenslauf** und **Anschreiben**. Ein Klick legt die vorbefuellte
@@ -388,13 +387,13 @@ wiederverwendet statt neu erfunden.
 Der jeweilige Knopf verschwindet, sobald das Dokument haengt oder der
 Status auf „Beworben" steht — danach waere er eine Einladung zur
 Dublette. Neben ihm steht bei Interview-Status weiterhin der Knopf fuer
-die **Interview-Vorbereitung** (v1.7.6).
+die **Interview-Vorbereitung**.
 
-## Firmen-Recherche liegt an EINEM Ort (v1.7.70, #956)
+## Firmen-Recherche liegt an EINEM Ort
 
 PBP hielt Recherche in **zwei** Speichern: einem Freitextfeld an der
-STELLE (seit #463) und der Tabelle `research_notes` an der BEWERBUNG
-(seit #673). Sichtbar wurde das daran, dass ueber gespeicherten
+STELLE und der Tabelle `research_notes` an der BEWERBUNG.
+Sichtbar wurde das daran, dass ueber gespeicherten
 Recherchen ein LEERES Eingabefeld stand — wer das sah, schloss daraus,
 es sei nichts gespeichert.
 
@@ -425,10 +424,10 @@ Gemessen am eigenen Bestand: 143 Eintraege, davon **107 Recherche und
 36 Protokoll**. Beides in die Recherche-Liste zu schieben waere kein
 Aufraeumen gewesen, sondern eine zweite Verwechslung.
 
-## Steht deine Notiz doppelt? (v1.7.70, #957)
+## Steht deine Notiz doppelt?
 
 Beim Anlegen einer Bewerbung landet die Notiz an **zwei** Orten: im
-Notizfeld und als erster Eintrag in der Zeitleiste (seit #224). Beim
+Notizfeld und als erster Eintrag in der Zeitleiste. Beim
 Anlegen sind beide gleich — spaetere Korrekturen aendern aber nur das
 FELD, und der Zeitleisten-Eintrag bleibt unmarkiert stehen.
 
@@ -442,7 +441,7 @@ entscheiden — und die Drift geht in beide Richtungen, mal ist die
 Zeitleiste laenger, mal das Feld. Deshalb bleibt der zweite Schritt
 (welcher Ort fuehrt) ausdruecklich eine Entscheidung des Menschen.
 
-## Notizen zusammenfuehren (v1.7.76, #957 Stufe 2)
+## Notizen zusammenfuehren
 
 Beim Anlegen einer Bewerbung landet die Notiz an **zwei Orten**: im Feld
 und als Timeline-Eintrag. Spaetere Aenderungen betreffen nur das Feld —
@@ -488,7 +487,7 @@ weiter „abweichend" gemeldet. Technisch richtig, in der Sache falsch:
 beide Fassungen liegen dann ja an einem Ort. Ein Hinweis, der bei
 korrektem Zustand erscheint, wird nach dem zweiten Mal ignoriert.
 
-## Der aktuelle Stand zuerst (v1.7.146, #1153)
+## Der aktuelle Stand zuerst
 
 Über Claude zeigt `bewerbung_details` jetzt **zuerst** den Block
 `aktueller_stand`: Status, nächster Termin mit Datum und seinem Status

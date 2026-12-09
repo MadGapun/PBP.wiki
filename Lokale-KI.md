@@ -5,7 +5,7 @@ auf deinem Rechner, kostenlos) und **Claude Desktop** (Anthropic-API,
 Token-basiert). Diese Seite erklaert wie sie zusammenspielen und wie
 du steuerst, was wo passiert.
 
-## Was PBP lernt, nachlesbar (v1.7.140, #792, #1107)
+## Was PBP lernt, nachlesbar
 
 Unter **Einstellungen › Lokale KI** zeigt PBP, aus welchen Quellen es
 lernt (mit ausdrücklichem „nein“ für das, was nicht einfließt), ein
@@ -35,7 +35,7 @@ und ein Lauf startet nicht doppelt.
 - **Token-Verbrauch** — schnell teurer bei Bulk-Operationen
 - **Granular abschaltbar** (siehe unten)
 
-## Granulare KI-Steuerung (#425, seit beta.56)
+## Granulare KI-Steuerung
 
 Settings → Lokale KI → Sektion **„KI-Unterstuetzung (Claude)"**:
 
@@ -77,24 +77,23 @@ Tools: `ki_features_lesen`, `ki_features_setzen`.
 
 Direkt darunter folgt die klassische Verwaltung der lokalen AI:
 
-- **Modell-Auswahl** mit Pull-Buttons fuer empfohlene Modelle (seit v1.7.150 mit
+- **Modell-Auswahl** mit Pull-Buttons fuer empfohlene Modelle (mit
   Fortschrittsbalken: Prozent und ein Satz, was gerade passiert; kein Abbruch
-  mehr nach zehn Minuten)
+  nach zehn Minuten)
 - **Health-Check** — Modell installiert? Ollama erreichbar?
 - **Aktiviert / Pausiert / Off** als drei Zustaende
 - **Routing-Tabelle** pro LLM-Task einstellbar (lokal / Claude /
   manuell)
 - **Elwosa-Konfiguration** (Frequenz-Slider, Tonfall, Trigger-Klassen)
-- **„Ollama starten"-Button** (seit beta.60 / #637) — erscheint wenn
+- **„Ollama starten"-Button** — erscheint wenn
   Ollama gerade nicht erreichbar ist (z.B. nach Taskmanager-Stop oder
   Reboot). Klick spawnt `ollama serve` als losgeloesten Subprocess
   und pollt 30s ob es greift. Bei nicht installiertem Ollama-Binary
   kommt eine klare Fehlermeldung mit Download-Link.
 
-## Welches Modell? Der Katalog hat einen Stand (seit v1.7.97 / #785)
+## Welches Modell? Der Katalog hat einen Stand
 
-PBP empfiehlt drei Groessen. Bis v1.7.96 stand dort unveraendert die
-Auswahl von Ende 2024; jetzt die aktuelle Generation — nachgemessen am
+PBP empfiehlt drei Groessen aus der aktuellen Generation — nachgemessen am
 13.09.2026 auf ollama.com:
 
 | Klasse | Modell | Download | Arbeitsspeicher |
@@ -116,7 +115,7 @@ bisherige Modell laeuft weiter, bis du wechselst.
 Ueberlegungen und dann die Antwort. PBP schaltet das ab und entfernt
 einen trotzdem gelieferten Denkblock, bevor es die Antwort auswertet.
 
-## Ollama bleibt warm — Cold-Start vermeiden (seit beta.62 / #638)
+## Ollama bleibt warm — Cold-Start vermeiden
 
 Ollama entlaedt das Modell standardmaessig nach 5 Min Inaktivitaet aus
 dem RAM. Der erste Aufruf danach kostet 50-60s (Cold-Load) — was bei
@@ -136,9 +135,9 @@ PBP wirkt dem mit drei Layern entgegen:
 Manuell triggerbar via `POST /api/llm/warmup` oder im Dashboard ueber
 den "Status neu pruefen"-Workflow.
 
-## Kontextfenster — nichts wird still abgeschnitten (seit v1.7.90 / #787)
+## Kontextfenster — nichts wird still abgeschnitten
 
-Das **Kontextfenster** (`num_ctx`, in Tokens) bestimmt, wie viel Text Ollama auf einmal sieht. Bis v1.7.89 setzte PBP keinen Wert — Ollama nahm dann sein eigenes, kleines Vorgabefenster und **schnitt längere Prompts still ab**. Das Modell bewertete einen Torso, und die Antwort sah aus wie jede andere.
+Das **Kontextfenster** (`num_ctx`, in Tokens) bestimmt, wie viel Text Ollama auf einmal sieht. PBP setzt einen Wert — sonst nimmt Ollama sein eigenes, kleines Vorgabefenster und **schneidet längere Prompts still ab**. Das Modell bewertet dann einen Torso, und die Antwort sieht aus wie jede andere.
 
 Seitdem gilt:
 
@@ -167,20 +166,20 @@ Damit sind 16.384 Tokens auch auf Grafikkarten mit 8 GB realistisch.
 
 ---
 
-## Ollama als Hintergrund-KI (seit beta.63 / #638 Stufe 1+3)
+## Ollama als Hintergrund-KI
 
 PBP nutzt Ollama nicht nur als Tool wenn du es ansprichst — es laeuft
 **automatisch** mit:
 
-> **Periodisches Lernen:** Pattern-Analyse und Doku-Lernen laufen seit
-> beta.94 (#677) ueber den Automatik-Scheduler — Intervall einstellbar
+> **Periodisches Lernen:** Pattern-Analyse und Doku-Lernen laufen
+> ueber den Automatik-Scheduler — Intervall einstellbar
 > unter [Tab-Einstellungen](Tab-Einstellungen).
 >
-> **Zeitkontext:** Seit beta.96 bekommt jeder lokale LLM-Aufruf das
+> **Zeitkontext:** Jeder lokale LLM-Aufruf bekommt das
 > aktuelle Datum mitgeliefert — Zeitangaben wie „seit 2019" werden
-> korrekt gegen das echte Jahr gerechnet (#679-Folge).
+> korrekt gegen das echte Jahr gerechnet.
 
-### Transparenz: Was wurde aussortiert, was wurde gelernt (beta.104, #689 Teil 1)
+### Transparenz: Was wurde aussortiert, was wurde gelernt
 
 In **Einstellungen → Lokale KI** gibt es zwei aufklappbare Bereiche:
 
@@ -189,7 +188,7 @@ In **Einstellungen → Lokale KI** gibt es zwei aufklappbare Bereiche:
   jede Korrektur fliesst als Few-Shot-Beispiel ins Lernen zurueck.
 - **„Lernprotokoll"** — zeigt dauerhaft, was die lokale KI aus deinem
   Verhalten gelernt hat (`learning_insights`). Loeschen einzelner
-  Erkenntnisse + Komplett-Reset folgen (#689 Teil 2).
+  Erkenntnisse + Komplett-Reset folgen.
 
 Endpoint fuer eigene Auswertungen: `GET /api/local-ai/auto-dismissed`.
 
@@ -229,7 +228,7 @@ Dafür musst du nichts einstellen. Sobald die lokale KI eingeschaltet ist, lernt
 - KI-Master-Switch ausstellen (siehe oben), **oder**
 - `user_state` auf `paused`/`off`
 
-## Die Hilfe kann eine Kurzantwort formulieren (Beta, ab 1.8.0, #1233)
+## Die Hilfe kann eine Kurzantwort formulieren (Beta)
 
 Die interaktive Hilfe (Hilfe & Support › Frag mich, [Dashboard](Dashboard)) sucht in Hilfe, häufigen Fragen, Wiki und Prompt-Katalog und zeigt Karten mit Quelle; dafür braucht sie **keine** KI. Läuft die lokale KI, steht die Eingabe auch unter dem Elwosa-Strom ([Elwosa](Elwosa)), und ein Schalter unter Einstellungen › Lokale KI lässt die KI über den Karten eine **kurze Antwort** formulieren ([Tab-Einstellungen](Tab-Einstellungen)).
 

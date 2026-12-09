@@ -6,7 +6,7 @@ Stelle bekommt Punkte, die zeigen, wie gut die Anzeige deine
 Suchbegriffe trifft (keine Prozentzahl, siehe [Scoring](Scoring)). Diese
 Seite erklaert die Faktoren, die in die Punkte einfliessen.
 
-## Suchkriterien und Suchbegriffe je Jobbörse (v1.7.134, B70)
+## Suchkriterien und Suchbegriffe je Jobbörse
 
 Zwei Dinge, zwei Namen:
 
@@ -30,7 +30,7 @@ Vier Listen unterhalb der Slider:
   bekommen einen deutlichen Score-Abzug
 - **Ausschluss-Keywords** — Stellen mit diesen Begriffen werden
   komplett aussortiert (harte Blacklist-Wirkung)
-- **MINUS-Keywords (weiche Abwertung, #667, beta.84/89)** — Stellen mit
+- **MINUS-Keywords (weiche Abwertung)** — Stellen mit
   diesen Begriffen werden **nicht** aussortiert, bekommen aber einen
   Score-Malus. Fuer Begriffe, die du eher meiden willst, aber nicht
   kategorisch ausschliessen moechtest (z.B. „Schichtdienst", „Vertrieb").
@@ -43,7 +43,7 @@ Tools: `suchkriterien_setzen`, `suchkriterien_anzeigen`,
 `suchkriterien_bearbeiten`, `keyword_vorschlaege`. Das Feld heisst
 `keywords_minus`.
 
-## Gewichtungs-Slider (#633)
+## Gewichtungs-Slider
 
 Sieben Regler, jeweils 0-10. Hoeher = wichtiger. Wert auf 0 = Faktor
 wird ignoriert.
@@ -101,10 +101,10 @@ nicht an der Distanz.
 > Wie aus diesen Listen eine Punktzahl wird, steht auf
 > **[Scoring](Scoring)**.
 
-## Gehalt und Saetze stehen hier — und nur hier (v1.7.118, #1055)
+## Gehalt und Saetze stehen hier — und nur hier
 
 Mindestgehalt, Mindest-Tagessatz und Mindest-Stundensatz, die Nennwerte
-fuers Gespraech (#931) und die Entfernungsgrenze gehoeren in die
+fuers Gespraech und die Entfernungsgrenze gehoeren in die
 Suchkriterien. Das ist die Einstellungsseite, und es ist zugleich die
 Quelle, aus der das Scoring liest.
 
@@ -148,7 +148,7 @@ Remote-Anteil, maximale Vor-Ort-Tage, Reisebereitschaft und
 Umzugsbereitschaft. Diese Angaben gibt es nur an diesem einen Ort; sie
 zu entfernen waere kein Aufraeumen, sondern Datenverlust.
 
-## Passen die Listen zu deinem Profil? (v1.7.119, #1054)
+## Passen die Listen zu deinem Profil?
 
 Der Fachwert misst, wie gut eine Anzeige deine Suchbegriffe trifft. Das
 sagt nur dann etwas ueber dich, wenn die Listen dein Profil abbilden —
@@ -218,9 +218,9 @@ eingetragen, gilt ihre Vorgabe:
 
 Wirkt zusammen mit dem Fern-Malus-Slider. Wer
 `suchkriterien_setzen(max_entfernung_km=30)` nutzt, bekommt die Zahl fuer
-alle Formen eingetragen (#1000).
+alle Formen eingetragen.
 
-**Eine Grenze fuer alle Rechenwege (v1.7.99, #1036).** Score,
+**Eine Grenze fuer alle Rechenwege.** Score,
 Fit-Analyse und Auto-Aussortierung fragen dieselbe Stelle
 (`entfernung.grenze_km`). Vorher nahm die Auto-Aussortierung fuer eine
 Form ohne eigenen Wert den **groessten** Wert im Profil — eine
@@ -228,7 +228,7 @@ Ausbildungsstelle bekam dort die 200 km von Freelance, im Score aber 50.
 Ein alter `max_entfernung_km` neben den Werten je Form wird weiter nur
 benannt, nicht still als Grenze gelesen.
 
-## Blacklist — und was sie wegwirft (v1.7.41, #992)
+## Blacklist — und was sie wegwirft
 
 Firmen und Begriffe auf der Blacklist verschwinden aus jedem Suchlauf,
 aus der Trefferliste und beim Anlegen von Hand. Das ist die haerteste
@@ -275,7 +275,7 @@ Art ab; „nie Rueckmeldung auf drei Bewerbungen" nicht. PBP weist beim
 Anlegen darauf hin — und nennt gleich die bekannten Stellen, die der
 neue Eintrag ab jetzt still verwerfen wuerde.
 
-## Profile-Cluster-Empfehlungen (#590)
+## Profile-Cluster-Empfehlungen
 
 Wenn dein Profile-Cluster (siehe [Profile-Cluster](Profile-Cluster))
 typische Quellen oder Keywords nahelegt, schlaegt PBP sie als

@@ -1,7 +1,7 @@
 # Speicher & Downloads — wohin PBP schreibt und lädt
 
 PBP legt Dateien an mehreren Orten ab: deine Daten, das Programm samt früherer Versionen, Zusatzprogramme, Browser für die Jobsuche, die lokale KI.
-Unter **Einstellungen › Erweitert › Speicher & Downloads** (#1131, ab 1.8.0) siehst du alle diese Orte auf einen Blick: **wo** sie liegen, **wie viel**
+Unter **Einstellungen › Erweitert › Speicher & Downloads** siehst du alle diese Orte auf einen Blick: **wo** sie liegen, **wie viel**
 dort belegt ist, **wer** sie angelegt hat und **was** darin steckt. Von dort aus räumst du auf — Schritt für Schritt und nie ohne dein Ja.
 
 ## Die Orte
@@ -21,7 +21,7 @@ Zu jedem Ort gehört **Ordner öffnen** (öffnet ihn im Datei-Explorer) und, bei
 
 ## Den Ordner für deine Lebensläufe und Anschreiben ändern
 
-Die meisten Orte stehen durch die Installation fest — sie werden nur gezeigt. **Eine Ausnahme ist die Karte „Deine eigenen Ordner“** (#1173):
+Die meisten Orte stehen durch die Installation fest — sie werden nur gezeigt. **Eine Ausnahme ist die Karte „Deine eigenen Ordner“**:
 Sie steht immer da und trägt zwei Eingabefelder.
 
 - **Ausgabe-Ordner** — hierhin legt PBP erzeugte Lebensläufe, Anschreiben, Fachprofile, Berichte und Profil-Sicherungen. Trag den **vollständigen

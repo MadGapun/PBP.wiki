@@ -4,16 +4,16 @@
 
 Zentrale Verwaltung aller Personen rund um deine Bewerbungen — Recruiter,
 Hiring Manager, Inhouse-Empfehler, HR. Mit Rollen, farbigen Kategorien und
-Verknuepfung zu Bewerbungen, Stellen und Terminen (#563, #606, #607).
+Verknuepfung zu Bewerbungen, Stellen und Terminen.
 
-## Firmen (ab 1.8.0, #1080)
+## Firmen
 
 Der Reiter **Firmen** zeigt zu jeder Firma **alles, was PBP weiß**, als eine Zeitleiste — Bewerbungen (auch als Vermittler und als Endkunde),
 Stellen, Kontakte, früherer Arbeitgeber, Dokumente, Recherchen, Blacklist. Ein **Firmen-Eintrag** fasst Schreibweisen zusammen („Alt AG“ heißt
 heute „Neu GmbH“) und kennt die Mutterfirma. Ein Kontakt kann mehreren Firmen angehören, **aktuell und früher**, mit Rolle und Zeitraum. Der
 Firmenname führt in Stellen, Bewerbungen und im Kontakt-Dialog mit einem Klick dorthin. Alles Weitere: [Firmen](Firmen).
 
-## Kategorien und Übernahme (v1.7.140, #1109, #1110)
+## Kategorien und Übernahme
 
 - Eine Kategorie umbenennen behält ihren Schlüssel und damit ihre
   Kontakte.
@@ -30,7 +30,7 @@ Pro Kontakt siehst du:
 - Verknuepfte Bewerbungen / Stellen
 - Notizen
 
-## Kategorien (farbcodiert, #607)
+## Kategorien (farbcodiert)
 
 Kontakte lassen sich in selbst definierte, farbige Kategorien einsortieren
 (z.B. „Recruiter", „Personal", „Fachbereich"). Verwaltung ueber
@@ -46,14 +46,14 @@ siehst du an der Bewerbung sofort die Ansprechpartner und am Kontakt die
 zugehoerigen Prozesse. Per MCP: `kontakt_verknuepfen`, `kontakt_entknuepfen`,
 `kontakte_zu_bewerbung`.
 
-**Ein Klick hin und zurück (ab 1.8, #1171):** In der Timeline einer
+**Ein Klick hin und zurück:** In der Timeline einer
 Bewerbung öffnet der Name unter „Beteiligte Personen“ die Karte der
 Person. Dort steht oben „Verknüpft mit“ — zum Beispiel „Bewerbung: Titel
 bei Firma“ —, und ein Klick führt zurück in die Timeline. Im Reiter
 **Firmen** öffnen „Stelle öffnen“ und „Kontakt öffnen“ die Stelle bzw. die
 Person selbst, nicht nur die Liste.
 
-## Wann ein Kontakt entsteht (v1.7.67, #1011)
+## Wann ein Kontakt entsteht
 
 **Sobald mit einer Stelle mehr geschieht als eine Analyse, entsteht der
 zugehoerige Kontakt von selbst.** Ab diesem Moment gibt es eine
@@ -91,7 +91,7 @@ Eine eingehende Anfrage ohne konkrete Stelle laesst sich mit
 Stelle erfunden werden muss**. Ein Platzhalter mit unbekannter Firma
 wuerde jede spaetere Auswertung verfaelschen.
 
-## Referenzen (v1.7.88, #884)
+## Referenzen
 
 Unter **Kontakte** gibt es zwei Ansichten: **Kontakte** und
 **Referenzen** — oben als Umschalter und links in der Seitenleiste als
@@ -159,7 +159,7 @@ gespeichert — die Antwort nennt die erlaubten.
 - **Aus Bewerbungen extrahieren** (`kontakte_aus_bewerbungen_extrahieren`) —
   zieht Ansprechpartner aus bestehenden Bewerbungen und Mails.
 - **Aus Bestand importieren** (`kontakte_aus_bestand_importieren`).
-- **LLM-Auto-Import (#606):** automatisch erkannte Kontakte landen als
+- **LLM-Auto-Import:** automatisch erkannte Kontakte landen als
   `is_pending` und werden erst nach deiner Bestaetigung in der UI sichtbar —
   kein ungefragtes Zumuellen der Liste. Hand-Anlage ist sofort sichtbar.
 
@@ -168,7 +168,7 @@ gespeichert — die Antwort nennt die erlaubten.
 Rollen-Beispiele: `recruiter`, `hiring_manager`, `interviewer`, `hr`,
 `kollege`, `mentor`. Sie steuern den Filter („Alle Rollen") und die Anzeige.
 
-## LinkedIn-Daten holen (ab 1.8.0, #1200)
+## LinkedIn-Daten holen
 
 Steht im Kontakt-Dialog eine LinkedIn-Profiladresse (`linkedin.com/in/...`), erscheint daneben **Daten holen**. Der Knopf legt einen kurzen
 Auftrag in die Zwischenablage; du fügst ihn in Claude ein. Claude öffnet das Profil in deinem Chrome-Tab, in dem du bei LinkedIn angemeldet bist

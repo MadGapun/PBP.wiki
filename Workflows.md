@@ -24,9 +24,8 @@ dem Slash-Menu in Claude Desktop oder rufst sie ueber den
   nach dem Review ab; die Antwort fuehrt zu Suchbegriffen und der ersten
   Suche
 - **`tipps_und_tricks`** — Bedien-Tipps fuer die AI-gestuetzte
-  Jobsuche (seit beta.101 wieder ladbar, #692)
+  Jobsuche
 - **`profil_sync`** — Profil-Abgleich mit LinkedIn/XING/Freelance.de
-  (seit beta.101 wieder ladbar, #692)
 
 ### Bewerbungs-Lifecycle
 
@@ -80,7 +79,7 @@ dem Slash-Menu in Claude Desktop oder rufst sie ueber den
 - **`scores_neu_berechnen`** — alle Scores neu durchlaufen wenn sich
   Profil oder Gewichtung geaendert hat
 
-## Eine Quelle fuer Slash-Befehl und Dashboard (v1.7.135, H22)
+## Eine Quelle fuer Slash-Befehl und Dashboard
 
 Jeder Prompt hat genau einen Text. Der Slash-Befehl in Claude und die
 Karte im Dashboard liefern denselben, auch mit Argumenten (Stelle,
@@ -88,7 +87,7 @@ Firma). `workflow_starten()` ohne Namen listet den ganzen Katalog, und
 eine Katalog-Kennung wie `bewerbung_schreiben_lebenslauf` startet samt
 ihren festen Parametern.
 
-## Ersterfassung in Phasen (v1.7.135, H30)
+## Ersterfassung in Phasen
 
 Der Ersterfassungs-Prompt nennt nur Ablauf und Regeln (rund 2.700
 Zeichen statt 12.700). Die Anleitung der jeweils naechsten Phase kommt
@@ -100,7 +99,7 @@ mit der Werkzeugantwort im Feld `anleitung`:
 | `erfassung_fortschritt_speichern(bereich=...)` | nach jedem Bereich die naechste Phase (Erfassung, Review) |
 | `kennlerngespraech_abschliessen()` | Suchbegriffe und erste Suche |
 
-Wer vor dem Profil schon einen Lebenslauf hochgeladen hat: 
+Wer vor dem Profil schon einen Lebenslauf hochgeladen hat:
 `profil_erstellen` meldet die uebernommenen Dokumente, und der naechste
 Schritt ist `extraktion_starten()`.
 
@@ -125,7 +124,7 @@ In Claude Desktop:
 > *„Bewerbungsbericht exportieren als PDF"*
 
 
-## Aufrufe in Prompts sind geprueft (v1.7.131, H23)
+## Aufrufe in Prompts sind geprueft
 
 Prompts sagen Claude, welches Werkzeug es mit welchen Parametern
 aufrufen soll. Stimmt ein Parametername nicht, scheitert der Schritt
@@ -134,33 +133,32 @@ Termin (`rejection_reason` statt `ablehnungsgrund`,
 `meeting_hinzufuegen(application_id, modus, beschreibung)` statt
 `(bewerbung_id, datum, typ, platform, ort, titel)`).
 
-Seit v1.7.131 prueft ein Test **jeden** gerenderten Prompt, jeden
+Ein Test prueft **jeden** gerenderten Prompt, jeden
 Dashboard-Text und jede Zeichenkette der Werkzeugmodule: jedes
 `werkzeug(parameter=...)` muss zur echten Signatur passen, und kein
 Werkzeugname darf einen Umlaut tragen. Beim ersten Lauf fand er sechs
 weitere falsche Aufrufe in Werkzeugantworten.
 
-### Erweitert: alle Quellen, unbekannte Werkzeuge, Pflichtangaben (ab 1.8.0, #1200 A12)
+### Erweitert: alle Quellen, unbekannte Werkzeuge, Pflichtangaben
 
-Der Wächter las bis 1.8.0 nur `tools/*.py` und `prompts.py` und übersprang Namen, die es nicht gibt. Jetzt liest er **jede Stelle, an der ein
+Der Wächter liest **jede Stelle, an der ein
 Auftrag für Claude entsteht** — auch `dashboard.py`, die Dokument-Vorlagen, `services/*` und die Texte im Frontend — und meldet drei Fehler:
 einen Parameter, den es nicht gibt; ein **Werkzeug, das es nicht gibt**; eine **fehlende Pflichtangabe** (`stilarchiv_speichern(kind="cv")`
 ohne Text lief bei jedem Lebenslauf ins Leere). Eine Kurzform, die nur das zu ändernde Feld nennt (`bewerbung_bearbeiten(applied_at=...)`),
 bleibt erlaubt: die Bewerbung ergibt sich aus dem Gespräch. Beim ersten Lauf fand er sechs Aufrufe, die so nicht funktionierten.
 
-## Eine Fassung für „Bewerbung erstellen“ (ab 1.8.0, #1200 A2)
+## Eine Fassung für „Bewerbung erstellen“
 
 „Bewerbung vorbereiten“, „Schnell bewerben“ und Schritt 5 der Jobsuche hatten je eigene Anweisungen für Lebenslauf und Anschreiben — mit PDF
 statt Word-Datei, Export vor der Bewertung oder einer neuen Bewerbung ohne Prüfung. Jetzt verweisen alle drei auf den Ablauf
 `bewerbung_schreiben`: erst prüfen, dann als DOCX exportieren, keine zweite Bewerbung anlegen. Was die drei zusätzlich tun (Fit-Analyse,
 Lücken, Status), steht weiter in ihnen.
 
-## Bewerbungsunterlagen (v1.7.32, #981)
+## Bewerbungsunterlagen
 
 Der Workflow `bewerbung_schreiben` erstellt **Lebenslauf und/oder
-Anschreiben** zu einer konkreten Stelle. Bis v1.7.31 hiess der Eintrag
-„Bewerbung schreiben / Anschreiben erstellen lassen", obwohl er beides
-macht — der neue Name ist **Bewerbungsunterlagen**.
+Anschreiben** zu einer konkreten Stelle. Der Eintrag heisst
+**Bewerbungsunterlagen**, weil er beides macht.
 
 Er nimmt jetzt Parameter, damit ihn ein Knopf vorbefuellen kann:
 

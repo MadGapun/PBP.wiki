@@ -5,14 +5,14 @@
 Visualisiert deinen Bewerbungsprozess mit interaktiven Charts und
 liefert den vollstaendigen **Bewerbungsbericht** als PDF/XLSX.
 
-## Trends und Bericht (v1.7.140, #1104, #1111)
+## Trends und Bericht
 
 - **Branchen-Trends** zählen Anzeigen (nicht Vorkommen) mit Wortgrenzen;
   Aufwand und Termin-Export gelten je Profil.
 - **Bewerbungsbericht:** Dashboard und Claude nutzen einen Weg — mit
   Tätigkeitsbericht-Modus und Beginn der PBP-Nutzung auf beiden.
 
-## Diagramme lesen (ab v1.8.12)
+## Diagramme lesen
 
 - **Jedes Diagramm sagt, worauf es sich bezieht:** etwa „deine Bewerbungen
   im gewählten Zeitraum“ oder „alle gefundenen Stellen“. So widersprechen
@@ -90,7 +90,7 @@ Bei wenigen Fällen stehen Anzahlen („3 von 4“) statt Prozent, eine mittlere
 Dauer erst ab drei Fällen.
 
 
-## Outcome-Quoten (beta.99, #682)
+## Outcome-Quoten
 
 Eine eigene Kachel zeigt fuenf Quoten — **Abgelaufen, Abgelehnt,
 Zurueckgezogen, Interview erreicht, Angebot** — jeweils mit absoluter
@@ -105,12 +105,9 @@ dafuer gibt es kein zuverlaessiges Unterscheidungs-Merkmal in den
 Daten — gemaess Bericht-Designprinzip bleibt so eine Kennzahl weg,
 statt eine irrefuehrende zu drucken.
 
-## Was PBP gelernt hat (seit v1.7.35 hier)
+## Was PBP gelernt hat
 
-Die Karte mit den abgeleiteten Erkenntnissen stand bis v1.7.34 auf dem
-Dashboard. Dort war sie eine Anzeige ohne Handlung — genau das, was auf
-einem Bildschirm, der sagen soll was zu tun ist, nichts verloren hat.
-Sie gehoert zu den Zahlen, also hierher.
+Die Karte mit den abgeleiteten Erkenntnissen gehoert zu den Zahlen, also hierher.
 
 Nichts davon wirkt ungefragt: eine Erkenntnis aendert erst dann etwas,
 wenn du sie bestaetigst. Widersprochene Erkenntnisse kommen nicht

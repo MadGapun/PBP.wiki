@@ -7,10 +7,10 @@ Fit-Analysen und Empfehlungen basieren auf den Daten, die du hier
 hinterlegst. Je vollstaendiger dein Profil, desto besser kann Claude
 dich unterstuetzen.
 
-## Suche & Bewertung (v1.7.136, G69)
+## Suche & Bewertung
 
 Suchbegriffe, Gehalt, Stellenart, Schwellen und die Blacklist stehen
-seit v1.7.136 nicht mehr im Profil, sondern im eigenen Bereich **Suche &
+nicht im Profil, sondern im eigenen Bereich **Suche &
 Bewertung** (Seitenleiste, direkt unter Profil; Adresse `#suche`). Das
 Profil beschreibt dich, die Suche beschreibt, was du suchst.
 
@@ -31,7 +31,7 @@ dieselben.
 - Geburtsdatum (optional, fuer DSGVO-konformen CV-Export)
 - Foto (optional, mehrere Varianten moeglich)
 
-## Berufserfahrung und Ausbildung aendern (v1.7.40, #994)
+## Berufserfahrung und Ausbildung aendern
 
 Nach dem Lebenslauf-Import stehen die Positionen da — aber selten
 vollstaendig. Ein CV nennt Aufgaben, Erfolge und eingesetzte Technologien
@@ -48,20 +48,12 @@ der Weg ueber Claude gedacht:
 Die Kennungen stehen auch in `profil_zusammenfassung` in eckigen Klammern
 vor jedem Eintrag.
 
-> **Warum das ein eigener Punkt ist:** bis v1.7.39 gab es das
-> Schreib-Werkzeug bereits, aber keinen Weg an die Kennung — Claude
-> meldete deshalb, das Bearbeiten stehe nicht zur Verfuegung. Gemeldet
-> von einem Anwender als #994.
+> **Warum das ein eigener Punkt ist:** ohne Kennung kommt Claude nicht an
+> den Eintrag und meldet, das Bearbeiten stehe nicht zur Verfuegung.
 
-### Was passiert, wenn die Kennung nicht stimmt (v1.7.46, #997)
+### Was passiert, wenn die Kennung nicht stimmt
 
-Bis v1.7.45 meldete `profil_bearbeiten` in diesem Fall trotzdem
-**"aktualisiert"** — samt Liste der angeblich geaenderten Felder. Wer
-sich vertippt hatte oder eine Kennung aus einem alten Gespraech
-wiederverwendete, bekam eine Bestaetigung fuer eine Aenderung, die es
-nicht gab.
-
-Seit v1.7.46 antwortet PBP ehrlich, und zwar unterschieden nach Ursache:
+PBP meldet in diesem Fall nicht "aktualisiert", sondern antwortet ehrlich, und zwar unterschieden nach Ursache:
 
 | Antwort | Was los ist |
 |---|---|
@@ -72,9 +64,9 @@ Seit v1.7.46 antwortet PBP ehrlich, und zwar unterschieden nach Ursache:
 Sind **beide** falsch, nennt PBP zuerst die Kennung: den Feldnamen zu
 korrigieren wuerde beim naechsten Versuch wieder ins Leere schreiben.
 
-Deutsche Feldnamen funktionieren jetzt auch bei **Kompetenzen**
-(`niveau`, `kategorie`, `berufsjahre`) — fuer Berufserfahrung,
-Ausbildung und Projekte war das schon seit v1.7.40 so.
+Deutsche Feldnamen funktionieren bei **Kompetenzen**
+(`niveau`, `kategorie`, `berufsjahre`) ebenso wie bei Berufserfahrung,
+Ausbildung und Projekten.
 
 ## Skills mit Zeitraeumen (Schema v28+)
 
@@ -91,7 +83,7 @@ Das macht Auto-Aussortieren und Score-Berechnung treffsicherer:
 Tools: `skill_hinzufuegen`, `skill_zeitraum_hinzufuegen`,
 `skill_zeitraeume_anzeigen`.
 
-## Skills bereinigen (beta.96, #681)
+## Skills bereinigen
 
 Aeltere Skill-Extraktionen liessen gelegentlich Satzfragmente als
 „Skills" durch (z.B. „in Systemen wie Creo", „SAP oder vergleichbar)").
@@ -99,7 +91,7 @@ Aeltere Skill-Extraktionen liessen gelegentlich Satzfragmente als
 Junk-Skills, `anwenden=True` entfernt sie. Skill-Loeschen meldet
 seitdem ehrlich `nicht_gefunden`, wenn die ID nicht existiert.
 
-## Profile-Cluster (#590)
+## Profile-Cluster
 
 PBP klassifiziert dein Profil heuristisch in einen von 9 Clustern:
 
@@ -116,7 +108,7 @@ PBP klassifiziert dein Profil heuristisch in einen von 9 Clustern:
 | `mixed` | Profil-Konfidenz < 50%, vielfaeltig |
 
 Der Cluster bestimmt:
-- Welche **Quellen** primaer empfohlen werden (#590)
+- Welche **Quellen** primaer empfohlen werden
 - Welche **Elwosa-Linien** kontextuell passen
 - Welche **Such-Profile** vorgeschlagen werden
 
@@ -152,13 +144,13 @@ Du kannst mehrere Profile pflegen (z.B. „Tech-Profil" und
 Per `profil_report_exportieren` erzeugst du eine PDF-Zusammenfassung
 deines Profils — fuer Beratung, Job-Center, Mentor-Gespraeche.
 
-## Informelle Notizen (beta.97, #680)
+## Informelle Notizen
 
 `profil_bearbeiten(bereich='notizen')` kann Sektionen jetzt auch
 lesen, gezielt ersetzen und loeschen — vorher ging nur anhaengen.
 Loeschen einer unbekannten Sektion meldet `nicht_gefunden`.
 
-### Löschen fragt zuerst (v1.7.147, #1145)
+### Löschen fragt zuerst
 
 Station, Projekt, Ausbildung, Kompetenz und ein ganzer Notiz-Abschnitt
 lassen sich über Claude nur noch in zwei Schritten löschen. Der erste
@@ -167,9 +159,9 @@ mitgeht – eine Station nimmt ihre Projekte mit, eine Kompetenz ihre
 Zeiträume – und löscht nichts. Erst `bestaetigung=True` löscht.
 
 Beim Ändern der Notizen (`aktion='aendern'`) wird ein fehlender oder
-leerer Text abgewiesen. Bis v1.7.146 ersetzte ein falscher Schlüssel (zum
-Beispiel `notizen` statt `informal_notes`) alle persönlichen Notizen durch
-einen leeren Text und meldete „aktualisiert“. Leeren geht nur ausdrücklich
+leerer Text abgewiesen, damit ein falscher Schlüssel (zum
+Beispiel `notizen` statt `informal_notes`) die persönlichen Notizen nicht
+leert. Leeren geht nur ausdrücklich
 mit `daten={'informal_notes': '', 'leeren': True}`.
 
 ## Mit Claude
@@ -178,7 +170,7 @@ mit `daten={'informal_notes': '', 'leeren': True}`.
 > *„Welche Profile habe ich?"*
 > *„Profil-Vollstaendigkeit zeigen"*
 > *„Profile-Cluster neu berechnen"*
-## Notizen zu einer Bewerbung gehoeren an die Bewerbung (v1.7.119, #1056)
+## Notizen zu einer Bewerbung gehoeren an die Bewerbung
 
 Die informellen Profilnotizen (`## SEKTION`-Bloecke) sollen beschreiben,
 wer du bist: Arbeitsweise, Kommunikationsmuster, Coaching-Hinweise.

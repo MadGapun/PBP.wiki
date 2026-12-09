@@ -65,7 +65,7 @@ stellenbeschreibung_nachladen('<hash>')
 
 ## Was die Auto-Engine automatisch macht
 
-### `_run_auto_refetch_descriptions` (#622, seit beta.44)
+### `_run_auto_refetch_descriptions`
 
 - Laeuft im Hintergrund alle paar Minuten
 - Bis zu **8 Stellen/Lauf** mit leerer Beschreibung
@@ -74,7 +74,7 @@ stellenbeschreibung_nachladen('<hash>')
 - `is_search_url=1`-Stellen werden uebersprungen (sonst landet der
   Anriss der Suchseite als „Beschreibung")
 
-### `_run_url_aging_check` (#645, ab beta.73)
+### `_run_url_aging_check`
 
 - Laeuft im Hintergrund alle paar Minuten
 - Bis zu **10 Stellen/Lauf** mit URL
@@ -83,7 +83,7 @@ stellenbeschreibung_nachladen('<hash>')
 - 24h-Backoff pro Stelle nach erfolgreichem Check — kein Server-Bombing
 - Elwosa meldet sich wenn Stellen aussortiert wurden
 
-### Hard-Guard in `save_jobs` (#645, seit beta.72)
+### Hard-Guard in `save_jobs`
 
 - Wenn ein Scraper (alles ausser `manuell`, `email`, `recruiter_inbound`)
   eine Stelle mit leerer URL durchschiebt:
@@ -109,12 +109,12 @@ die `is_search_url=1`-Markierung mit einer Such-URL der Vermittlungs-
 Agentur (z.B. `https://www.michaelpage.de/jobs/interim-it/hamburg`)
 hilft zumindest beim Wiederfinden im Kontext.
 
-## Verwandte Tools (Stand v1.7.1)
+## Verwandte Tools
 
 - `stelle_bearbeiten(hash, url=...)` — URL nachpflegen
 - `stellenbeschreibung_nachladen(hash)` — Beschreibung holen
 - `stellen_qualitaet_pruefen(auto_aussortieren=True)` — Bulk-Audit
-  (neu in beta.73)
+
 - `stellen_anzeigen(filter='aktiv')` — zeigt `url_warnung` bei Such-URLs
 - `stelle_reaktivieren(hash, grund='...')` — versehentlich aussortierte
   Stelle zurueckholen (**neu in beta.82, #664**)
@@ -125,17 +125,17 @@ hilft zumindest beim Wiederfinden im Kontext.
 
 ## Verwandte Issues
 
-- **#436** — Erstmalige Detection von Such-URLs (v1.5.3, 2026-04)
+- **#436** — Erstmalige Detection von Such-URLs (2026-04)
 - **#622** — `stellenbeschreibung_nachladen` Tool + Auto-Refetch
 - **#645** — URL-Backfill-Regression + Hard-Guard + URL-Aging (beta.71-73)
-- **#646** — Bulk-Tools-Timeout-Schutz (beta.74)
-- **#664** — `stelle_reaktivieren` (beta.82)
-- **#671** — Wiedergaenger-Erkenner, KI-frei (beta.86)
-- **#670** — Duplikat-Erkennung verfeinert: Titel-Aehnlichkeit + force (beta.87)
+- **#646** — Bulk-Tools-Timeout-Schutz
+- **#664** — `stelle_reaktivieren`
+- **#671** — Wiedergaenger-Erkenner, KI-frei
+- **#670** — Duplikat-Erkennung verfeinert: Titel-Aehnlichkeit + force
 
 ## Mit Claude
 
 > *„Pflege URL fuer S-0042 nach"*
-> *„Sind alle Stellen-URLs noch aktuell?"* (ab beta.73)
+> *„Sind alle Stellen-URLs noch aktuell?"*
 > *„Sortier veraltete Stellen aus"*
 > *„Warum hat Stelle X keine Beschreibung?"*

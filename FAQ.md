@@ -1,6 +1,6 @@
 # FAQ und Troubleshooting
 
-**Im Dashboard** (Fragezeichen oben rechts, seit v1.7.136, G68) steht für
+**Im Dashboard** (Fragezeichen oben rechts) steht für
 jeden Bereich eine eigene Hilfe mit den passenden Prompts. Der Reiter
 **Melden** bietet zwei Wege: ein GitHub-Issue oder, ohne Konto, eine Mail
 an PBP-Service@Elwosa.de. Den Text schreibt Claude mit dem Prompt
@@ -11,11 +11,11 @@ Kontaktdaten.
 
 ## Haeufige Fragen
 
-### Linux/macOS: Mein Profil ist weg, PBP meldet „ein zweiter PBP-Bestand“ (behoben in 1.8.14)
+### Linux/macOS: Mein Profil ist weg, PBP meldet „ein zweiter PBP-Bestand“
 
-Bis 1.8.13 hat `Dashboard starten.command` unter Linux und macOS einen eigenen Datenordner angelegt:
+Ältere Fassungen haben mit `Dashboard starten.command` unter Linux und macOS einen eigenen Datenordner angelegt:
 `~/BewerbungsAssistent/data` statt `~/.bewerbungs-assistent`. Bei einem Start von Hand im Terminal war es
-`~/.bewerbungs_assistent`. Ab 1.8.14 nehmen alle Startwege `~/.bewerbungs-assistent`. Liegt noch ein zweiter Bestand
+`~/.bewerbungs_assistent`. Heute nehmen alle Startwege `~/.bewerbungs-assistent`. Liegt noch ein zweiter Bestand
 in einem der alten Ordner, nennt PBP ihn beim Start, lässt ihn aber unverändert.
 
 So holst du Einträge von dort zurück:
@@ -31,27 +31,27 @@ So holst du Einträge von dort zurück:
    Trage fehlende Bewerbungen danach im normalen Start nach.
 5. Wenn alles übernommen ist, kannst du den zweiten Ordner löschen. Dann verschwindet auch der Hinweis.
 
-### Beim Start von PBP blitzen schwarze Fenster auf (behoben in 1.8.3)
+### Beim Start von PBP blitzen schwarze Fenster auf
 
 Das waren Hilfsprogramme der lokalen KI (Ollama), die PBP beim Start mitstartet: die Erkennung der Grafikkarte und das Laden eines Modells.
-Jedes öffnete kurz ein eigenes Konsolenfenster. Ab 1.8.3 laufen sie unsichtbar. Das eine Fenster des Dashboards selbst bleibt, solange das
+Jedes öffnete kurz ein eigenes Konsolenfenster. In aktuellen Fassungen laufen sie unsichtbar. Das eine Fenster des Dashboards selbst bleibt, solange das
 Dashboard läuft.
 
-### Eine Stelle hat Punkte für einen Pflichtbegriff, der so gar nicht in der Anzeige steht (behoben in 1.8.3)
+### Eine Stelle hat Punkte für einen Pflichtbegriff, der so gar nicht in der Anzeige steht
 
-Ein Pflichtbegriff aus mehreren Wörtern („Data Office“) zählte, wenn die Wörter nur einzeln irgendwo in der Anzeige standen. Ab 1.8.3 zählt er
+Ein Pflichtbegriff aus mehreren Wörtern („Data Office“) zählte, wenn die Wörter nur einzeln irgendwo in der Anzeige standen. Heute zählt er
 nur als zusammenhängende Phrase; gebeugte und gegenderte Formen zählen mit („Projektleiterin“ für „Projektleiter“). Sag Claude nach dem Update
 einmal „Berechne die Punkte neu“, damit die Liste den neuen Stand zeigt.
 
-### Bei einer Stelle fehlt die Entfernung, obwohl ein Ort dasteht (v1.7.159, #1235)
+### Bei einer Stelle fehlt die Entfernung, obwohl ein Ort dasteht
 
 Den Ort gibt es in Deutschland mehrfach („Rosengarten“, „Neustadt“), und PBP rät nicht, welcher gemeint ist. Früher nahm PBP den ersten Treffer des Kartendienstes - eine Stelle in Baden-Württemberg konnte so mit 24 statt 500 km als „nah“ in der Liste stehen. Jetzt steht die Entfernung auf „unbekannt“, und die Herkunft der Zahl nennt die möglichen Orte. So kommst du zu einer Zahl: Steht in der Anzeige eine PLZ oder ein Bundesland hinter dem Ort, nimmt PBP sie beim nächsten Nachladen von selbst. Sonst trage die PLZ im Ort der Stelle ein („74538 Rosengarten“) oder setze die Entfernung von Hand. Gilt das für deinen Wohnort, steht es in der Karte „Standort“ mit den möglichen Orten: ergänze dort die PLZ.
 
-### Eine empfohlene Stelle stand plötzlich ganz unten oder fehlte bei „nur empfohlen“ (behoben in v1.7.159, #1234)
+### Eine empfohlene Stelle stand plötzlich ganz unten oder fehlte bei „nur empfohlen“
 
 PBP hatte Stellen, die aus der Liste gegangen waren, weil du dich beworben hattest (oder weil es sie doppelt gab), als „schon aussortiert“ gezählt. Zwei davon machten eine neue Stelle derselben Firma zum Wiedergänger mit k.o. Das zählt jetzt nicht mehr: nur eine Entscheidung über die Passung ist ein Beleg. Hat die Automatik in den letzten Wochen eine Stelle mit dem Grund `auto:bewerbung_erstellt:wiedergaenger` aussortiert, findest du sie im Aussortier-Protokoll; „Stelle zurückholen“ (`stelle_reaktivieren`) bringt sie zurück.
 
-### Die Seitenleiste zeigt „PBP antwortet nicht“ (v1.7.148, #1144)
+### Die Seitenleiste zeigt „PBP antwortet nicht“
 
 Die Seite bekommt keine Antwort mehr von PBP. Meist wurde das PBP-Fenster
 geschlossen, oder der Rechner war im Ruhezustand. Starte PBP neu
@@ -59,22 +59,18 @@ geschlossen, oder der Rechner war im Ruhezustand. Starte PBP neu
 Claude Desktop vollständig beenden (auch unten rechts in der Taskleiste) und
 neu starten. Sobald PBP wieder antwortet, nimmt die Seitenleiste die Meldung
 selbst zurück und lädt die Seite nach; ein einzelner Aussetzer reicht
-nicht, erst der zweite Fehlschlag in Folge schaltet die Anzeige um. Bis
-v1.7.147 blieb dort „Claude Desktop: verbunden“ grün stehen, obwohl nichts
-mehr lief. Die Zeile zur lokalen KI sagt in dieser Zeit „Stand unbekannt“.
+nicht, erst der zweite Fehlschlag in Folge schaltet die Anzeige um. Die Zeile zur lokalen KI sagt in dieser Zeit „Stand unbekannt“.
 
-### Die Jobsuche meldet „kein Netz“ (v1.7.148, #1141)
+### Die Jobsuche meldet „kein Netz“
 
 PBP prüft vor jeder Suche, ob eine Verbindung ins Internet besteht (mehrere
 Server werden gefragt, jede Antwort zählt). Ohne Verbindung startet die
 Suche nicht, und PBP ändert nichts an deinen Quellen. Die Automatik versucht
-es beim nächsten Takt wieder. Bis v1.7.147 meldete jede Quelle ohne Netz
-„ok, null Treffer“, und nach fünf solchen Läufen waren alle Quellen
-pausiert — ein kurzer WLAN-Ausfall kostete die Quellenauswahl. Einstellungen,
+es beim nächsten Takt wieder. Einstellungen,
 die du vorher getroffen hast, bleiben unverändert. Details:
 [Jobportale](Jobportale).
 
-### Die Marktanalyse nennt nur wenige Gehälter (v1.7.148, #1147)
+### Die Marktanalyse nennt nur wenige Gehälter
 
 `gehalt_marktanalyse` und die Firmenrecherche zählen nur Gehälter, die in
 der Anzeige standen. Steht dort nichts, trägt der Suchlauf eine feste
@@ -84,7 +80,7 @@ wie viele Schätzwerte ausgelassen wurden, und sagt bei weniger als drei
 belegten Angaben „keine Marktzahl“. Für eine Gehaltsverhandlung sind zwei
 belegte Angaben tatsächlich zu wenig — Claude sollte das dann so sagen.
 
-### Claude antwortet „bereits vorhanden“ (v1.7.148, #1148)
+### Claude antwortet „bereits vorhanden“
 
 Das ist gewollt: Eine Position, Ausbildung, ein Projekt, eine offene
 Aufgabe, ein Kontakt, ein Skill oder eine Zahlung mit denselben Angaben
@@ -93,26 +89,26 @@ Aufrufs alles doppelt im Profil. Die Antwort nennt die vorhandene Kennung und
 den Weg zum Ändern. Ist es eine andere Sache (anderer Titel, andere Firma,
 anderes Datum, bei Kontakten eine andere Firma oder E-Mail), legt PBP an.
 
-### Die Jobsuche steht dauerhaft auf „läuft (100 %)“ (v1.7.141)
+### Die Jobsuche steht dauerhaft auf „läuft (100 %)“
 
-Auf v1.7.141 aktualisieren und eine neue Suche starten — der alte Lauf gilt
+PBP aktualisieren und eine neue Suche starten — der alte Lauf gilt
 dann als abgebrochen. Details: [Jobportale](Jobportale).
 
-### Wie hole ich einen früheren Stand zurück? (v1.7.140)
+### Wie hole ich einen früheren Stand zurück?
 
 Einstellungen › Datenschutz › Daten & Sicherung: Sicherung wählen,
 „Diesen Stand wiederherstellen“, bestätigen. Dann PBP **und** Claude
 Desktop ganz beenden und neu starten — der Stand wird beim Start
 eingespielt. Details: [Tab-Einstellungen](Tab-Einstellungen).
 
-### Die Fahrzeit ist viel zu kurz oder fehlt (v1.7.140)
+### Die Fahrzeit ist viel zu kurz oder fehlt
 
 Die echte Fahrstrecke gilt nur mit dem Haken „Echte Fahrstrecke und
 Fahrzeit verwenden (nur Auto)“ und einem Routing-Schlüssel, und nur fürs
 Auto. Ohne Haken zeigt PBP die Luftlinie. Siehe
 [Tab-Stellen](Tab-Stellen).
 
-### Stellen ohne Anzeigentext (v1.7.140)
+### Stellen ohne Anzeigentext
 
 PBP lädt fehlende Anzeigentexte nach der Suche im Hintergrund nach
 (höchstens 60 je Lauf). Bis dahin beurteilt die lokale KI solche Stellen
@@ -212,7 +208,7 @@ PBP gibt dir Perspektive, Struktur und ehrliches Feedback. Die Entscheidungen tr
 
 ---
 
-### Wie finde ich eine Einstellung oder eine Antwort, ohne zu suchen? (ab 1.8.0, #1233)
+### Wie finde ich eine Einstellung oder eine Antwort, ohne zu suchen?
 
 Frag die Hilfe. Der Knopf mit dem Fragezeichen neben dem Profilwechsler öffnet **Hilfe & Support**, und der Reiter **Frag mich** nimmt eine Frage in deinen Worten, etwa „Wo stelle ich ein, dass sich PBP selbst aktualisiert?“. PBP zeigt Karten mit Titel, Kurztext und Quelle und, wo es passt, den Sprung in die richtige Einstellung („Öffnen: Einstellungen › Updates“), die Wiki-Seite und einen Prompt zum Kopieren für Claude. Das braucht weder Claude noch die lokale KI, läuft auf deinem Rechner, und **deine Frage wird nicht gespeichert**.
 
@@ -222,7 +218,7 @@ Passt nichts, sagt die Hilfe das („Dazu steht nichts in der Hilfe“) und legt
 
 ### Wie aktualisiere ich PBP?
 
-**Ab 1.8.0 kann PBP das selbst** — wenn du es willst: **Einstellungen › Erweitert › Updates** (vier Stufen: nur Hinweis, mit einem Klick, automatisch mit
+**PBP kann das selbst** — wenn du es willst: **Einstellungen › Erweitert › Updates** (vier Stufen: nur Hinweis, mit einem Klick, automatisch mit
 Meldung, automatisch still). Ohne deine Wahl installiert PBP nichts. Mehr: [Updates](Updates). Von Hand geht es weiterhin so:
 
 1. Lade die [neueste Version](https://github.com/MadGapun/PBP/releases/latest) herunter (ZIP-Datei)
@@ -231,12 +227,12 @@ Meldung, automatisch still). Ohne deine Wahl installiert PBP nichts. Mehr: [Upda
 
 Deine Daten (Profil, Bewerbungen, Dokumente) bleiben erhalten -- sie liegen im Datenverzeichnis, nicht im Installationsordner.
 
-**Eine neue Hauptversion** (zum Beispiel 1.8) zeigt PBP ab v1.7.152 in der Seitenleiste an („Version 1.8 ist erschienen“).
+**Eine neue Hauptversion** zeigt PBP in der Seitenleiste an (etwa „Version 1.8 ist erschienen“).
 Der Wechsel geht genauso: ZIP laden, Installer starten. PBP wechselt nie von selbst.
 
 ---
 
-### Installiert PBP von allein Updates, ohne mich zu fragen? (ab 1.8.0)
+### Installiert PBP von allein Updates, ohne mich zu fragen?
 
 **Nein.** Ohne deine Wahl installiert PBP nichts. Die Vorgabe heißt „Nur Hinweis“: PBP sagt Bescheid, du entscheidest. Wer möchte,
 stellt unter **Einstellungen › Erweitert › Updates** auf „Mit einem Klick“ oder „Automatisch“ um. Die Automatik startet nie neben
@@ -245,7 +241,7 @@ Das automatische Aktualisieren gibt es zurzeit nur unter Windows. Mehr: [Updates
 
 ---
 
-### Was passiert, wenn ein Update nicht startet? (ab 1.8.0)
+### Was passiert, wenn ein Update nicht startet?
 
 PBP schaltet **von selbst auf die vorige Version zurück** und sagt es dir. Deine Daten bleiben unberührt, die vorige Version liegt
 unverändert daneben. Die gescheiterte Version bietet PBP nicht noch einmal von selbst an, eine neuere schon. Das kann am Update liegen oder an etwas auf deinem Rechner;
@@ -254,7 +250,7 @@ unter *Einstellungen › Updates* kannst du es mit **Erneut versuchen** noch ein
 
 ---
 
-### Kann PBP mein Postfach lesen? (ab 1.8.0)
+### Kann PBP mein Postfach lesen?
 
 **Nein, PBP öffnet nie selbst ein Postfach.** Der Ordner-Scan ist standardmäßig **aus**. Schaltest du ihn ein, gibst du einzelne Ordner
 **ausdrücklich** frei (genaue Liste, keine Platzhalter); Mails, die ein Add-on beim Durchsuchen eines Ordners schickt, nimmt PBP nur aus diesen
@@ -263,7 +259,7 @@ sendest. Mehr: [Mail-Ordner](Mail-Ordner).
 
 ---
 
-### Wie viel Platz belegt PBP, und was darf ich aufräumen? (ab 1.8.0)
+### Wie viel Platz belegt PBP, und was darf ich aufräumen?
 
 **Einstellungen › Erweitert › Speicher & Downloads** zeigt, wohin PBP schreibt und lädt und wie viel dort liegt. Aufgeräumt wird in
 **zwei Schritten**: erst die Vorschau, dann dein Ja, nie bei laufender Arbeit. Was anderen Programmen gehört (Browser der Jobsuche,
@@ -271,7 +267,7 @@ KI-Modelle), wird nur gezeigt. Mehr: [Speicher & Downloads](Speicher-und-Downloa
 
 ---
 
-### Mein PDF ist ein Scan: kann PBP den Text lesen? (ab 1.8.0)
+### Mein PDF ist ein Scan: kann PBP den Text lesen?
 
 Ja, mit der optionalen **Texterkennung (Tesseract)**. Sie wird nie ungefragt installiert: Unter **Einstellungen › Erweitert › Erweiterungen**
 siehst du Größe (rund 55 MB) und Lizenz und klickst selbst auf *Herunterladen & installieren*; das Setup wird gegen eine Prüfsumme
@@ -280,7 +276,7 @@ Fehlermeldung hilft, steht unter [Einstellungen](Tab-Einstellungen) (Abschnitt E
 
 ---
 
-### Muss ich Firmen-Einträge anlegen? (ab 1.8.0)
+### Muss ich Firmen-Einträge anlegen?
 
 Nein, die Ansicht **Kontakte › Firmen** geht auch ohne. Ein Eintrag lohnt sich, wenn eine Firma unter mehreren Namen vorkommt („Alt AG“
 heißt heute „Neu GmbH“) oder zu einem Konzern gehört. PBP schlägt Einträge aus deinem Bestand vor und legt **nie ohne deine zweite
@@ -289,7 +285,7 @@ vorher. Mehr: [Firmen](Firmen).
 
 ---
 
-### Was bedeutet „Bitte zuerst lesen“ bei einer Firma? (ab 1.8.0)
+### Was bedeutet „Bitte zuerst lesen“ bei einer Firma?
 
 PBP warnt, bevor du etwas tust: Läuft bei dieser Firma schon eine Bewerbung über einen **Vermittler**, wäre eine direkte Bewerbung oder
 ein zweiter Vermittler eine **Doppelvorstellung**. Dasselbe gilt für laufende Bewerbungen bei Mutter- oder Tochterfirma. Mehr:
@@ -309,7 +305,7 @@ Im Dashboard steht der Profil-Wechsler direkt in der Navigationsleiste (Sidebar)
 
 ---
 
-### Wann muss ich das Dashboard aktualisieren? (ab beta.107, #630)
+### Wann muss ich das Dashboard aktualisieren?
 
 Claude schreibt Aenderungen **sofort** in die Datenbank — sie sind also direkt
 gespeichert. Das **Dashboard** laedt seine Anzeige aber beim Oeffnen einer Seite
@@ -329,7 +325,7 @@ oder kurz den Tab wechseln.
 
 ---
 
-### Alles ist leer — habe ich etwas falsch gemacht? (v1.7.21, #927)
+### Alles ist leer — habe ich etwas falsch gemacht?
 
 Nein. Ein frisch installiertes PBP **ist** leer: keine Stellen, keine
 Bewerbungen, keine Kontakte. Es kennt dich noch nicht.
@@ -344,7 +340,7 @@ startet am Ende die erste Jobsuche. Wenn du einen Lebenslauf als PDF
 hast, lade ihn vorher ins Dashboard — dann fuellt sich das Meiste von
 allein.
 
-Seit v1.7.21 sagt dir PBP bei jeder leeren Ansicht selbst, was der
+PBP sagt dir bei jeder leeren Ansicht selbst, was der
 naechste Schritt waere. Wenn du also irgendwo landest, wo nichts steht:
 lies den Hinweis darunter, dort steht der Weg weiter.
 
@@ -375,7 +371,7 @@ Stellen / Dokumente hast (z.B. drei "Senior Python Developer"-Treffer
 bei verschiedenen Firmen, oder mehrere Anschreiben-Versionen) —
 die ID ist eindeutig, Titel oder Firmenname oft nicht.
 
-### Wie aendere ich meine Berufserfahrung im Nachhinein? (v1.7.40, #994)
+### Wie aendere ich meine Berufserfahrung im Nachhinein?
 
 Sag es Claude — genau so, wie du es sagen wuerdest:
 
@@ -389,9 +385,8 @@ Lebenslauf-Import sind Aufgaben, Erfolge und Technologien fast immer
 leer, weil ein CV sie selten vollstaendig nennt. Geaendert wird dann mit
 `profil_bearbeiten`.
 
-**Wenn Claude sagt, das Bearbeiten stehe nicht zur Verfuegung:** das war
-bis v1.7.39 tatsaechlich so — nicht, weil das Werkzeug fehlte, sondern
-weil kein Lesewerkzeug die noetige Kennung herausgab. Ab v1.7.40 stehen
+**Wenn Claude sagt, das Bearbeiten stehe nicht zur Verfuegung:** dann laeuft
+eine alte Fassung von PBP. Heute stehen
 die Kennungen sowohl in `positionen_anzeigen()` als auch in eckigen
 Klammern vor jedem Eintrag der Profil-Zusammenfassung. Also: aktualisieren.
 
@@ -399,16 +394,16 @@ Klammern vor jedem Eintrag der Profil-Zusammenfassung. Also: aktualisieren.
 
 Issues, Kommentare und Release-Notizen auf GitHub sind oeffentlich. Ein Bericht, der eine Firma aus deiner Bewerbungshistorie oder den Namen einer Ansprechpartnerin nennt, veroeffentlicht Daten Dritter. Deshalb laeuft jeder ausgehende Text vorher durch `issue_text_pruefen` (Namen aus deinem Bestand) und durch den PII-Pruefer im Repository (Mailadressen, Telefonnummern, bekannte Firmen). Wird etwas gefunden, schlaegt PBP einen Platzhalter vor.
 
-**Ein Ortsname allein gilt als unsicher (v1.7.143, #1124).** Steht im Bestand eine Stadt als „Firma“ (etwa ein oeffentlicher Arbeitgeber), meldet PBP sie zwar, aber als *unsicher*: In einem Bericht steht die Stadt fast immer als Ort („PLM <Stadt>“), nicht als Firma. Der Text gilt dann als veroeffentlichbar, und beim Anonymisieren wird die Stadt nicht ersetzt, sondern dir zur Entscheidung vorgelegt. Eine Firma mit Ort im Namen („<Stadt> Beispielwerk GmbH“) bleibt ein sicherer Fund.
+**Ein Ortsname allein gilt als unsicher.** Steht im Bestand eine Stadt als „Firma“ (etwa ein oeffentlicher Arbeitgeber), meldet PBP sie zwar, aber als *unsicher*: In einem Bericht steht die Stadt fast immer als Ort („PLM <Stadt>“), nicht als Firma. Der Text gilt dann als veroeffentlichbar, und beim Anonymisieren wird die Stadt nicht ersetzt, sondern dir zur Entscheidung vorgelegt. Eine Firma mit Ort im Namen („<Stadt> Beispielwerk GmbH“) bleibt ein sicherer Fund.
 
-Nicht gemeldet werden (#1078):
+Nicht gemeldet werden:
 
 - **Quellennamen, wenn erkennbar von der Quelle die Rede ist** — in einer Aufzaehlung mit anderen Quellen ("GULP, freelance.de und ..."), nach einem Wort wie "Quelle" oder "Portal", oder als technischer Begriff ("...-Kappung", "...-Adapter"). Steht in der Naehe etwas von Bewerbung, Interview, Absage oder Recruiterin, bleibt der Name ein Fund: dann ist er Teil deiner Bewerbungshistorie. Jedes Vorkommen wird einzeln bewertet.
 - **Platzhalter-Rufnummern** — die 555-Form (`040 555 0123`) und aufsteigende Ziffernfolgen (`01234-56789`). Eine Nummer mit acht aufsteigenden Ziffern in Folge ist keine echte.
 
 ## Troubleshooting
 
-### Fehler gefunden oder eine Idee? Sag es einfach Claude (v1.7.4, #746)
+### Fehler gefunden oder eine Idee? Sag es einfach Claude
 
 Du musst kein GitHub-Profi sein, um zu helfen: Beschreibe Claude einfach im
 Chat, was kaputt ist oder was dir fehlt (oder starte den Prompt
@@ -429,7 +424,7 @@ So geht keine Beobachtung verloren — und du bekommst haeufig sofort eine
 Loesung statt auf einen Fix zu warten.
 
 
-### Das Installer-Fenster schliesst sich ohne Meldung (behoben in v1.7.37)
+### Das Installer-Fenster schliesst sich ohne Meldung
 
 **Symptom:** Die Installation zeigt keine Erfolgsmeldung — das Fenster
 schliesst sich einfach. Das Dashboard startet, aber in Claude Desktop
@@ -442,7 +437,7 @@ Bildschirmausgabe hat den umgebenden Block vorzeitig beendet, wodurch
 der PBP in Claude eintraegt. Das Fenster war da schon zu, also sah man
 die Meldung nie.
 
-**Loesung:** auf **v1.7.37 oder neuer** aktualisieren und einmal
+**Loesung:** PBP aktualisieren und einmal
 drueberinstallieren. Deine Daten bleiben erhalten.
 
 **Wenn du nicht aktualisieren willst**, laesst sich der fehlende Schritt
@@ -454,20 +449,19 @@ C:\PBP\PBP-<version>\python\python.exe C:\PBP\PBP-<version>\_setup_claude.py
 
 Danach Claude Desktop komplett beenden und neu starten.
 
-### Der Installer endet gelb: „Claude Desktop wurde nicht gefunden“ (v1.7.149)
+### Der Installer endet gelb: „Claude Desktop wurde nicht gefunden“
 
 **Symptom:** Am Ende der Installation steht ein gelber Abschluss mit dem Satz, dass Claude Desktop nicht gefunden wurde
 und PBP trotzdem laeuft.
 
 **Ursache:** Claude Desktop ist nicht installiert (oder liegt an einem Ort, den der Installer nicht kennt). PBP selbst
-ist fertig installiert; das Dashboard im Browser geht. Bis v1.7.148 meldete der Installer hier faelschlich
-„Claude Desktop gefunden“ und endete gruen.
+ist fertig installiert; das Dashboard im Browser geht.
 
 **Loesung:** [Claude Desktop installieren](https://claude.ai/download), einmal starten und wieder komplett beenden,
 dann `INSTALLIEREN.bat` noch einmal ausfuehren (die Daten bleiben erhalten). Wer Claude gar nicht nutzen will,
 kann das Dashboard direkt ueber die Desktop-Verknuepfung „PBP Bewerbungs-Portal“ oeffnen.
 
-### macOS: „Python 3.11 oder neuer wird benötigt“, obwohl Python installiert ist (behoben in v1.7.149)
+### macOS: „Python 3.11 oder neuer wird benötigt“, obwohl Python installiert ist
 
 **Symptom:** Der Doppelklick-Installer (`INSTALLIEREN.command`) oder `bash installer/install.sh` meldet, Python 3.11 oder
 neuer fehle, obwohl `python3 --version` zum Beispiel „Python 3.13.5“ zeigt.
@@ -475,51 +469,50 @@ neuer fehle, obwohl `python3 --version` zum Beispiel „Python 3.13.5“ zeigt.
 **Ursache:** Der Installer las die Nebenversion falsch (aus „3.13.5“ wurde 5) oder gar nicht (das `grep` von macOS kennt
 die benutzte Option nicht). Betroffen war jede Fassung 3.13.x.
 
-**Loesung:** auf **v1.7.149 oder neuer** aktualisieren. Bis dahin hilft es, zusaetzlich Python 3.12 zu installieren
+**Loesung:** PBP aktualisieren. Mit einer alten Fassung hilft es, zusaetzlich Python 3.12 zu installieren
 (`brew install python@3.12`); der Installer findet es dann.
 
-### Die Seitenleiste zeigt „Update-Stand unbekannt“ (v1.7.144, v1.7.151, #1134, #1144)
+### Die Seitenleiste zeigt „Update-Stand unbekannt“
 
 **Symptom:** Unter der Version steht leise „Update-Stand unbekannt“, statt „aktuell“ oder eines Hinweises auf eine neue Version.
 
 **Ursachen und was hilft:**
 
-* **Das Netz war nicht bereit** (zum Beispiel direkt nach dem Hochfahren): Klick auf **Jetzt prüfen** neben dem Hinweis. Seit v1.7.144 fragt PBP
+* **Das Netz war nicht bereit** (zum Beispiel direkt nach dem Hochfahren): Klick auf **Jetzt prüfen** neben dem Hinweis. PBP fragt
   nach einem Fehlschlag schon nach wenigen Minuten wieder.
-* **Eine neuere Linie ist erschienen** (zum Beispiel 1.8.0), und deine Version kennt sie nicht: bis v1.7.150 stand dann dauerhaft „unbekannt“.
-  Seit **v1.7.151** zeigt PBP „aktuell“ oder das nächste Update der eigenen Linie. Auf 1.8 wechselst du selbst: ZIP laden,
+* **Eine neuere Linie ist erschienen** und deine Version kennt sie nicht: eine alte Fassung zeigt dann dauerhaft „unbekannt“.
+  Aktuelle Fassungen zeigen „aktuell“ oder das nächste Update der eigenen Linie. Auf eine neue Linie wechselst du selbst: ZIP laden,
   `INSTALLIEREN.bat` starten.
 
 Hält die Maus über dem Hinweis, steht dort der Grund und wann PBP wieder fragt.
 
-### Der Installer meldet „ZIP nicht entpackt“ oder nennt ein Ausrufezeichen, obwohl alles entpackt ist (v1.8.0, #1149)
+### Der Installer meldet „ZIP nicht entpackt“ oder nennt ein Ausrufezeichen, obwohl alles entpackt ist
 
 **Symptom:** `INSTALLIEREN.bat` meldet „ZIP wurde nicht richtig entpackt“ oder „Der Ordnername enthält ein Ausrufezeichen“, obwohl der Ordner vollständig ist;
 oder der Installer bricht beim Entpacken von Python mit „als Administrator ausführen“ ab.
 
-**Ursache:** Der Name des Ordners (oder des Benutzers) trug ein Zeichen, das Windows-Batch-Dateien bis v1.7.157 verschluckten oder falsch lasen: ein
+**Ursache:** Der Name des Ordners (oder des Benutzers) trug ein Zeichen, das Windows-Batch-Dateien älterer Fassungen verschluckten oder falsch lasen: ein
 Ausrufezeichen verschwand aus dem Pfad, ein Apostroph machte aus dem Entpack-Befehl einen Syntaxfehler, eine Klammer wie in `PBP-1.8.0 (1)` beendete einen Block.
 
-**Lösung:** ab **v1.8.0** sind Apostroph, Klammern und Leerzeichen kein Problem; ein Ausrufezeichen lehnt der Installer sofort ab und nennt den Weg: den entpackten
+**Lösung:** Mit einer aktuellen Fassung sind Apostroph, Klammern und Leerzeichen kein Problem; ein Ausrufezeichen lehnt der Installer sofort ab und nennt den Weg: den entpackten
 Ordner an einen Ort ohne Ausrufezeichen verschieben (z. B. `C:\PBP`) und `INSTALLIEREN.bat` dort noch einmal starten.
 
-### macOS und Linux: Nach dem Update zeigt das Dashboard noch die alte Fassung (v1.8.0, #1149)
+### macOS und Linux: Nach dem Update zeigt das Dashboard noch die alte Fassung
 
 **Symptom:** Der Installer meldete „Dashboard läuft“, aber im Browser steht noch die alte Versionsnummer.
 
 **Ursache:** Das Dashboard der alten Fassung lief noch und hielt den Port 8200; der Health-Check fragte nur nach irgendeiner Antwort.
 
-**Lösung:** ab **v1.8.0** beendet der Installer ein laufendes Dashboard vor dem Start und vergleicht danach die Fassung. Steht dort „Auf dem Port läuft noch PBP …“,
+**Lösung:** Der Installer beendet ein laufendes Dashboard vor dem Start und vergleicht danach die Fassung. Steht dort „Auf dem Port läuft noch PBP …“,
 hält meist der Prozess, den Claude Desktop gestartet hat, den Port: Claude Desktop komplett beenden und neu starten.
 
-### Wo liegt die Sicherung vor dem Update? (v1.7.149)
+### Wo liegt die Sicherung vor dem Update?
 
 Der Installer schreibt vor jedem Ueberinstallieren eine Sicherung nach `%LOCALAPPDATA%\BewerbungsAssistent\data\backups\`
 (Name `pbp-backup-<Datum>_<Uhrzeit>-vor_update.db`, die letzten fuenf bleiben). Sie enthaelt auch, was zuletzt geschrieben
-wurde. Bis v1.7.148 war das eine einfache Dateikopie, die bei laufendem Programm unvollstaendig sein konnte und bei jedem Update
-denselben Namen bekam. Gelingt die Sicherung nicht, warnt der Installer im Fenster.
+wurde. Gelingt die Sicherung nicht, warnt der Installer im Fenster.
 
-### Der Installer meldet Fehler, und mein Windows-Benutzername hat Sonderzeichen (behoben in v1.7.150, #1163)
+### Der Installer meldet Fehler, und mein Windows-Benutzername hat Sonderzeichen
 
 **Symptom:** Der Windows-Benutzername enthält einen Buchstaben, den die deutsche Zeichentabelle nicht kennt (zum Beispiel
 ł, ş, ğ, ř oder griechische und kyrillische Buchstaben; Umlaute und ß sind unproblematisch). Der Installer meldet
@@ -529,11 +522,11 @@ denselben Namen bekam. Gelingt die Sicherung nicht, warnt der Installer im Fenst
 **Ursache:** Der Benutzername steckt in jedem Pfad. Die Hilfsprogramme des Installers und die Texterkennung (Tesseract) lasen
 Pfade in der Zeichentabelle des Rechners und scheiterten an dem einen Zeichen. Auf Rechnern mit einfachem Namen fällt das nie auf.
 
-**Lösung:** auf **v1.7.150 oder neuer** aktualisieren und `INSTALLIEREN.bat` noch einmal ausführen (die Daten bleiben erhalten).
-Die Texterkennung (ab **v1.8.0**) greift für die Sprachdaten auf den Kurznamen (8.3) des Ordners zurück; führt das Laufwerk keine
+**Lösung:** PBP aktualisieren und `INSTALLIEREN.bat` noch einmal ausführen (die Daten bleiben erhalten).
+Die Texterkennung greift für die Sprachdaten auf den Kurznamen (8.3) des Ordners zurück; führt das Laufwerk keine
 Kurznamen (selten), bleibt die Meldung bestehen. Dann bitte Claude sagen: „Problem melden“.
 
-### Claude Desktop aus dem Microsoft Store wird nicht gefunden (behoben in v1.7.37)
+### Claude Desktop aus dem Microsoft Store wird nicht gefunden
 
 **Symptom:** Im Installations-Log steht
 `[INFO] Claude-Konfig vorhanden trotz fehlender exe`, und der Installer
@@ -544,16 +537,16 @@ unter `C:\Program Files\WindowsApps\...` — einem geschuetzten
 Verzeichnis, in das der Installer nicht hineinsehen kann. Es steht auch
 nicht im Suchpfad, weil Store-Apps anders gestartet werden.
 
-**Loesung:** ab v1.7.37 fragt der Installer das Windows-Paketsystem statt
+**Loesung:** PBP aktualisieren: der Installer fragt das Windows-Paketsystem statt
 Verzeichnisse abzusuchen und findet die Store-Version damit zuverlaessig.
 
-### PBP seit dem 19.10.2026 neu installiert: muss ich wegen JobSpy etwas tun? (#1252)
+### PBP seit dem 19.10.2026 neu installiert: muss ich wegen JobSpy etwas tun?
 
 Die Bibliothek `python-jobspy`, über die PBP einige Jobbörsen abfragt, erschien am 19.10.2026 als Fassung 1.4.0 in umgebauter Form. PBP kennt sie
-noch nicht: Die Prüfungen gegen die Bibliothek schlugen mit ihr fehl, und wie sie sich in der Suche verhält, ist nicht geprüft. Bis 1.7.158 holte jede
-frische Installation diese Fassung. Ab 1.7.159 bleibt PBP bei 1.2 oder 1.3, und ein Installer-Lauf setzt eine schon geholte 1.4.0 auf 1.3 zurück.
+noch nicht: Die Prüfungen gegen die Bibliothek schlugen mit ihr fehl, und wie sie sich in der Suche verhält, ist nicht geprüft. Ältere Installer holten
+diese Fassung. Aktuelle bleiben bei 1.2 oder 1.3, und ein Installer-Lauf setzt eine schon geholte 1.4.0 auf 1.3 zurück.
 
-Hast du seit dem 19.10. installiert, führe den Installer (ab 1.7.159) einmal aus. Von Hand geht es auch, in der Eingabeaufforderung:
+Hast du seit dem 19.10. installiert, führe den Installer einmal aus. Von Hand geht es auch, in der Eingabeaufforderung:
 `"%LOCALAPPDATA%\BewerbungsAssistent\app\python\python.exe" -m pip install "python-jobspy<1.4"` (macOS und Linux, im PBP-Ordner: `.venv/bin/python -m pip install "python-jobspy<1.4"`).
 
 ### Claude zeigt keine PBP-Tools
@@ -571,18 +564,18 @@ Hast du seit dem 19.10. installiert, führe den Installer (ab 1.7.159) einmal au
    | macOS | `~/Library/Application Support/Claude/claude_desktop_config.json` |
    | Linux | `~/.config/Claude/claude_desktop_config.json` |
 
-   Bei Claude aus dem Microsoft Store liest Claude die Konfiguration seit Version 2.4 aus dem Ordner `Claude-Data` (Zeile „Microsoft Store“ oben); ältere PBP-Installer trugen dort nichts ein. Führe `INSTALLIEREN.bat` (ab Version 1.7.159, #1245) noch einmal aus, beende Claude danach ganz und starte es neu.
+   Bei Claude aus dem Microsoft Store liest Claude die Konfiguration seit Version 2.4 aus dem Ordner `Claude-Data` (Zeile „Microsoft Store“ oben); ältere PBP-Installer trugen dort nichts ein. Führe `INSTALLIEREN.bat` noch einmal aus, beende Claude danach ganz und starte es neu.
 
    > **Achtung:** Vergleiche nur, ob der Eintrag `bewerbungs-assistent` existiert — die Werte NICHT von Hand aendern. Bei kaputter Config einfach `INSTALLIEREN.bat` erneut ausfuehren.
 
-   Seit v1.7.145 geht der Installer vorsichtiger mit der Datei um: Ist sie
+   Der Installer geht vorsichtig mit der Datei um: Ist sie
    wirklich unlesbar, sichert er sie zuerst als Kopie daneben
    (`claude_desktop_config.json.pbp-defekt-…`) und lässt deine anderen
    MCP-Server nicht verschwinden; einen verlegten Datenordner (`BA_DATA_DIR`)
    und einen eigenen Port behält er bei. Eine bereits beschädigte
    Konfiguration stellt er allerdings nicht wieder her — dafür ist die Kopie da.
-   Seit 1.7.159 behalten **alle** Installationswege (auch das Setup mit Fenster) das, was unter `env` des Eintrags
-   `bewerbungs-assistent` steht, etwa einen verlegten Datenordner, einen Port oder den Schlüssel des API-Wegs (#1238).
+   **Alle** Installationswege (auch das Setup mit Fenster) behalten das, was unter `env` des Eintrags
+   `bewerbungs-assistent` steht, etwa einen verlegten Datenordner, einen Port oder den Schlüssel des API-Wegs.
 
    Die Datei muss einen Eintrag wie diesen haben:
    ```json
@@ -608,7 +601,7 @@ Hast du seit dem 19.10. installiert, führe den Installer (ab 1.7.159) einmal au
 
 **Loesung:**
 
-1. **Port 8200 bereits belegt?** Ein anderer Prozess oder eine alte PBP-Instanz koennte den Port blockieren. Seit v1.7.149 unterscheidet PBP beides: haelt ein *anderes Programm* den Port, steht im Startfenster „Port 8200 wird von einem ANDEREN Programm benutzt“ mit dem naechsten Schritt, und `pbp_diagnose` in Claude nennt es (vorher hiess es „PBP laeuft bereits“). Seit 1.8.1 gilt zusaetzlich: Antwortet ein altes PBP am Port nicht mehr (es „haengt“), sagt PBP das ehrlich, nennt Kennung und Startzeit und beendet es selbst, wenn Claude Desktop es nicht gestartet hat. Laeuft es unter Claude Desktop, fragt PBP vorher nach (Vorgabe „Nein“); sonst steht der genaue Befehl in der Meldung. Fremde Programme beendet PBP nie.
+1. **Port 8200 bereits belegt?** Ein anderer Prozess oder eine alte PBP-Instanz koennte den Port blockieren. PBP unterscheidet beides: haelt ein *anderes Programm* den Port, steht im Startfenster „Port 8200 wird von einem ANDEREN Programm benutzt“ mit dem naechsten Schritt, und `pbp_diagnose` in Claude nennt es. Zusaetzlich gilt: Antwortet ein altes PBP am Port nicht mehr (es „haengt“), sagt PBP das ehrlich, nennt Kennung und Startzeit und beendet es selbst, wenn Claude Desktop es nicht gestartet hat. Laeuft es unter Claude Desktop, fragt PBP vorher nach (Vorgabe „Nein“); sonst steht der genaue Befehl in der Meldung. Fremde Programme beendet PBP nie.
 
    **Windows:**
    ```
@@ -682,10 +675,10 @@ Hast du seit dem 19.10. installiert, führe den Installer (ab 1.7.159) einmal au
 
 4. **Schnelle Quellen bevorzugen.** Quellen, die ohne Browser auskommen, sind deutlich zuverlässiger und schneller. Welche das sind und welche gerade liefern, steht unter **Einstellungen › Erweitert › Quellen im Detail**.
 
-### Scraper-Status verstehen (ab beta.106, #719)
+### Scraper-Status verstehen
 
-Unter **Einstellungen -> Quellen** zeigt jede Job-Quelle einen Status. Seit
-beta.106 wird zwischen "kurz weg" und "dauerhaft kaputt" unterschieden — eine
+Unter **Einstellungen -> Quellen** zeigt jede Job-Quelle einen Status. Dabei
+wird zwischen "kurz weg" und "dauerhaft kaputt" unterschieden — eine
 nur temporaer gestoerte Quelle wird nicht mehr dauerhaft abgeschaltet:
 
 | Badge | Bedeutung | Was tun |
@@ -701,7 +694,7 @@ Der Button **"Jetzt reaktivieren"** schaltet eine pausierte/deaktivierte Quelle
 sofort wieder scharf (ohne auf den geplanten Probe-Run zu warten). Bei **Tot**
 und **Kaputt** lohnt das meist nicht — die kommen nicht von selbst zurueck.
 
-### Eine Stelle hat keine URL oder zeigt nur auf die Suchseite (#645)
+### Eine Stelle hat keine URL oder zeigt nur auf die Suchseite
 
 **Symptom:** Bei einer Stelle steht nichts im URL-Feld, oder der Link
 fuehrt auf eine generische Suchseite statt auf die konkrete Anzeige.
@@ -712,7 +705,7 @@ Faellen, Recruiter-Mails ohne Link) liefern keine Detail-URL. Statt
 das Feld leer zu lassen, faellt PBP auf die Such-URL zurueck und
 markiert das transparent.
 
-**Loesung (beta.71+):**
+**Loesung:**
 
 > *"Die Stelle JOB-3f9a1c2e hat keine richtige URL. Pflege sie nach."*
 
@@ -732,7 +725,7 @@ stellenbeschreibung_nachladen('<hash>')
 zieht die Beschreibung nach und der Score wird neu berechnet. Siehe
 [Stellen-Qualitaet](Stellen-Qualitaet) fuer den Vollzyklus.
 
-### Ich habe mit der Firma gesprochen — warum ist die Nachfrage weg? (v1.7.142, #1123)
+### Ich habe mit der Firma gesprochen — warum ist die Nachfrage weg?
 
 **Weil sie sich erledigt hat.** Wer heute mit dem Arbeitgeber spricht und
 das PBP meldet, muss morgen nicht nach dem Sachstand fragen. Als
@@ -746,7 +739,7 @@ Eintrag „Nachfrage erledigt“.
 (*„Erinnere mich in zwei Wochen, bei der Firma nachzufragen“*). Was du
 NACH dem Gespräch einplanst, bleibt stehen.
 
-### Mein Termin wurde verschoben — was passiert mit der Vorbereitung? (v1.7.142, #1123)
+### Mein Termin wurde verschoben — was passiert mit der Vorbereitung?
 
 **Sie zieht mit.** Gibt es genau eine offene Vorbereitung zu dieser
 Bewerbung, rückt ihre Fälligkeit um dieselbe Zahl Tage nach hinten; sie
@@ -756,7 +749,7 @@ und sagt dir, wenn im Titel noch das alte Datum steht. Bei mehreren
 Vorbereitungen fragt PBP nach, bei einer Absage schlägt es „hinfällig“
 vor.
 
-### Bei einer Stelle steht „Weiterverbreiter“ — was heisst das? (#1120)
+### Bei einer Stelle steht „Weiterverbreiter“ — was heisst das?
 
 **Kurz:** Die Stelle kam ueber eine Seite herein, die Anzeigen anderer
 nur **kopiert**. Die Anzeige selbst gibt es meist wirklich — aber beim
@@ -777,14 +770,14 @@ Arbeitgeber.“*
   Nachbarstadt statt des Arbeitsorts und formulierte den Titel um.
 - **Vielleicht hast du dich schon beworben.** Genau das war im ersten
   Fall so: die Kopie kam als „neu“, die Bewerbung auf das Original lief
-  schon drei Wochen. Seit v1.7.143 sagt PBP das direkt an der Stelle
+  schon drei Wochen. PBP sagt das direkt an der Stelle
   (siehe „Schon beworben?“ weiter unten).
 
 Welche Seiten als Kopier-Seiten gelten und warum, steht auf
-[Jobportale](Jobportale#weiterverbreiter-kopien-statt-anzeigen-1120).
+[Jobportale](Jobportale#weiterverbreiter-kopien-statt-anzeigen).
 Eine Seite kommt nur auf die Liste, wenn es dafuer einen Beleg gibt.
 
-### An einer Stelle steht „Schon beworben?“ — was heißt das? (v1.7.143, #1126)
+### An einer Stelle steht „Schon beworben?“ — was heißt das?
 
 PBP vergleicht jede Stelle mit deinen Bewerbungen und sagt es **direkt an
 der Stelle**, in der Liste und im Detail. Du musst dafür nicht Claude
@@ -805,7 +798,7 @@ fragen.
   Vermittler nennt diese Firma als Endkunden. Prüfen, ob es dieselbe
   Stelle ist. Steht die Firma nur in den Notizen der Bewerbung, sagt
   der Hinweis ausdrücklich, dass es eine Vermutung ist: „ob es der
-  Endkunde ist, bleibt offen“ (seit v1.7.158, #1198).
+  Endkunde ist, bleibt offen“.
 
 **PBP ändert dabei nichts.** Die Stelle bleibt in der Liste, nichts wird
 aussortiert.
@@ -814,11 +807,11 @@ aussortiert.
 Bewerbung nicht unter dieser Firma oder Adresse. Hast du dich über einen
 Vermittler beworben, trage bei der Bewerbung das Feld **Endkunde** ein —
 dann findet PBP sie. Mehr dazu unter
-[Stellen](Tab-Stellen#schon-beworben--der-hinweis-an-der-stelle-v17143-1126-1117).
+[Stellen](Tab-Stellen#schon-beworben--der-hinweis-an-der-stelle).
 
-### #646 — `stellen_bulk_bewerten` / `stellen_auto_aussortieren` haengen 4 Minuten
+### `stellen_bulk_bewerten` / `stellen_auto_aussortieren` haengen 4 Minuten
 
-**Symptom (vor beta.74):** Aufruf von `stellen_bulk_bewerten` oder
+**Symptom:** Aufruf von `stellen_bulk_bewerten` oder
 `stellen_auto_aussortieren` mit grossen Treffermengen lief reproduzierbar
 in einen 4-Minuten-Timeout, auch bei Dry-Run mit nur 5 Treffern.
 
@@ -827,7 +820,7 @@ Inferenz-Calls (je 5-30s lokal). 50 Stellen × 10s = 8 Min → Client-Timeout.
 Bei `stellen_bulk_bewerten` SQLite-Lock-Konflikt mit dem parallelen
 Auto-Engine-Step `_run_auto_refetch_descriptions`.
 
-**Loesung in beta.74:**
+**Loesung:**
 
 - `stellen_auto_aussortieren` hat jetzt einen **Hard-Cap von 10 Stellen
   pro Lauf** (vorher 50) und ein **Wall-Clock-Budget von 180s**. Bei
@@ -837,19 +830,19 @@ Auto-Engine-Step `_run_auto_refetch_descriptions`.
   `status='timeout'`-Return. Bei Timeout: engere Filter (`max_treffer`,
   `min_score`) oder kurz warten bis Auto-Engine-Step durch ist.
 
-**Update:** Seit beta.101 (#691) liegt das Budget von
-`stellen_auto_aussortieren` bei **50s** Default (bis 90s via
+**Update:** Das Budget von
+`stellen_auto_aussortieren` liegt bei **50s** Default (bis 90s via
 `max_dauer_sek`); bei Erreichen kommt ein sauberes Teil-Ergebnis.
 
 **Workaround bei aelteren Versionen:** Einzelne `stelle_bewerten`-Calls
 in Schleife — funktioniert, ist aber langsamer.
 
-**Allgemeine Wurzel behoben in beta.105 (#723):** Dashboard und MCP-Server
+**Allgemeine Wurzel behoben:** Dashboard und MCP-Server
 sind zwei Prozesse, die sich dieselbe `pbp.db` teilen — SQLite erlaubt nur
 einen Schreiber. Pflegtest du im Dashboard, waehrend Claude ueber den MCP
 schreibt, konnte ein Write sporadisch in den 4-Minuten-Client-Timeout laufen
 ("MCP antwortet nicht"). Jetzt wartet ein Write bis zu 30s auf die Freigabe
 des anderen (`busy_timeout`, WAL-Modus) und geht dann durch, statt zu haengen
 oder sofort zu scheitern. Ein geleakter Write-Lock wird zusaetzlich am
-Tool-Ende automatisch zurueckgerollt (#708). Falls doch mal etwas haengt:
+Tool-Ende automatisch zurueckgerollt. Falls doch mal etwas haengt:
 Dashboard-Tab kurz schliessen oder Claude Desktop neu starten loest es.

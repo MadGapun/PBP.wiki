@@ -7,7 +7,7 @@ Entscheidung.** Die trifft weiterhin ein Mensch.
 Diese Seite erklaert, woraus die Zahl besteht — damit nachvollziehbar
 ist, warum eine Stelle oben steht und eine andere nicht.
 
-## Punkte: ein Wert, ein Name, eine Bedeutung (v1.7.132, C96/H24)
+## Punkte: ein Wert, ein Name, eine Bedeutung
 
 **Was die Punkte bedeuten** — derselbe Satz steht in jeder Antwort von
 Claude, im Fit-Dialog und im Profil-Tab:
@@ -41,7 +41,7 @@ Bewertung geändert), sagt der Dialog das und nennt beide Zahlen.
 Mit einer Bewerbung greift der Regler „Beworben-Bonus“ — die Punkte
 einer Stelle können deshalb nach dem Anlegen einer Bewerbung steigen.
 
-## Zwei Zahlen, zwei Fragen (v1.7.117, #1052)
+## Zwei Zahlen, zwei Fragen
 
 Seit v1.7.117 gibt es **keine** Gesamtzahl mehr. Was frueher "Score"
 hiess, war die Summe aus zwei verschiedenen Fragen:
@@ -126,7 +126,7 @@ schlaegt einen neuen Wert vor: aus deiner eigenen Bewerbungshistorie,
 nicht aus einer Umrechnungsformel. Sobald du die Schwelle setzt — oder
 sie bewusst laesst — schweigt der Hinweis.
 
-### Die Schwelle vergleicht den Fachwert (v1.7.127, #1082)
+### Die Schwelle vergleicht den Fachwert
 
 Die Listen-Schwelle blendet nur aus, was **fachlich** darunter liegt.
 Entfernung, Remote-Anteil und Gehalt verbergen keine Stelle — sie stehen
@@ -143,7 +143,7 @@ Koordinaten kommen aus Orten, die PBP im Bestand schon kennt — ein
 unbekannter Ort zaehlt nicht, weil ein Score nie an einer Netzabfrage
 haengen darf.
 
-## Eine Anforderung zaehlt einmal (v1.7.66, #1012)
+## Eine Anforderung zaehlt einmal
 
 Der Fachscore ist eine Summe ueber getroffene MUSS-Begriffe — und in
 einer gepflegten Liste sind regelmaessig mehrere Eintraege
@@ -171,7 +171,7 @@ die du gemeint hast.
 `suchkriterien_anzeigen()` zeigt, welche deiner Begriffe als eine
 Anforderung zaehlen; `fit_analyse` weist es je Stelle aus.
 
-Seit v1.7.116 (#1052) gilt dasselbe fuer **PLUS und MINUS**.
+Seit v1.7.116 gilt dasselbe fuer **PLUS und MINUS**.
 „Zeitarbeit" und „Zeitarbeit Vermittlung" in einer Anzeige sind ein
 Abzug, nicht zwei. Nach denselben drei Regeln, nicht nach Aehnlichkeit.
 
@@ -181,7 +181,7 @@ Abzug, nicht zwei. Nach denselben drei Regeln, nicht nach Aehnlichkeit.
 > filtert also schaerfer, ohne dass du sie angefasst hast. PBP weist
 > darauf hin.
 
-## Zwei Deckel (v1.7.22 und v1.7.116)
+## Zwei Deckel
 
 Der Fachscore ist die Basis. Was dazukommt oder abgeht, ist relativ zu
 ihm begrenzt:
@@ -191,7 +191,7 @@ ihm begrenzt:
 | **Rahmen** | 0,5 | PLUS-Begriffe zaehlen hoechstens bis zur Haelfte der MUSS-Punkte |
 | **MINUS** | 0,5 | MINUS-Begriffe nehmen hoechstens die Haelfte der MUSS-Punkte |
 
-> **Seit v1.7.117 (#1052)** wirkt der Deckel **Rahmen** auf die
+> **Seit v1.7.117** wirkt der Deckel **Rahmen** auf die
 > PLUS-Begriffe *innerhalb des Fachwerts*. Remote-Anteil, Naehe und
 > Gehalt sind in den Rahmenwert gewandert und werden gar nicht mehr
 > gedeckelt — sie gehen in die Zahl ja nicht mehr ein. Der Schluessel
@@ -202,7 +202,7 @@ Bis v1.7.115 war nur der Rahmen gedeckelt. Das wirkte umgekehrt als
 gedacht: je schwaecher der Fachtreffer, desto kleiner der positive
 Deckel — die Abzuege blieben voll stehen. Eine Stelle mit fuenf
 Pflicht- und fuenfzehn PLUS-Treffern landete bei 0, unter einer mit einem
-einzigen Pflichttreffer (#1045). MINUS bleibt eine Abwertung, kein
+einzigen Pflichttreffer. MINUS bleibt eine Abwertung, kein
 Ausschluss — dafuer gibt es die Ausschluss-Begriffe.
 
 **Entfernungs-Abzuege sind noch nicht gedeckelt.** Sie verlassen die Zahl
@@ -272,7 +272,7 @@ Zwei Ausnahmen halten das Tor davon ab, zu viel abzuschneiden:
   bleibt sichtbar, damit der Text nachgeladen werden kann.
 * **Alternativbezeichnungen** zaehlen mit (siehe unten).
 
-### Verwerfen oder weit unten zeigen? (v1.7.68, #968)
+### Verwerfen oder weit unten zeigen?
 
 Das Tor entscheidet nicht nur ueber den Score, sondern ueber die
 Existenz: eine Stelle mit Score 0 faellt unter die Speicher-Schwelle
@@ -290,7 +290,7 @@ Ob das richtig ist, haengt daran, **was deine Pflichtbegriffe nennen**:
   ist `gewichtet` richtig.
 
 **Du musst das nicht einstellen — PBP entscheidet es selbst
-(v1.7.69).** Beim Suchlauf wird zu jedem Pflichtbegriff einmal gefragt,
+.** Beim Suchlauf wird zu jedem Pflichtbegriff einmal gefragt,
 ob er einen Beruf oder eine Technik nennt; die Antwort wird abgelegt
 und ab da gelesen (ein Score darf nicht am Netz haengen). Entschieden
 wird an derselben gemessenen Schwelle, die seit v1.7.28 die
@@ -364,7 +364,7 @@ Wer ein Technik-Profil hat, merkt davon nichts: dort aendert sich kein
 einziger Score (nachgerechnet ueber alle 2.491 Anzeigen des gemessenen
 Bestands).
 
-## Alternativbezeichnungen — und ihre Grenze (v1.7.28, korrigiert v1.7.36)
+## Alternativbezeichnungen — und ihre Grenze
 
 Wer "Pflegefachkraft" als MUSS-Begriff eintraegt, meint auch
 "Gesundheits- und Krankenpflegerin" — die Amtsbezeichnung vor der
@@ -402,7 +402,7 @@ zweiter Berufsname.
 heisst. Technologien und Werkzeuge gehoeren zu den PLUS-Begriffen — dort
 zaehlen sie als Pluspunkt, ohne ueber die Zugehoerigkeit zu entscheiden.
 
-## Entfernung ist ein Preis, kein Ausschluss (v1.7.36)
+## Entfernung ist ein Preis, kein Ausschluss
 
 Die Entfernung wird nicht als Grenze behandelt, sondern als Kosten: eine
 weite Stelle kann sich lohnen, wenn sonst alles passt. Deshalb wird sie
@@ -429,7 +429,7 @@ Jetzt gilt:
 Die Vorschau nennt jetzt beides — deinen Wunschwert und die getroffene
 Reglerstufe.
 
-## Was PBP weiss — und was es nur annimmt (v1.7.39)
+## Was PBP weiss — und was es nur annimmt
 
 Ein Score ist eine Rechnung, und eine Rechnung braucht Zahlen. Fehlt
 eine, hat ein Punktesystem nur eine Moeglichkeit: es setzt einen
@@ -520,7 +520,7 @@ Sie heissen aehnlich und meinen Verschiedenes:
 
 `scoring_konfigurieren('anzeigen')` zeigt beide nebeneinander.
 
-### Seit v1.7.124: benannte Stufen statt einer Zahl
+### Benannte Stufen statt einer Zahl
 
 Beide Schwellen waehlst du jetzt als **Stufe**. Die Zahl dahinter
 rechnet PBP aus deinem eigenen Bestand und zieht sie nach, wenn sich
@@ -542,7 +542,7 @@ Drei Gruende, warum die Zahl allein nicht taugte:
    hoechster Wert 110 — die 7 sah nach "eher niedrig" aus und verwarf
    82 % des Bestands.
 2. **Sie verschiebt sich unter dir.** Seit der Begriffsgruppierung
-   (v1.7.66) faellt der Score fuer dieselbe Anzeige niedriger aus. Eine
+ faellt der Score fuer dieselbe Anzeige niedriger aus. Eine
    feste Zahl filtert danach schaerfer, ohne dass du sie angefasst hast.
 3. **Direkt ueber der Vorgabe liegt eine Klippe.** Von Schwelle 1 auf 2
    fiel der sichtbare Bestand von 1.710 auf 846 Stellen. Ein Schritt von
@@ -629,7 +629,7 @@ Abrufbar mit `scoring_konfigurieren('verlauf')`, fuer eine Dimension mit
 `dimension=...`. Denselben Wert erneut zu setzen erzeugt keinen Eintrag
 und laesst den Vorgaengerwert stehen.
 
-## Eine Anzeige ohne Text ist unbekannt, nicht abgelehnt (v1.7.147, #1146)
+## Eine Anzeige ohne Text ist unbekannt, nicht abgelehnt
 
 Bis v1.7.146 bewertete `fit_analyse` „NICHT_EMPFOHLEN“, wenn die
 Stellenbeschreibung fehlte oder nur eine Kurznotiz war (typisch nach

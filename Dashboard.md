@@ -4,7 +4,7 @@ PBP ist dein KI-gestütztes Bewerbungs-Portal. Die Anwendung laeuft lokal auf de
 
 ---
 
-## Ein Wort je Sache (v1.7.134, G66)
+## Ein Wort je Sache
 
 PBP benutzt für jede Sache ein Wort — im Dashboard, in den Hinweisen und
 im Prompt-Katalog:
@@ -24,7 +24,7 @@ Sichtbare Texte stehen mit echten Umlauten. Eine Prüfung in der CI
 Wörter aus der rechten Spalte. Gespeicherte Werte (etwa die Kontaktrolle
 `hiring_manager`) bleiben, geändert hat sich nur die Beschriftung.
 
-Seit v1.7.138 gilt das auch für Texte, die vom Server kommen: Tagesimpuls,
+Das gilt auch für Texte, die vom Server kommen: Tagesimpuls,
 Elwosa, Hinweise, Quellenbeschreibungen, Faktoren im Fit-Dialog und Meldungen.
 Die Prüfung liest diese Dateien mit. Suchmuster, mit denen PBP Mails und
 Anzeigen liest, kennen weiter beide Schreibweisen.
@@ -41,7 +41,7 @@ Die Sidebar ist auf allen Tabs sichtbar und bietet:
 
 ## Jobsuche-Hinweis in der Navigation
 
-Während eine Jobsuche läuft, zeigt die Navigation links den Fortschritt. Ist der Lauf vorbei, bleibt ein Hinweis stehen, bis du zu den Stellen wechselst. Seit **v1.7.91** (#1033) sagt er, was wirklich passiert ist — vorher stand dort nach jedem Lauf „Fertig — 0 neue Stellen", auch nach über hundert Funden.
+Während eine Jobsuche läuft, zeigt die Navigation links den Fortschritt. Ist der Lauf vorbei, bleibt ein Hinweis stehen, bis du zu den Stellen wechselst. Er sagt, was wirklich passiert ist.
 
 | Lage | Hinweis |
 |---|---|
@@ -64,13 +64,13 @@ Du kannst mehrere Profile anlegen und jederzeit wechseln. Jedes Profil hat eigen
 
 ## Bedienung mit Tastatur und Screenreader
 
-Auswahlfelder (z.B. „Welches Profil?" in der Gefahrenzone oder die Filter im Stellen-Tab) sind keine nativen Browser-Auswahllisten, sondern Knoepfe mit einem aufklappenden Panel. Seit **v1.7.89** (#1027) nennt ein Screenreader bei jedem dieser Felder **die Frage und den gewaehlten Wert** — also „Welches Profil? Alle Profile" — und sagt dazu, ob die Auswahl gerade offen ist. Vorher wurde nur die Feldbeschriftung angesagt, der aktuell gewaehlte Wert blieb unhoerbar.
+Auswahlfelder (z.B. „Welches Profil?" in der Gefahrenzone oder die Filter im Stellen-Tab) sind keine nativen Browser-Auswahllisten, sondern Knoepfe mit einem aufklappenden Panel. Ein Screenreader nennt bei jedem dieser Felder **die Frage und den gewaehlten Wert** — also „Welches Profil? Alle Profile" — und sagt dazu, ob die Auswahl gerade offen ist.
 
-Symbolknoepfe ohne Text (z.B. Einklappen und Erklaerung auf den Dashboard-Karten, #1013) tragen eine Beschriftung fuer Screenreader.
+Symbolknoepfe ohne Text (z.B. Einklappen und Erklaerung auf den Dashboard-Karten) tragen eine Beschriftung fuer Screenreader.
 
 ---
 
-## Fragen zur Bedienung: Hilfe & Support › Frag mich (ab 1.8.0, #1233)
+## Fragen zur Bedienung: Hilfe & Support › Frag mich
 
 Der Knopf mit dem Fragezeichen neben dem Profilwechsler öffnet **Hilfe & Support**. Der Reiter **Frag mich** nimmt eine Frage in deinen Worten („Wo stelle ich ein, dass sich PBP selbst aktualisiert?“, „Wie hole ich einen früheren Stand meiner Daten zurück?“) und zeigt Karten mit Titel, Kurztext und Quelle. Solange noch nichts gefragt wurde, stehen vier Beispielfragen zum Anklicken da. Zu einer Karte gibt es bis zu drei Wege weiter:
 

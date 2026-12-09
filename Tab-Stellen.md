@@ -5,24 +5,24 @@
 Der Stellen-Tab ist deine zentrale Uebersicht fuer alle gesammelten
 Stellenangebote — importiert, bewertet und organisiert.
 
-## Der Kopf der Liste (ab 1.8.0, #1171, #1170)
+## Der Kopf der Liste
 
 Die Liste beginnt mit **einer Zeile**: „8 aktive Stellen · Ø 14 Punkte“, daneben der eine Hinweis mit seinem Knopf und der Suchstand („Aktualisiert
 heute“, „Jobsuche läuft (40 %)“, „Noch nie gesucht“). Ein Klick auf die Zeile klappt die vier Kennzahlen (aktive Stellen, Gehaltsdurchschnitt,
 Gehaltsbandbreite, Durchschnitt Punkte) und die Erklärung auf; PBP merkt sich die Wahl je Liste. „Zuletzt aktualisiert“ steht in der Filterkarte.
 Die erste Stelle samt ihren Knöpfen liegt bei 1366 × 768 und bei 1920 × 1080 **ohne Scrollen** im Bild. → [Wege durch PBP](Wege-durch-PBP)
 
-Nennt keine Stelle ein Gehalt, steht in beiden Gehaltskacheln **„Keine Angabe“** — bis 1.8.0 stand auf dieser Seite „0 EUR“ bzw. „0 – 0 EUR“
-(#1200 B1). Stellen-Seite und Dashboard rechnen die Kacheln mit derselben Funktion.
+Nennt keine Stelle ein Gehalt, steht in beiden Gehaltskacheln **„Keine Angabe“**.
+Stellen-Seite und Dashboard rechnen die Kacheln mit derselben Funktion.
 
 Die Karte „Diese Quellen laufen nur über den Browser“ steht nur noch, wenn du **Browser-Quellen gewählt** hast; die vier Kennzahlen stehen ab 1024 Pixeln in
 einer Zeile.
 
-Ab 1.8.13 ist diese Karte **eingeklappt**; ein Klick auf die Kopfzeile klappt sie auf, PBP merkt sich deine Wahl. Aufgeklappt steht bei
+Diese Karte ist **eingeklappt**; ein Klick auf die Kopfzeile klappt sie auf, PBP merkt sich deine Wahl. Aufgeklappt steht bei
 jeder Quelle **„Begriffe pflegen“**, darunter **„Suchbegriffe pflegen“** (öffnet die Einstellungen) und **„Suche pflegen mit Claude“** (kopiert
 einen fertigen Auftrag für Claude). Nutzt eine Quelle keine eigenen Begriffe, steht dort nur, wie viele Begriffe aus deinen Suchkriterien sie bekommt.
 
-## Eigene Ansichten und Regeln (ab 1.8.2)
+## Eigene Ansichten und Regeln
 
 Du kannst einen Filter mit Namen speichern, damit du ihn nicht jedes Mal neu zusammenstellst.
 
@@ -33,7 +33,7 @@ Du kannst einen Filter mit Namen speichern, damit du ihn nicht jedes Mal neu zus
 
 Eine Regel ändern geht noch nicht. Lösch sie und leg sie neu an.
 
-## Sprache der Anzeige (ab 1.8.2)
+## Sprache der Anzeige
 
 PBP erkennt, ob eine Anzeige deutsch, englisch, gemischt oder in einer anderen Sprache geschrieben ist. Oben in der Liste wählst du unter **„Sprache“**:
 
@@ -46,7 +46,7 @@ Englische Anzeigen tragen ein kleines Abzeichen. Verlangt eine englische Anzeige
 
 **Englische Anzeigen dauerhaft aussortieren:** unter **Einstellungen › Automatik** eine **„Neue Regel nach der Sprache der Anzeige“** anlegen. Passt keiner der Gründe, lege unter Einstellungen › Ablehnungsgründe einen eigenen an, zum Beispiel „englischsprachig“.
 
-## Anstellungsform und Remote korrigieren (ab 1.8.2)
+## Anstellungsform und Remote korrigieren
 
 Steht bei einer Stelle die falsche Anstellungsform (Festanstellung statt Freelance) oder die falsche Remote-Angabe, öffne die Stelle und klick auf **„Bearbeiten“**. Dort wählst du **Anstellungsform**, **Umfang** und **Remote**.
 
@@ -56,7 +56,7 @@ Steht bei einer Stelle die falsche Anstellungsform (Festanstellung statt Freelan
 
 Mit Claude geht das genauso: „Die Stelle ist ein Freelance-Projekt und voll remote, bitte korrigieren.“
 
-## Deine Notizen zur Stelle (ab 1.8.3)
+## Deine Notizen zur Stelle
 
 Öffne eine Stelle: unter **„Deine Notizen zur Stelle“** hältst du fest, was du dir zu ihr überlegst — eine Rechnung, offene Fragen, was dir ein
 Bekannter über die Firma erzählt hat. Das geht auch, bevor du dich bewirbst.
@@ -69,7 +69,7 @@ Bekannter über die Firma erzählt hat. Das geht auch, bevor du dich bewirbst.
 Hast du früher Notizen hinter eine Zeile „---“ in die Beschreibung geschrieben, zeigt die Stelle einen Hinweis mit dem Knopf
 **„In die Notizen verschieben“**. Erst dein Klick verschiebt den Teil, vorher siehst du, was verschoben wird.
 
-## Eine Farbe je Anstellungsform (ab 1.8.3)
+## Eine Farbe je Anstellungsform
 
 Jede Anstellungsform hat überall dieselbe Farbe — auf der Stellenkarte, in den Details, auf der Bewerbungskarte:
 
@@ -85,7 +85,7 @@ Jede Anstellungsform hat überall dieselbe Farbe — auf der Stellenkarte, in de
 
 Auf jeder Karte steht die Form zusätzlich beim Namen, du musst dir die Farben also nicht merken. Stimmt die Form nicht, korrigierst du sie wie oben beschrieben.
 
-## Entfernung: gleitend, Luftlinie vorn, Fahrstrecke nur mit Haken (v1.7.140, #1036, #1037, #1090)
+## Entfernung: gleitend, Luftlinie vorn, Fahrstrecke nur mit Haken
 
 - **Standort:** Ist kein eigener gesetzt, gilt der Wohnort aus dem
   Profil. Die Entfernungen ziehen nach, sobald er da ist. Der Hinweis
@@ -98,10 +98,9 @@ Auf jeder Karte steht die Form zusätzlich beim Namen, du musst dir die Farben a
 - **Luftlinie ist die Hauptangabe.** Die echte Fahrstrecke gilt nur mit
   dem Haken **„Echte Fahrstrecke und Fahrzeit verwenden (nur Auto)“**
   und einem Routing-Schlüssel. Ohne Haken rechnet PBP überall mit der
-  Luftlinie. Wer vor v1.7.140 schon einen Schlüssel hatte, bekam den
-  Haken einmal gesetzt.
+  Luftlinie.
 
-### Orte, die es mehrfach gibt (v1.7.159, #1235)
+### Orte, die es mehrfach gibt
 
 Heißt ein Ort in Deutschland mehrfach gleich („Rosengarten“, „Neustadt“, „Lichtenau“), **rät PBP nicht mehr**, welcher gemeint ist:
 
@@ -110,29 +109,29 @@ Heißt ein Ort in Deutschland mehrfach gleich („Rosengarten“, „Neustadt“
 - **Dein Wohnort kann mehrdeutig sein.** Dann nennt die Karte „Standort“ die Orte, die der Name meint, und den Ausweg: die PLZ davor.
 - **Alte Zahlen werden geprüft.** Nach jeder Suche fragt PBP bis zu 40 Orte ohne PLZ neu; von dir gesetzte Entfernungen bleiben. Bis ein Ort an der Reihe war, steht an seinen Stellen noch die alte Zahl.
 
-## Aussortieren und Bearbeiten wirken wie über Claude (v1.7.140, #1095)
+## Aussortieren und Bearbeiten wirken wie über Claude
 
 Aussortieren im Dashboard zählt jetzt für die Statistik und den
 Lerneffekt wie über Claude; eine bearbeitete Stelle wird neu berechnet.
 
-## Anzeigentexte nach der Suche nachgeladen (v1.7.140, #1038)
+## Anzeigentexte nach der Suche nachgeladen
 
 Stellen ohne Anzeigentext bekommen ihn nach der Suche im Hintergrund,
 höchstens 60 je Lauf und nur für Treffer, die den Filter passiert haben.
 
-## Liste abgleichen mit Claude (v1.7.140, #1112)
+## Liste abgleichen mit Claude
 
 Über der Stellenliste startet „Liste abgleichen“ den Prompt
 `stellen_abgleich`: Claude geht die neuen Stellen gegen dein Profil
 durch. `stellen_anzeigen(gefunden_seit=...)` begrenzt auf einen Zeitraum.
 
-## Belegt, geschätzt, unbekannt (v1.7.140, #954)
+## Belegt, geschätzt, unbekannt
 
 Je Angabe einer Stelle hält PBP fest, ob sie belegt, geschätzt oder
 unbekannt ist, mit Methode und Zeitpunkt. Ein geschätzter Wert wirkt so
 nicht wie ein belegter.
 
-## Eine Karte, eine Aussage (v1.7.134, G62)
+## Eine Karte, eine Aussage
 
 Jede Stellenkarte sagt oben **eine** Sache: wie gut die Stelle fachlich
 passt. Liegt eine gelesene Bewertung vor (Bewerten mit Claude), steht
@@ -152,10 +151,9 @@ im Menü **„Für Claude kopieren“** (Symbol rechts oben): Kennung kopieren
 oder Kennung mit Titel und Quelle — damit zeigst du Claude genau diese
 Stelle.
 
-### Punkte ansehen oder mit Claude bewerten (v1.7.140, #1113)
+### Punkte ansehen oder mit Claude bewerten
 
-Zwei Knöpfe, ein Klick je Weg. Bis v1.7.139 lagen beide hinter „Genauer
-prüfen“, und das Menü wurde von der nächsten Karte verdeckt.
+Zwei Knöpfe, ein Klick je Weg.
 
 | Knopf | Was passiert |
 |---|---|
@@ -171,7 +169,7 @@ Claude kopieren“ schließt per Klick daneben oder Escape.
 Die Filterleiste zeigt nur noch die Suche, **„Filter (n)“** und die
 Sortierung. n ist die Zahl der Filter, die gerade wirken. Beim Öffnen ist es nur
 einer: „Beworbene ausblenden“ (eine Stelle mit laufender Bewerbung ist
-keine offene Stelle). Rahmen- und Schwellenfilter sind seit v1.7.150 beim
+keine offene Stelle). Rahmen- und Schwellenfilter sind beim
 Öffnen aus. Welche Filter wirken, steht in einem Satz neben den Ansichten;
 ein Klick auf „Filter (n)“ klappt alle Einstellungen auf. Deine Auswahl
 bleibt nach dem Neuladen erhalten (Suchtext und Ansicht nicht). Die
@@ -181,16 +179,14 @@ Ein Wort je Sache: was ein Filter verbirgt, ist **ausgeblendet**; was du
 mit „Passt nicht“ weggelegt hast, ist **aussortiert** (Ansicht
 „Aussortiert“).
 
-## Ein Status je Seite (v1.7.133, G63)
+## Ein Status je Seite
 
-Oben auf dem Tab steht **ein** Status. Bis v1.7.132 standen darueber
-zusaetzlich die Kopfleiste „Die Jobsuche ist noch nicht startbereit“ und
-darunter „Auf Kurs — die Stellenliste ist arbeitsfaehig“ zugleich; die
-Kopfleiste steht jetzt nur noch auf dem Dashboard. Ohne Profil sagt der
+Oben auf dem Tab steht **ein** Status. Die Kopfleiste „Die Jobsuche ist noch
+nicht startbereit“ steht nur auf dem Dashboard. Ohne Profil sagt der
 Tab **„Zuerst dein Profil“** und fuehrt zum Einstieg; ohne Stellen sagt
 er „Noch keine Stellen“ statt „Auf Kurs“.
 
-## Die erste Trefferliste (v1.7.132, C97)
+## Die erste Trefferliste
 
 Viele Quellen liefern zuerst nur eine Kurzfassung der Anzeige; der
 Volltext kommt beim Nachladen. Nach einem Suchlauf steht deshalb im
@@ -235,13 +231,12 @@ Die Punkte (nächster Abschnitt) sind weder das eine noch das andere: Sie zeigen
 
 Was bedeutet die Zahl an jeder Stelle? Das sind ihre Punkte. Die Punkte zeigen, wie gut eine Anzeige deine Suchbegriffe trifft (Pflicht- und Wunschbegriffe, abzüglich Ausschlussbegriffe). Mehr ist besser. Sie sind keine Bewertung darüber, ob du passt — dein Lebenslauf geht nicht ein, und Ort, Gehalt und Arbeitsmodell stehen getrennt daneben. Es gibt keine Prozentangabe und keine feste Skala; wo ein Höchstwert erreichbar ist, steht er dabei. Ob eine Stelle zu dir passt, entsteht erst, wenn Anzeige und Profil gelesen und verglichen sind (die **Fit-Analyse**, siehe [Scoring](Scoring)).
 
-**Der Gesamtscore ist KEIN Prozentwert** (korrigiert in v1.7.49,
-#999). Er ist eine Punktsumme, und ihre Obergrenze folgt aus deinen
+**Der Gesamtscore ist KEIN Prozentwert**. Er ist eine Punktsumme, und ihre Obergrenze folgt aus deinen
 eigenen Suchkriterien — vor allem aus der Laenge der MUSS-Liste. Zwei
 Menschen mit unterschiedlich langen Listen bekommen fuer gleich gut
 passende Stellen ganz verschiedene Zahlen.
 
-**Seit v1.7.117 (#1052) heisst die Zahl Fachwert** — sie misst die
+**Die Zahl heisst Fachwert** — sie misst die
 Anzeige, nicht die Rahmenbedingungen. Entfernung, Remote-Anteil und
 Gehalt stehen als eigener **Rahmenwert** daneben und werden nirgends
 dazugerechnet. Auf der Karte stehen deshalb **zwei Daumen**: einer
@@ -249,21 +244,18 @@ fuers Fachliche, einer fuer den Rahmen, jeder mit einer Richtung und
 einer Farbe (grau = die Angaben dahinter sind nicht belegt). Die ganze
 Mechanik steht auf der Seite [Scoring](Scoring).
 
-**Ein Fachwert hat eine Nachkommastelle** (v1.7.95, #1035) — und seit
-v1.7.117 **keine Untergrenze 0** mehr: wer viele MINUS-Begriffe pflegt,
+**Ein Fachwert hat eine Nachkommastelle** — und
+**keine Untergrenze 0**: wer viele MINUS-Begriffe pflegt,
 sieht negative Werte, und eine Stelle bei -8 soll nicht aussehen wie
 eine bei 0. Ein **von Hand gesetzter** Wert hat keine Aufteilung; das
-steht in der Scoring-Vorschau dabei. Bis v1.7.94 schnitt die
-Neuberechnung die Nachkommastelle ab (aus 18,7 wurde 18) — wer seine
-Scores damals neu berechnet hat, bekommt die Zehntel mit
-`scores_neu_berechnen()` zurueck.
+steht in der Scoring-Vorschau dabei.
 
 Die Fit-Analyse nennt deshalb **beides**: den erreichten Fachwert und
 den mit deinen Kriterien fachlich erreichbaren Hoechstwert. Ein
 Prozentwert wird daraus **nicht** gebildet (zurueckgezogen am
 16.09.2026): es gibt weder Ober- noch Untergrenze. Die Einordnung in
-*Empfohlen / Bedingt / Nicht empfohlen* kommt seit v1.7.61 ohnehin
-nicht mehr aus der Zahl, sondern aus einer gelesenen Detailanalyse —
+*Empfohlen / Bedingt / Nicht empfohlen* kommt ohnehin
+nicht aus der Zahl, sondern aus einer gelesenen Detailanalyse —
 steht dort *Nicht beurteilbar*, hat niemand die Anzeige gegen dein
 Profil gelesen.
 
@@ -271,11 +263,11 @@ Profil gelesen.
 Er blendet nur Stellen aus, deren Rahmenbedingungen BELEGT nicht passen —
 zu weit entfernt, unter dem Gehaltsminimum, unerwuenschte Vertragsform.
 Ungeprueftes bleibt stehen. Er nennt die Zahl der ausgeblendeten Stellen
-und ist mit einem Klick an oder aus. **Seit v1.7.150 ist er beim Öffnen aus**
-(vorher an; #1274) — wer ihn will, schaltet ihn ein, und die Einstellung
+und ist mit einem Klick an oder aus. **Beim Öffnen ist er aus**
+— wer ihn will, schaltet ihn ein, und die Einstellung
 bleibt erhalten.
 
-## Entfernung und Remote einstellen (v1.7.48, #1000)
+## Entfernung und Remote einstellen
 
 **Entfernung** ist in PBP ein **Preis, kein Ausschluss**: eine weit
 entfernte Stelle rutscht in der Liste nach unten, statt zu verschwinden.
@@ -290,7 +282,7 @@ Wer unterschiedliche Werte je Stellenart braucht (Festanstellung nah,
 Freelance weit, weil ohnehin remote), sagt das — dann gilt die
 genauere Angabe.
 
-### Barrieren: wenn Kilometer nicht gleich Kilometer sind (v1.7.52, #965)
+### Barrieren: wenn Kilometer nicht gleich Kilometer sind
 
 Wohnst du an einem Fluss ohne dichte Querungen, hinter einem
 Gebirgskamm, auf einer Insel oder nahe einer Grenze, dann sind zwei
@@ -313,7 +305,7 @@ nur darauf, wie teuer diese Kilometer in der Bewertung sind. In der
 Scoring-Vorschau steht die Regel als eigene Zeile — du siehst die
 Annahme, statt sie zu erraten.
 
-### Fahrstrecke und Fahrzeit statt Luftlinie (v1.7.94, #950)
+### Fahrstrecke und Fahrzeit statt Luftlinie
 
 Ohne weitere Einrichtung rechnet PBP mit der **Luftlinie** und sagt das
 auch: *"271,5 km Luftlinie (~380 km Fahrstrecke, geschaetzt)"*. Die
@@ -356,25 +348,18 @@ Gewichtung. Einen harten "nur Remote"-Filter gibt es bewusst nicht:
 sehr viele Anzeigen sagen zum Arbeitsmodell gar nichts, und ein solcher
 Filter wuerde vor allem **Unbekanntes** wegwerfen statt Unpassendes.
 
-> **Bis v1.7.47** nahm die Jobsuche zusaetzlich einen Entfernungswert
-> und einen "nur Remote"-Schalter entgegen — **und las beides nie.**
-> Beide sind entfallen. Falls in deinen Kriterien noch ein
-> Entfernungswert steht, gegen den nicht gerechnet wird, sagt PBP das
-> jetzt beim Anzeigen der Suchkriterien.
+> Steht in deinen Kriterien noch ein alter Entfernungswert, gegen den
+> nicht gerechnet wird, sagt PBP das beim Anzeigen der Suchkriterien.
 
-## Was die Liste verbirgt, sagt sie (v1.7.62, #1008)
+## Was die Liste verbirgt, sagt sie
 
-Bis v1.7.61 konnte die Stellenliste weniger Eintraege zeigen als der
-Sidebar-Zaehler nannte, ohne dass ein Grund dastand. Ein Nutzer sah
-**8 im Zaehler und eine in der Liste**, lud mehrfach neu und hielt die
-Anwendung fuer defekt. Sie war es nicht — sie hat gefiltert.
-
-Zwei Dinge sind daraus geworden:
+Die Stellenliste kann weniger Eintraege zeigen als der Sidebar-Zaehler,
+weil sie filtert. Damit das nicht wie ein Defekt aussieht, gilt:
 
 * **Ueber der Liste steht, wie viele Eintraege verborgen sind**, welche
   Filter das bewirken und wie viele Stellen jeder allein verbirgt
   („Punkte ab 15 (2) · beworbene ausgeblendet (1)“) und ein Knopf
-  **„Filter zurücksetzen"** daneben (seit v1.7.150, #1274).
+  **„Filter zurücksetzen"** daneben.
 * **Die Kennzahl-Karte benennt, was sie zeigt.** Steht dort die Zahl der
   angezeigten Stellen, heisst die Ueberschrift „Angezeigte Stellen" —
   nicht mehr „Aktive Stellen".
@@ -385,16 +370,14 @@ Zwei Dinge sind daraus geworden:
 > (`suchkriterien_setzen`). Der **Anzeige**-Filter heisst
 > `schwellenwert/auto_ignore` und blendet gespeicherte Stellen in der
 > Liste aus (`scoring_konfigurieren('setzen', 'schwellenwert',
-> 'auto_ignore', N)`, 0 = aus). Bis v1.7.61 speiste versehentlich die
-> erste den Anzeige-Filter — deshalb verschwanden Stellen, ohne dass
-> jemand einen Filter gesetzt hatte.
+> 'auto_ignore', N)`, 0 = aus).
 
 Dasselbe gilt jetzt fuer `stellen_anzeigen`: liegen alle aktiven Stellen
 unter der Anzeige-Schwelle, meldet das Werkzeug das samt Zahl — statt
 "Keine Stellen gefunden. Starte eine Jobsuche", was die falsche Ursache
 und den falschen naechsten Schritt nannte.
 
-## Alle offenen Stellen sehen (v1.7.150, #1274)
+## Alle offenen Stellen sehen
 
 Am 02.10.2026 zeigte der Tab zwei von vier aktiven Stellen, obwohl kein
 Filter eingeschaltet war. Die beiden fehlenden hatten einen **negativen
@@ -405,7 +388,7 @@ Werte an, der Streifen nannte den wirksamen Filter nicht, „Filter
 zurücksetzen“ schaltete Filter ein statt aus, der Filterzustand ging beim
 Neuladen verloren, und Stellen mit Bewerbung zählten im Tab als aktiv.
 
-Seit v1.7.150 gilt:
+Es gilt:
 
 - **„Filter zurücksetzen“ zeigt alle offenen Stellen** — unabhängig von
   Punkten, Rahmen, Schwelle, Gehalt, Entfernung, Remote und Quelle.
@@ -426,7 +409,7 @@ Seit v1.7.150 gilt:
 - **Die Top-Stellen auf dem Dashboard** behalten Rahmen- und Schwellenfilter;
   sie sind eine Auswahl der besten Treffer und nicht die Stellenliste.
 
-### Eine Voreinstellung für das Öffnen (ab 1.8.0, #1274 Punkt 5)
+### Eine Voreinstellung für das Öffnen
 
 Wer immer mit denselben Filtern beginnen will (zum Beispiel „Beworbene ausblenden“ an,
 alles andere aus), stellt sie ein und klickt im Filterfeld auf **Als Voreinstellung
@@ -447,7 +430,7 @@ speichern**. Die Filter und die Sortierung, die jetzt gelten, merkt PBP auf dem 
 
 Dieser Ort landete beim Kartendienst bei Mainz (410 statt 20 Kilometer) und
 zog die beste Stelle des Tages mit dem Entfernungsabzug unter null.
-Seit v1.7.150 wird der **Ortsname vor der Abfrage herausgelöst**; ein Text
+Der **Ortsname wird vor der Abfrage herausgelöst**; ein Text
 ohne Ort („Remote möglich“, „Homeoffice möglich“, „Deutschland“) wird nie
 gefragt — die Entfernung bleibt dann unbekannt statt erfunden. Bereits
 gespeicherte Entfernungen mit solchem Zusatz rechnet PBP **nach jeder Suche**
@@ -456,16 +439,13 @@ eine Fahrstrecke zum falschen Ort wird verworfen; danach werden die Punkte
 neu gerechnet). Findet der Kartendienst den Ort nicht oder ist er nicht
 erreichbar, bleibt die gespeicherte Zahl stehen.
 
-Ab 1.8.2 versteht PBP auch Angaben wie „Hamburg u.a.“, „Deutschland (remote)“ oder mehrere Orte nacheinander. Bei mehreren Orten zählt der nächste, und in der Liste steht dieselbe Zahl wie in der Bewertung. Ein Land allein ist keine Adresse, die Entfernung bleibt dann unbekannt. Liefert der Kartendienst einen Ort weit außerhalb von Deutschland, Österreich und der Schweiz, obwohl ein deutscher Ortsname gemeint ist, gilt die Entfernung ebenfalls als unbekannt statt als riesige Zahl.
+PBP versteht auch Angaben wie „Hamburg u.a.“, „Deutschland (remote)“ oder mehrere Orte nacheinander. Bei mehreren Orten zählt der nächste, und in der Liste steht dieselbe Zahl wie in der Bewertung. Ein Land allein ist keine Adresse, die Entfernung bleibt dann unbekannt. Liefert der Kartendienst einen Ort weit außerhalb von Deutschland, Österreich und der Schweiz, obwohl ein deutscher Ortsname gemeint ist, gilt die Entfernung ebenfalls als unbekannt statt als riesige Zahl.
 
-## Filter und Sortierung gelten für den ganzen Bestand (v1.7.93, #1030, #1032)
+## Filter und Sortierung gelten für den ganzen Bestand
 
-Die Liste lädt ihre Stellen seitenweise (20, 50, 100 oder alle). Bis
-v1.7.92 wirkten Filter und Sortierung nur auf die **geladenen** Stellen:
-wer 1.174 aktive Stellen hatte und den Umfang „Vollzeit" wählte, sah eine
-leere Liste — die 59 passenden Stellen standen erst ab Platz 24.
+Die Liste lädt ihre Stellen seitenweise (20, 50, 100 oder alle).
 
-Seit v1.7.93 gilt:
+Filter und Sortierung wirken auf alle Stellen, nicht nur auf die geladenen:
 
 - **Jeder Filter und jede Sortierung wirkt auf alle Stellen der Ansicht**,
   in „Aktive" wie in „Aussortiert". Die Seiten blättern im gefilterten
@@ -505,19 +485,17 @@ Ersatzdatum.
 Innerhalb jeder Sortierung gilt weiter, in dieser Reihenfolge:
 
 1. angepinnte Stellen zuerst
-2. Stellen mit Pflichttreffer vor Stellen ohne (#968)
+2. Stellen mit Pflichttreffer vor Stellen ohne
 3. Stellen mit Anzeigentext vor Stellen ohne, je nach Einstellung
-   „Umgang mit Unbekanntem" (#989)
+   „Umgang mit Unbekanntem"
 4. das gewählte Kriterium
 
 ### Aussortiert: zuletzt aussortiert zuerst
 
 Wechselst du zu „Aussortiert", stellt sich die Sortierung auf **„Zuletzt
-aussortiert"**. Bis v1.7.92 war das Protokoll zwar danach vorsortiert,
-wurde anschließend aber noch einmal nach dem Score sortiert — die
-Reihenfolge hielt nur bei gleichem Score.
+aussortiert"**.
 
-## Aussortier-Protokoll (v1.7.64, #1010)
+## Aussortier-Protokoll
 
 Der Reiter **„Aussortiert"** ist der Rueckholweg fuer einen
 Verklicker. Zurueckholen ging schon immer; was fehlte, war das
@@ -536,13 +514,13 @@ Verklicker. Zurueckholen ging schon immer; was fehlte, war das
 Ueber MCP: `aussortier_protokoll(zeitfenster, limit, herkunft)`.
 Zurueckgeholt wird mit `stelle_reaktivieren(job_hash)`.
 
-> **Aussortierungen von vor v1.7.64 tragen weder Zeitpunkt noch
-> Herkunft.** Sie erscheinen nur unter „alle" und sagen dort, warum sie
+> **Sehr alte Aussortierungen (aus der Zeit vor dem Protokoll) tragen
+> weder Zeitpunkt noch Herkunft.** Sie erscheinen nur unter „alle" und sagen dort, warum sie
 > sich nicht einordnen lassen. `updated_at` als Zeitpunkt einzusetzen
 > waere eine erfundene Angabe, und ohne Beleg heisst die Herkunft
 > „unbekannt" — nicht „warst du".
 
-## Handlung direkt in der Fit-Analyse (v1.7.64, #1009)
+## Handlung direkt in der Fit-Analyse
 
 Der Fit-Dialog endete mit den Risiken und der Claude-Analyse, ohne
 Handlungsmoeglichkeit — wer die Analyse gelesen hatte, musste den Dialog
@@ -551,7 +529,7 @@ nicht"** (mit Grund-Auswahl), **„Bewerbung erfassen"** und
 **„Anpinnen"**. Es sind dieselben Aktionen wie auf der Karte, nicht
 nachgebaute.
 
-## Sperren gehoert zum Aussortieren (v1.7.115, #1050)
+## Sperren gehoert zum Aussortieren
 
 „Zur Blacklist" steht nicht mehr auf der Stellenkarte. Eine Firma landet
 fast immer **aus** einem „Passt nicht" heraus auf der Blacklist — und eine
@@ -568,7 +546,7 @@ auch mit den gewaehlten Gruenden aussortiert. Abbrechen aendert nichts.
 Im Dialog *„Stellendetails"* bleibt der Blacklist-Knopf: dort steht kein
 Aussortieren daneben.
 
-## Der Mindest-Score-Regler kennt deinen Bestand (v1.7.74, #892)
+## Der Mindest-Score-Regler kennt deinen Bestand
 
 Der Regler liess sich frueher nur bis **20** setzen. Gemessen am
 echten Bestand liegt der hoechste Score bei **110** — er erreichte
@@ -599,13 +577,13 @@ belegter Fall: eine Stelle ging 0 -> 72 -> 75. Bei Schwelle 70 waere
 sie im Zustand 0 unsichtbar gewesen und haette die Detailanalyse nie
 erreicht.
 
-`jobs.initial_score` haelt diesen Wert seit v1.7.74 fest. Fuer Stellen
-aus der Zeit davor steht der aktuelle Wert drin, **gekennzeichnet als
+`jobs.initial_score` haelt diesen Wert fest. Fuer sehr alte Stellen,
+bei denen er noch nicht festgehalten wurde, steht der aktuelle Wert drin, **gekennzeichnet als
 rekonstruiert** — die Empfehlung sagt dazu, worauf sie beruht.
 
 Ausserhalb der Oberflaeche: `score_verteilung_anzeigen()`.
 
-## Minimum und Nennwert sind zwei verschiedene Zahlen (v1.7.73, #931)
+## Minimum und Nennwert sind zwei verschiedene Zahlen
 
 Unter jedem Minimum-Satz steht jetzt ein zweites Feld: der **Nennwert**
 fuers Gespraech.
@@ -634,8 +612,7 @@ kann Absicht sein, ist aber fast immer ein Vertipper.
 ## Gehalt aus der Anzeige
 
 Nennt eine Anzeige ein Gehalt, liest PBP es aus dem Text und speichert es
-als **belegt**. Belegte Gehaelter zaehlen im Score; geschaetzte nicht
-(#1017).
+als **belegt**. Belegte Gehaelter zaehlen im Score; geschaetzte nicht.
 
 **Was erkannt wird** — nur mit Waehrung oder Gehaltswort am Betrag, sonst
 ist eine Zahl fast immer etwas anderes (Arbeitszeit, Telefonnummer):
@@ -651,7 +628,7 @@ ist eine Zahl fast immer etwas anderes (Arbeitszeit, Telefonnummer):
 Eine **genannte Spanne** wird nie durch eine gerechnete ersetzt. Nur ein
 einzelner Betrag bekommt eine Spanne von plus 10 Prozent.
 
-**Ein Jahresbetrag ist nie ein Monatsgehalt** (v1.7.91, #1029). Steht
+**Ein Jahresbetrag ist nie ein Monatsgehalt**. Steht
 eine Jahresangabe am Betrag („Jahresgehalt", „im Jahr", „jaehrlich",
 „p. a."), wird er nicht mal zwoelf gerechnet. Nennt die Anzeige den
 Jahresbetrag ausdruecklich, gilt eine Untergrenze von 6.000 statt 20.000
@@ -673,12 +650,12 @@ die Anzeige halten kannst, bevor etwas gespeichert wird.
 ### Ein falsches Gehalt korrigieren
 
 Liest PBP ein Gehalt falsch, korrigierst du es von Hand mit
-`gehalt_setzen` (v1.7.82, #1026). Ein von Hand gesetzter Wert bleibt bei
+`gehalt_setzen`. Ein von Hand gesetzter Wert bleibt bei
 jedem weiteren Suchlauf und bei `gehaelter_neu_auswerten` stehen.
 
 ---
 
-## Eine Stelle, mehrere Fundstellen (v1.7.72, #951)
+## Eine Stelle, mehrere Fundstellen
 
 Dieselbe Anzeige laeuft oft ueber mehrere Portale. Bisher entstand
 dabei jedes Mal ein neuer Eintrag — im guenstigen Fall automatisch als
@@ -719,7 +696,7 @@ nachtraeglich und **schreibt nichts**. Am echten Bestand gemessen:
 89 Gruppen, 117 Zweitfunde, davon 32 Gruppen ueber mehrere Portale
 hinweg.
 
-## Pruefstand: was ist schon angesehen? (v1.7.71, #948)
+## Pruefstand: was ist schon angesehen?
 
 Jede Stelle steht in genau einem von drei Zustaenden. Das Abzeichen an
 der Karte sagt welchem — und ein Klick darauf fuehrt direkt zum
@@ -733,8 +710,7 @@ Ergebnis, ohne Umweg ueber die Detailansicht.
 
 **„Angesehen" ist bewusst nicht „beurteilt".** Dass ein Werkzeug
 gelaufen ist, sagt nichts darueber, ob jemand das Ergebnis gelesen und
-entschieden hat. Beides gleich zu zaehlen waere dieselbe Verwechslung,
-die #989 abgeschafft hat.
+entschieden hat. Beides gleich zu zaehlen waere eine Verwechslung.
 
 ### „⚠ ueberholt" — der eigentlich wertvolle Zustand
 
@@ -742,7 +718,7 @@ Steht neben dem Abzeichen ein `⚠ überholt`, hat sich seit der Pruefung
 ihre Grundlage geaendert. Der Tooltip nennt den Grund, zum Beispiel
 *„Anzeigentext hat sich seither geändert"*.
 
-Geprueft werden seit v1.7.112 **die drei Eingaben einer Pruefung**:
+Geprueft werden **die drei Eingaben einer Pruefung**:
 
 | Grundlage | Wann gilt sie als geaendert |
 |---|---|
@@ -750,24 +726,19 @@ Geprueft werden seit v1.7.112 **die drei Eingaben einer Pruefung**:
 | **Anzeigentext** | Der Text hat sich inhaltlich geaendert, etwa weil die volle Anzeige nachgeladen wurde. Reine Formatierung zaehlt nicht, ein weggebrochener Text ebenfalls nicht — die Bewertung hat gelesen, was damals dastand. |
 | **Suchkriterien** | Suchbegriffe oder Rahmen wurden geaendert. Nicht mitgezaehlt werden Werte, die PBP selbst anreichert (etwa die Titel beworbener Stellen), und die Nennwerte fuers Gespraech. |
 
-**Der Score gehoert nicht dazu.** Bis v1.7.111 wurde am Score geprueft —
-und dabei der gespeicherte Wert ohne Scoring-Regler mit dem Wert der
-Liste verglichen, in dem die Regler schon stecken. Bei jeder Stelle, an
-der ein Regler greift, war eine Bewertung damit im Moment seiner Entstehung
-„ueberholt" (#1051). Der Score ist nur ein Anhaltspunkt, und eine
+**Der Score gehoert nicht dazu.** Der Score ist nur ein Anhaltspunkt, und eine
 Detailanalyse liest ihn nicht.
 
-Bewertungen von vor v1.7.112 kennen nur ihren Profil-Stand und werden nur
+Sehr alte Bewertungen, die nur ihren Profil-Stand kennen, werden nur
 daran gemessen.
 
 ### Filter „Pruefstand"
 
 Ein Auswahlfeld mit vier Werten: *alle*, *nur ungeprüfte*, *nur
-angesehene ohne Bewertung*, *nur beurteilte*. Vorgabe ist **alle** — ein
-Filter, den niemand gesetzt hat, war der ganze Befund von #1008.
+angesehene ohne Bewertung*, *nur beurteilte*. Vorgabe ist **alle**.
 
 *Nur ungeprüfte* ist der Wert fuers Sichten: da weitermachen, wo man
-aufgehoert hat. Bis v1.7.70 gab es nur die Gegenrichtung.
+aufgehoert hat.
 
 Ueber MCP: `stellen_anzeigen(nur_beurteilt=True)`. Wie jeder Filter, der
 etwas unterdrueckt, nennt er die Zahl der ausgeblendeten Stellen und den
@@ -775,7 +746,7 @@ Weg zurueck.
 
 ### Der Einstieg zur vertieften Analyse
 
-Seit v1.7.115 (#1050) steht **„Detailbewertung" direkt auf jeder
+**„Detailbewertung" steht direkt auf jeder
 Stellenkarte**, zwischen „Fit-Analyse" und „Bewerbung erfassen". Liegt
 schon ein Befund vor, heisst der Knopf **„Neu bewerten"** und nennt ihn
 im Tooltip.
@@ -788,19 +759,13 @@ vorbeiscrollen, um den teuersten Schritt zu finden.
 
 Beide Knoepfe kopieren **denselben Prompt**: Titel, Firma und Kennung der
 Stelle, und die ausdrueckliche Anweisung, die Bewertung mit
-`stelle_analyse_speichern` abzulegen. Bis v1.7.114 verlangte der Prompt im
-Fit-Dialog das Speichern nicht — die Bewertung blieb dann im Chat, und die
-Stelle stand weiter als *nicht beurteilt* in der Liste.
+`stelle_analyse_speichern` abzulegen.
 
-## Anstellungsform und Umfang (v1.7.84, #1023)
+## Anstellungsform und Umfang
 
 Eine Stelle hat **zwei** Merkmale, nicht eines. Die Anstellungsform sagt,
 was fuer ein Vertrag es ist; der Umfang sagt, wie viel gearbeitet wird.
-„Festanstellung in Teilzeit" ist der Normalfall — bis v1.7.83 gab es
-dafuer nur ein Feld, der Adapter musste sich entscheiden, waehlte die
-Vertragsart, und der Umfang fiel weg. Von 103 aktiven Stellen mit
-„Teilzeit" im Titel waren **102 als `festanstellung` gespeichert und 0
-als `teilzeit`**.
+„Festanstellung in Teilzeit" ist der Normalfall.
 
 ### Anstellungsform
 
@@ -829,16 +794,15 @@ zwei Werten macht daraus eine Falschangabe, egal welches es waehlt. Im
 Filter zaehlt `beides` deshalb fuer beide Richtungen: wer Teilzeit sucht,
 sieht eine Anzeige, die auch Teilzeit anbietet.
 
-Seit **v1.7.91** (#1031) gilt das auch mit einem Bindewort dazwischen:
+Das gilt auch mit einem Bindewort dazwischen:
 „in Voll- oder Teilzeit", „Voll- und Teilzeit", „Voll- bzw. Teilzeit"
-und „full- or part-time" sind `beides`. Vorher galten solche Stellen als
-reine Teilzeitstellen und fielen aus dem Filter „Vollzeit" heraus.
+und „full- or part-time" sind `beides`.
 
 > **Der Umfang sortiert nichts aus — mit Absicht.**
 > Er steht bei 993 von 1.110 Stellen gar nicht da, ist oft verhandelbar,
 > und ein Ausschluss darauf traefe vor allem die Stellen, bei denen die
-> Angabe nur **fehlt**. Das ist dieselbe Linie wie bei Remote (#989) und
-> bei der Entfernung (#910/#988): eine fehlende Information ist keine
+> Angabe nur **fehlt**. Das ist dieselbe Linie wie bei Remote und
+> bei der Entfernung: eine fehlende Information ist keine
 > negative. Der Umfang ist ein Kennzeichen und ein Filter der Ansicht,
 > kein Kriterium der Suche.
 
@@ -879,22 +843,20 @@ aktiv oder ausgeblendet — er schafft nur die Grundlage, auf die die
 eigene Auswahl danach angewandt werden kann.
 
 Ein **erneuter Lauf korrigiert** auch Stellen, die schon einmal falsch
-gespeichert wurden (v1.7.91, #1031). Bietet der Titel ausdruecklich
+gespeichert wurden. Bietet der Titel ausdruecklich
 beides an, gewinnt `beides` gegen einen einzelnen gespeicherten Wert —
 vorher las der Lauf seinen eigenen frueheren Wert als Angabe der Quelle
 und bestaetigte ihn nur.
 
-## Ein Filter ohne Treffer ist kein leerer Bestand (v1.7.147, #1146)
+## Ein Filter ohne Treffer ist kein leerer Bestand
 
-Bis v1.7.146 antwortete `stellen_anzeigen(quelle="StepStone")` bei einem
-Bestand ohne diese Quelle mit „Keine Stellen gefunden. Starte eine
-Jobsuche“ – der falsche nächste Schritt, denn es gibt Stellen, nur keine
-für diesen Filter. Jetzt sagt PBP: „Keine Stelle für diesen Filter (…) –
+Gibt es Stellen, nur keine für diesen Filter (etwa
+`stellen_anzeigen(quelle="StepStone")` ohne Stellen dieser Quelle), sagt PBP: „Keine Stelle für diesen Filter (…) –
 ohne Filter gibt es N aktive Stellen“ und nennt die Quellen, die im Bestand
 vorkommen. Gibt es wirklich keine Stelle, bleibt der Hinweis auf die
 Jobsuche.
 
-## Große Bestände bleiben schnell (v1.7.147, #1143)
+## Große Bestände bleiben schnell
 
 Mit 1.200 Stellen und 100 Bewerbungen dauerte die Stellenliste (in Claude
 und im Tab) fünf Sekunden und mehr, weil der Beworben-Bonus für jede Stelle
@@ -904,20 +866,19 @@ Aussortierten, statt sie samt Anzeigentext zu laden, und der Takt des
 Dashboards fragt den Zeitstempel der Stellen über einen Index. Lange
 Arbeit (Modell-Download, Ortssuche, Ordner-Import, Nachladen von
 Beschreibungen) läuft im Hintergrund-Thread und hält das Dashboard nicht
-mehr an. Offen: der Modell-Download hat noch keine Fortschrittsanzeige
-(#1154).
+mehr an. Offen: der Modell-Download hat noch keine Fortschrittsanzeige.
 
 Mit vielen **aussortierten** Stellen wurde die Liste trotzdem mit jedem
 Aussortieren etwas langsamer (2.000 Aussortierte zu je 8 KB Text: 2,9 statt
 0,3 Sekunden). Die Ursache war nicht das Lesen der Anzeigentexte, wie
 zuerst vermutet, sondern die Wiedergänger-Prüfung: sie normalisierte für
 jede Stelle der Liste die Firma jeder aussortierten Stelle neu (2,4
-Millionen Aufrufe). Seit v1.7.149 merkt sich jede Zeile ihre normalisierte
+Millionen Aufrufe). Heute merkt sich jede Zeile ihre normalisierte
 Firma, ein Index nach Firma ersetzt den Durchlauf, und die Aussortierten
 werden ohne die langen Texte gelesen: gemessen 0,35 Sekunden, das Ergebnis
 ist dasselbe.
 
-## Filter „Nur ohne Beschreibung" + Refetch (v1.7.0-beta.44)
+## Filter „Nur ohne Beschreibung" + Refetch
 
 Wenn der Score unzuverlaessig ist weil eine Beschreibung fehlt oder zu
 kurz ist, zeigt PBP das mit einem **Amber-Badge** „Score unsicher".
@@ -933,9 +894,8 @@ Im Detail-Dialog gibt es drei Wege die Beschreibung nachzuladen:
 
 Im Hintergrund laeuft ausserdem ein **Auto-Engine-Step**, der bis zu 8
 Stellen pro Lauf nachzieht (mit Backoff bei 3 Fehlversuchen pro URL).
-Siehe [#622](https://github.com/MadGapun/PBP/issues/622).
 
-### Der Mengenweg: `beschreibungen_nachladen_bestand` (v1.7.87, #1016)
+### Der Mengenweg: `beschreibungen_nachladen_bestand`
 
 Fuer einen ganzen Bestand ist der Einzelweg zu klein — 370 Stellen
 waeren 370 Aufrufe. Dafuer gibt es:
@@ -951,13 +911,8 @@ beschreibungen_nachladen_bestand(umfang="fehlend",
 | Wert | Was gemeint ist |
 |---|---|
 | `fehlend` (Vorgabe) | Die Stelle hat gar keinen brauchbaren Text (unter 50 Zeichen). Haeufigster Fall. |
-| `gekappt` | Der Altbestand aus #952: exakt 2.000 Zeichen, bis v1.7.22 vom Adapter abgeschnitten. |
+| `gekappt` | Alte Stellen mit exakt 2.000 Zeichen, die der Adapter früher abgeschnitten hat. |
 | `beide` | Beides in einem Lauf. |
-
-Bis v1.7.86 gab es **nur** den zweiten Fall, und zwar als einzige
-Auswahlregel. Eine Stelle ganz ohne Text hat `len 0` und fiel damit
-durch das Raster — das Werkzeug meldete „nichts zu tun" fuer genau
-den Bestand, wegen dem man es aufruft.
 
 **Die Vorschau ist die Vorgabe.** `nur_zaehlen=True` meldet nur, wie
 viele betroffen sind, und nennt beide Kategorien getrennt. Findet der
@@ -965,7 +920,7 @@ gewaehlte Umfang nichts, sagt die Antwort, was der **andere** faende —
 eine Entwarnung, die nur fuer einen Teil gilt, muss sagen fuer
 welchen.
 
-**Der Lauf nennt vier Befunde** (aus #1014), nicht nur eine Zahl:
+**Der Lauf nennt vier Befunde**, nicht nur eine Zahl:
 
 | Befund | Bedeutung | Folge |
 |---|---|---|
@@ -992,7 +947,7 @@ abzuleiten waere geraten.
 > *„Lad die fehlenden Beschreibungen nach, hoechstens 30"*
 
 
-## URL-Pflege bei Stellen mit fehlender oder veralteter URL (beta.71+, #645)
+## URL-Pflege bei Stellen mit fehlender oder veralteter URL
 
 Manchmal speichert ein Scraper nur eine **Such-URL** statt einer
 Detail-URL — erkennbar am ⚠️ **`is_search_url=1`-Flag** im Detail-Dialog
@@ -1025,10 +980,10 @@ Claude:
 
 Mehr Details: [Stellen-Qualitaet](Stellen-Qualitaet).
 
-### Bestand auf einen Schlag heilen (v1.7.9, #763)
+### Bestand auf einen Schlag heilen
 
 Der Fix von damals wirkte nur auf **neue** Suchlaeufe — alte Stellen blieben
-falsch markiert. Seit v1.7.9 gibt es dafuer ein eigenes Tool:
+falsch markiert. Dafuer gibt es ein eigenes Tool:
 
 > *„Heile die URLs im Bestand."*
 
@@ -1049,7 +1004,7 @@ Passt die Vorschau, sagst du „anwenden" und Claude ruft es mit
 wurden beim Speichern nie mitgeschrieben — sie sind nicht rekonstruierbar. Was
 bleibt, ist eine gute Trefferliste plus der ehrliche Hinweis darauf.
 
-## Jede Stelle braucht einen Anker (v1.7.9, #766)
+## Jede Stelle braucht einen Anker
 
 Eine Stelle ohne Weg zur Original-Ausschreibung ist wertlos: du kannst dich
 nicht bewerben, den Text nicht nachladen und der Score bleibt unbelastbar.
@@ -1112,14 +1067,14 @@ Direkt aus der Stellenansicht startbar. Fuehrt durch:
 2. Dokumente zuordnen (CV, Anschreiben, Zeugnisse)
 3. Bewerbung anlegen + Status auf `beworben`
 
-## Adaptive Hints (#594)
+## Adaptive Hints
 
 Pro Stellen-Liste lernt das System aus deinem Verhalten. Wenn du
 auffaellig oft `falsches_fachgebiet` als Aussortier-Grund nutzt,
 schlaegt Elwosa irgendwann **`stellen_auto_aussortieren mit Profil-Match`**
 vor. Pattern-Analyse laeuft asynchron in der Auto-Engine.
 
-## Duplikat-Erkennung (verfeinert #670, beta.87)
+## Duplikat-Erkennung
 
 Beim Import prueft PBP ob eine aehnliche Stelle schon existiert.
 Hauptsignal ist die **Titel-Aehnlichkeit**:
@@ -1137,7 +1092,7 @@ Duplikate werden als `is_active=0` mit Verweis auf den Original-Hash
 markiert, manuell mergebar mit `stelle_mergen`. Mit `force=true` beim
 manuellen Anlegen umgehst du die Pruefung bewusst.
 
-## Wiedergaenger-Erkenner (#671, beta.86)
+## Wiedergaenger-Erkenner
 
 Manche Stellen tauchen Wochen spaeter als „neu" wieder auf, obwohl du
 sie schon mal abgelehnt hast — gleicher Arbeitgeber, leicht anderer
@@ -1155,10 +1110,10 @@ schwellwert=2, auto_aussortieren=False)`. Mit `auto_aussortieren=True`
 wird ein klarer Wiedergaenger gleich wieder aussortiert. (Ebene 1 mit
 Ollama-Bewertung ist bewusst noch nicht aktiv — siehe Master-Plan.)
 
-Ab 1.8.4 trägt eine so aussortierte Stelle den fachlichen Grund der früheren Stellen (etwa „Falsches Fachgebiet“) und die Notiz
-„Wiedergänger-Prüfung“. Bis 1.8.3 stand dort „Sonstiges“; solche Stellen bekommen ihren Grund beim ersten Start von 1.8.4 zurück.
+Eine so aussortierte Stelle trägt den fachlichen Grund der früheren Stellen (etwa „Falsches Fachgebiet“) und die Notiz
+„Wiedergänger-Prüfung“.
 
-### Was als Beleg zählt (v1.7.159, #1234)
+### Was als Beleg zählt
 
 Aus Aussortierungen folgert PBP nur, was eine **Entscheidung über die Passung** ist. `bewerbung_erstellt` (du hast dich beworben), `bereits_beworben`, `duplikat` und `veraltet_url` zählen **nie** als Beleg - weder für den Wiedergänger-Erkenner noch für die Firmen-Historie noch für die Automatik. Vorher machten zwei Fassungen derselben früheren Bewerbung eine gelesene, empfohlene Stelle zu NICHT_EMPFOHLEN.
 
@@ -1167,7 +1122,7 @@ Aus Aussortierungen folgert PBP nur, was eine **Entscheidung über die Passung**
 - **„Head“, „Chief“, „Director“** sind Ebenen wie „Leiter“, kein Fachgebiet: zwei Head-of-Stellen derselben Firma sind keine Wiedergänger.
 - Eine von der Automatik aussortierte Stelle mit dem Grund `auto:bewerbung_erstellt:wiedergaenger` steht im Aussortier-Protokoll und kommt mit `stelle_reaktivieren` zurück.
 
-### Was nicht als Fachgebiet und nicht als Firma zählt (v1.7.92, #1028)
+### Was nicht als Fachgebiet und nicht als Firma zählt
 
 Die Automatik vergleicht Stellentitel über ihre **fachlichen Wörter**.
 Wörter, die nichts über das Fach sagen, zählen dabei nicht:
@@ -1180,11 +1135,6 @@ Wörter, die nichts über das Fach sagen, zählen dabei nicht:
 - Rollenformen, auch geschlechtsneutral: „Sachbearbeitung",
   „Mitarbeitende", „Assistenz"
 
-Bis v1.7.91 stand „für" nur in der Umschrift „fuer" in der Liste, echte
-Titel tragen aber „für". So wurde „Sachbearbeitung für die Buchhaltung"
-als Wiedergänger von „Elektroniker für Betriebstechnik" aussortiert —
-gemeinsam war nur die Präposition.
-
 **Firmen-Platzhalter sind keine Firma.** Fehlt der Firmenname, setzen
 manche Quellen „Nicht angegeben" oder „Unbekannt" ein. Das behandelt
 PBP jetzt wie einen fehlenden Namen. Vorher galten alle Stellen ohne
@@ -1195,7 +1145,7 @@ meldet solche Platzhalter nicht mehr als Firmennamen.
 
 **Bestand korrigieren:** `automatik_uebertragungen_pruefen()` zeigt
 betroffene Stellen mit ihrem Befund — `nur_fuellwoerter`,
-`firmen_platzhalter` oder `grund_nicht_uebertragbar` (#1020). Mit
+`firmen_platzhalter` oder `grund_nicht_uebertragbar`. Mit
 `dry_run=False` holt der Lauf sie zurück. Zeigt die Notiz vier
 gemeinsame Wörter, bleibt die Stelle aussortiert: dahinter kann ein
 fünftes, echtes Fachwort gestanden haben.
@@ -1204,13 +1154,10 @@ fünftes, echtes Fachwort gestanden haben.
 > Spur und lassen sich nicht zurückholen. Sie kommen beim nächsten
 > Suchlauf wieder, sofern die Anzeige noch online ist.
 
-### „Zu weit entfernt" gilt nur für denselben Ort (v1.7.99, #1036)
+### „Zu weit entfernt" gilt nur für denselben Ort
 
 „Zu weit entfernt" ist eine Eigenschaft des **Ortes** einer Anzeige,
-nicht der Firma und nicht des Titels. Bis v1.7.98 übertrug die Automatik
-die Aussortierung trotzdem über Firma und Titelwörter: wurde die Stelle einer
-Filialkette an entfernten Standorten aussortiert, verschwand dieselbe
-Stelle auch am nahen Standort — beim Suchlauf sogar ohne jede Spur.
+nicht der Firma und nicht des Titels.
 
 Jetzt gilt eine reine Entfernungs-Aussortierung nicht für eine Anzeige an einem
 **anderen, bekannten** Ort. Verglichen wird über denselben Normalisierer
@@ -1219,14 +1166,14 @@ derselbe Ort.
 
 - **Fehlt eine Ortsangabe**, bleibt es beim bisherigen Verhalten. Ein
   fehlender Ort ist nicht „anderswo" — dieselbe Regel wie bei einer
-  fehlenden Entfernung (#1020).
+  fehlenden Entfernung.
 - **Fachliche Gründe** („falsches Fachgebiet" und Co.) wandern weiter
   ortsunabhängig: sie sagen etwas über die Art der Stelle.
 - Entfernungs-Aussortierungen anderer Orte zählen auch nicht mit, wenn die
   Automatik den häufigsten Grund bestimmt. Sonst könnten sie ein echte
   fachliche Aussortierung verdrängen.
 
-## Stelle reaktivieren (#664, beta.82)
+## Stelle reaktivieren
 
 Versehentlich aussortiert? `stelle_reaktivieren('<hash>', grund='...')`
 holt die Stelle zurueck (`is_active=1`) und protokolliert den Grund —
@@ -1235,7 +1182,7 @@ wuerde).
 
 > *„Ich hab S-0042 zu schnell aussortiert, hol sie zurueck."*
 
-## Bewerten lassen, ohne das Fenster zu schließen (v1.8, #1171)
+## Bewerten lassen, ohne das Fenster zu schließen
 
 Du liest eine Stelle und lässt Claude sie bewerten („Bewerten“ legt die Anweisung für Claude in die Zwischenablage). Speichert Claude seine Bewertung,
 erscheint es nach ein bis drei Sekunden **im offenen Fenster**: der Knopf wechselt zu „Neu bewerten“. Du musst das Fenster weder schließen noch neu
@@ -1254,7 +1201,7 @@ Der Link aus dem Chat (`#stellen/<Kennung>`) öffnet die Stelle selbst, nicht nu
 > *„Reaktiviere S-0042, ich war zu voreilig."*
 
 
-## Bewerbung erfassen (v1.7.32, #981)
+## Bewerbung erfassen
 
 Der Knopf an der Stellenkarte legt eine Bewerbung an und fragt dabei
 genau eine Sache: **wo stehst du?**
@@ -1267,18 +1214,12 @@ genau eine Sache: **wo stehst du?**
   Erst ab hier entsteht eine automatische Nachfass-Erinnerung; bei
   „In Vorbereitung" waere sie zu frueh.
 
-Bis v1.7.31 stand hier stattdessen eine Status-Auswahl mit dem Wert
-**„Entwurf"**. Den kennt PBP nicht: die so angelegte Bewerbung tauchte
-weder in der Statusverteilung noch in der Status-Journey auf und liess
-sich ueber `bewerbung_status_aendern` nicht bewegen. Sie sah nicht
-kaputt aus — sie war nur nirgends dabei.
-
 **Falls du den Dialog schon benutzt hast:** `pbp_diagnose` listet
 Bewerbungen mit unbekanntem Status auf, samt Firma und Stelle.
 Automatisch korrigieren kann PBP sie nicht — welcher Status gemeint
 war, weisst nur du.
 
-## Ein Grund, eine Schreibweise (v1.7.77, #663)
+## Ein Grund, eine Schreibweise
 
 Ablehnungsgruende koennen im Bestand ueber die Schreibweise gespalten
 sein — und dann ist die Statistik es auch. Gemessen:
@@ -1322,21 +1263,19 @@ Gruppe ueberschreiben (`ziele={"falschessystem": "falsches_system"}`).
   Fall, wuerde der Lauf saemtliche Label kleinschreiben — also die
   Anzeige umbauen statt Daten aufraeumen.
 
-## Die Detailanalyse liest die ganze Anzeige (v1.7.122, #1064)
+## Die Detailanalyse liest die ganze Anzeige
 
-`fit_analyse` ist seit v1.7.61 die Grundlage fuer eine gespeicherte
-Bewertung an einer Stelle. Bis v1.7.121 lieferte sie den Anzeigentext nur
-bis Zeichen 2.000 — mitten im Wort abgeschnitten, und in derselben
-Antwort stand „Beschreibung vollstaendig".
+`fit_analyse` ist die Grundlage fuer eine gespeicherte Bewertung an einer
+Stelle. Sie liest den ganzen Anzeigentext, nicht nur den Anfang.
 
-Das ist teuer, weil Stellenanzeigen fast immer gleich aufgebaut sind:
+Das zaehlt, weil Stellenanzeigen fast immer gleich aufgebaut sind:
 Unternehmensvorstellung, Aufgaben, **Anforderungen**, Benefits. Der
 Anforderungsteil steht hinten. Gemessen ueber den eigenen Bestand
-beginnt er bei **29,5 %** der langen Anzeigen erst hinter der alten
-Grenze. Die Bewertung entstand also oft ueber die Aufgaben statt ueber die
-Anforderungen.
+beginnt er bei **29,5 %** der langen Anzeigen erst hinter Zeichen 2.000.
+Eine gekuerzte Anzeige fuehrt also oft zu einer Bewertung ueber die Aufgaben
+statt ueber die Anforderungen.
 
-Seit v1.7.122:
+Deshalb gilt:
 
 * Der Text geht vollstaendig hinaus.
 * Die Antwort sagt immer, wie lang er insgesamt ist und wie viel davon
@@ -1349,7 +1288,7 @@ Seit v1.7.122:
 der GESPEICHERTE Text unvollstaendig ist, weil die Quelle ihn gekappt
 hat. Zwei Fragen, zwei Felder.
 
-## Eine Stelle, auf die du dich schon beworben hast (v1.7.122, #1065)
+## Eine Stelle, auf die du dich schon beworben hast
 
 Legst du eine Stelle von Hand an, auf die du dich bereits beworben hast
 und abgelehnt wurdest, bekommst du jetzt einen Hinweis: Bewerbungs-ID,
@@ -1359,13 +1298,11 @@ neuen Ansprechpartnern oder geaenderten Anforderungen.
 
 Eine ANDERE Stelle bei derselben Firma bleibt wie bisher ohne Hinweis.
 
-## „Schon beworben?“ — der Hinweis an der Stelle (v1.7.143, #1126, #1117)
+## „Schon beworben?“ — der Hinweis an der Stelle
 
 Bei jeder neuen Stelle fragst du dich zuerst: *Habe ich mich da schon
 beworben?* PBP beantwortet das jetzt **direkt an der Stelle** — in der
-Liste und im Detail, ohne dass du Claude fragen musst. Bis v1.7.142 kam
-dieser Hinweis nur in der Antwort von Claude an; wer PBP nur im Dashboard
-nutzte, sah ihn nie.
+Liste und im Detail, ohne dass du Claude fragen musst.
 
 **Was du siehst:** ein Streifen unter den Abzeichen der Karte, mit dem
 nächsten Schritt daneben: **Zur Bewerbung** öffnet sie.
@@ -1385,7 +1322,7 @@ Deutschland GmbH“ sind dieselbe Firma). Eine Suchergebnisseite gilt nie
 als Beleg, weil dort viele verschiedene Stellen dieselbe Adresse haben.
 Beim Vermittler zählt das Feld **Endkunde** der Bewerbung — trage ihn dort
 ein, wenn du dich über einen Vermittler beworben hast. Steht dort eine
-Firma, gilt nur sie (seit v1.7.158, #1198): eine andere Firma im Notiztext
+Firma, gilt nur sie: eine andere Firma im Notiztext
 löst keine Warnung mehr aus. Ohne Eintrag sucht PBP in Firmenangabe und
 Notizen und nennt einen Treffer dort eine Vermutung. Trägst du den
 Endkunden nach, folgt die Warnung sofort.
@@ -1397,6 +1334,12 @@ entspricht, nicht automatisch aus — sie wird gezeigt und markiert.
 
 **Von Hand angelegte Stellen:** Legst du eine Stelle an, deren Adresse zu
 einer abgelehnten Bewerbung gehört, bekommst du denselben Hinweis samt
-Bewerbungs-ID, Datum und Absagegrund. Bis v1.7.142 kam er nur bei ähnlichem
-Titel und ähnlicher Firma — eine zeichengleiche Adresse blieb ohne Hinweis
-(#1117).
+Bewerbungs-ID, Datum und Absagegrund.
+
+## Was ist neu?
+
+- **1.8.2:** eigene Ansichten und Regeln, die Sprache der Anzeige als Filter, Anstellungsform und Remote von Hand korrigieren;
+  Orte wie „Hamburg u.a.“ oder mehrere Orte werden verstanden.
+- **1.8.3:** deine Notizen zur Stelle und eine Farbe je Anstellungsform.
+- **1.8.4:** eine als Wiedergänger aussortierte Stelle trägt den fachlichen Grund der früheren Stellen.
+- **1.8.13:** die Karte mit den Suchbegriffen je Quelle ist eingeklappt.

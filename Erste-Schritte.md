@@ -8,7 +8,7 @@ Du hast PBP installiert und Claude Desktop ist bereit? Dann kann es losgehen. Di
 
 ---
 
-## Ersterfassung ohne Berufserfahrung (v1.7.140, #1108)
+## Ersterfassung ohne Berufserfahrung
 
 Die Ersterfassung endet auch ohne Berufserfahrung oder Ausbildung, etwa
 beim Berufseinstieg. Der gespeicherte Fortschritt zählt mit.
@@ -22,7 +22,7 @@ Bevor du loslegst, stelle sicher:
 
 Wenn beides steht, oeffne das Dashboard (Desktop-Verknuepfung „PBP Bewerbungs-Portal“). **Oben links steht gruen „Claude Desktop: verbunden“**, sobald Claude PBP gefunden hat — das ist der Nachweis, dass alles bereit ist. Steht dort „nicht verbunden“: Claude Desktop komplett beenden (Rechtsklick auf das Symbol in der Taskleiste → Beenden) und neu starten.
 
-### So arbeiten Dashboard und Claude zusammen (seit v1.7.133)
+### So arbeiten Dashboard und Claude zusammen
 
 | | Wofuer |
 |---|---|
@@ -32,7 +32,7 @@ Wenn beides steht, oeffne das Dashboard (Desktop-Verknuepfung „PBP Bewerbungs-
 
 Der Einstieg auf dem Dashboard hat **einen** Weg: 1. Lebenslauf hochladen, 2. „Gespraech mit Claude starten“ — Claude ergaenzt, was im Lebenslauf fehlt. Wer keinen Lebenslauf hat, faengt mit Schritt 2 an. In Claude kannst du auch einfach tippen: **„Starte die Ersterfassung“**.
 
-**Ohne Profil** zeigen „Stellen“, „Bewerbungen“ und „Suche & Bewertung“ (ab 1.8.0) dieselbe Karte mit demselben Knopf, **„Lebenslauf hochladen“**; alles andere ist ohne Profil noch leer und bleibt ausgeblendet. Der Knopf öffnet den Dialog „Dein Profil anlegen“. Er fragt nach deinem Namen (die E-Mail-Adresse ist freiwillig); danach folgt der Willkommens-Assistent mit dem Upload. Derselbe Knopf steht auf dem Dashboard — es gibt einen Weg, nicht vier.
+**Ohne Profil** zeigen „Stellen“, „Bewerbungen“ und „Suche & Bewertung“ dieselbe Karte mit demselben Knopf, **„Lebenslauf hochladen“**; alles andere ist ohne Profil noch leer und bleibt ausgeblendet. Der Knopf öffnet den Dialog „Dein Profil anlegen“. Er fragt nach deinem Namen (die E-Mail-Adresse ist freiwillig); danach folgt der Willkommens-Assistent mit dem Upload. Derselbe Knopf steht auf dem Dashboard — es gibt einen Weg, nicht vier.
 
 ---
 

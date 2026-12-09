@@ -1,6 +1,6 @@
 # Wege durch PBP — vom einen zum nächsten Schritt in einem Klick
 
-Ab **1.8.0** (#1171) gilt in PBP eine Regel: **Von jeder Ansicht ist der nächste sinnvolle Schritt einen Klick entfernt — und du musst nie nach unten
+Ab **1.8.0** gilt in PBP eine Regel: **Von jeder Ansicht ist der nächste sinnvolle Schritt einen Klick entfernt — und du musst nie nach unten
 scrollen, um ihn zu erreichen.** Dieselben Wege liegen überall am selben Ort und tragen dieselben Wörter.
 
 ## Die Weg-Leiste
@@ -45,10 +45,10 @@ nichts, ohne dich zu fragen.
   gilt für Person, Firma und Stelle in jeder Richtung.
 - Die **Zurück-Taste der Maus** (oder **Alt + ←**) schließt den **obersten Dialog**, statt die Seite zu verlassen. Liegen zwei Dialoge übereinander,
   schließt sie nur den oberen. **Escape** und das Kreuz tun dasselbe; hast du in dem Dialog etwas eingegeben, fragt PBP vorher
-  („Deine Eingaben sind noch nicht gespeichert. Verwerfen?“): *Weiter bearbeiten* behält Dialog und Eingabe, *Verwerfen* schließt (#1210).
-- **Escape in der Leiste:** ist ein Menü der Leiste offen („Kontakte“, „Weitere Wege“), schließt Escape zuerst nur das Menü (#1213).
-- **Springst du aus einem Dialog auf eine andere Seite**, bleibt im Verlauf kein toter Schritt zurück: die Zurück-Taste tut danach jedes Mal etwas Sichtbares (#1215).
-- **Der Pfad oben** (zum Beispiel „/Einstellungen/Updates“) bleibt stehen, wenn du die aktuelle Seite in der Seitenleiste noch einmal anklickst (#1214).
+  („Deine Eingaben sind noch nicht gespeichert. Verwerfen?“): *Weiter bearbeiten* behält Dialog und Eingabe, *Verwerfen* schließt.
+- **Escape in der Leiste:** ist ein Menü der Leiste offen („Kontakte“, „Weitere Wege“), schließt Escape zuerst nur das Menü.
+- **Springst du aus einem Dialog auf eine andere Seite**, bleibt im Verlauf kein toter Schritt zurück: die Zurück-Taste tut danach jedes Mal etwas Sichtbares.
+- **Der Pfad oben** (zum Beispiel „/Einstellungen/Updates“) bleibt stehen, wenn du die aktuelle Seite in der Seitenleiste noch einmal anklickst.
 - Gemerkt wird **die Ansicht, aus der du kamst** — nicht die ganze Folge davor.
 
 ## Listen zuerst

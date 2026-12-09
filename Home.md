@@ -13,7 +13,7 @@
 | [Installation](Installation) | Windows, macOS, Linux — Schritt für Schritt |
 | [Erste Schritte](Erste-Schritte) | Profil anlegen, Suchbegriffe festlegen, erste Suche, erste Bewerbung |
 | [FAQ](FAQ) | Häufige Fragen und Lösungen, Fehler melden mit und ohne GitHub-Konto |
-| [Updates](Updates) | PBP aktuell halten — von Hand, mit einem Klick oder automatisch (ab 1.8.0) |
+| [Updates](Updates) | PBP aktuell halten — von Hand, mit einem Klick oder automatisch |
 
 ## Die Bereiche im Dashboard
 

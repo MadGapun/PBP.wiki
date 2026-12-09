@@ -14,9 +14,9 @@ aber keinen Ort, an dem sie leben — kein Menü, keine Gesamtsicht, kein
 Anlegen ohne Bewerbung. Fünf Aufgaben auf 94 Bewerbungen war kein
 Nutzungsmuster, sondern ein Zugangsproblem: die beiden am längsten
 festhängenden Bewerbungen waren genau die mit den ältesten
-**unsichtbaren** Nachfassungen (#814/#815).
+**unsichtbaren** Nachfassungen.
 
-## Die eine Arbeitsliste (v1.7.134, G64)
+## Die eine Arbeitsliste
 
 Der Aufgaben-Tab ist **die** Liste für alles, was ansteht. Das Dashboard
 (Block „Offen“) und der Bewerbungen-Tab („Offene Aktionen“) zeigen nur
@@ -25,7 +25,7 @@ Knopf „Alle Aufgaben (n weitere)“. Der Kalender zeigt nur noch **echte
 Termine**; Nachfassungen stehen dort als Verweis „n Nachfassungen stehen
 unter Aufgaben“.
 
-## Wörter statt Rohwerte (v1.7.134, G65)
+## Wörter statt Rohwerte
 
 Aufgabentexte, Statistik und Einstellungen zeigen Wörter statt
 gespeicherter Schlüssel: „Beworben mit Unterlagen“ statt
@@ -41,7 +41,7 @@ Die Liste ist nach Fälligkeit gruppiert: **Überfällig**, **Heute**,
 **Diese Woche**, **Später**, **Ohne Fälligkeit**. Innerhalb der Gruppen
 wird nach Dringlichkeit sortiert, nicht nur nach Datum — eine Nachfrage
 nach einem abgeschlossenen Gespräch ist dringender als eine
-Routinenachfrage nach zwanzig Tagen Stille (#945).
+Routinenachfrage nach zwanzig Tagen Stille.
 
 ## Was du in der Zeile tun kannst
 
@@ -51,7 +51,7 @@ Routinenachfrage nach zwanzig Tagen Stille (#945).
   bei Nachfassungen zusätzlich einen fertigen Claude-Auftrag für die
   Mail.
 - **Löschen** — nur bei frei angelegten Aufgaben.
-- **Zur Bewerbung** (ab 1.8, #1171) — gehört die Aufgabe zu einer
+- **Zur Bewerbung** — gehört die Aufgabe zu einer
   Bewerbung, öffnet dieser Knopf direkt deren Timeline, ohne den Umweg
   über die Detail-Ansicht.
 
@@ -59,7 +59,7 @@ Die Kennung ist bewusst **qualifiziert** („Aufgabe cf8dffcf" statt
 „cf8dffcf"): Aufgaben- und Nachfass-IDs sind beide achtstellig
 hexadezimal und damit nicht unterscheidbar. Ohne die Herkunft ließe sich
 nicht ableiten, ob `todo_bearbeiten` oder `follow_up_bearbeiten`
-zuständig ist (#964).
+zuständig ist.
 
 ## Detail-Ansicht
 
@@ -76,14 +76,14 @@ Bis v1.7.23 hatten automatisch erzeugte Nachfassungen ein leeres
 Beschreibungsfeld — wer sie öffnete, sah einen Firmennamen und ein Datum
 und musste sich den Rest zusammensuchen. Seither enthält jede
 Nachfassung, was zum Handeln nötig ist: an wen, über welchen Kanal,
-worauf Bezug nehmend, in welchem Ton (#945).
+worauf Bezug nehmend, in welchem Ton.
 
 **Überholte Nachfassungen** werden automatisch auf `hinfällig` gesetzt:
 läuft bereits ein Gespräch oder steht ein Termin, ist eine
 Routine-Nachfrage gegenstandslos. Sie wird nicht gelöscht — die Historie
 bleibt.
 
-### Wenn du mit der Firma gesprochen hast, fragt PBP nicht mehr nach (v1.7.142, #1123)
+### Wenn du mit der Firma gesprochen hast, fragt PBP nicht mehr nach
 
 Wer heute mit dem Arbeitgeber gesprochen hat und das PBP meldet, muss
 morgen nicht nach dem Sachstand fragen. Bis v1.7.141 stand die
@@ -102,7 +102,7 @@ der Bewerbung steht ein Verlaufseintrag „Nachfrage erledigt (…)“.
 
 Drei Grenzen, die dabei gelten:
 
-- **Eine interne Notiz ist kein Kontakt (seit v1.7.158, #1232).** Recherche, Vorbereitung,
+- **Eine interne Notiz ist kein Kontakt.** Recherche, Vorbereitung,
   eine Abgrenzung zu anderen Stellen oder die eigene Einschätzung lassen die Erinnerung
   stehen. Bis v1.7.157 schloss jede Notiz die Erinnerung: wer eine Bewerbung anlegte und
   gleich danach eine Notiz ergänzte, verlor den automatischen Nachfass nach Minuten. Claude
@@ -123,7 +123,7 @@ frühestens 7 Tage nach dem letzten Kontakt (Einstellung
 einem abgeschlossenen Interview gilt die eigene Nachfrage nach dem
 Gesprächsergebnis.
 
-### Verschobener Termin: die Vorbereitung zieht mit (v1.7.142, #1123)
+### Verschobener Termin: die Vorbereitung zieht mit
 
 Verschiebt die Firma ein Interview, passt PBP die Aufgabe „Interview
 vorbereiten“ an — im Dashboard und über Claude gleich:
@@ -142,7 +142,7 @@ vorbereiten“ an — im Dashboard und über Claude gleich:
 Die Diagnose (`pbp_diagnose`) meldet außerdem Vorbereitungen, deren Titel
 ein Datum nennt, das zu keinem kommenden Termin mehr passt.
 
-### Lange Titel schieben die Knöpfe nicht mehr aus dem Fenster (v1.7.142, #1122)
+### Lange Titel schieben die Knöpfe nicht mehr aus dem Fenster
 
 Bei langen Titeln und Beschreibungen ohne Umbruchstelle (E-Mail-Adressen,
 Kennungen) wurde die Aufgabenliste breiter als das Fenster. Die Knöpfe
@@ -173,8 +173,8 @@ Zwei Kleinigkeiten aus demselben Fund:
 | Erledigt | `todo_erledigen(…)` / `follow_up_erledigen(…)` |
 | Gegenstandslos | `todo_hinfaellig(…)` / `follow_up_hinfaellig(…)` |
 
-Der Bewerbungsbezug lässt sich seit v1.7.24 **nachträglich** setzen
-(#960). Eine Aufgabe ohne Bezug taucht in `bewerbung_details` nicht auf
+Der Bewerbungsbezug lässt sich seit v1.7.24 **nachträglich** setzen.
+Eine Aufgabe ohne Bezug taucht in `bewerbung_details` nicht auf
 und ist damit genau dort unsichtbar, wo man sie sucht; vorher war die
 einzige Reparatur Neuanlage plus `hinfällig` — zwei Datensätze für eine
 Aufgabe.
@@ -186,7 +186,7 @@ Aufgabe.
 - [MCP-Tools](MCP-Tools) — vollständige Tool-Liste
 
 
-## Verschieben und Hinfaellig (Korrektur v1.7.31, #980)
+## Verschieben und Hinfaellig (Korrektur v1.7.31)
 
 Bis v1.7.30 waren zwei Zeilen-Aktionen fuer **Nachfassungen** kaputt:
 

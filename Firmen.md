@@ -4,10 +4,10 @@
 
 Eine Firma kommt in PBP an vielen Stellen vor: als Ziel einer Bewerbung, als **Vermittler** oder als **Endkunde hinter einem Vermittler**, als früherer
 Arbeitgeber in deinem Lebenslauf, als Kunde eines Projekts, bei den Kontakten, in Anfragen und Korrespondenz, auf der Blacklist — und in Stellen,
-die du aussortiert hast. Bis 1.7 stand dort überall nur ein **Text**, und derselbe Name wurde fast nie gleich geschrieben („Alt AG“, „Neu GmbH“,
-„Neu“). Wer nach einer Firma fragte, fand nur einen Teil.
+die du aussortiert hast. Oft steht dort nur ein **Text**, und derselbe Name wird fast nie gleich geschrieben („Alt AG“, „Neu GmbH“,
+„Neu“). Wer nur nach dem Text sucht, findet nur einen Teil.
 
-Ab **1.8.0** (#1080) gibt es unter **Kontakte › Firmen** die Ansicht zu einer Firma: **alles, was PBP zu ihr weiß, als eine Zeitleiste** — und einen
+Ab **1.8.0** gibt es unter **Kontakte › Firmen** die Ansicht zu einer Firma: **alles, was PBP zu ihr weiß, als eine Zeitleiste** — und einen
 **Firmen-Eintrag**, der dir und PBP sagt, welche Schreibweisen dieselbe Firma sind.
 
 ## Die Ansicht
@@ -40,7 +40,7 @@ Oben steht, was die Firma ist (Name, Schreibweisen, Mutter- und Tochterfirmen, B
 | Erwähnungen in Notizen | Bewerbungen, in deren Notizen die Firma genannt wird, ohne dass sie dort als Firma eingetragen ist |
 
 **Aussortierte Stellen** stehen unten mit Zahl und Gründen. Der Grund gilt **je Stelle, nicht für die Firma**: Dieselbe Firma schreibt passende und
-unpassende Rollen aus. Er bleibt an der Stelle (Regel aus #889).
+unpassende Rollen aus. Er bleibt an der Stelle.
 
 ## Der Firmen-Eintrag
 
@@ -88,7 +88,7 @@ beim Import, beim Aussortieren, im Plugin-Eingang, bei den Hinweisen an den Stel
 
 | Werkzeug | Was es tut |
 |---|---|
-| `firma_kontext(firmenname)` | der ganze Stand zu einer Firma in einem Aufruf (**Pflicht, bevor Claude etwas über eine Firma sagt**, #753) — jetzt mit Schreibweisen, Mutter- und Tochterfirma und dem Link ins Dashboard |
+| `firma_kontext(firmenname)` | der ganze Stand zu einer Firma in einem Aufruf (**Pflicht, bevor Claude etwas über eine Firma sagt**) — jetzt mit Schreibweisen, Mutter- und Tochterfirma und dem Link ins Dashboard |
 | `firmen_stamm_anzeigen(firma)` | alle Firmen im Eintrag, oder eine mit Schreibweisen, Kontakten und Tochterfirmen |
 | `firmen_vorschlaege_anzeigen` | die Vorschläge der Bestandsprüfung — ändert nichts |
 | `firmen_stamm_bearbeiten(aktion, …)` | anlegen, Vorschläge anwenden, Schreibweisen, Umbenennen, Mutterfirma, Felder, Zusammenführen, Löschen, **Kontakt zuordnen / ändern / entfernen**. Vorschläge anwenden, Zusammenführen und Löschen zeigen **ohne `bestaetigung=True` nur die Vorschau.** |

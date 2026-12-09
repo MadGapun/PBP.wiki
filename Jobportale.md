@@ -10,7 +10,7 @@ LinkedIn und XING (Cookie-basiert) sowie einige Workday-Tenants
 > (24h/48h/72h/168h). So weisst du wo der Chrome-Extension-Workaround
 > noch gebraucht wird.
 
-## Wenn eine Quelle nur noch Fehlerseiten bekommt (ab v1.8.12)
+## Wenn eine Quelle nur noch Fehlerseiten bekommt
 
 Manche Jobportale ändern ihre Adressen oder sperren automatische Abrufe.
 Früher sah PBP davon nichts: Die Quelle lieferte einfach keine Treffer und
@@ -35,7 +35,7 @@ Zustand, etwa „Fehler“ oder „Geblockt“; fährst du mit der Maus darüber
 siehst du den Grund. Steht dort längere Zeit ein Fehler, sag Claude
 „Prüf meine Jobquellen“.
 
-## Wenn die Suche auf „läuft“ stehen bleibt (v1.7.141, #1118)
+## Wenn die Suche auf „läuft“ stehen bleibt
 
 Ein Suchlauf, der länger als sein Zeitlimit keine Rückmeldung gibt und
 nicht mehr arbeitet, gilt als abgebrochen: beim Start der nächsten Suche,
@@ -44,12 +44,10 @@ in der Laufanzeige des Dashboards, beim Neustart und bei
 neuen Start. Ein langer LinkedIn-Lauf meldet sich bis zu 20 Minuten nicht
 und gilt so lange nicht als tot.
 
-Bis v1.7.141 konnte ein toter Lauf jede weitere Suche verhindern. Beim
-ersten Start nach dem Update auf v1.7.140 hielt die Entfernungs-Nachrechnung
-die Datenbank lange gesperrt. Sie fragt jetzt erst alle Orte ab, speichert
+Die Entfernungs-Nachrechnung sperrt die Datenbank nicht lange: sie fragt erst alle Orte ab, speichert
 danach kurz und wartet, bis eine laufende Suche fertig ist.
 
-## Ohne Netz startet keine Suche (v1.7.148, #1141)
+## Ohne Netz startet keine Suche
 
 Vor dem Start fragt PBP mehrere Server an. Antwortet keiner, endet der Start
 mit „kein Netz“: bei Claude (`jobsuche_starten` → Status `kein_netz`), im
@@ -60,8 +58,7 @@ keine Quelle wird als gescheitert gebucht. Eine pausierte Quelle bekommt bei
 einem Lauf keinen Fehler mehr gebucht; ihre Statuszeile sagt „pausiert (wird
 später erneut geprüft)“.
 
-Bis v1.7.147 lieferten die Quellen ohne Netz „ok, null Treffer“; nach fünf
-solchen Läufen waren sie pausiert. Wer das erlebt hat, findet seine Quellen
+Waren deine Quellen nach einem Netzausfall pausiert, findest du sie
 unter *Einstellungen › Quellen* wieder und kann sie dort mit einem Klick
 aktivieren.
 
@@ -69,9 +66,9 @@ Gefragt werden vier Ziele: `api.github.com`, `www.arbeitsagentur.de`,
 `www.google.com` und `www.cloudflare.com`; jede HTTP-Antwort, gleich mit
 welchem Status, zählt als „Netz da“. Sperrt eine Firewall alle vier, lässt
 sich die Prüfung mit der Umgebungsvariablen `PBP_NETZ_PRUEFUNG=0`
-abschalten; die Suche verhält sich dann wie bis v1.7.147.
+abschalten; die Suche läuft dann ohne diese Prüfung.
 
-## Ein Startweg für die Jobsuche (v1.7.140, #1096, #1085)
+## Ein Startweg für die Jobsuche
 
 - Claude (`jobsuche_starten`), der Knopf im Dashboard und die Automatik
   starten die Suche über denselben Weg: gleiche Quellen, Browser-Quellen,
@@ -81,7 +78,7 @@ abschalten; die Suche verhält sich dann wie bis v1.7.147.
 - Der LinkedIn-Anzeigentext kommt ohne Gehaltskasten und ohne
   Ansprechperson.
 
-## Eine Quelle abwaehlen — und ihre Stellen entfernen (v1.7.126, #1075)
+## Eine Quelle abwaehlen — und ihre Stellen entfernen
 
 Wer eine Quelle abwaehlt, bekommt im Dashboard die Frage **"Auch
 entfernen?"**, sobald die Quelle Stellen im Bestand hat. Ueber Claude:
@@ -94,7 +91,7 @@ Stellen mit Bewerbung und Stellen, die eine **gewaehlte** Quelle ebenfalls
 gefunden hat. Fundstellen, Verknuepfungen und Kontakt-Verweise gehen mit,
 die Kontakte selbst bleiben.
 
-## Remote bei JobSpy-Treffern (v1.7.126, #1072)
+## Remote bei JobSpy-Treffern
 
 JobSpy meldet `is_remote`, sobald "remote" irgendwo im Text steht — auch
 bei "bis zu 50 % remote". PBP entscheidet jetzt selbst auf dem ganzen
@@ -102,7 +99,7 @@ Anzeigentext: Anteile unter 100 % und Homeoffice als Angebot sind
 **hybrid**, und die Entfernung zaehlt. "Bundesweit" ist kein
 Remote-Signal. Ohne Textbeleg wird ein JobSpy-Hinweis ebenfalls `hybrid`.
 
-## Wenn eine Quelle nichts liefert (v1.7.51, #995)
+## Wenn eine Quelle nichts liefert
 
 PBP unterscheidet jetzt zwei Faelle, die vorher gleich aussahen:
 
@@ -116,14 +113,12 @@ liefern hunderte Stellen, aber keine im deutschsprachigen Raum und keine
 in deinem Fachgebiet. Ob eine solche Quelle eingeschaltet bleibt,
 entscheidest du — vorher wurde sie dir stillschweigend abgeschaltet.
 
-> Bis v1.7.50 stand in der Diagnose bei zwoelf Quellen eine Zahl, die
-> bereits durch deren eigenen Stichwort-Filter gelaufen war. Deshalb
-> sahen beide Faelle wie **0 Treffer** aus. Die Zahlen fuellen sich beim
-> naechsten Suchlauf; bis dahin steht dort nichts — und das heisst
-> "noch nicht gemeldet", nicht "null".
+> Steht in der Diagnose bei einer Quelle noch nichts, heisst das "noch
+> nicht gemeldet", nicht "null": die Zahlen fuellen sich beim naechsten
+> Suchlauf.
 
 
-## Wenn eine Quelle plötzlich nichts mehr liefert (Stand v1.7.11)
+## Wenn eine Quelle plötzlich nichts mehr liefert
 
 Der häufigste Grund ist kein Bot-Block, sondern eine **abgeschaltete
 API-Version**. Im August 2026 traf das die Bundesagentur für Arbeit: Die
@@ -131,7 +126,7 @@ Suche lief auf `pc/v4/jobs`, dieser Endpunkt antwortet seither mit
 HTTP 404. Da ausgerechnet diese Quelle die meisten Treffer liefert, fiel
 der größte Teil der automatischen Suche wochenlang aus.
 
-Seit v1.7.11 läuft die Suche auf **v6**. Die Detail-Abfrage (der
+Die Suche läuft auf **v6**. Die Detail-Abfrage (der
 Volltext einer Anzeige) bleibt bewusst auf **v4** — v5 und v6 antworten
 dort mit 403.
 
@@ -143,7 +138,7 @@ dieselbe Adresse abfragt wie das Geprüfte, kann einen Ausfall nicht
 sichtbar machen; er bestätigt ihn nur. Beide zeigen jetzt auf dieselbe
 Version, und ein Test hält sie zusammen.
 
-Zusätzlich in Arbeit (#808): Der Health-Check wertet HTTP 200 pauschal
+Zusätzlich in Arbeit: Der Health-Check wertet HTTP 200 pauschal
 als „lebt". Das ist zu wenig — eine migrierte Seite kann mit 200 und
 einer leeren HTML-Seite antworten, eine Firmen-Schnittstelle mit 200 und
 null Stellen. Künftig soll er prüfen, ob **plausibel Stellen** ankommen.
@@ -159,7 +154,7 @@ Quelle über Wochen 0 neue Treffer bei grünem Status, lohnt ein Blick in
 die API-Dokumentation des Anbieters — genau dieser Fall lag hier vor.
 
 
-## Defekte Quellen — Nachmessung 14.09.2026 (B53)
+## Defekte Quellen — Nachmessung 14.09.2026
 
 Sieben Quellen standen seit August als defekt. Neu gemessen ueber alle
 Zugaenge (JSON-Schnittstelle, RSS, eingebettete Seitendaten, echter
@@ -168,23 +163,13 @@ Browser). Was liefert, kommt zurueck; was nicht liefert, bleibt ausgegraut
 
 | Quelle | Befund 14.09.2026 | Status | Weg heute |
 |---|---|---|---|
-| `gulp` | Die Projektsuche holt ihre Treffer ueber eine offene Such-Schnittstelle (POST `projects/search`), ohne Anmeldung. 100 Projekte bei zwei Begriffen, 97 mit Ort | ✅ seit v1.7.106 | automatisch |
-| `workable` | Oeffentliche Stellensuche mit JSON-Schnittstelle, voller Anzeigentext. Die alte Firmen-Schnittstelle antwortet leer oder 404 — sie war der tote Weg. 61 Stellen bei zwei Begriffen | ✅ seit v1.7.106 | automatisch |
-| `heise_jobs` | Die Suchtreffer laedt die Seite erst im Browser nach: ohne Browser eine leere Huelle, und die Datenroute antwortet mit HTTP 500. Die 60 Links, die v1.7.106 hier als Stellenkarten nannte, sind Linklisten der Startseite (berichtigt v1.7.107) | ❌ ausgegraut | Chrome-Extension (`jobs.heise.de/search?q=<Begriff>`) |
-| `freelance_de` | Die Suche ist eine App-Huelle; die Stichwort-Seiten (`/<Begriff>-Projekte`) tragen 20 Projektkarten je Seite mit Firma, Ort und Datum. 120 Projekte bei zwei Begriffen in rund 20 s | ✅ seit v1.7.107 | automatisch |
-| `praktikum_de` | RSS entfernt (404). Gesucht wird ueber das Formular, das Ergebnis liegt in der Sitzung. Die Boerse traegt 24 Angebote, das Stichwort filtert nur darin — also eine Suche ueber alles statt einer je Begriff (sonst HTTP 429). Firma und Datum von der Detailseite (Microdata) | ✅ seit v1.7.107 | automatisch |
+| `gulp` | Die Projektsuche holt ihre Treffer ueber eine offene Such-Schnittstelle (POST `projects/search`), ohne Anmeldung. 100 Projekte bei zwei Begriffen, 97 mit Ort | ✅ | automatisch |
+| `workable` | Oeffentliche Stellensuche mit JSON-Schnittstelle, voller Anzeigentext. Die alte Firmen-Schnittstelle antwortet leer oder 404 — sie war der tote Weg. 61 Stellen bei zwei Begriffen | ✅ | automatisch |
+| `heise_jobs` | Die Suchtreffer laedt die Seite erst im Browser nach: ohne Browser eine leere Huelle, und die Datenroute antwortet mit HTTP 500. Was wie Stellenkarten aussieht, sind Linklisten der Startseite | ❌ ausgegraut | Chrome-Extension (`jobs.heise.de/search?q=<Begriff>`) |
+| `freelance_de` | Die Suche ist eine App-Huelle; die Stichwort-Seiten (`/<Begriff>-Projekte`) tragen 20 Projektkarten je Seite mit Firma, Ort und Datum. 120 Projekte bei zwei Begriffen in rund 20 s | ✅ | automatisch |
+| `praktikum_de` | RSS entfernt (404). Gesucht wird ueber das Formular, das Ergebnis liegt in der Sitzung. Die Boerse traegt 24 Angebote, das Stichwort filtert nur darin — also eine Suche ueber alles statt einer je Begriff (sonst HTTP 429). Firma und Datum von der Detailseite (Microdata) | ✅ | automatisch |
 | `meinestadt` | Automatische Abrufe bekommen HTTP 403; im echten Browser laedt die Suche normal | ❌ ausgegraut | Chrome-Extension |
 | `workday_dax` | Die Adressen loesen wieder auf, die Schnittstelle antwortet mit 422, die Karriereseite leitet auf eine Workday-Fehlerseite | ❌ ausgegraut | Karriereseite der Firma direkt; aktuelle Adressen noetig |
-
-> **Lehre aus B53:** Die GULP-Schnittstelle stand nicht als Zeichenkette
-> im JavaScript der Seite — gefunden hat sie erst der Netzwerk-Mitschnitt
-> eines echten Browsers. Und bei Workable war nicht die Quelle tot,
-> sondern der Weg, den der Adapter nahm.
->
-> **Nachtrag v1.7.107:** Der erste Heise-Befund war falsch. Gezaehlt
-> waren Links, die wie Stellenadressen aussahen — es waren Linklisten.
-> Eine Zahl passender Links ist keine Zahl von Karten; eine Karte gehoert
-> geoeffnet, bevor sie gezaehlt wird.
 
 ## Health-Stand 2026-06 (aus laufendem System)
 
@@ -195,49 +180,29 @@ Stand der Quellen aus `scraper_diagnose`:
 | `arbeitnow` | ✅ aktiv | 2026-05-30 | 100% Erfolgsrate |
 | `bundesagentur` | ✅ aktiv | 2026-05-30 | 83% — gelegentlich Timeout |
 | `greenhouse` | ✅ aktiv | 2026-05-30 | 89% |
-| `hays` | ✅ aktiv — seit v1.7.109 mit vollstaendigem Anzeigentext (bis v1.7.108 bei 500 Zeichen gekappt, #1048) | 2026-05-30 | 100% |
+| `hays` | ✅ aktiv — mit vollstaendigem Anzeigentext | 2026-05-30 | 100% |
 | `jobspy_indeed` | ✅ aktiv | 2026-05-30 | 80% |
-| `stellenanzeigen_de` | ✅ aktiv | 2026-09-13 | 25 Karten je Suchbegriff, jede mit Firma und Ort — seit v1.7.101 aus der Reihenfolge der Karte statt aus Klassennamen, und fuer JEDEN Begriff statt nur den ersten (#1040). Die Region laesst sich nicht einschraenken (gemessen); gleichnamige Anzeigen teilen sich noch eine Kennung (B50) |
-| `ferchau` | ✅ aktiv | 2026-08-18 | 25 Stellen/Abruf, alle mit Detail-URL und echter Gehaltsspanne (#925) |
-| `freelancermap` | ✅ aktiv | 2026-11-08 | Liest seit 1.8.3 die Ergebnisliste direkt von der Suchseite (drei Suchbegriffe in rund 4 s statt über 30, Volltextsuche); vorher brach der Lauf nach 90 s ab und verwarf alles (#1302). Fällt die Quelle aus, nennt der Health-Check den Grund, und sie steht im Auftrag für die Browser-Suche. Projekte sind immer Freelance |
-| `gulp` | ✅ aktiv | 2026-09-14 | 100 Projekte bei zwei Suchbegriffen, 97 mit Ort — ueber die offene Projektsuche statt drei geratener Adressen (v1.7.106, B53) |
-| `freelance_de` | ✅ aktiv | 2026-09-14 | 120 Projekte bei zwei Suchbegriffen, alle mit Firma und Datum — ueber die Stichwort-Seiten statt Kategorieseiten mit zwei Karten (v1.7.107, B53) |
-| `praktikum_de` | ✅ aktiv | 2026-09-14 | Alle 24 Angebote der Boerse, die ersten zehn mit Firma und Anzeigentext — ueber das Suchformular, der RSS-Feed ist entfernt (v1.7.107, B53) |
-| `heise_jobs` | ❌ defekt | 2026-04-23 | Nachgemessen 14.09.2026: Treffer nur im Browser, ohne Browser antwortet die Datenroute mit 500 — Chrome-Extension (B53; der Befund "Karten im HTML" aus v1.7.106 ist berichtigt) |
-| `ingenieur_de` | ✅ aktiv | 2026-09-14 | 15 Karten je Suchbegriff, jede einmal mit Firma und Ort — seit v1.7.104 ueber den gemeinsamen Kartenleser mit Jobware (#1042); vorher stand jede Stelle 2-4-mal ohne Firma in der Liste. Pfad `/jobs` seit v1.7.19. Seit v1.7.108 ohne HTML-Kommentare in Titel, Firma und Ort; verfaelschte Stellen aus v1.7.104-107 heilt der naechste Suchlauf (#1041). Suche noch bundesweit |
+| `stellenanzeigen_de` | ✅ aktiv | 2026-09-13 | 25 Karten je Suchbegriff, jede mit Firma und Ort, fuer JEDEN Begriff. Die Region laesst sich nicht einschraenken (gemessen); gleichnamige Anzeigen teilen sich noch eine Kennung |
+| `ferchau` | ✅ aktiv | 2026-08-18 | 25 Stellen/Abruf, alle mit Detail-URL und echter Gehaltsspanne |
+| `freelancermap` | ✅ aktiv | 2026-11-08 | Liest die Ergebnisliste direkt von der Suchseite (drei Suchbegriffe in rund 4 s, Volltextsuche). Fällt die Quelle aus, nennt der Health-Check den Grund, und sie steht im Auftrag für die Browser-Suche. Projekte sind immer Freelance |
+| `gulp` | ✅ aktiv | 2026-09-14 | 100 Projekte bei zwei Suchbegriffen, 97 mit Ort — ueber die offene Projektsuche statt drei geratener Adressen |
+| `freelance_de` | ✅ aktiv | 2026-09-14 | 120 Projekte bei zwei Suchbegriffen, alle mit Firma und Datum — ueber die Stichwort-Seiten statt Kategorieseiten mit zwei Karten |
+| `praktikum_de` | ✅ aktiv | 2026-09-14 | Alle 24 Angebote der Boerse, die ersten zehn mit Firma und Anzeigentext — ueber das Suchformular, der RSS-Feed ist entfernt |
+| `heise_jobs` | ❌ defekt | 2026-04-23 | Nachgemessen 14.09.2026: Treffer nur im Browser, ohne Browser antwortet die Datenroute mit 500 — Chrome-Extension |
+| `ingenieur_de` | ✅ aktiv | 2026-09-14 | 15 Karten je Suchbegriff, jede einmal mit Firma und Ort — ueber den gemeinsamen Kartenleser mit Jobware. Suche noch bundesweit |
 | `kimeta` | ❌ defekt | 2026-04-23 | SSR-HTML nur Kategorien |
 | `monster` | ❌ defekt | nie | Connect-Timeout |
-
-> **Lehre aus #926 (18.08.2026):** Bevor ein Adapter als kaputt gilt,
-> muss er mit KORREKTEN Parametern gelaufen sein. Vier Freelance-Quellen
-> galten als tot — eine davon war voellig intakt und scheiterte nur an
-> einer Fallback-Liste mit Slug-Fragmenten statt URLs. Der Fallback
-> greift ausgerechnet bei frischen Profilen ohne Suchkriterien.
->
-> **Lehre aus #925 (18.08.2026):** `ferchau` stand monatelang als defekt,
-> obwohl die Seite durchgehend 25 Stellen pro Abruf auslieferte. Der
-> Adapter suchte JSON-LD im DOM — dort steht nur ein
-> `Organization`-Block. Die Stellendaten liegen **escaped im
-> SSR-Hydration-Payload** der Seite. Moderne SPA-Karriereseiten liefern
-> so aus; der Helfer `job_scraper/hydration.py` deckt das jetzt ab und
-> ist auf weitere stumme Quellen anwendbar.
->
-> Zweiter Stolperstein derselben Quelle: die Titel enthalten
-> **Soft-Hyphens mitten im Wort** (`Syste­m­admi…`). Ohne
-> Bereinigung matcht kein einziges Keyword — der Titel sieht dabei fuer
-> das Auge voellig normal aus. Von 25 Stellen kamen so nur 7 durch den
-> Filter.
 | `solcom` | ❌ defekt | 2026-04-23 | Anti-Bot HTTP 403 |
 | `stepstone` | ⚠️ Timeout | 2026-04-23 | Bot-Block, manuell via Chrome-Extension |
 | `jobspy_linkedin` | ⚠️ silent | nie | 9 Fehler-Serie |
 | `indeed` | ⚠️ silent | nie | Timeout |
 | `freelancermap` | ⚠️ 33% | 2026-05-05 | 5 Fehler-Serie |
 | `jobspy_glassdoor`, `jobspy_google` | ⛔ auto-deaktiviert | — | nach 5+ silent-Laeufen |
-| `jobware` | ✅ repariert | 2026-09-14 | 20 Karten je Suchbegriff statt 1-2, Titel, Firma und Ort korrekt (v1.7.104, #1041). War nach stillen Laeufen auto-deaktiviert — die Ursache war der Adapter, nicht die Quelle. Seit v1.7.108 ohne HTML-Kommentare in Titel, Firma und Ort (v1.7.104-107 lasen sie mit, die Kennung passte danach zu keiner gespeicherten Stelle); der naechste Suchlauf heilt den Bestand (#1041). Suche noch bundesweit |
+| `jobware` | ✅ repariert | 2026-09-14 | 20 Karten je Suchbegriff statt 1-2, Titel, Firma und Ort korrekt. War nach stillen Laeufen auto-deaktiviert — die Ursache war der Adapter, nicht die Quelle. Suche noch bundesweit |
 | `xing` | ⛔ deprecated | — | Bot-Block-Wall, Chrome-Extension nutzen |
-| `linkedin` | 🔑 wartet auf Login | — | seit v1.7.42 wieder nutzbar — siehe unten |
+| `linkedin` | 🔑 wartet auf Login | — | nutzbar — siehe unten |
 
-### Firma, Ort und Region (v1.7.128)
+### Firma, Ort und Region
 
 - **Nachladen fuellt Firma und Ort.** Traegt eine Detailseite ein
   `JobPosting` mit Arbeitgeber und Arbeitsort (stellenanzeigen.de,
@@ -261,7 +226,7 @@ fuer alles andere.
 > Bundesagentur als „unreachable" obwohl der Production-Scraper laeuft).
 > Verlasse dich primaer auf `scraper_diagnose` fuer den realen Stand.
 
-## Wenn eine Quelle „nichts liefert" (v1.7.44, #813)
+## Wenn eine Quelle „nichts liefert"
 
 Bei der Quellenpflege am 08.09.2026 standen sieben Quellen automatisch
 abgeschaltet, jeweils mit "5 stille Laeufe in Serie". **Eine davon
@@ -278,7 +243,7 @@ der Fehler nie wieder auffaellt.
 
 ### Was sich geaendert hat
 
-| Vorher | Seit v1.7.44 |
+| Vorher | Heute |
 |---|---|
 | Ein unlesbarer Datensatz nullte die ganze Quelle | Er kostet einen Datensatz; kippen mehr als die Haelfte, meldet PBP einen Feldumbau |
 | Abgeschaltete Quellen liefen nie wieder | Zum faelligen Termin laufen sie als Probe mit (24 h, dann 48/72/168) |
@@ -294,10 +259,9 @@ es ist — ein Feldumbau an der Quelle, keine Marktlage.
 
 **Bekannte Grenze:** bei einigen Quellen ist die als "Rohtreffer"
 ausgewiesene Zahl schon nach Suchbegriffen gefiltert. Dadurch sehen
-"liefert nichts" und "liefert nichts Passendes" gleich aus. Erfasst
-als #995.
+"liefert nichts" und "liefert nichts Passendes" gleich aus.
 
-## Was der Suchlauf in welcher Reihenfolge tut (v1.7.118, #1057)
+## Was der Suchlauf in welcher Reihenfolge tut
 
 Die Reihenfolge ist nicht beliebig, und zwei Schritte haengen wirklich
 aneinander:
@@ -305,19 +269,15 @@ aneinander:
 1. **Doppelte zusammenlegen**, Gehalt und Anstellungsform erkennen.
 2. **Altersfilter** — eine Anzeige von vor Monaten faellt hier heraus.
    Er braucht weder Score noch Entfernung.
-3. **Harter k.o. markieren** — Ausschluss-Begriff (#762) oder Ort
-   ausserhalb des Rechtsraums (#996). Reine Textarbeit, kein Netz.
+3. **Harter k.o. markieren** — Ausschluss-Begriff oder Ort
+   ausserhalb des Rechtsraums. Reine Textarbeit, kein Netz.
 4. **Geocoding** fuer alles, was uebrig bleibt.
 5. **Score** — er liest die Entfernung, muss also nach dem Geocoding
-   kommen (#1034).
+   kommen.
 6. Schwelle, Aufraeumen, Automatik.
 
-**Warum das dasteht.** Bis v1.7.117 lief das Geocoding an Stelle 2, also
-ueber die rohen Treffer: PBP fragte einen fremden Dienst nach Orten von
-Stellen, die es zwei Schritte spaeter wegwirft. Gemeldet wurde es ueber
-die Laufkarte, die "3540/4536 Standorte" zeigte, waehrend der ganze
-Bestand des Profils 2692 Stellen umfasste — mehr Standorte in EINEM
-Lauf, als es Stellen gibt.
+**Warum das dasteht.** Das Geocoding laeuft erst nach dem Filtern: PBP fragt
+einen fremden Dienst nicht nach Orten von Stellen, die es danach wegwirft.
 
 Stellen mit hartem k.o. werden uebersprungen. Sie bleiben in der Liste
 und werden im Filtertrichter weiter gezaehlt: gespart wird die
@@ -330,19 +290,13 @@ haeufigste 918-mal. Die Karte nennt deshalb beides: *"Geocoding: 501
 verschiedene Orte aus 2458 Stellen (~9 Min)..."*. Die alte Rechnung sagte
 fuer denselben Lauf 75 Minuten voraus.
 
-## LinkedIn ueber JobSpy: langsam ist nicht ausgefallen (v1.7.120, #1038)
+## LinkedIn ueber JobSpy: langsam ist nicht ausgefallen
 
 `jobspy_linkedin` schickt jeden Suchbegriff einzeln an LinkedIn, und JobSpy
 wartet zwischen zwei Ergebnisseiten bewusst einige Sekunden. Gemessen: rund
 12 Sekunden je Begriff — bei 44 Begriffen also etwa acht Minuten.
 
-Bis v1.7.119 galt auch fuer diese Quelle das gemeinsame Zeitbudget der
-schnellen Quellen (rund drei Minuten). Das Ergebnis: LinkedIn fand ueber
-1.000 Stellen, PBP hatte die Quelle zu diesem Zeitpunkt laengst als
-`server_weg` verbucht, **warf die Treffer weg** und pausierte sie nach fuenf
-Laeufen. Die Diagnose sagte das Gegenteil dessen, was geschah.
-
-**Seit v1.7.120:**
+Deshalb gilt:
 
 * Die schnellen Quellen warten nicht auf LinkedIn. Sind sie fertig, steht im
   Fortschritt, dass LinkedIn noch laeuft und wie lange es dauern kann.
@@ -351,10 +305,7 @@ Laeufen. Die Diagnose sagte das Gegenteil dessen, was geschah.
 * Reicht auch das nicht, steht `zu langsam` in der Diagnose. Das ist kein
   Ausfall: keine Fehlerserie, keine Pause, keine Abschaltung.
 
-**Berichtigt mit v1.7.121 (#1061):** hier stand, spaete Treffer wuerden
-gespeichert. Das stimmte nicht — reichte das Budget auch nur um Sekunden
-nicht, wurde alles verworfen; in einem gemessenen Lauf lagen 39 Sekunden
-nach dem Abbruch 1.075 Stellen vor. **Seit v1.7.121:**
+**Wenn das Budget erreicht ist:**
 
 * Ist das Budget erreicht, haelt die Suche nach dem laufenden Begriff an,
   und alles bis dahin Gefundene wird gefiltert und gespeichert.
@@ -366,7 +317,7 @@ nach dem Abbruch 1.075 Stellen vor. **Seit v1.7.121:**
 **Was bleibt:** die Treffer ueber JobSpy kommen ohne Anzeigentext. Den
 Volltext liefert der Weg ueber den eingeloggten Browser (`linkedin_lauf_plan`).
 
-## JobSpy 1.2: was sich ändert (v1.7.150, #1159)
+## JobSpy 1.2: was sich ändert
 
 PBP verlangt jetzt `python-jobspy` ab **1.2** (erschienen am 02.10.2026).
 Bestehende Installationen ziehen beim Drüberinstallieren nach. Gemessen mit
@@ -376,7 +327,7 @@ Zeitbudget bleibt).
 
 - **Ein ausgefallenes Board wird als Fehler gemeldet.** JobSpy 1.2 wirft bei
   einem ausgefallenen Board keine Ausnahme mehr, sondern schreibt nur ins
-  Protokoll. Bis v1.7.149 sah PBP daraus „ok, 0 Treffer“. Jetzt liest PBP die
+  Protokoll. PBP liest die
   Fehlermeldungen der vier JobSpy-Protokolle mit; sind alle Abfragen einer
   Quelle gescheitert und kam keine Stelle, endet die Quelle mit einem Fehler
   (Gesundheitsanzeige, automatischer Rückzug).
@@ -386,22 +337,16 @@ Zeitbudget bleibt).
   (Einstellungen › Quellen › „Defekte Quellen“, mit Grund und Weg): sie fällt
   aus der gespeicherten Auswahl, wird beim Speichern abgelehnt und läuft in
   keinem Suchlauf mit. Der Weg über den Browser (die Quelle „Google Jobs (im
-  Browser)“, `google_jobs_url`) bleibt (ab v1.8.0, #1159).
+  Browser)“, `google_jobs_url`) bleibt.
 - **Gehälter von Indeed Deutschland** kommen jetzt an. PBP rechnet sie nach
   dem Zeitraum auf ein Jahr (stündlich ×2080, täglich ×260, wöchentlich ×52,
   monatlich ×12) und nur in Euro; ein unbekannter Zeitraum oder eine fremde
   Währung ergibt „kein Gehalt“ statt einer falschen Zahl.
 
-## Google Jobs: was die Auswertung liefert (v1.7.122, #1067 — Issue wegen PII geloescht)
+## Google Jobs: was die Auswertung liefert
 
 `google_jobs_url` gibt dir eine Suchadresse und ein kleines Skript, das
-Claude im Browser ausfuehrt. Bis v1.7.121 suchte dieses Skript nach
-Merkmalen, die Google im Mai 2026 hatte; inzwischen heissen sie anders.
-Es fand zuletzt nur noch die **Suchreiter** der Seite und gab sie als
-dreizehn Stellen namens „KI-Modus", „Bilder", „News" aus — ohne
-Fehlermeldung.
-
-Seit v1.7.122 liest es den sichtbaren Text. Pro Treffer kommen Titel,
+Claude im Browser ausfuehrt. Es liest den sichtbaren Text. Pro Treffer kommen Titel,
 Firma, Ort und das **Ursprungsportal** („ueber XING", „ueber LinkedIn"),
 dazu der Link, wo er sich finden laesst. Das Portal ist nuetzlich: es
 sagt dir, ob PBP die Stelle ueber die Originalquelle schon hat.
@@ -413,7 +358,7 @@ bitte als Issue melden — dann hat Google die Seite wieder umgebaut.
 Google laedt ausserdem nur die ersten Karten; weitere kommen beim
 Scrollen nach.
 
-## Google Jobs: Remote und Ort gelten erst mit dem Original (#1184)
+## Google Jobs: Remote und Ort gelten erst mit dem Original
 
 Eine Karte in Google Jobs zeigt Titel, Firma, Ort und manchmal ein Stichwort wie „Homeoffice“. Das ist eine Angabe **über** die Anzeige, nicht die Anzeige selbst — und Kopien auf anderen Seiten nennen oft einen anderen Ort oder ein anderes Arbeitsmodell. Ein Fall aus dem Alltag: Google nannte „Beliebiger Ort, Homeoffice“, die Originalanzeige einen Ort rund 570 km entfernt und nur „mobiles Arbeiten“. Als „remote“ angelegt, wäre die Stelle ohne Entfernungsabzug nach oben sortiert worden.
 
@@ -425,10 +370,10 @@ Eine Karte in Google Jobs zeigt Titel, Firma, Ort und manchmal ein Stichwort wie
 
 Trägst du Adresse und Text des Originals nach (in Claude: „trag das Original nach“; im Dashboard: Stelle bearbeiten), holt PBP Arbeitsmodell und Entfernung nach. Eine von dir gesetzte Entfernung bleibt.
 
-### Ohne Original wird nichts angelegt (ab v1.8.0, #1184 a, e)
+### Ohne Original wird nichts angelegt (e)
 
 Ein Treffer aus Google, zu dem es **weder** die Detail-Adresse des Arbeitgebers **noch** einen Anzeigentext gibt, ist nur eine Karte. Vier von fünf Stellen eines Browserlaufs waren so
-angelegt worden: „Volltext nicht abrufbar“, kein Anker, kein Weg zur Bewerbung. Ab 1.8.0 legt PBP so eine Stelle **nicht** an. Statt dessen bekommt Claude den Auftrag, das Original zu suchen,
+angelegt worden: „Volltext nicht abrufbar“, kein Anker, kein Weg zur Bewerbung. PBP legt so eine Stelle **nicht** an. Statt dessen bekommt Claude den Auftrag, das Original zu suchen,
 und PBP bereitet die Suche vor:
 
 - die **Karriereseite des Arbeitgebers** (Websuche mit Firma und Titel in Anführungszeichen), dazu StepStone, XING, LinkedIn und Indeed mit Titel, Firma und Ort;
@@ -438,11 +383,11 @@ und PBP bereitet die Suche vor:
 Eine Kopie auf einer Sammelseite (Learn4Good, JobTeaser und andere) ist kein Original. Hat die Karte **eine** der beiden Angaben (Adresse oder Text), wird sie wie bisher angelegt, mit dem Vorbehalt
 oben. `force=True` legt auch eine nackte Karte an — dann ohne Anker und mit „Remote unbekannt“.
 
-## Aussortiertes beim Anlegen (#1184)
+## Aussortiertes beim Anlegen
 
 Legt Claude eine Stelle an, die du schon einmal aussortiert hast, sagt PBP es dazu, mit dem Grund von damals. Gemeint sind: gleiche Firma und ähnlicher Titel, oder gleicher Titel am gleichen Ort unter anderem Firmennamen (zum Beispiel Muttermarke und Konzernunternehmen). Die Stelle wird trotzdem angelegt; du entscheidest, ob es dieselbe ist.
 
-## jobtic: IT-Projekte für Freiberufler, mit eigenem Konto (#1189)
+## jobtic: IT-Projekte für Freiberufler, mit eigenem Konto
 
 jobtic ist ein Marktplatz für IT-Projekte und Freelancer-Profile (jobtic GmbH). Die Quelle läuft wie XING und StepStone **nur über die Claude-Erweiterung in deinem eigenen Browser** — PBP kennt keine Zugangsdaten und ruft die Seite nie selbst ab.
 
@@ -463,21 +408,18 @@ jobtic ist ein Marktplatz für IT-Projekte und Freelancer-Profile (jobtic GmbH).
 
 **Das Risiko liegt bei dir:** Die Folge eines Verstoßes gegen die Nutzungsbedingungen träfe dein jobtic-Konto und dein dortiges Profil, nicht PBP. Nutze die Quelle mit Maß.
 
-## Dieselben Worte fuer jede Browser-Quelle (v1.7.121, #1060)
+## Dieselben Worte fuer jede Browser-Quelle
 
-Nach v1.7.120 waren die Etiketten einheitlich, die Texte daneben nicht:
-LinkedIn, XING und Google Jobs beschrieben den Weg jeweils anders, und
-"Chrome" stand, wo der Browser gemeint war. Seit v1.7.121 steht der
-gemeinsame Satz an einer Stelle und gilt fuer jede Quelle mit Browser-Zugang.
+Der gemeinsame Satz steht an einer Stelle und gilt fuer jede Quelle mit Browser-Zugang.
 Auf der Karte steht nur zusaetzlich, was eine Quelle besonders macht.
 
 **Dasselbe Portal zweimal:** Indeed und LinkedIn gibt es als
 automatische Quelle (ueber JobSpy) und als Browser-Quelle. Beide Karten
 sagen es jetzt. Wer beide aktiviert, fragt dasselbe Portal zweimal ab.
-Google gibt es seit v1.8.0 nur noch als Browser-Quelle: die automatische
+Google gibt es nur noch als Browser-Quelle: die automatische
 (ueber JobSpy) ist defekt und steht unter „Defekte Quellen“.
 
-## Google-Jobs-Benachrichtigungen per Mail (#1068)
+## Google-Jobs-Benachrichtigungen per Mail
 
 Im Stellenblock von Google gibt es einen **Folgen**-Knopf: Google
 schickt dann taeglich neue Treffer zu deiner Suche per Mail. Das ist ein
@@ -497,13 +439,13 @@ Eine Weiterleitung aus Gmail an deine Hauptadresse funktioniert
 ebenfalls, aendert aber den Absender — und an dem erkennt der
 Newsletter-Ingest die Quelle.
 
-**Seit 1.8.0 entsteht daraus eine Liste von Hinweisen, keine Stelle (#1184 d).** Die Mail nennt nur Titel, Firma, Ort und Portal; ihre Links führen alle auf eine Google-Suche,
-und derselbe Treffer kommt in mehreren Mails mit verschiedenen Orten (Mail: Hamburg, Anzeige: Köln). Eine Stelle, die allein aus so einer Mail entsteht, ist eine Behauptung ohne Beleg und
-stand bisher bewertet mitten in der Liste. Jetzt erscheint der Treffer als **Hinweis**: Stellen › „Hinweise aus Google-Benachrichtigungen“ (eingeklappt, mit „Original suchen“ und
+**Daraus entsteht eine Liste von Hinweisen, keine Stelle.** Die Mail nennt nur Titel, Firma, Ort und Portal; ihre Links führen alle auf eine Google-Suche,
+und derselbe Treffer kommt in mehreren Mails mit verschiedenen Orten (Mail: Hamburg, Anzeige: Köln). Eine Stelle, die allein aus so einer Mail entsteht, wäre eine Behauptung ohne Beleg.
+Deshalb erscheint der Treffer als **Hinweis**: Stellen › „Hinweise aus Google-Benachrichtigungen“ (eingeklappt, mit „Original suchen“ und
 „Verwerfen“), und für Claude als `stellen_hinweise_verwalten`. Derselbe Treffer in mehreren Mails bleibt ein Hinweis, die Orte stehen nebeneinander. Legst du die Stelle später mit dem
 Original an, ist der Hinweis erledigt; was schon eine Stelle ist, steht gleich als „angelegt“ da.
 
-**Was PBP aus der Mail liest** (ab v1.8, siehe unten): Titel, Firma,
+**Was PBP aus der Mail liest** (siehe unten): Titel, Firma,
 Ort, das **Ursprungsportal** ("ueber XING") und das
 Veroeffentlichungsdatum. Das Datum ist wichtig — ein Alert liefert auch
 Monate alte Anzeigen, die sonst taufrisch aussaehen. Eine Stellen-URL
@@ -517,19 +459,14 @@ Googles Kontowarnungen und Zahlungsmails kommen von derselben Domain und
 sind ausdruecklich ausgenommen — ein Muster auf `google.com` allein
 wuerde sie als Stellen-Newsletter lesen.
 
-**Nachbesserung #1120 (29.09.2026, Branch, kommt mit der naechsten
-Beta):** Die erste Fassung war nach einer Beschreibung gebaut und las
-aus neun echten Alert-Mails keinen einzigen Treffer — sechs wurden
-wegen der Einzahl im Betreff nicht erkannt, und der echte Textteil hat
-Leerzeilen, weiche Zeilenumbrueche im Titel und Symbol-Woerter vor Datum
-und Vertragsart. Jetzt liest PBP zuerst den HTML-Teil der Mail (jedes
+**So liest PBP die Mail:** zuerst den HTML-Teil der Mail (jedes
 Feld steht dort getrennt, und nur dort haengt der Link an der Karte)
 und faellt auf den Textteil zurueck. Gemessen an denselben neun Mails:
 alle erkannt, alle 25 Treffer gelesen, HTML und Text in jedem Feld
 gleich. Orte mit Postleitzahl oder Strassenadresse werden auf die Stadt
 gekuerzt.
 
-### Weiterverbreiter: Kopien statt Anzeigen (#1120)
+### Weiterverbreiter: Kopien statt Anzeigen
 
 Manche Seiten, ueber die Google einen Treffer meldet, spiegeln nur
 fremde Anzeigen — ohne Auftrag des Arbeitgebers und ohne eigene
@@ -562,24 +499,15 @@ deshalb nicht in Frage.
 Noch nicht auf der Liste, weil nicht belegt: *German Careers* (gleiches
 Titel-Anhaengsel, die Seite selbst ist nicht auffindbar). Die Browser-
 Auswertung der Google-Seite (`google_jobs_url`) nennt dieselbe Liste.
-Dass du die Liste kuenftig selbst im Dashboard pflegen kannst, ist als
-#1125 geplant.
+Dass du die Liste kuenftig selbst im Dashboard pflegen kannst, ist geplant.
 
-> **Nur in der 1.8-Linie.** Der Newsletter-Ingest ist ein
-> 1.8-Feature; in 1.7 gibt es ihn nicht. Auf einer 1.7-Installation
-> kommen Google-Alerts also noch nicht an. Siehe #1068.
+## Wenn es eine Quelle nicht mehr gibt
 
-## Wenn es eine Quelle nicht mehr gibt (v1.7.122, #1066)
-
-Manche Portale verschwinden. Bis v1.7.121 kannte PBP dafuer nur die
-Markierung *veraltet* — und die hat nicht gereicht: Monster stand seit
-Februar 2026 so markiert und wurde trotzdem weiter angeboten, mit
-Konto-Link, eigenem Zeitbudget und einem kopierbaren Prompt fuer Claude.
-monster.de leitet inzwischen auf die US-Seite um; dort gibt es keine
+Manche Portale verschwinden. Monster zum Beispiel: monster.de leitet inzwischen auf die US-Seite um; dort gibt es keine
 deutschen Stellen mehr, und ein Profil dort wird US-Arbeitgebern
 gezeigt.
 
-Seit v1.7.122 gibt es dafuer einen eigenen Zustand: **entfernt**. Eine
+Fuer so ein Portal gibt es einen eigenen Zustand: **entfernt**. Eine
 entfernte Quelle
 
 * steht nicht mehr in der Quellenliste und nicht im Claude-Handoff,
@@ -589,10 +517,10 @@ entfernte Quelle
 * bleibt fuer den Bestand erhalten: bereits gefundene Stellen behalten
   ihre Quelle, und Links auf das Portal werden weiter zugeordnet.
 
-**Entfernt: Monster** (21.09.2026, urspruenglich #653). Ersatz fuer
+**Entfernt: Monster** (21.09.2026). Ersatz fuer
 dieses Portal ist *Indeed.de (via JobSpy)*.
 
-## Was die Etiketten auf einer Quellen-Karte bedeuten (v1.7.120, #1059)
+## Was die Etiketten auf einer Quellen-Karte bedeuten
 
 | Etikett | Bedeutung |
 |---|---|
@@ -604,13 +532,12 @@ dieses Portal ist *Indeed.de (via JobSpy)*.
 | **Beta** | Reifegrad der Anbindung |
 | **Login: ...** | ein ZUSTAND (laeuft, bereit, fehlgeschlagen), keine Eigenschaft der Quelle |
 
-Bis v1.7.119 hiess das Tempo `langsam` auf der Karte "Browser" und las sich
-wie ein Wegweiser; XING trug zweimal "Manuell". **Indeed gibt es zweimal:**
+**Indeed gibt es zweimal:**
 "Indeed.de (via JobSpy)" laeuft automatisch und deckt denselben Bestand ab
 wie die Browser-Quelle "Indeed" — wer beide aktiviert, sucht ihn ein zweites
 Mal von Hand ab.
 
-## Stellen aus dem Ausland (v1.7.45, #996)
+## Stellen aus dem Ausland
 
 Frage des Nutzers am 08.09.2026: *"Was habe ich mit US zu tun? Denke das
 ist ein Fehler, zumal wir nur deutsche bzw. Quellen fuer den
@@ -655,20 +582,20 @@ ausgerichtete Quelle ist nicht kaputt, wenn sie fuer eine DACH-Suche
 nichts bringt — sie ist die falsche Quelle.** Ohne diese Angabe sah
 beides gleich aus. Ob sie eingeschaltet bleibt, entscheidest du.
 
-## LinkedIn: der Weg ueber den eingeloggten Browser (v1.7.42, #919)
+## LinkedIn: der Weg ueber den eingeloggten Browser
 
 LinkedIn blockt Abrufe von aussen zuverlaessig — deshalb lieferte die
 Quelle von April bis September 2026 nichts. Aus dem **eingeloggten
 Chrome** heraus laeuft dieselbe Abfrage durch. Der Weg wurde am
 17.08.2026 einmal vollstaendig durchgespielt (22 Suchbegriffe, 511
 Rohtreffer, 59 gelesene Anzeigen, 3 uebernommene Stellen) und steht
-seit v1.7.42 als Werkzeug bereit.
+als Werkzeug bereit.
 
 ### Ablauf
 
 1. **`linkedin_lauf_plan()`** — liefert Suchbegriffe, Zeitfenster und
    die fertigen Browser-Skripte. Die Begriffe kommen aus dem
-   LinkedIn-Suchprofil (#564); die MUSS-Liste fuellt nur auf, weil
+   LinkedIn-Suchprofil; die MUSS-Liste fuellt nur auf, weil
    LinkedIn Phrasen-Suche nicht annimmt und kurze Abkuerzungen ohne
    Branchenfilter massenhaft Unbeteiligtes treffen.
 2. Claude fuehrt die Skripte in EINEM Tab auf linkedin.com aus.
@@ -676,16 +603,13 @@ seit v1.7.42 als Werkzeug bereit.
 4. **`linkedin_treffer_uebernehmen(treffer=[...])`** — schreibt die
    Ernte nach PBP, ueber denselben Weg wie `stelle_manuell_anlegen`.
 
-### Das Suchprofil startet leer (v1.7.148, #1147)
+### Das Suchprofil startet leer
 
 Die Suchbegriffe je Jobbörse (`suchprofil_lesen('linkedin')`) beginnen ohne
 Fachbegriffe, mit den allgemeinen Erfahrungen zu LinkedIn als Notiz: kurze
 Abkürzungen treffen viel Unbeteiligtes, ein ausgeschriebener Titel schlägt
-sie, ein Branchenfilter ist wichtiger als ein Phrase-Match. Bis v1.7.147
-wurde das Profil beim ersten Lesen für jeden mit den Suchbegriffen des
-Entwicklers angelegt (eine Pflegekraft bekam „PLM“ und den Filter
-Maschinenbau). Eine Zeile, die du nie gespeichert hast und die noch der alten
-Vorgabe gleicht, setzt PBP beim Start auf den neutralen Anfang; eine
+sie, ein Branchenfilter ist wichtiger als ein Phrase-Match. Eine Zeile, die du nie
+gespeichert hast und die noch einer alten Vorgabe gleicht, setzt PBP beim Start auf den neutralen Anfang; eine
 gespeicherte bleibt. Ohne eigene Begriffe meldet `linkedin_lauf_plan` „keine
 Suchbegriffe“ und nimmt die MUSS-Begriffe aus deinen Suchkriterien. Das Lesen
 legt nichts mehr an.
@@ -725,8 +649,8 @@ durchgespielt:
 Dabei fiel ein Fehler auf, den kein Test gegen gespeicherte Antworten
 findet: **LinkedIn entfernt eingefuegtes HTML.** Der Ausgabe-Schritt
 schrieb `<main><article>` in die Seite; der Text stand danach da, aber
-ohne jede Struktur — auch ohne die Trenner zwischen den Stellen. Seit
-v1.7.43 schreibt PBP reinen Text mit Trennmarken, die keine Filterung
+ohne jede Struktur — auch ohne die Trenner zwischen den Stellen. Deshalb
+schreibt PBP reinen Text mit Trennmarken, die keine Filterung
 entfernen kann.
 
 ### Wenn etwas nicht geht
@@ -752,15 +676,13 @@ entfernen kann.
 | `workable` | Workable Public Postings |
 | `personio` | Personio (DACH-Mittelstand) |
 
-### Welche Firmen Personio und Greenhouse abfragen (v1.7.96, #811)
+### Welche Firmen Personio und Greenhouse abfragen
 
 Personio und Greenhouse sind **Bewerbermanagement-Systeme**, keine
 Suchmaschinen. Sie liefern die Stellenliste **einer einzelnen Firma** —
 PBP muss also wissen, welche Firmen es fragen soll.
 
-Bis v1.7.95 stand dafuer eine feste Liste im Programm: Arbeitgeber ohne
-Bezug zu deinem Beruf, deiner Region oder deinen Bewerbungen. Jetzt
-kommen die Firmen aus **deinem Bestand**:
+Die Firmen kommen aus **deinem Bestand**:
 
 > *"Pruef, welche Firmen aus meinen Bewerbungen und Kontakten ueber
 > Personio oder Greenhouse ausschreiben."*
@@ -790,7 +712,7 @@ mehr, die Quelle ist als defekt markiert.
 | `stepstone` | StepStone — DACH, breite Branchen |
 | `indeed` | Indeed — Aggregator, viele Branchen |
 | `xing` | XING — DACH, Tech + Mittelstand |
-| `linkedin` | LinkedIn — ueber die Voyager-API im eingeloggten Chrome (v1.7.42, siehe unten) |
+| `linkedin` | LinkedIn — ueber die Voyager-API im eingeloggten Chrome (siehe unten) |
 | `stellenanzeigen_de` | Stellenanzeigen.de — DACH-Allrounder |
 | `kimeta` | Kimeta — DACH-Aggregator |
 | `jobware` | Jobware — DACH |
@@ -802,7 +724,7 @@ mehr, die Quelle ist als defekt markiert.
 |---|---|
 | `heise_jobs` | Heise Jobs — IT, Engineering |
 | `ingenieur_de` | ingenieur.de (VDI) — Maschinenbau, Engineering |
-| `workday_dax` | Workday-DAX-Cluster (#590) — Konzern-Bewerbungen |
+| `workday_dax` | Workday-DAX-Cluster — Konzern-Bewerbungen |
 | `ferchau` | FERCHAU — Engineering Dienstleister |
 
 ## Freelance
@@ -841,7 +763,7 @@ nutzt sie als zusaetzlichen Kanal:
 |---|---|
 | `google_jobs` | Google Jobs (via Chrome Browser-Erweiterung) |
 
-## Profile-Cluster-Empfehlungen (#590)
+## Profile-Cluster-Empfehlungen
 
 Die [Profile-Cluster](Profile-Cluster) bestimmen welche Quellen
 primaer empfohlen werden:
@@ -853,7 +775,7 @@ primaer empfohlen werden:
 - **freelance**: freelance.de, freelancermap, GULP, SOLCOM
 - **executive**: Hays, Personio, LinkedIn, XING
 
-## Auto-Reactivate (#590)
+## Auto-Reactivate
 
 Wenn ein Scraper 3-mal in Folge nichts liefert, wird er pausiert:
 
@@ -870,7 +792,7 @@ Fuer Quellen die durch Cookie-Walls / Bot-Detection nicht gut scrapbar
 sind, gibt es eine Chrome-Browser-Erweiterung. Du oeffnest die
 Stellen-Seite manuell, ein Klick zieht die Stelle in PBP.
 
-### Browser-Quellen an Claude uebergeben (v1.7.114, #1049)
+### Browser-Quellen an Claude uebergeben
 
 Der Knopf **„Jobsuche in PBP starten"** laeuft nur ueber die Quellen,
 die PBP selbst abfragen kann. Quellen, die ein eingeloggtes Konto im
@@ -888,7 +810,7 @@ Karte *„Diese Quellen laufen nur über den Browser"* mit dem Knopf
   `google_jobs_url()`,
 - die Pflicht, jede Anzeige im **Volltext** zu lesen, bevor Claude seine
   Bewertung schreibt,
-- die Regel **„Im Zweifel eintragen“** (v1.7.157, #1187): Claude legt jede
+- die Regel **„Im Zweifel eintragen“**: Claude legt jede
   Stelle an, die fachlich passt, moeglich ist oder nahezu interessant sein
   koennte. Eine Stelle zu viel in PBP ist besser als eine zu wenig, und ob
   sie taugt, entscheidest du in PBP, nicht Claude im Chat. Bewertung und
@@ -904,11 +826,9 @@ dabei. Die Lauf-Bilanz nach der internen Suche nennt die uebersprungenen
 Quellen getrennt, etwa *„14 Quellen ok, 6 übersprungen, nur über den
 Browser erreichbar"*.
 
-### Was nach dem Browserlauf in PBP steht (1.8, #1187)
+### Was nach dem Browserlauf in PBP steht
 
-Vor 1.8 blieb die Ernte eines Browserlaufs oft im Chat: Claude wählte aus,
-was „passt“, und meldete den Rest als Bericht — in PBP stand danach keine
-Stelle, und der Lauf hinterließ nirgends eine Spur. Jetzt gilt:
+Die Ernte eines Browserlaufs soll nicht im Chat bleiben. Deshalb gilt:
 
 - **Im Zweifel hinein.** Eine Stelle zu viel in der Liste ist besser als eine
   zu wenig; ob sie taugt, entscheidest du in PBP. Das steht in jeder
@@ -954,13 +874,10 @@ aehnliche, nicht gleiche Stellen im selben Aufruf erkennt erst der echte Lauf.
 > *„scraper_diagnose fuer linkedin"*
 > *„Empfohlene Quellen fuer mein Profile-Cluster"*
 
-## Beschreibung nachladen — was PBP dir sagt (v1.7.70, #1014)
+## Beschreibung nachladen — was PBP dir sagt
 
 Fehlt einer Stelle der Anzeigentext, ist ihr Score unzuverlaessig, und
-PBP bietet "Beschreibung jetzt nachladen" an. Bis v1.7.69 meldete das
-im Fehlerfall immer dasselbe: *"evtl. Login-Wall oder Bot-Block"* —
-auch dann, wenn der Server ausdruecklich geantwortet hatte, dass es die
-Anzeige nicht mehr gibt.
+PBP bietet "Beschreibung jetzt nachladen" an.
 
 Jetzt unterscheidet PBP vier Faelle:
 
@@ -972,15 +889,14 @@ Jetzt unterscheidet PBP vier Faelle:
 | 200, aber ohne Text | "lebt, gibt aber nichts her" | **hier** ist Login-Wall oder Bot-Block eine zulaessige Vermutung |
 
 **Stellen der Bundesagentur gehen ueber deren Detail-API** statt ueber
-die HTML-Seite. Den Weg gibt es seit #489 — der Nachlade-Pfad hat ihn
-nur nie gerufen. An sechs echten Stellen nachgemessen liefert er in
+die HTML-Seite. An sechs echten Stellen nachgemessen liefert er in
 jedem lebenden Fall mehr Text als die HTML-Seite, und er erkennt die
 entfernten Anzeigen maschinenlesbar.
 
 Damit ist der Dashboard-Hinweis "N Stellen ohne Beschreibung"
 abarbeitbar: was lebt, wird geheilt; was weg ist, wird aussortiert.
 
-## Eine defekte Quelle melden (v1.7.75, #937)
+## Eine defekte Quelle melden
 
 In **Einstellungen → Job-Quellen → Quellen-Health** trägt jede defekte
 Quelle einen Knopf **„Quelle melden"**.
@@ -1018,4 +934,10 @@ dass mehrere Leute die Quelle brauchen.
 ### Abgeschaltete Quellen bekommen keinen Knopf
 
 Eine als `deprecated` gefuehrte Quelle ist eine **Entscheidung**, kein
-Defekt (siehe #906). Eine Meldung darueber haette keinen Adressaten.
+Defekt. Eine Meldung darueber haette keinen Adressaten.
+
+## Was ist neu?
+
+- **1.8.0:** Ein Treffer aus Google ohne Original und ein Treffer aus einer Google-Benachrichtigung wird nicht mehr als Stelle angelegt,
+  sondern als Hinweis; Google Jobs gibt es nur noch als Browser-Quelle.
+- **1.8.3:** freelancermap liest die Ergebnisliste direkt von der Suchseite.

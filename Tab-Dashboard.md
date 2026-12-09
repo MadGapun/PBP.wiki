@@ -7,9 +7,9 @@ was hier steht** — welche Bereiche erscheinen, in welcher Reihenfolge
 und ob offen oder eingeklappt. Voreinstellung sind **Offen** (was zu
 tun ist) und **Schnellzugriff**.
 
-## Die Suche oben (ab v1.7.155, #1177)
+## Die Suche oben
 
-Das Suchfeld oben findet Bewerbungen, Kontakte, Stellen, Dokumente, E-Mails, Termine und Skills des aktiven Profils. Kontakte findest du über Name, Firma, Position, Mailadresse oder Notiz (ab 1.8.13). Ein **Klick auf einen Treffer öffnet das Objekt**:
+Das Suchfeld oben findet Bewerbungen, Kontakte, Stellen, Dokumente, E-Mails, Termine und Skills des aktiven Profils. Kontakte findest du über Name, Firma, Position, Mailadresse oder Notiz. Ein **Klick auf einen Treffer öffnet das Objekt**:
 
 | Treffer | Was aufgeht |
 |---|---|
@@ -23,16 +23,16 @@ Das Suchfeld oben findet Bewerbungen, Kontakte, Stellen, Dokumente, E-Mails, Ter
 
 Das gilt auch, wenn du schon auf der Zielseite bist. Bis v1.7.154 passierte beim Klick nichts.
 
-## Nur das aktive Profil (v1.7.140, #1106)
+## Nur das aktive Profil
 
 Heatmap, Rückschau, Suche, Datenauskunft, Stil-Auswertung,
 Schwellen-Regler und weitere Stellen zeigen nur noch Daten des aktiven
 Profils. Heatmap und Rückschau fragten dazu Spalten ab, die es nicht
 gab, und blieben still leer.
 
-## Die Suche oben (ab 1.7.155, #1177)
+## Die Suche oben
 
-Das Suchfeld oben findet Bewerbungen, Kontakte, Stellen, Dokumente, E-Mails, Termine und Skills des aktiven Profils. Kontakte findest du über Name, Firma, Position, Mailadresse oder Notiz (ab 1.8.13). Ein **Klick auf einen Treffer öffnet das Objekt**:
+Das Suchfeld oben findet Bewerbungen, Kontakte, Stellen, Dokumente, E-Mails, Termine und Skills des aktiven Profils. Kontakte findest du über Name, Firma, Position, Mailadresse oder Notiz. Ein **Klick auf einen Treffer öffnet das Objekt**:
 
 | Treffer | Was aufgeht |
 |---|---|
@@ -47,7 +47,7 @@ Das Suchfeld oben findet Bewerbungen, Kontakte, Stellen, Dokumente, E-Mails, Ter
 Das gilt auch, wenn du schon auf der Zielseite bist. Bis v1.7.154 passierte beim Klick nichts. Dieselben Ziele erreichst du über Links, die Claude nennt
 (`#dokumente/<Kennung>`, `#kalender/<Kennung>`, `#profil/skills`).
 
-## Heller Modus und Bedienung ohne Maus (v1.7.137, G71)
+## Heller Modus und Bedienung ohne Maus
 
 - **Lesbar in beiden Modi.** Jede Farbvoreinstellung erreicht für Lesetext
   auf allen Flächen mindestens 4,5:1; Suche, Auswahllisten und Menüs
@@ -66,7 +66,7 @@ Das gilt auch, wenn du schon auf der Zielseite bist. Bis v1.7.154 passierte beim
 - Ein Dashboard-Bereich, der gerade nichts zu zeigen hat, zeigt auch
   keinen Einklapp-Pfeil.
 
-## Kennzahlen mit fester Bedeutung (v1.7.136, G61)
+## Kennzahlen mit fester Bedeutung
 
 - **Bewerbungen pro Woche** ist der Durchschnitt seit der ersten
   Bewerbung. Der beschriftete Umschalter zeigt stattdessen die letzten 30
@@ -81,7 +81,7 @@ Das gilt auch, wenn du schon auf der Zielseite bist. Bis v1.7.154 passierte beim
   Bewerbungen „2 fällig“, Einstellungen „1 Hinweis“; beim Zeigen steht,
   was genau sie zählen.
 
-## Kopieren für Claude (v1.7.134, G72)
+## Kopieren für Claude
 
 Jeder Knopf, der eine Anleitung für Claude in die Zwischenablage legt,
 trägt dasselbe Symbol und endet auf **„mit Claude“** — „Lebenslauf mit
@@ -89,7 +89,7 @@ Claude“, „Recherche mit Claude“, „Bewerten mit Claude“. So ist
 sichtbar, ob ein Klick etwas im Dashboard tut oder etwas für Claude
 bereitlegt.
 
-Ab 1.8.0 (#1170 U10) heißt der Knopf überall **„Mit Claude“**, und „Gespräch mit Claude starten“ kopiert den **Satz „Starte die Ersterfassung“**
+Ab 1.8.0 heißt der Knopf überall **„Mit Claude“**, und „Gespräch mit Claude starten“ kopiert den **Satz „Starte die Ersterfassung“**
 (den Claude Desktop kennt); die ausführliche Anleitung bleibt auf Wunsch als „Ausführliche Anleitung kopieren“ daneben. Updates, Speicher & Downloads,
 Firmen und die Quellenliste haben je einen „… erklären mit Claude“-Knopf; er legt einen Auftrag in die Zwischenablage, der nichts ändert, ohne dich zu
 fragen.
@@ -98,7 +98,7 @@ Verweigert der Browser die Zwischenablage, erscheint der Text in einem
 Fenster **zum Selbstkopieren** (markieren, Strg+C) — vorher stand dort
 eine englische Browsermeldung, und der Text war weg.
 
-## Die Hinweiszone: hoechstens ein Hinweis (v1.7.133, G60)
+## Die Hinweiszone: hoechstens ein Hinweis
 
 Vor dem Inhalt steht **hoechstens ein** Hinweis, und nur auf dem
 Dashboard — die anderen Tabs beginnen direkt mit ihrem Inhalt. Welcher,
@@ -122,9 +122,9 @@ nicht verbunden“, rot nur mit Profil) und faerbt Optionales grau
 geantwortet, steht leise „Update-Stand unbekannt“ unter der Version —
 kein gelbes Banner mehr ueber jedem Tab. Ist eine neue Linie erschienen
 (zum Beispiel 1.8), steht dort „Version 1.8 ist erschienen“ mit Link zur
-Anleitung (v1.7.152, #1168); der Wechsel geht einmal von Hand.
+Anleitung; der Wechsel geht einmal von Hand.
 
-## Ohne Profil: ein Einstieg (v1.7.133, G59)
+## Ohne Profil: ein Einstieg
 
 Ohne Profil zeigt das Dashboard **einen** Einstieg — kein zweites
 Fenster darueber: der Kasten „So arbeiten Dashboard und Claude
@@ -132,9 +132,9 @@ zusammen“, dann 1. Lebenslauf hochladen, 2. „Gespraech mit Claude
 starten“. Der zweite Knopf kopiert die Anleitung fuer Claude; auf „laeuft“
 springt der Einstieg erst, wenn Claude das Gespraech wirklich begonnen
 hat. Stellen- und Bewerbungen-Tab sagen ohne Profil „Zuerst dein Profil“
-und fuehren zum Einstieg (G63).
+und fuehren zum Einstieg.
 
-## Dein Dashboard zusammenstellen (v1.7.35, #985)
+## Dein Dashboard zusammenstellen
 
 Rechts oben das Zahnrad **"Dashboard anpassen"** (seit v1.7.67 ein
 Symbol ohne Text, siehe unten):
@@ -158,7 +158,7 @@ sagt, was zu tun ist — ohne ihn ist das Dashboard eine Sammlung von
 Zahlen. Ist nichts offen, ist es eine einzige Zeile ("Nichts offen"),
 also ohnehin kein Platzverbrauch.
 
-Dahinter steht dasselbe Muster wie beim Prompt-Katalog (#979):
+Dahinter steht dasselbe Muster wie beim Prompt-Katalog:
 **der Katalog gibt die Voreinstellung, der Mensch weicht ab.** Neue
 Bereiche aus kuenftigen Versionen erscheinen automatisch am Ende deiner
 Liste; entfernte fallen still heraus. Deine Reihenfolge bleibt.
@@ -166,7 +166,7 @@ Liste; entfernte fallen still heraus. Deine Reihenfolge bleibt.
 Zuruecksetzen geht im selben Dialog — danach steht wieder die
 Voreinstellung.
 
-### Symbole statt Textzeilen (v1.7.67, #1013)
+### Symbole statt Textzeilen
 
 Rueckmeldung eines Testers nach Ansicht der Screenshots: die
 Bedienelemente **einer** Karte standen an zwei Orten und in zwei
@@ -207,7 +207,7 @@ Aus der Nutzerdurchsicht vom 07.09.2026, drei Umzuege:
 
 ## Was das Dashboard zeigt — und was nicht
 
-Seit v1.7.31 gilt eine Regel, die vorher nur Gewohnheit war (#984):
+Seit v1.7.31 gilt eine Regel, die vorher nur Gewohnheit war:
 
 > **Eine Information hat einen Ort.** Eine Dashboard-Zeile besteht aus
 > Titel, Datum oder Zahl und Herkunft. Ein erklaerender Satz steht nur
@@ -225,7 +225,7 @@ stattdessen weg. Was bleiben darf, hat sein eigenes Wegklicken: die
 Onboarding-Hints ([#652](https://github.com/MadGapun/PBP/issues/652))
 und der Tagesimpuls.
 
-## Offen (v1.7.31, #976/#982/#983)
+## Offen
 
 Der erste Block. Alles, was du tun oder wahrnehmen musst, in EINER
 Liste — gruppiert nach **ueberfaellig**, **heute**, **diese Woche**:
@@ -243,14 +243,14 @@ Uhrzeit — sie ist eine Erinnerung, kein Termin
 
 Aufgaben und Nachfassungen hakst du direkt in der Zeile ab. Ein Klick
 auf den Titel springt zur Aufgabe, zum Kalender oder in die
-Interview-Anleitung. Seit 1.8 (#1171) führt eine Aufgabe oder
+Interview-Anleitung. Seit 1.8 führt eine Aufgabe oder
 Nachfassung, die zu einer Bewerbung gehört, **direkt in deren Timeline**
 (Ansprechpartner, Stelle, Lebenslauf, Verlauf) statt nur auf die
 Aufgabenliste. Eine Aufgabe ohne Bewerbung bleibt in der Aufgabenliste.
 Auch eine **Top-Stelle** öffnet beim Klick ihre Details, statt nur in der
 Stellenliste zu blättern.
 
-**Rot ist nur das Überfällige** (1.8, #1174). Die Karte selbst bleibt ruhig,
+**Rot ist nur das Überfällige**. Die Karte selbst bleibt ruhig,
 auch wenn etwas überfällig ist. Rot sind die Überschrift „Überfällig“ und das
 Datum der Zeilen darunter; „Heute“ und „Diese Woche“ sehen normal aus. (In der Stable-Linie bis
 1.7.157 färbt eine einzige überfällige Zeile die ganze Karte rot.)
@@ -264,13 +264,13 @@ sagt, wie viel das ist.
 **Ist nichts offen**, steht dort eine Zeile: *Nichts offen*. Kein
 leerer Rahmen, keine Erklaerung.
 
-**Neu seit deinem letzten Besuch** (v1.7.35, #985): Zeilen, die seit
+**Neu seit deinem letzten Besuch**: Zeilen, die seit
 deinem letzten Besuch dazugekommen sind, tragen eine Marke. Damit ist
 der frueher eigenstaendige Block "Was hat sich getan" ueberfluessig
 geworden. Als Besuch zaehlt erst eine Pause von vier Stunden — sonst
 waere nach jedem Seitenwechsel nichts mehr neu.
 
-## Stellen zu prüfen (1.8, #1187)
+## Stellen zu prüfen
 
 Nach einem Suchlauf — vor allem nach einem Lauf über die Browser-Quellen —
 ist der nächste Schritt in PBP, nicht im Chat. Die Karte unter „Offen“
@@ -303,8 +303,8 @@ Ein Status-Badge, eine Aussage, ein Knopf. Beispiele:
 Die Karte **zaehlt nicht**, was im Block „Offen" schon steht. Sie sagt,
 worauf es als Naechstes ankommt, und bietet den Weg dorthin an.
 
-**Profil-Fortschritt erscheint hier nur, solange er etwas zu tun gibt**
-(#974): in den Onboarding-Stufen, oder wenn das Profil unvollstaendig
+**Profil-Fortschritt erscheint hier nur, solange er etwas zu tun gibt**:
+in den Onboarding-Stufen, oder wenn das Profil unvollstaendig
 ist. Bei 100 Prozent und Status „Nachfassen" hat die Zahl mit der
 Aufgabe nichts zu tun und steht deshalb nicht da. Ihr Ort ist der
 [Profil-Tab](Tab-Profil).
@@ -317,7 +317,7 @@ Etikett „Prioritaet 1-3" je Aufgabentyp — fehlte der Typ, begann die
 Liste sichtbar bei 2 und du hast nach einer 1 gesucht, die es nicht
 gab. Die Reihenfolge sagt bereits, was zuerst kommt.
 
-## AdaptiveHintBanner (#594)
+## AdaptiveHintBanner
 
 Kontextueller Banner. Das Lern-System merkt sich Muster aus deinem
 Verhalten — wenn du dreimal hintereinander manuell aussortiert hast,
@@ -335,7 +335,7 @@ Bewerbungs-Kachel, Stellen in der Stellen-Kachel.
 Ein Satz pro Tag, deterministisch aus deiner Lage gewaehlt und ueber
 den Tag stabil. Abschaltbar.
 
-**Der Impuls kennt die Lage** (v1.7.31, #977). Die Reihenfolge, in der
+**Der Impuls kennt die Lage**. Die Reihenfolge, in der
 er entscheidet:
 
 1. Ist etwas ueberfaellig oder faellig? Dann kein Ruhe-Satz — auch
@@ -361,7 +361,7 @@ Seit v1.7.35 **standardmaessig aus** — ueber das Zahnrad
 Karten mit vorbereiteten Prompts. Ein Klick kopiert den Prompt in die
 Zwischenablage — danach in Claude Desktop einfuegen und absenden.
 
-**Du bestimmst, welche Karten hier stehen** (seit v1.7.33). Das
+**Du bestimmst, welche Karten hier stehen**. Das
 Zahnrad-Symbol oben rechts oeffnet den ganzen Katalog mit Haken je Eintrag, nach
 Kategorie gruppiert. Was du abwaehlst, verschwindet nur vom Dashboard —
 in der Prompt-Liste unter Hilfe & Support bleibt es. „Voreinstellung"

@@ -5,8 +5,6 @@ unteren Rand der linken Sidebar und kommentiert in Echtzeit was die
 lokale AI gerade tut, was im Hintergrund passiert und gibt gelegentlich
 Tipps zu Claude oder PBP-Features.
 
-Eingefuehrt in v1.7.0-beta.37 ([#599](https://github.com/MadGapun/PBP/issues/599)),
-seitdem in jeder Beta verfeinert.
 
 ## Was Elwosa ist — und was nicht
 
@@ -78,7 +76,7 @@ trade:      "Geselle Schreiner, vierzehn Euro die Stunde. Akzeptabel. Markiert."
 tech_senior: "Senior Backend Architect, dein Stack. Markiert."
 ```
 
-## Tonfall-Modi (#612)
+## Tonfall-Modi
 
 In Settings → Lokale KI → Elwosa:
 
@@ -86,7 +84,7 @@ In Settings → Lokale KI → Elwosa:
 |---|---|
 | `standard` | Default — alle Trigger-Klassen aktiv |
 | `sachlich` | Nur Status, keine idle/world/tip/easter_egg |
-| `humorvoll` | Easter Eggs bevorzugt (geplant fuer beta.46) |
+| `humorvoll` | Easter Eggs bevorzugt (geplant) |
 | `minimal` | Hard-Cap 1 Linie pro Tag (alle Klassen zusammen) |
 | `aus` | Komplett still (entspricht enabled=False) |
 
@@ -102,7 +100,7 @@ In Settings → Lokale KI → Elwosa:
 **Status-Trigger sind UNBEGRENZT** — wenn die AI arbeitet oder eine
 Mail reinkommt, kommentiert Elwosa unabhaengig vom Slider.
 
-## Markup in Linien (v1.7.0-beta.41 + .45)
+## Markup in Linien
 
 Linien koennen Markup enthalten:
 
@@ -115,10 +113,10 @@ Linien koennen Markup enthalten:
 
 - `{firma}`, `{count}`, `{title}`, `{score}`, `{days}`, `{wochentag}` →
   aus dem Kontext der Linie
-- **`{zeit}` / `{uhrzeit}`** (beta.95) → die **echte lokale Uhrzeit**, z.B.
+- **`{zeit}` / `{uhrzeit}`** → die **echte lokale Uhrzeit**, z.B.
   „Halb fuenf", „Vier Uhr", „4:32 Uhr". `{datum}` → das aktuelle Datum.
 
-> **Wichtig (#679):** Uhrzeiten gehoeren NICHT als fester Text in eine Linie
+> **Wichtig:** Uhrzeiten gehoeren NICHT als fester Text in eine Linie
 > („Halb zwei. Was machst du noch hier.") — sonst nennt Elwosa die falsche
 > Zeit. Stattdessen immer `{zeit}` nutzen: „{zeit}. Was machst du noch hier."
 
@@ -135,7 +133,7 @@ zweiter Chat neben Claude). Stattdessen ist Claude der Uebersetzer:
   (wandert in Pending-Queue, du genehmigst in Settings)
 - `elwosa_status` — Stimmung + Trigger-State
 
-## Wiki-Snippets (v1.7.0-beta.45)
+## Wiki-Snippets
 
 Bei jedem Page-Wechsel im Dashboard ruft das Frontend
 `POST /api/wiki/request-hint` und Elwosa postet einen kontextuellen
@@ -144,7 +142,7 @@ die du noch nicht kennst, ohne aktiv das Wiki suchen zu muessen.
 
 Snippets liegen in `docs/wiki-snippets/*.md` im Repo (kuratiert).
 
-## Lern-System-Integration (#594)
+## Lern-System-Integration
 
 Wenn du Linien per Klick dismissed, lernt Elwosa daraus. Ein
 Pool-Eintrag der oft weggeklickt wird, wird automatisch deaktiviert
@@ -157,7 +155,7 @@ fuer dieses Profil. Beobachtbar in `learning_insights`-Tabelle.
 > *„Stell Elwosa-Tonfall auf sachlich"*
 > *„Schlag eine Elwosa-Linie vor: 'Markiert. Schlaft gut.'"*
 
-## Nutzungsbasierte Feature-Tipps (beta.104, #713)
+## Nutzungsbasierte Feature-Tipps
 
 Elwosa stellt Funktionen vor, die du noch nie genutzt hast — auf Basis
 deiner echten Nutzung (z.B. „Termine vorhanden, aber nie Aufwand erfasst").
@@ -169,25 +167,25 @@ Jeder Tipp traegt zwei Klick-Aktionen direkt in der Nachricht:
 
 Feature-Tipps laufen als Tipp-Klasse: Tonfall-Modus, Frequenz-Slider,
 Tages-Drossel und Anti-Repeat gelten unveraendert. Quelle sind die
-nutzungsbasierten Hints aus #652.
+nutzungsbasierten Hinweise.
 
-## Neue Version erschienen (#1180)
+## Neue Version erschienen
 
 Neben dem Kanal „Changelog“ (nach einem Update: was neu ist) gibt es den Kanal **Update**. Findet die Update-Prüfung eine neue Version, sagt Elwosa das **einmal je
-Version**, mit dem Titel der Veröffentlichung (er sagt, was sie verbessert) und einem Link „Zu den Notizen“ auf GitHub. Eine Vorabversion nennt sie als solche (auf einer stabilen Installation „kommt nie von selbst“; auf einer Vorab-Installation „kommt nur auf Wunsch“, mit eingeschaltetem
-Schalter „holt PBP sie selbst, wenn sie zur Linie passt“, #1221). Ist die Version schon von Hand installiert und wartet nur auf den Neustart, schweigt sie.
+Version**, mit dem Titel der Veröffentlichung (er sagt, was sie verbessert) und einem Link „Zu den Notizen“ auf GitHub. Eine Vorabversion nennt sie als solche (auf einer stabilen Installation „kommt nie von selbst“; auf einer Vorab-Installation „kommt nur auf Wunsch“; mit eingeschaltetem
+Schalter „holt PBP sie selbst; wenn sie zur Linie passt“). Ist die Version schon von Hand installiert und wartet nur auf den Neustart, schweigt sie.
 
 Der Kanal ist regelbasiert (ohne Sprachmodell) und geht durch dieselben Regeln wie jede Linie: Sprach-DNA, Tonfall „aus“, Pause, Cooldown, Sperrfristen. Eine Frage
 stellt Elwosa dabei nicht, denn sie nimmt keine Antworten an: Der Link führt zu den Notizen, installiert wird im Hinweis auf dem Dashboard oder unter
 Einstellungen › Erweitert › Updates ([Updates](Updates)).
 
-## Die Eingabe unter dem Strom (ab 1.8.0, #1233)
+## Die Eingabe unter dem Strom
 
 Läuft die lokale KI, steht unter dem Elwosa-Strom in der Seitenleiste ein Feld „Frag zur Bedienung …“. Es ist die **Hilfe**, nicht Elwosa: dieselbe Eingabe wie unter Hilfe & Support › Frag mich ([Dashboard](Dashboard)). Sie sucht die Antwort in der eingebauten Hilfe, den häufigen Fragen, dem Wiki und dem Prompt-Katalog und zeigt Karten mit Quelle, Sprung, Wiki-Link und Prompt zum Kopieren, kompakt (erst der beste Treffer, die weiteren auf Klick).
 
-Elwosas Nachrichten und die Antworten der Hilfe stehen in **einem** Bereich zum Scrollen, nach der Zeit geordnet, das Neueste unten (#1254); das Feld
+Elwosas Nachrichten und die Antworten der Hilfe stehen in **einem** Bereich zum Scrollen, nach der Zeit geordnet, das Neueste unten; das Feld
 bleibt fest darunter. Vor jeder Reihe von Antworten steht die Zeile „Fragen zur Bedienung“, und nach einer Frage springt der Bereich an den Anfang der
-Antwort. Hast du nach oben gescrollt und es kommen Nachrichten dazu, zeigt eine Marke unten „N neu“; ein Klick darauf führt ans Ende (#1256). Stehst du
+Antwort. Hast du nach oben gescrollt und es kommen Nachrichten dazu, zeigt eine Marke unten „N neu“; ein Klick darauf führt ans Ende. Stehst du
 am Ende, bleibt die letzte Nachricht sichtbar, auch wenn der Bereich niedriger wird.
 
-Elwosa selbst antwortet dort nicht, spricht dort nicht und bekommt die Frage nicht zu sehen; Sprach-DNA, Tonfall, Pause und Cooldown bleiben unberührt. Ein freies Chatfenster gibt es weiterhin nicht: ein 7B/8B-Modell antwortet plausibel auch dort, wo es falsch liegt (Entscheidung aus #771 und #774). Fragen werden nicht gespeichert, auch nicht als Elwosa-Nachricht. Eine Kurzantwort der lokalen KI über den Karten ist eine Beta und steht unter Einstellungen › Lokale KI, standardmäßig aus ([Tab-Einstellungen](Tab-Einstellungen)).
+Elwosa selbst antwortet dort nicht, spricht dort nicht und bekommt die Frage nicht zu sehen; Sprach-DNA, Tonfall, Pause und Cooldown bleiben unberührt. Ein freies Chatfenster gibt es weiterhin nicht: ein 7B/8B-Modell antwortet plausibel auch dort, wo es falsch liegt. Fragen werden nicht gespeichert, auch nicht als Elwosa-Nachricht. Eine Kurzantwort der lokalen KI über den Karten ist eine Beta und steht unter Einstellungen › Lokale KI, standardmäßig aus ([Tab-Einstellungen](Tab-Einstellungen)).

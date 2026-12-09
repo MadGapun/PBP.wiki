@@ -2,7 +2,7 @@
 
 Viele Stellen erreichen dich nicht über die Suche, sondern per **Mail**: der StepStone-Jobagent, die Job-Benachrichtigungen von LinkedIn und XING,
 Empfehlungen von JobLeads, Alerts der Arbeitsagentur. PBP kann solche Mails verarbeiten (Stellen erkennen, Bewerbungen zuordnen, Termine
-übernehmen). Dieses Kapitel erklärt, **wie du das einrichtest, ohne dass PBP mehr von deiner Post sieht, als du willst** (#1275, ab 1.8.0).
+übernehmen). Dieses Kapitel erklärt, **wie du das einrichtest, ohne dass PBP mehr von deiner Post sieht, als du willst**.
 
 > **Kurz:** Lege einen eigenen Ordner nur für Jobmails an, lass dein Mail-Programm sie dorthin sortieren, und gib **nur diesen Ordner** in PBP frei.
 > Ohne deine Freigabe liest PBP nie einen Ordner.
@@ -110,7 +110,7 @@ eine *Regel*) im Mail-Programm — einmal einrichten, dann läuft es von selbst.
 - **Von Hand schicken** funktioniert sofort: [Thunderbird-Add-on](https://github.com/MadGapun/PBP/tree/main/plugins/thunderbird-pbp)
   („An PBP senden“, auch für ganze Threads) und der [Watch-Folder](https://github.com/MadGapun/PBP/tree/main/plugins/watch-folder).
 - Die **Zugangsschicht** für den Ordner-Scan steht (Schalter, Liste, Prüfung im Mail-Eingang `POST /api/v1/ingest/email`, Auskunft
-  `GET /api/v1/ingest/mail-policy`). Ein Add-on, das freigegebene Ordner von sich aus liest, hält sich an diese Regeln — das Outlook-Add-In (#480)
+  `GET /api/v1/ingest/mail-policy`). Ein Add-on, das freigegebene Ordner von sich aus liest, hält sich an diese Regeln — das Outlook-Add-In
   bekommt sie fertig mit. Siehe auch [Plugins](Plugins).
 
 ## Mit Claude

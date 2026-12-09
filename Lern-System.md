@@ -1,12 +1,12 @@
 # Lern-System
 
-Das Lern-System ([#594](https://github.com/MadGapun/PBP/issues/594))
+Das Lern-System
 macht PBP mit der Zeit treffsicherer fuer **dich**. Es beobachtet was
 du tust, leitet Patterns ab und passt UI + Empfehlungen an.
 
-Eingefuehrt in 5 Stufen ueber v1.7.0-beta.26 bis beta.30.
+Es arbeitet in 5 Stufen.
 
-## Stufe 1 — Foundation (beta.26)
+## Stufe 1 — Foundation
 
 **Tabellen** `user_activity_events` + `learning_insights`.
 
@@ -20,7 +20,7 @@ Settings geaendert, ...) wird ein Event gespeichert mit:
 Dazu ein `llm_correction`-Event-Typ wenn du eine Auto-Klassifikation
 ueberstimmst — daraus lernt das System direkt.
 
-## Stufe 2 — Aggregation + Recap-Card (beta.27)
+## Stufe 2 — Aggregation + Recap-Card
 
 `_run_analyze_user_patterns` aggregiert die Events in
 `learning_insights`:
@@ -31,7 +31,7 @@ ueberstimmst — daraus lernt das System direkt.
 
 Im Dashboard erscheint die **Recap-Card** mit Wochen-Zusammenfassung.
 
-## Stufe 3 — LLM-Pattern-Analyse + Korrektur-Loop (beta.28)
+## Stufe 3 — LLM-Pattern-Analyse + Korrektur-Loop
 
 Lokale AI bekommt die aggregierten Events und liefert Insights wie
 Klartext-Beobachtungen:
@@ -42,7 +42,7 @@ Klartext-Beobachtungen:
 Diese Insights bilden den **Korrektur-Loop** — `scoring_konfigurieren`
 und `stellen_auto_aussortieren` koennen daraus Vorschlaege ableiten.
 
-## Stufe 4 — Adaptive UI (beta.29)
+## Stufe 4 — Adaptive UI
 
 **`AdaptiveHintBanner`** pro Page (Dashboard, Stellen, Bewerbungen,
 Dokumente, ...). Zeigt kontextuelle Hinweise basierend auf
@@ -55,7 +55,7 @@ Dokumente, ...). Zeigt kontextuelle Hinweise basierend auf
 
 Banner sind dismissable, Dismiss wird gelernt (kommt nicht wieder).
 
-## Stufe 5 — Telemetrie-Sharing (beta.30, opt-in)
+## Stufe 5 — Telemetrie-Sharing (opt-in)
 
 Komplett **freiwillig** und **anonymisiert**. Wenn du es einschaltest:
 
