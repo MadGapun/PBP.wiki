@@ -11,6 +11,16 @@ Kontaktdaten.
 
 ## Haeufige Fragen
 
+### Claude ist zu teuer oder das Limit ist schnell erreicht
+
+Bei jeder Nachricht schickt Claude die Beschreibung aller eingeschalteten PBP-Werkzeuge mit, auch wenn du sie gerade nicht brauchst. Das zählt bei jeder Nachricht gegen dein Limit, auch im kostenlosen Tarif. Unter **Einstellungen › Claude (Cloud) › „Wie viel Claude sehen soll“** legst du fest, welche Werkzeugpakete Claude sieht: „Sparsam“ zeigt nur das Nötigste, „Alles“ zeigt alles, und mit den Schaltern stellst du dir eine eigene Auswahl zusammen. Weniger Pakete heißt: Dein Limit ist später erreicht, und ein kostenloser Tarif reicht länger.
+
+Was eine einzelne Aufgabe kostet, etwa eine Anzeige lesen oder ein Anschreiben entwerfen, ändern die Pakete nicht; das hängt davon ab, wie viel Claude dafür lesen und schreiben muss. Ein ausgeschaltetes Paket ist nicht weg: Bittest du Claude darum, sagt es dir, welches Paket fehlt, und gibt dir einen Link zum richtigen Schalter. Ab wann eine Änderung in Claude wirkt, steht direkt nach dem Umschalten unter der Karte. Welche Inhalte Claude bearbeiten darf, regelt die Karte darunter; das ist eine eigene Frage.
+
+### Gibt es Videos zu PBP?
+
+Ja. Die Videoserie „PBP: Bewerben mit KI als Assistent“ zeigt jeden Abschnitt Schritt für Schritt: [alle Folgen als Playlist auf YouTube](https://www.youtube.com/playlist?list=PLVHo3hIz-Rj4). Welche Folge zu welchem Thema passt, steht auf der Seite [Videos](Videos). Im Dashboard öffnet **Hilfe & Support › Videos** die Playlist im Browser.
+
 ### Linux/macOS: Mein Profil ist weg, PBP meldet „ein zweiter PBP-Bestand“
 
 Ältere Fassungen haben mit `Dashboard starten.command` unter Linux und macOS einen eigenen Datenordner angelegt:

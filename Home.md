@@ -14,6 +14,7 @@
 | [Erste Schritte](Erste-Schritte) | Profil anlegen, Suchbegriffe festlegen, erste Suche, erste Bewerbung |
 | [FAQ](FAQ) | Häufige Fragen und Lösungen, Fehler melden mit und ohne GitHub-Konto |
 | [Updates](Updates) | PBP aktuell halten — von Hand, mit einem Klick oder automatisch |
+| [Videos](Videos) | Die Videoserie zu PBP auf YouTube — welche Folge zu welchem Thema passt |
 
 ## Die Bereiche im Dashboard
 
