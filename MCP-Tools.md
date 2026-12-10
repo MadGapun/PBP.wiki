@@ -149,6 +149,10 @@ Zwei idempotente Reparatur-Tools. Beide laufen per Default als **Vorschau**
 ### Stellen
 
 - `stellen_anzeigen`, `stelle_bearbeiten`, `stelle_manuell_anlegen`
+  - **1.9.0-beta.3:** `stelle_manuell_anlegen(dokument_id=...)` legt die Stelle aus einer abgelegten Anzeige an, auf demselben
+    Weg wie das Dashboard: die Anzeige hängt danach an der Stelle. `fit_analyse` liefert `profil_abgleich` (Begriffe der Anzeige,
+    die im ganzen Profil belegt oder nicht gefunden sind); `keyword_vorschlaege` und die Profilseite rechnen die Vorschläge aus
+    dem Stellenbestand in einer Funktion.
   - **1.8.3:** `stelle_bearbeiten(notiz='...')` hängt eine Notiz an die Stelle (Herkunft „Claude“, zählt nie in die Punkte);
     `stelle_bearbeiten(notiz_aus_beschreibung=True)` verschiebt einen Notizteil hinter „---“ aus der Beschreibung — nur auf Bitte des Menschen, je Stelle.
     `fit_analyse` liefert die Notizen im Feld `notizen`. Die Anstellungsform kommt in `stellen_anzeigen` mit Farbe und Namen.
