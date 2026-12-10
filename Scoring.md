@@ -175,6 +175,13 @@ Seit v1.7.116 gilt dasselbe fuer **PLUS und MINUS**.
 „Zeitarbeit" und „Zeitarbeit Vermittlung" in einer Anzeige sind ein
 Abzug, nicht zwei. Nach denselben drei Regeln, nicht nach Aehnlichkeit.
 
+**Begriffe aus mehreren Wörtern** zählen nur, wenn sie zusammenhängend in
+der Anzeige stehen. „Stakeholder Management“ trifft „Stakeholder-Management“,
+„Stakeholdermanagement“ und gebeugte Formen, aber nicht eine Anzeige, in der
+„Stakeholder“ und „Management“ weit auseinander stehen. **Ausschlussbegriffe**
+treffen auch gebeugt: „Schichtdienst“ erkennt „Bereitschaft zu Schichtdiensten“. Nach einem
+Update, das diese Regeln ändert, rechnet PBP deine Stellen einmal von selbst neu.
+
 > **Deine Speicher-Schwelle gilt auf einer verschobenen Skala.**
 > `min_score_schwelle` ist eine absolute Zahl — der Score faellt seit
 > dieser Aenderung fuer dieselbe Anzeige niedriger aus, die Schwelle
