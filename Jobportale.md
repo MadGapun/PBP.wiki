@@ -24,18 +24,9 @@ wurde nach fünf solchen Läufen still abgeschaltet. Jetzt gilt:
   wegen einer Fehlerserie abgeschaltet, versucht es sie einmal je Woche
   erneut. Liefert sie wieder, ist sie zurück. Quellen, die **du** abgeschaltet
   hast, bleiben aus.
-- **Quellen nur für den Browser laufen nicht automatisch.** Kimeta verbietet
-  automatische Abrufe. Du nutzt Kimeta im Browser (Claude öffnet dir die Seite
-  zu Suchbegriff und Ort); die Suche zählt sie nicht als still.
-- **SOLCOM läuft automatisch.** PBP lädt die ganze Projektliste einmal je Lauf
-  und gleicht sie selbst mit deinen Suchbegriffen ab; der Filter der Seite
-  taugt nicht als Suche. Wird eine abgeschaltete Quelle mit einem Update
-  repariert, bekommt sie danach einen Probelauf.
-- **Browserläufe zählen in der Diagnose mit.** Für LinkedIn, StepStone, XING,
-  Indeed und Google Jobs zeigt die Quellen-Diagnose, wann der letzte Lauf über
-  den Browser war, was er brachte und ob die Seite gesperrt hat. Zeigt eine
-  Seite im Browser eine Sicherheitsabfrage, sagt Claude das PBP; der Lauf
-  zählt dann als „blockiert“, nicht als „nichts gefunden“.
+- **Quellen nur für den Browser laufen nicht automatisch.** SOLCOM sperrt
+  automatische Abrufe, Kimeta verbietet sie. Beide nutzt du im Browser
+  (Claude öffnet dir die Suche dort); die Suche zählt sie nicht als still.
 - **Adzuna braucht einen Zugangsschlüssel.** Ohne Schlüssel steht dort
   „nicht eingerichtet“ statt „keine Treffer“.
 
@@ -198,9 +189,10 @@ Stand der Quellen aus `scraper_diagnose`:
 | `freelance_de` | ✅ aktiv | 2026-09-14 | 120 Projekte bei zwei Suchbegriffen, alle mit Firma und Datum — ueber die Stichwort-Seiten statt Kategorieseiten mit zwei Karten |
 | `praktikum_de` | ✅ aktiv | 2026-09-14 | Alle 24 Angebote der Boerse, die ersten zehn mit Firma und Anzeigentext — ueber das Suchformular, der RSS-Feed ist entfernt |
 | `heise_jobs` | ❌ defekt | 2026-04-23 | Nachgemessen 14.09.2026: Treffer nur im Browser, ohne Browser antwortet die Datenroute mit 500 — Chrome-Extension |
-| `ingenieur_de` | ✅ aktiv | 2026-12-15 | 15 Karten je Suchbegriff, jede einmal mit Firma und Ort — ueber den gemeinsamen Kartenleser mit Jobware. Die Seite weist Abrufe ab, die sich als Browser ausgeben; PBP fragt offen als PBP an |
-| `kimeta` | 🌐 nur im Browser | 2026-12-15 | robots.txt verbietet automatische Abrufe; im Browser liefert die Seite zu Suchbegriff und Ort Karten |
-| `solcom` | ✅ aktiv | 2026-12-15 | Die ganze Projektliste (rund 270 Projekte) in einem Abruf, Abgleich mit den Suchbegriffen in PBP |
+| `ingenieur_de` | ✅ aktiv | 2026-09-14 | 15 Karten je Suchbegriff, jede einmal mit Firma und Ort — ueber den gemeinsamen Kartenleser mit Jobware. Suche noch bundesweit |
+| `kimeta` | ❌ defekt | 2026-04-23 | SSR-HTML nur Kategorien |
+| `monster` | ❌ defekt | nie | Connect-Timeout |
+| `solcom` | ❌ defekt | 2026-04-23 | Anti-Bot HTTP 403 |
 | `stepstone` | ⚠️ Timeout | 2026-04-23 | Bot-Block, manuell via Chrome-Extension |
 | `jobspy_linkedin` | ⚠️ silent | nie | 9 Fehler-Serie |
 | `indeed` | ⚠️ silent | nie | Timeout |
@@ -829,9 +821,8 @@ Karte *„Diese Quellen laufen nur über den Browser"* mit dem Knopf
   aussortiert mit Grund. Der Bericht im Chat ersetzt die Eintraege nicht.
 
 Als defekt gefuehrte Quellen, die im Browser liefern (Heise Jobs,
-meinestadt.de; StudentJob nur, wenn du Werkstudenten- oder Praktikumsstellen
-suchst), stehen als optionale Ergaenzung dabei. Der Workday-Sammelweg fehlt
-dort: auch im Browser fuehrt er nur auf eine Fehlerseite. Die Lauf-Bilanz nach der internen Suche nennt die uebersprungenen
+meinestadt.de, Workday-DAX-Cluster), stehen als optionale Ergaenzung
+dabei. Die Lauf-Bilanz nach der internen Suche nennt die uebersprungenen
 Quellen getrennt, etwa *„14 Quellen ok, 6 übersprungen, nur über den
 Browser erreichbar"*.
 
