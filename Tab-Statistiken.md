@@ -22,8 +22,19 @@ liefert den vollstaendigen **Bewerbungsbericht** als PDF/XLSX.
 - **Als Tabelle anzeigen:** Unter jedem Diagramm lässt sich dieselbe
   Auswertung als Tabelle aufklappen, zum Nachlesen oder Abschreiben.
 - **Der Zeitverlauf folgt deinem Zeitraum:** Wählst du oben einen Zeitraum,
-  zeigen auch die Verläufe genau diese Monate. Monate, in denen nur Stellen
-  gefunden wurden, erscheinen mit.
+  zeigen auch die Verläufe genau diese Monate. Die Zeitachse hat keine
+  Lücken: ein Monat ohne Einträge steht mit 0 da.
+- **Bewerbungen, Gespräche und neue Stellen:** Die neuen Stellen haben ihre
+  eigene Achse rechts, Bewerbungen und Gespräche stehen links. So ist der
+  Verlauf deiner Bewerbungen auch neben mehreren hundert Stellen im Monat
+  zu sehen. Als Gespräch zählt ein Termin an einer Bewerbung, der
+  stattgefunden hat (vorbei, nicht abgesagt oder verschoben), im Monat des
+  Termins.
+- **Grau = vor dem PBP-Start:** Was vor deinem PBP-Start liegt
+  (Einstellungen › Bewerbungsbericht, „PBP-Nutzung gestartet am“), ist
+  nachträglich erfasst und oft unvollständig. Der Bereich ist grau
+  hinterlegt, am Start steht eine Linie. Gespräche zählt PBP erst ab dem
+  Start; davor steht ein Strich statt einer 0.
 
 Fährst du mit der Maus über einen Balken, siehst du die genaue Zahl.
 
