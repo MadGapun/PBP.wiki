@@ -16,6 +16,20 @@ schreibt Zeiten mit Zeitzone richtig, und Einzel- wie Gesamtexport
 maskieren Sonderzeichen gleich. Eine unlesbare Terminzeit in einer Mail
 kostet nur diesen Termin.
 
+## Termine aus Mails
+
+Importierst du eine Einladung, legt PBP den Termin selbst an, wenn Datum
+und Uhrzeit dastehen. Erkannt werden die üblichen Schreibweisen, zum
+Beispiel „17.12.2026 um 14:00 Uhr“, „Donnerstag, 17.12.2026, um 14 Uhr“,
+„Do., 17.12.26, 14:00 Uhr“, „17. Dezember 2026, 14:00 Uhr“ oder zwei Zeilen
+„Datum: …“ und „Uhrzeit: …“. Steht ein Ende dabei („von 14:00 bis 15:30
+Uhr“), übernimmt PBP es; sonst rechnet es mit einer Stunde.
+
+Steht in der Mail ein Datum, aber keine Uhrzeit, die PBP lesen kann, sagt der
+Import das: „Datum gefunden, Uhrzeit nicht erkannt. Bitte den Termin von Hand
+anlegen.“ PBP rät keine Uhrzeit. Termine aus zitierten älteren Mails im
+Verlauf („Am … schrieb …“) legt PBP nicht an.
+
 ## Termin-Typen
 
 - **Interview** — Erst-/Zweitgespraech aus dem Bewerbungs-Lifecycle

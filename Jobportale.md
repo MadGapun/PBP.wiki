@@ -205,7 +205,7 @@ Stand der Quellen aus `scraper_diagnose`:
 | `jobspy_linkedin` | ⚠️ silent | nie | 9 Fehler-Serie |
 | `indeed` | ⚠️ silent | nie | Timeout |
 | `freelancermap` | ⚠️ 33% | 2026-05-05 | 5 Fehler-Serie |
-| `jobspy_glassdoor`, `jobspy_google` | ⛔ auto-deaktiviert | — | nach 5+ silent-Laeufen |
+| `jobspy_glassdoor` | ⛔ auto-deaktiviert | — | nach 5+ silent-Laeufen |
 | `jobware` | ✅ repariert | 2026-09-14 | 20 Karten je Suchbegriff statt 1-2, Titel, Firma und Ort korrekt. War nach stillen Laeufen auto-deaktiviert — die Ursache war der Adapter, nicht die Quelle. Suche noch bundesweit |
 | `xing` | ⛔ deprecated | — | Bot-Block-Wall, Chrome-Extension nutzen |
 | `linkedin` | 🔑 wartet auf Login | — | nutzbar — siehe unten |
@@ -341,11 +341,10 @@ Zeitbudget bleibt).
   (Gesundheitsanzeige, automatischer Rückzug).
 - **Google Jobs über JobSpy liefert nichts mehr** („Google returned no job
   data“; Google braucht jetzt JavaScript; gemessen am 02. und 12.10.2026).
-  Die Quelle `jobspy_google` ist deshalb als **defekt** gekennzeichnet
-  (Einstellungen › Quellen › „Defekte Quellen“, mit Grund und Weg): sie fällt
-  aus der gespeicherten Auswahl, wird beim Speichern abgelehnt und läuft in
-  keinem Suchlauf mit. Der Weg über den Browser (die Quelle „Google Jobs (im
-  Browser)“, `google_jobs_url`) bleibt.
+  Seit 1.9.0-beta.9 ist die Quelle `jobspy_google` deshalb **entfernt**
+  (wie Monster): hattest du sie ausgewählt, fällt sie aus der Auswahl, und
+  PBP sagt dir, dass Google Jobs über die Quelle „Google Jobs (im Browser)“
+  weiterläuft. Alte Stellen aus dieser Quelle bleiben mit ihrem Namen lesbar.
 - **Gehälter von Indeed Deutschland** kommen jetzt an. PBP rechnet sie nach
   dem Zeitraum auf ein Jahr (stündlich ×2080, täglich ×260, wöchentlich ×52,
   monatlich ×12) und nur in Euro; ein unbekannter Zeitraum oder eine fremde
@@ -425,7 +424,7 @@ Auf der Karte steht nur zusaetzlich, was eine Quelle besonders macht.
 automatische Quelle (ueber JobSpy) und als Browser-Quelle. Beide Karten
 sagen es jetzt. Wer beide aktiviert, fragt dasselbe Portal zweimal ab.
 Google gibt es nur noch als Browser-Quelle: die automatische
-(ueber JobSpy) ist defekt und steht unter „Defekte Quellen“.
+(ueber JobSpy) ist seit 1.9.0-beta.9 entfernt.
 
 ## Google-Jobs-Benachrichtigungen per Mail
 
@@ -763,7 +762,7 @@ nutzt sie als zusaetzlichen Kanal:
 | `jobspy_indeed` | Indeed.de via JobSpy |
 | `jobspy_linkedin` | LinkedIn via JobSpy |
 | `jobspy_glassdoor` | Glassdoor via JobSpy |
-| `jobspy_google` | Google Jobs via JobSpy |
+| `jobspy_google` | Google Jobs via JobSpy (entfernt, alte Stellen behalten den Namen) |
 
 ## Browser-only
 
